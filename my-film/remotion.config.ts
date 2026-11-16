@@ -11,3 +11,8 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// Use the machine's pre-installed Chromium when present (cloud sessions have no download access).
+import fs from "fs";
+if (fs.existsSync("/opt/pw-browsers/chromium")) {
+  Config.setBrowserExecutable("/opt/pw-browsers/chromium");
+}

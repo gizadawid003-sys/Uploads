@@ -9,13 +9,16 @@
   },
   "private": true,
   "dependencies": {
+    "@fontsource/comic-neue": "^5.3.0",
     "@remotion/cli": "4.0.544",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.544"
   },
   "devDependencies": {
+    "@remotion/bundler": "^4.0.544",
     "@remotion/eslint-config-flat": "4.0.544",
+    "@remotion/renderer": "^4.0.544",
     "@types/react": "19.3.0",
     "@types/web": "0.0.166",
     "eslint": "10.12.0",
