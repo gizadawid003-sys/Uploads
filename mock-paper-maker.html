@@ -147,6 +147,10 @@ table.data th { background: #eee; }
         <label for="subject">Subject</label>
         <select id="subject"></select>
       </div>
+      <div class="field" id="courseField" hidden>
+        <span class="lbl">Course</span>
+        <div class="seg" id="course" role="radiogroup" aria-label="Course"></div>
+      </div>
       <div class="field" id="tierField">
         <span class="lbl">Tier</span>
         <div class="seg" id="tier" role="radiogroup" aria-label="Tier"></div>
@@ -201,6 +205,20 @@ table.data th { background: #eee; }
 (() => {
 // ---------- Specification data ----------
 const MATHS_CONTENT = "Whole J560 content for the tier: number, algebra, ratio/proportion/rates of change, geometry and measures, probability, statistics. All three papers in a tier cover the same content.";
+const SCI_STYLE = "AQA science style: mix of multiple choice (tick one box), short answers, calculations with units and significant figures (students recall the equations listed in the spec; give the equation only where AQA supplies it on the equation sheet), questions on the required practicals (variables, method, errors, improvements), data/table interpretation, and 6-mark extended responses marked by levels. AQA command words: Describe, Explain, Calculate, Compare, Evaluate, Suggest, Determine, Give, Name. Higher tier includes harder maths (rearranging equations, standard form) and more explanation depth; Foundation includes more recall and multiple choice. Only test content from the course named above. Marks shown as (n marks). Mark scheme lists acceptable answers with 'allow' and 'ignore' notes; 6-markers give level descriptors plus indicative content.";
+function sciSubject(label, tripleCode, combinedContent, tripleContent, topicsPh) {
+  const mk = (contents, time, total) => contents.map((content, i) => ({ id: String(i + 1), name: `${label} Paper ${i + 1}`, time, total, calc: true, content }));
+  return {
+    label: `AQA ${label}`, short: `AQA-${label}`, board: "AQA", marks: "aqa", kind: "science",
+    tiers: ["Higher", "Foundation"],
+    courses: {
+      combined: { label: "Combined (Trilogy)", name: `AQA GCSE Combined Science: Trilogy – ${label}`, code: "8464", papers: mk(combinedContent, 75, 70) },
+      triple: { label: "Separate (Triple)", name: `AQA GCSE ${label}`, code: tripleCode, papers: mk(tripleContent, 105, 100) },
+    },
+    style: SCI_STYLE,
+    topicsLabel: "Focus topics (optional)", topicsPh,
+  };
+}
 const SUBJECTS = {
   ocr_maths: {
     name: "OCR GCSE (9–1) Mathematics", short: "OCR-Maths", code: "J560", board: "OCR", marks: "ocr", kind: "maths",
@@ -230,20 +248,18 @@ const SUBJECTS = {
     style: "AQA 8365 style: demanding, algebra-heavy, multi-step. Many 'show that' and 'prove' parts. Marks shown as (n marks). Mark scheme uses M1/A1/B1 with the method expected.",
     topicsLabel: "Focus topics (optional)", topicsPh: "e.g. matrices, differentiation, factor theorem",
   },
-  aqa_science: {
-    name: "AQA GCSE Combined Science: Trilogy", short: "AQA-Trilogy", code: "8464", board: "AQA", marks: "aqa", kind: "science",
-    tiers: ["Higher", "Foundation"],
-    papers: { _: [
-      { id: "B1", name: "Biology Paper 1", time: 75, total: 70, calc: true, content: "Cell biology; organisation; infection and response; bioenergetics." },
-      { id: "B2", name: "Biology Paper 2", time: 75, total: 70, calc: true, content: "Homeostasis and response; inheritance, variation and evolution; ecology." },
-      { id: "C1", name: "Chemistry Paper 1", time: 75, total: 70, calc: true, content: "Atomic structure and the periodic table; bonding, structure and properties of matter; quantitative chemistry; chemical changes; energy changes." },
-      { id: "C2", name: "Chemistry Paper 2", time: 75, total: 70, calc: true, content: "Rate and extent of chemical change; organic chemistry; chemical analysis; chemistry of the atmosphere; using resources." },
-      { id: "P1", name: "Physics Paper 1", time: 75, total: 70, calc: true, content: "Energy; electricity; particle model of matter; atomic structure." },
-      { id: "P2", name: "Physics Paper 2", time: 75, total: 70, calc: true, content: "Forces; waves; magnetism and electromagnetism." },
-    ] },
-    style: "AQA Trilogy style: mix of multiple choice (tick one box), short answers, calculations with units and significant figures, questions on the required practicals (variables, method, errors, improvements), data/table interpretation, and one or two 6-mark extended responses marked by levels. AQA command words: Describe, Explain, Calculate, Compare, Evaluate, Suggest, Determine, Give, Name. Higher tier includes harder maths (rearranging equations, standard form) and more explanation depth; Foundation includes more recall and multiple choice. Marks shown as (n marks). Mark scheme lists acceptable answers with 'allow' and 'ignore' notes; 6-markers give level descriptors plus indicative content.",
-    topicsLabel: "Focus topics (optional)", topicsPh: "e.g. required practicals, electrolysis, Newton's laws",
-  },
+  aqa_bio: sciSubject("Biology", "8461",
+    ["Cell biology; organisation; infection and response; bioenergetics.", "Homeostasis and response; inheritance, variation and evolution; ecology."],
+    ["Cell biology (incl. culturing microorganisms); organisation; infection and response (incl. monoclonal antibodies, plant disease); bioenergetics.", "Homeostasis and response (incl. the brain, the eye, thermoregulation, kidneys, plant hormones); inheritance, variation and evolution (incl. DNA structure, protein synthesis, cloning, theories of evolution, speciation); ecology (incl. decomposition, food security, biotechnology)."],
+    "e.g. osmosis required practical, enzymes, homeostasis"),
+  aqa_chem: sciSubject("Chemistry", "8462",
+    ["Atomic structure and the periodic table; bonding, structure and properties of matter; quantitative chemistry; chemical changes; energy changes.", "Rate and extent of chemical change; organic chemistry; chemical analysis; chemistry of the atmosphere; using resources."],
+    ["Atomic structure and the periodic table (incl. transition metals); bonding, structure and properties of matter (incl. nanoparticles); quantitative chemistry (incl. yield, atom economy, concentration in mol/dm³, titrations, gas volumes); chemical changes; energy changes (incl. cells, batteries and fuel cells).", "Rate and extent of chemical change; organic chemistry (incl. alkenes, alcohols, carboxylic acids, addition and condensation polymers, amino acids, DNA); chemical analysis (incl. flame tests, ion tests, instrumental methods); chemistry of the atmosphere; using resources (incl. corrosion, alloys, ceramics and composites, the Haber process, NPK fertilisers)."],
+    "e.g. moles, electrolysis, rates of reaction"),
+  aqa_phys: sciSubject("Physics", "8463",
+    ["Energy; electricity; particle model of matter; atomic structure.", "Forces; waves; magnetism and electromagnetism."],
+    ["Energy; electricity (incl. static electricity); particle model of matter; atomic structure (incl. nuclear fission and fusion, uses and hazards of radiation).", "Forces (incl. moments, levers and gears, pressure in fluids); waves (incl. sound, ultrasound, seismic waves, lenses, visible light, black body radiation); magnetism and electromagnetism (incl. the generator effect, microphones, transformers); space physics."],
+    "e.g. specific heat capacity, circuits, F = ma"),
   ocr_psych: {
     name: "OCR GCSE (9–1) Psychology", short: "OCR-Psychology", code: "J203", board: "OCR", marks: "ocr", kind: "essay",
     tiers: null,
@@ -343,7 +359,7 @@ const SAMPLE = {
 
 // ---------- State ----------
 const LS_KEY = "mpm-state-v1";
-let cfg = { subject: "ocr_maths", tier: "Higher", paper: "5", length: "full", diff: "mix", topics: "" };
+let cfg = { subject: "ocr_maths", tier: "Higher", course: "combined", paper: "5", length: "full", diff: "mix", topics: "" };
 let current = SAMPLE, isSample = true, view = "paper";
 try {
   const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
@@ -359,16 +375,29 @@ use("sample").then((s) => { sampleFn = s; if (!s) setStatus("Generating needs Cl
 use("downloads").then((d) => { downloads = d; if (!d) $("#pdfHint").textContent = "PDF saving isn't available in this view. Open this page on claude.ai."; });
 
 // ---------- Form ----------
-function papersFor(s, tier) { const sub = SUBJECTS[s]; return sub.tiers ? sub.papers[tier] : sub.papers._; }
+// One place that works out name, code and paper list for the current choices.
+function resolve() {
+  const sub = SUBJECTS[cfg.subject];
+  if (sub.courses) {
+    if (!sub.courses[cfg.course]) cfg.course = "combined";
+    const c = sub.courses[cfg.course];
+    return { sub, name: c.name, code: c.code, papers: c.papers };
+  }
+  return { sub, name: sub.name, code: sub.code, papers: (sub.tiers && sub.papers[cfg.tier]) || sub.papers._ };
+}
+const COURSES = [{ id: "combined", label: "Combined (Trilogy)" }, { id: "triple", label: "Separate (Triple)" }];
 function seg(container, name, items, value) {
   container.innerHTML = items.map((it) => `<label><input type="radio" name="${name}" id="${name}-${it.id}" value="${it.id}" ${it.id === value ? "checked" : ""}><span>${esc(it.label)}</span></label>`).join("");
 }
 function buildForm() {
+  if (!SUBJECTS[cfg.subject]) cfg.subject = "ocr_maths";
   const sub = SUBJECTS[cfg.subject];
-  $("#subject").innerHTML = Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${k === cfg.subject ? "selected" : ""}>${esc(v.board + " " + v.name.replace(/^(AQA|OCR) /, ""))} (${v.code})</option>`).join("");
+  $("#subject").innerHTML = Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${k === cfg.subject ? "selected" : ""}>${esc(v.label || `${v.board} ${v.name.replace(/^(AQA|OCR) /, "")} (${v.code})`)}</option>`).join("");
+  $("#courseField").hidden = !sub.courses;
+  if (sub.courses) { if (!sub.courses[cfg.course]) cfg.course = "combined"; seg($("#course"), "course", COURSES, cfg.course); }
   $("#tierField").hidden = !sub.tiers;
   if (sub.tiers) { if (!sub.tiers.includes(cfg.tier)) cfg.tier = sub.tiers[0]; seg($("#tier"), "tier", sub.tiers.map((t) => ({ id: t, label: t })), cfg.tier); }
-  const ps = papersFor(cfg.subject, cfg.tier);
+  const ps = resolve().papers;
   if (!ps.some((p) => p.id === cfg.paper)) cfg.paper = ps[0].id;
   $("#paper").innerHTML = ps.map((p) => `<option value="${p.id}" ${p.id === cfg.paper ? "selected" : ""}>${esc(p.name)}</option>`).join("");
   const p = ps.find((x) => x.id === cfg.paper);
@@ -386,6 +415,7 @@ $("#form").addEventListener("change", (e) => {
   else if (t.id === "paper") cfg.paper = t.value;
   else if (t.name === "length") cfg.length = t.value;
   else if (t.name === "diff") cfg.diff = t.value;
+  else if (t.name === "course") cfg.course = t.value;
   else return;
   buildForm(); persist();
 });
@@ -406,8 +436,8 @@ const DIAGRAM_RULES = (board) => `- DIAGRAMS: real ${board} maths papers use dia
   9. {"type":"tree","branches":[{"label":"Red","p":"3/7","children":[{"label":"Red","p":"2/6"},{"label":"Blue","p":""}]}]} (empty p = a gap for the student to fill)
 `;
 function buildPrompt() {
-  const sub = SUBJECTS[cfg.subject];
-  const p = papersFor(cfg.subject, cfg.tier).find((x) => x.id === cfg.paper);
+  const r = resolve(), sub = r.sub;
+  const p = r.papers.find((x) => x.id === cfg.paper);
   const len = LENGTHS.find((l) => l.id === cfg.length);
   const diff = DIFFS.find((d) => d.id === cfg.diff);
   const marks = Math.max(15, Math.round(p.total * len.frac));
@@ -415,7 +445,7 @@ function buildPrompt() {
   const markWord = sub.marks === "ocr" ? "[n]" : "(n marks)";
   return `You are a senior ${sub.board} examiner. Write an ORIGINAL practice exam paper for a UK GCSE student, in the exact style of the real exam. Do not copy questions from real past papers.
 
-Qualification: ${sub.name} (${sub.code})
+Qualification: ${r.name} (${r.code})
 ${sub.tiers ? "Tier: " + cfg.tier + "\n" : ""}Paper: ${p.name}. The real paper is ${p.time} minutes and ${p.total} marks.${p.calc === false ? " Calculators are NOT allowed." : p.calc ? " Calculators are allowed." : ""}
 Content for this paper: ${p.content}
 Length: ${len.label}. ${len.id === "full" ? `Match the real paper: ${p.total} marks, ${p.time} minutes.` : `Aim for about ${marks} marks and ${mins} minutes. If the paper's structure doesn't scale (e.g. English), keep the real question types but include fewer of them.`}
@@ -459,8 +489,8 @@ $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!sampleFn) { setStatus("Generating needs Claude, which isn't available in this view. Open this page on claude.ai.", "err"); return; }
   if (samplingOff) return;
-  const sub = SUBJECTS[cfg.subject];
-  const p = papersFor(cfg.subject, cfg.tier).find((x) => x.id === cfg.paper);
+  const r = resolve(), sub = r.sub;
+  const p = r.papers.find((x) => x.id === cfg.paper);
   ctl = new AbortController();
   setBusy(true);
   setStatus(cfg.length === "full" ? "Thinking… a full paper takes 1–3 minutes." : "Thinking… usually under a minute.");
@@ -470,7 +500,7 @@ $("#form").addEventListener("submit", async (e) => {
       onText: ({ text }) => setStatus(`Writing paper… ${(text.length / 1000).toFixed(1)}k characters`),
     });
     const paper = normalise(data);
-    paper.meta = { subject: cfg.subject, name: sub.name, code: sub.code, board: sub.board, marks: sub.marks, kind: sub.kind, tier: sub.tiers ? cfg.tier : null, paper: p.name, calc: p.calc, length: LENGTHS.find((l) => l.id === cfg.length).label };
+    paper.meta = { subject: cfg.subject, name: r.name, code: r.code, board: sub.board, marks: sub.marks, kind: sub.kind, tier: sub.tiers ? cfg.tier : null, paper: p.name, calc: p.calc, length: LENGTHS.find((l) => l.id === cfg.length).label };
     current = paper; isSample = false; view = "paper";
     persist(); render();
     setStatus(`Done: ${totalMarks(paper)} marks. Save it as a PDF below.`, "ok");
