@@ -122,6 +122,8 @@ table.data th { background: #eee; }
 .diagram svg { display: block; }
 .diagram-missing { font-style: italic; color: #777; font-size: 12px; }
 .mk { text-align: right; font-weight: 700; white-space: nowrap; margin-top: 4px; }
+.sect { font-size: 16px; margin: 30px 0 14px; padding: 6px 0; border-top: 2px solid #111; border-bottom: 1px solid #111; letter-spacing: 0.02em; }
+.sect:first-of-type { margin-top: 0; }
 .endq { text-align: center; font-weight: 700; letter-spacing: .1em; margin-top: 30px; }
 
 .ms h2 { font-size: 22px; margin: 0 0 4px; }
@@ -219,6 +221,16 @@ function sciSubject(label, tripleCode, combinedContent, tripleContent, topicsPh)
     topicsLabel: "Focus topics (optional)", topicsPh,
   };
 }
+// OCR GCSE Psychology J203, specification version 2.0: topic content and core studies.
+const PSY = {
+  criminal: `CRIMINAL PSYCHOLOGY. Key concepts: types of crime (violent; drug related; acquisitive; sexual; anti-social offences); criminal behaviour as a social construct (deviation from norms, role of culture); measuring crime (official statistics, self-report). Theory 1: Social Learning Theory of criminality (identification with role models; observation and imitation; vicarious reinforcement; direct reinforcement and internalisation; criticisms incl. nature/nurture). Core study: Cooper and Mackie (1986), video games and aggression in children. Theory 2: Eysenck's Criminal Personality Theory (1964, 1992) and Biological Basis of Personality (1967): extraversion, neuroticism, psychoticism; arousal levels and the central nervous system; synapses and dopaminergic neurons in an overactive dopamine system in psychoticism; dopamine reward systems, reticular activation system and cerebral cortex in extraversion; autonomic nervous system and limbic system in neuroticism; early socialisation and difficulty conditioning children; criticisms incl. individual differences. Core study: Heaven (1996), delinquency, extroversion, psychoticism and self-esteem. Application (the changing nature of punishment): rehabilitation incl. restorative justice and positive role models; punishment and deterrents incl. prisons, community sentences, fines.`,
+  development: `DEVELOPMENT. Key concepts: stages of development (pre-natal, childhood, adolescence, adulthood); development of brain structures and functions (nervous system, neurons, synapses); IQ tests as a measure of intelligence. Theory 1: Piaget's Theory of Cognitive Development (four invariant stages: sensori-motor, pre-operational, concrete operational, formal operational; assimilation and accommodation; object permanence, animism, egocentrism; decentration, reversibility, conservation; criticisms incl. reductionism/holism). Core study: Piaget (1952), conservation of number. Theory 2: learning theories: Dweck's Mindset Theory (fixed and growth mindsets; praise for effort) and Willingham's Learning Theory (the myth of learning styles; importance of meaning for learning); criticisms incl. nature/nurture. Core study: Blackwell et al. (2007), fixed and growth mindsets. Application (the changing role of education): Piaget applied through key stages, readiness, active learning and the concept of intelligence; growth mindsets and teaching through meaning, not learning styles.`,
+  problems: `PSYCHOLOGICAL PROBLEMS. Key concepts: defining mental health incl. the mental health continuum; current prevalence and differences by age, gender, sexual orientation; incidence over time incl. changing classification and changing attitudes in the UK since the 1959 Mental Health Act; effects of stigma and discrimination before and after diagnosis; effects on wider society incl. care in the community. Schizophrenia: ICD clinical characteristics; key statistics (prevalence, age, sex, ethnicity, recovery rates). Biological explanation: the dopamine hypothesis (dopaminergic neurons, synaptic transmission, overactive dopamine system) and brain structure/function (brain volume and activity; frontal lobes, hippocampus, temporal lobes; neurological damage); criticisms incl. nature/nurture. Psychological explanation: social drift theory (rejection by society; disengagement); criticisms incl. cause and effect. Core study: Daniel, Weinberger, Jones et al. (1991), the effect of amphetamine on regional cerebral blood flow during cognitive activation in schizophrenia. Clinical depression: ICD clinical characteristics; key statistics. Biological explanation: social rank theory (evolutionary function of depression; lower rank reducing conflict; criticisms incl. reductionism/holism). Psychological explanation: the ABC model (rational vs irrational beliefs; activating events, beliefs, consequences; criticisms incl. free will/determinism). Core study: Tandoc et al. (2015), Facebook use, envy and depression among college students. Application (development of treatments): anti-psychotics and anti-depressants and how they change neuron/synapse action; psychotherapy; neuropsychology incl. neuropsychological tests and brain imaging.`,
+  social: `SOCIAL INFLUENCE. Key concepts: conformity incl. majority influence; collective and crowd behaviour incl. pro-social and anti-social behaviour; obedience to authority figures. Situational factors: majority influence on conformity; deindividuation in crowds; culture on pro-social and anti-social behaviour; authority figures on obedience; criticisms incl. free will/determinism. Core study: Bickman (1974), obedience and the social power of a uniform. Dispositional factors: self-esteem on conformity; locus of control in crowds; morality on pro-social and anti-social behaviour; the authoritarian personality on obedience; the brain in dispositional factors (hippocampal volume in self-esteem; regions of the pre-frontal cortex in morality); criticisms incl. generalisability. Core study: NatCen (2011), the August 2011 riots in England, anti-social collective behaviour and dispositional factors (only the events in Tottenham). Application (changing attitudes): how minority influence and majority influence affect social change in attitudes to, awareness of, and reducing mental health stigma and discrimination.`,
+  memory: `MEMORY. Key concepts: stages of information processing (input, encoding, storage, retrieval, output); types of forgetting (decay, displacement, retrieval failure / lack of cues); the brain in memory formation and neurological damage: hippocampus and anterograde amnesia, frontal lobe and retrograde amnesia, cerebellum and procedural memory. Theory 1: Multi-store Model (sensory store, STM, LTM; differences in duration, capacity and encoding; criticisms incl. rehearsal versus meaning). Core study: Wilson, Kopelman and Kapur (2008), the Clive Wearing study, prominent and persistent loss of past awareness in amnesia. Theory 2: Reconstructive memory (schemas; experience and expectation; confabulation; distortion and leading questions; criticisms incl. reductionism/holism). Core study: Braun, Ellis and Loftus (2002), how advertising can change our memories of the past. Application (techniques used for recall): cues, repetition and avoiding overload in advertisements; autobiographical advertising; neuropsychology for measuring memory functions incl. the Wechsler Memory Scale.`,
+  sleep: `SLEEP AND DREAMING. Key concepts: functions, features and benefits of sleep (healthy brain, physical repair, emotional stability); stages of the sleep cycle and when dreaming occurs; the pineal gland and melatonin; causes of sleep disorders (sleep onset and sleep maintenance insomnia); endogenous pacemakers and exogenous zeitgebers. Theory 1: Freudian theory of dreaming (unconscious mind; repression; wish fulfilment; manifest and latent content; criticisms incl. subjectivity). Core study: Freud (1918), dream analysis of 'The Wolfman'. Theory 2: Activation Synthesis theory (REM sleep; brain during sleep incl. the limbic system; neurons in the pons; synthesis by the cerebral cortex; criticisms incl. reductionism/holism). Core study: Williams et al. (1992), bizarreness in dreams and fantasies. Application (treatments for insomnia): features of insomnia; the nervous system and relaxation techniques; the physical environment and sleep hygiene; neurological damage to the hypothalamus and sleep.`,
+  methods: `RESEARCH METHODS (both papers). Planning: null and alternative hypotheses (difference, correlation, no pattern); independent, dependent, co- and extraneous variables, standardisation; repeated and independent measures designs; target populations, sample size, representativeness, generalisability; random, opportunity and self-selected sampling; ethics (informed consent, protection from harm, deception; debriefing, right to withdraw, confidentiality; BPS Code of Ethics and Conduct). Doing research: laboratory, field and natural experiments; structured and unstructured interviews; questionnaires (open, closed, rating scales); observations (naturalistic, controlled, overt, covert, participant, non-participant); case studies; correlations (positive, negative, zero). Analysing: quantitative, qualitative, primary and secondary data; mode (incl. modal class), median, mean, range, ratios, percentages, fractions, decimal and standard form, decimal places and significant figures, normal distributions, estimations; frequency tables, bar charts, pie charts, histograms, line graphs, scatter diagrams; reliability (internal, external, inter-rater); validity (ecological, population, construct); demand characteristics, observer effect, social desirability; bias (gender, cultural, age, experimenter, observer, questioning). Brain and neuropsychology is embedded across topics: cerebrum, cerebellum, brainstem and sub-parts.`,
+};
 const SUBJECTS = {
   ocr_maths: {
     name: "OCR GCSE (9–1) Mathematics", short: "OCR-Maths", code: "J560", board: "OCR", marks: "ocr", kind: "maths",
@@ -264,11 +276,13 @@ const SUBJECTS = {
     name: "OCR GCSE (9–1) Psychology", short: "OCR-Psychology", code: "J203", board: "OCR", marks: "ocr", kind: "essay",
     tiers: null,
     papers: { _: [
-      { id: "1", name: "Paper 1 – Studies and applications 1", time: 90, total: 90, calc: true, content: "Criminal psychology; development; psychological problems; research methods. Use the core studies named in the J203 specification for these topics." },
-      { id: "2", name: "Paper 2 – Studies and applications 2", time: 90, total: 90, calc: true, content: "Social influence; memory; sleep and dreaming; research methods. Use the core studies named in the J203 specification for these topics." },
+      { id: "1", name: "Paper 1 – Studies and applications 1", time: 90, total: 90, calc: true,
+        content: `J203/01 covers ONLY these topics (specification v2.0):\n${PSY.criminal}\n${PSY.development}\n${PSY.problems}\n${PSY.methods}\nSection D (research methods, 18 marks) on this paper: the student DESIGNS AN INVESTIGATION from a short brief (e.g. hypotheses, IV/DV, design, sampling, ethics, how data would be collected and analysed).` },
+      { id: "2", name: "Paper 2 – Studies and applications 2", time: 90, total: 90, calc: true,
+        content: `J203/02 covers ONLY these topics (specification v2.0):\n${PSY.social}\n${PSY.memory}\n${PSY.sleep}\n${PSY.methods}\nSection D (research methods, 18 marks) on this paper: the student RESPONDS TO A NOVEL SOURCE, a short description of an unfamiliar study with its data (table and/or chart), answering questions on its method, data, calculations, reliability, validity, bias and ethics. Put the novel source in the stem of the first Section D question.` },
     ] },
-    style: "OCR J203 style: a section per topic, each with multiple choice, short recall on key concepts and core studies, application to a short novel scenario, evaluation (strengths/weaknesses), and an extended response; plus a research methods section (variables, hypotheses, sampling, designs, ethics, and simple calculations: mean, median, percentages, ratios). Marks shown as [n]. Mark scheme gives creditworthy points and level descriptors for extended answers.",
-    topicsLabel: "Focus topics (optional)", topicsPh: "e.g. Bandura, sleep stages, research methods maths",
+    style: `OCR J203 structure for a FULL paper (90 marks, 1h30): Section A, B and C are one topic each, 24 marks each; Section D is research methods, 18 marks. Choose the order of the three topics across Sections A–C yourself (real papers rotate it). Each of Sections A–C STARTS with exactly three 1-mark multiple-choice questions (four options A–D). Then short and medium tariff questions (typically 2–6 marks): describe key concepts, describe theories, 'tell the story' of a core study (background, method: design, sample, materials/apparatus, procedure; results; conclusions; criticisms), apply knowledge to a short novel scenario about a named person, evaluate (strengths/weaknesses, the named debate), and brain and neuropsychology content asked in isolation. Section C ends with ONE 13-mark extended essay that asks for a JUDGEMENT on a synoptic issue (e.g. 'To what extent…' / 'Assess…', drawing on theory, the core studies and a debate). Research methods also appear inside Sections A–C, and at least 10% of the paper's marks are maths for research methods (mean, median, mode, range, percentages, fractions, ratios, standard form, significant figures, reading tables and graphs). AO balance: about 35% AO1 knowledge, 35% AO2 application, 30% AO3 analysis/evaluation/judgement. Every question must come from the content listed above. Never invent a core study or credit a study that is not on this list. Marks shown as [n]. Mark scheme: list creditworthy points with OCR-style notes for short answers; give a 4-level levels-based scheme for the 13-mark essay with indicative content split into AO1, AO2 and AO3. Shorter lengths: keep the section format but use fewer sections. A quick quiz is one topic section (with its 3 multiple-choice questions) plus a few research methods marks; a half paper is two topic sections plus a shortened Section D. If the student names focus topics, build the sections around them.`,
+    topicsLabel: "Focus topics (optional)", topicsPh: "e.g. Criminal Psychology only, Heaven (1996), dopamine hypothesis, research methods maths",
   },
   aqa_eng_lang: {
     name: "AQA GCSE English Language", short: "AQA-EngLang", code: "8700", board: "AQA", marks: "aqa", kind: "english",
@@ -435,6 +449,12 @@ const DIAGRAM_RULES = (board) => `- DIAGRAMS: real ${board} maths papers use dia
   8. {"type":"venn","sets":["A","B"],"regions":{"A":"5","AB":"3","B":"x","outside":"4"},"universal":"ξ"} (three sets also use C, AC, BC, ABC)
   9. {"type":"tree","branches":[{"label":"Red","p":"3/7","children":[{"label":"Red","p":"2/6"},{"label":"Blue","p":""}]}]} (empty p = a gap for the student to fill)
 `;
+const PSY_DIAGRAM_RULES = `- CHARTS: research methods questions may include a chart for the student to read or interpret (the J203 spec lists bar charts, pie charts, histograms, line graphs and scatter diagrams). Add a "diagram" object to the question or part. No other pictures. Types:
+  {"type":"bar","categories":["Condition A","Condition B"],"values":[12,7],"y_label":"Mean score","x_label":"Condition"}
+  {"type":"histogram","bins":[{"from":0,"to":10,"fd":1.5}],"x_label":"Hours of sleep","y_label":"Frequency density"}
+  {"type":"pie","sectors":[{"label":"Insomnia","angle":120}]}
+  {"type":"grid","x":[0,10],"y":[0,50],"x_step":1,"y_step":5,"x_label":"Hours of revision","y_label":"Test score","points":[{"x":2,"y":15,"style":"cross"}],"polylines":[{"points":[[0,0],[2,5]]}]} (scatter diagrams use points with style "cross"; line graphs use polylines)
+`;
 function buildPrompt() {
   const r = resolve(), sub = r.sub;
   const p = r.papers.find((x) => x.id === cfg.paper);
@@ -443,6 +463,7 @@ function buildPrompt() {
   const marks = Math.max(15, Math.round(p.total * len.frac));
   const mins = Math.max(15, Math.round(p.time * len.frac / 5) * 5);
   const markWord = sub.marks === "ocr" ? "[n]" : "(n marks)";
+  const hasDiagrams = sub.kind === "maths" || cfg.subject === "ocr_psych";
   return `You are a senior ${sub.board} examiner. Write an ORIGINAL practice exam paper for a UK GCSE student, in the exact style of the real exam. Do not copy questions from real past papers.
 
 Qualification: ${r.name} (${r.code})
@@ -454,7 +475,8 @@ ${cfg.topics.trim() ? `Student's focus / options: ${cfg.topics.trim()}\n` : ""}S
 
 Rules:
 - Plain text only, no markdown, no LaTeX. Write maths with Unicode: x², x³, √, π, ×, ÷, −, ≤, ≥, ≠, °, fractions as a/b or (x + 1)/(x − 2). Use \\n for line breaks inside text.
-${sub.kind === "maths" ? DIAGRAM_RULES(sub.board) : "- No question may need a picture, graph or diagram. Describe any shape fully in words, or give data in a table.\n"}- Every part has a whole-number "marks" value. The marks across all parts must add up to the paper total you state.
+${sub.kind === "maths" ? DIAGRAM_RULES(sub.board) : cfg.subject === "ocr_psych" ? PSY_DIAGRAM_RULES : "- No question may need a picture, graph or diagram. Describe any shape fully in words, or give data in a table.\n"}- "section" is the section heading the question belongs to when the real paper has sections (e.g. "Section A: Criminal Psychology", "Section D: Research Methods"); use "" otherwise. Number questions continuously through the paper.
+- Every part has a whole-number "marks" value. The marks across all parts must add up to the paper total you state.
 - "lines" is how much answer space the student needs, in ruled lines (1–45). Maths working: roughly 2 lines per mark. Essays: 25–45.
 - "options" is only for multiple-choice parts (list the options; the student ticks one). Otherwise null.
 - Single-part questions use one part with label "". Multi-part questions use labels "a", "b", "c" (and "i", "ii" inside text if needed).
@@ -467,7 +489,7 @@ Reply with ONLY one JSON object in this shape:
 {"title": "short paper title", "time_minutes": ${len.id === "full" ? p.time : mins}, "total_marks": number,
  "instructions": ["Answer all questions.", "..."],
  "sources": [{"label": "Source A", "intro": "who wrote it / context", "text": "line one\\nline two"}],
- "questions": [{"number": "1", "stem": "", "table": null,${sub.kind === "maths" ? ' "diagram": null,' : ""} "parts": [{"label": "a", "text": "question text", "marks": 2, "lines": 4, "options": null${sub.kind === "maths" ? ', "diagram": null' : ""}}]}],
+ "questions": [{"number": "1", "section": "", "stem": "", "table": null,${hasDiagrams ? ' "diagram": null,' : ""} "parts": [{"label": "a", "text": "question text", "marks": 2, "lines": 4, "options": null${hasDiagrams ? ', "diagram": null' : ""}}]}],
  "mark_scheme": [{"ref": "1(a)", "answer": "the answer", "marks": 2, "guidance": "how marks are awarded"}]}
 
 Marks will be printed in the style ${markWord}, so do not write marks inside question text. Variation seed: ${Math.random().toString(36).slice(2, 8)}.`;
@@ -527,6 +549,7 @@ function normalise(d) {
     sources: Array.isArray(d.sources) ? d.sources.filter((s) => s && s.text).map((s) => ({ label: str(s.label), intro: str(s.intro), text: str(s.text) })) : [],
     questions: d.questions.map((q, i) => ({
       number: str(q.number) || String(i + 1),
+      section: str(q.section).trim(),
       stem: str(q.stem),
       table: Array.isArray(q.table) && q.table.length ? q.table.map((r) => (Array.isArray(r) ? r.map(str) : [str(r)])) : null,
       diagram: q.diagram && typeof q.diagram === "object" && typeof q.diagram.type === "string" ? q.diagram : null,
@@ -899,9 +922,12 @@ function paperHTML(p, forPdf) {
   if (p.sources.length) {
     h += p.sources.map((s) => `<div class="src"><h4 class="avoid">${esc(s.label)}</h4>${s.intro ? `<p class="intro avoid">${esc(s.intro)}</p>` : ""}${s.text.split(/\n/).map((l, i) => `<div class="srcline avoid"><span class="ln">${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</span><span>${esc(l) || "&nbsp;"}</span></div>`).join("")}</div>`).join("") + brk;
   }
+  let lastSection = "";
   h += p.questions.map((q) => {
     const solo = q.parts.length === 1 && !q.parts[0].label;
-    let s = `<div class="q">`;
+    let s = "";
+    if (q.section && q.section !== lastSection) { s += `<h3 class="sect avoid">${esc(q.section)}</h3>`; lastSection = q.section; }
+    s += `<div class="q">`;
     if (!solo || q.stem || q.table || q.diagram) s += `<div class="qhead avoid"><span class="qn">${esc(q.number)}</span><div class="ptext">${q.stem ? txt(q.stem) : ""}${q.table ? tableHTML(q.table) : ""}${diagramHTML(q.diagram)}</div></div>`;
     s += q.parts.map((pt, i) => {
       const first = solo && !q.stem && !q.table && !q.diagram;
