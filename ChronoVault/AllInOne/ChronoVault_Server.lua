@@ -2650,7 +2650,17 @@ end
 --------------------------------------------------------------------------------
 local function enterRoom(player, roomId)
 	local s, room = sessions[player], rooms[roomId]
-	if not s or not room or s.roomId then
+	print(("[ChronoVault] %s is trying to enter %s"):format(player.Name, roomId))
+	if not s then
+		warn("[ChronoVault] no session for " .. player.Name)
+		return
+	end
+	if s.roomId then
+		return
+	end
+	if not room then
+		notify(player, "⚠ This room failed to build. Check Output for a ROOM FAILED message.", RED, 5)
+		warn("[ChronoVault] room missing (failed to build): " .. tostring(roomId))
 		return
 	end
 	if not Data.get(player) then
@@ -2673,9 +2683,11 @@ local function enterRoom(player, roomId)
 
 	-- Make sure the room's floor has streamed in before we drop the player there.
 	local spawnCF = room.shell.spawn
-	pcall(function()
-		player:RequestStreamAroundAsync(spawnCF.Position, 5)
-	end)
+	if workspace.StreamingEnabled then
+		pcall(function()
+			player:RequestStreamAroundAsync(spawnCF.Position, 5)
+		end)
+	end
 	if s.roomId or not player.Parent or room.solved then
 		return
 	end
@@ -2709,23 +2721,38 @@ local function enterRoom(player, roomId)
 	broadcastState(room)
 end
 
+local function tryEnter(player, roomId)
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local s = sessions[player]
+	if not hum or hum.Health <= 0 or not s or s.roomId then
+		return
+	end
+	if s.portalCooldown and os.clock() - s.portalCooldown < 2 then
+		return
+	end
+	s.portalCooldown = os.clock()
+	enterRoom(player, roomId)
+end
+
 for roomId, portal in pairs(lobby.portals) do
+	-- Way 1: walk into the portal
 	portal.Touched:Connect(function(hit)
-		local char = hit.Parent
-		local player = Players:GetPlayerFromCharacter(char)
-		if not player then
-			return
+		local player = Players:GetPlayerFromCharacter(hit.Parent)
+		if player then
+			tryEnter(player, roomId)
 		end
-		local hum = char:FindFirstChildOfClass("Humanoid")
-		local s = sessions[player]
-		if not hum or hum.Health <= 0 or not s or s.roomId then
-			return
-		end
-		if s.portalCooldown and os.clock() - s.portalCooldown < 2 then
-			return
-		end
-		s.portalCooldown = os.clock()
-		enterRoom(player, roomId)
+	end)
+
+	-- Way 2: press E at the portal (backup, and easier on mobile)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Enter"
+	prompt.ObjectText = portal.Name
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = portal
+	prompt.Triggered:Connect(function(player)
+		tryEnter(player, roomId)
 	end)
 end
 
