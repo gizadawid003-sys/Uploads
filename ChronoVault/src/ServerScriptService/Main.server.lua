@@ -5,6 +5,8 @@
 	Builds the whole map from code, runs the rooms, timers, hints, saving and leaderboards.
 ]]
 
+print("[ChronoVault] 1/4 Server script started")
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
@@ -76,7 +78,9 @@ local root = Instance.new("Folder")
 root.Name = "ChronoVault"
 root.Parent = workspace
 
+print("[ChronoVault] 2/4 Modules loaded, building lobby...")
 local lobby = Lobby.build(root, Config)
+print("[ChronoVault] 3/4 Lobby built, building rooms...")
 
 local rooms = {} -- [roomId] = room
 local sessions = {} -- [player] = session
@@ -292,34 +296,42 @@ local function finishRoom(player, room)
 	end
 end
 
+-- Each room is built inside pcall so one broken room can't stop the rest of the game.
 for index, info in ipairs(Config.Rooms) do
-	local module = require(RoomModules:WaitForChild(info.Id))
-	local model = Instance.new("Model")
-	model.Name = info.Id
-	model.Parent = root
+	local ok, err = pcall(function()
+		local module = require(RoomModules:WaitForChild(info.Id))
+		local model = Instance.new("Model")
+		model.Name = info.Id
+		model.Parent = root
 
-	local room = {
-		info = info,
-		index = index,
-		model = model,
-		center = Vector3.new((index - 2.5) * 170, 300, 0),
-		players = {},
-		solved = false,
-		dirty = false,
-		deadline = nil,
-	}
-	room.shell = Build.shell(model, room.center, module.Size, module.Theme)
-	room.impl = module.build(makeCtx(room))
-	room.impl.reset()
-	rooms[info.Id] = room
+		local room = {
+			info = info,
+			index = index,
+			model = model,
+			center = Vector3.new((index - 2.5) * 170, 300, 0),
+			players = {},
+			solved = false,
+			dirty = false,
+			deadline = nil,
+		}
+		room.shell = Build.shell(model, room.center, module.Size, module.Theme)
+		room.impl = module.build(makeCtx(room))
+		room.impl.reset()
+		rooms[info.Id] = room
 
-	room.shell.exitPad.Touched:Connect(function(hit)
-		local player = Players:GetPlayerFromCharacter(hit.Parent)
-		local s = player and sessions[player]
-		if s and s.roomId == info.Id and room.solved then
-			finishRoom(player, room)
-		end
+		room.shell.exitPad.Touched:Connect(function(hit)
+			local player = Players:GetPlayerFromCharacter(hit.Parent)
+			local s = player and sessions[player]
+			if s and s.roomId == info.Id and room.solved then
+				finishRoom(player, room)
+			end
+		end)
 	end)
+	if ok then
+		print("[ChronoVault]     room built: " .. info.Name)
+	else
+		warn("[ChronoVault] ROOM FAILED: " .. info.Name .. " -> " .. tostring(err))
+	end
 end
 
 --------------------------------------------------------------------------------
@@ -557,4 +569,8 @@ task.spawn(function()
 	end
 end)
 
-print("[ChronoVault] Map built. " .. #Config.Rooms .. " rooms ready.")
+local built = 0
+for _ in pairs(rooms) do
+	built += 1
+end
+print(("[ChronoVault] 4/4 Map built. %d/%d rooms ready. Walk into a portal!"):format(built, #Config.Rooms))

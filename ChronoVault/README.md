@@ -23,6 +23,14 @@ See **[GAME_DESIGN.md](GAME_DESIGN.md)** for the full setting, every room, and p
 
 ---
 
+## Setup — EASIEST: two files, no folders
+
+1. **ServerScriptService** → ⊕ → **Script** → paste all of `AllInOne/ChronoVault_Server.lua`
+2. **StarterPlayer → StarterPlayerScripts** → ⊕ → **LocalScript** → paste all of `AllInOne/ChronoVault_Client.lua`
+3. Workspace → untick **StreamingEnabled** → press **F5**.
+
+(These are generated from `src/` — if you use this option, don't *also* install the multi-file version below.)
+
 ## Setup — Option A: Rojo (recommended)
 
 1. Install [Rojo](https://rojo.space) (VS Code extension + Studio plugin).
