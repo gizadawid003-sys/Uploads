@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Past-paper question bank: exam-board copyright text, published only with the private artifact
+question-bank.json

@@ -629,6 +629,29 @@ const PSY_DIAGRAM_RULES = `- CHARTS: research methods questions may include a ch
   {"type":"pie","sectors":[{"label":"Insomnia","angle":120}]}
   {"type":"grid","x":[0,10],"y":[0,50],"x_step":1,"y_step":5,"x_label":"Hours of revision","y_label":"Test score","points":[{"x":2,"y":15,"style":"cross"}],"polylines":[{"points":[[0,0],[2,5]]}]} (scatter diagrams use points with style "cross"; line graphs use polylines)
 `;
+// ---------- Past-paper question bank (question-bank.json, published beside the page) ----------
+// Every generation draws a fresh random mix of real past-paper questions as inspiration.
+let BANK = null;
+fetch("question-bank.json").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === "object") BANK = j; }).catch(() => {});
+function bankKey() {
+  const sub = SUBJECTS[cfg.subject];
+  if (sub.courses) return `${cfg.subject}|${cfg.course}|${cfg.paper}`;
+  if (cfg.subject === "ocr_maths") return cfg.tier === "Higher" ? `ocr_maths|${cfg.paper}` : null;
+  return `${cfg.subject}|${cfg.paper}`;
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function bankBlock(len) {
+  const key = bankKey(), pool = BANK && key && Array.isArray(BANK[key]) ? BANK[key] : null;
+  if (!pool || !pool.length) return "";
+  const n = Math.min(pool.length, len.id === "full" ? 45 : len.id === "half" ? 30 : 18);
+  const pick = shuffle(pool).slice(0, n);
+  const series = [...new Set(pool.map((q) => (q.match(/\(([A-Z]{3}\d{2})\)\s*$/) || [])[1]).filter(Boolean))];
+  return `
+REAL PAST-PAPER QUESTIONS FOR INSPIRATION: a random mix of ${n} out of ${pool.length} real questions from ${series.length} exam series (${series.join(", ")}), each with its [marks] and (series). The text was extracted automatically from PDFs, so some maths notation and numbering may be garbled; read them for the idea.
+How to use them: take inspiration from MANY different ones so the paper has real variety of question types, contexts and topics; MIX them up across the paper (don't group similar questions, don't follow any one year's paper); change the numbers, names, contexts and wording so every question you write is new; never reproduce any of them; never include two questions that test the same thing. Keep the paper's real structure, tariffs and difficulty order from the instructions above.
+${pick.map((q) => "- " + q).join("\n")}
+`;
+}
 function buildPrompt() {
   const r = resolve(), sub = r.sub;
   const p = r.papers.find((x) => x.id === cfg.paper);
@@ -646,6 +669,7 @@ Content for this paper: ${p.content === OCR_CONTENT ? ocrMathsContent(cfg.tier) 
 Length: ${len.label}. ${len.id === "full" ? `Match the real paper: ${p.total} marks, ${p.time} minutes.` : `Aim for about ${marks} marks and ${mins} minutes. If the paper's structure doesn't scale (e.g. English), keep the real question types but include fewer of them.`}
 Difficulty: ${diff.text}.
 ${cfg.topics.trim() ? `Student's focus / options: ${cfg.topics.trim()}\n` : ""}Style notes: ${sub.style}
+${bankBlock(len)}
 
 Rules:
 - Plain text only, no markdown, no LaTeX. Write maths with Unicode: x², x³, √, π, ×, ÷, −, ≤, ≥, ≠, °, fractions as a/b or (x + 1)/(x − 2). Use \\n for line breaks inside text.
