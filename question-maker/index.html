@@ -1,0 +1,778 @@
+<title>GCSE Question Maker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@700&display=swap">
+<style>
+/* Layout: exam-booklet question card on the left, progress margin on the right; stacks on phones. */
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#141c33; --muted:#5a6479; --line:#dbe0ea; --rule:#e6eaf2;
+  --accent:#2546d6; --accent-soft:#e6ebff; --pen:#cf3528; --good:#1d8a4b; --good-soft:#e2f4ea; --warn:#b7791f; --warn-soft:#fbf0dc; --bad-soft:#fbe5e2;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-pen:"Caveat", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1320; --surface:#161d2d; --ink:#e7eaf3; --muted:#9aa4ba; --line:#2a3348; --rule:#222a3c;
+  --accent:#8299ff; --accent-soft:#1f2950; --pen:#ff7b6d; --good:#56d08c; --good-soft:#163526; --warn:#e8b05a; --warn-soft:#3a2e17; --bad-soft:#3d1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1320; --surface:#161d2d; --ink:#e7eaf3; --muted:#9aa4ba; --line:#2a3348; --rule:#222a3c;
+  --accent:#8299ff; --accent-soft:#1f2950; --pen:#ff7b6d; --good:#56d08c; --good-soft:#163526; --warn:#e8b05a; --warn-soft:#3a2e17; --bad-soft:#3d1d1b; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+@media (max-width:520px){.qbody{grid-template-columns:auto minmax(0,1fr)}.marks{grid-column:2;justify-self:end}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+header.top h1{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;line-height:1.1}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.today{display:flex;gap:18px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.today b{display:block;font-size:1.35rem;color:var(--ink);font-weight:600}
+
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.label{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:66px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.88rem}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+select,input[type=text]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;min-width:0}
+select{max-width:100%}
+.toggle{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;color:var(--muted);cursor:pointer}
+.ai-row{border-top:1px dashed var(--line);padding-top:12px}
+.ai-row input{flex:1 1 220px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:600;letter-spacing:.03em}
+.tag.src{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:400}
+.qbody{padding:22px 18px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px}
+.qnum{font-family:var(--f-display);font-weight:700;font-size:1.15rem;line-height:1.5}
+.qtext{font-size:1.06rem;min-width:0;overflow-wrap:anywhere}
+.marks{font-family:var(--f-mono);font-weight:600;white-space:nowrap;align-self:end}
+.answer-wrap{padding:6px 18px 18px;display:flex;flex-direction:column;gap:10px}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:6px 12px;
+  background-color:var(--surface);line-height:30px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,var(--rule) 29px,var(--rule) 30px);background-attachment:local;background-position:0 6px}
+.hint{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ai{border-color:var(--accent);color:var(--accent)}
+
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-top:1px solid var(--line);background:var(--bg)}
+.stamp{font-family:var(--f-pen);color:var(--pen);font-size:2.4rem;line-height:1;transform:rotate(-6deg);min-width:64px;text-align:center}
+.result h3{font-size:.95rem;margin-bottom:4px}
+.ms{white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.feedback ul{margin:6px 0 0;padding-left:18px}
+.rate{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.rate .btn.g{border-color:var(--good);color:var(--good)} .rate .btn.p{border-color:var(--warn);color:var(--warn)} .rate .btn.m{border-color:var(--pen);color:var(--pen)}
+.rate .btn[aria-pressed="true"].g{background:var(--good-soft)} .rate .btn[aria-pressed="true"].p{background:var(--warn-soft)} .rate .btn[aria-pressed="true"].m{background:var(--bad-soft)}
+.verdict-ok{color:var(--good);font-weight:600} .verdict-no{color:var(--pen);font-weight:600}
+
+.mat{display:inline-grid;vertical-align:middle;gap:2px 12px;padding:2px 8px;margin:0 3px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;text-align:center;font-family:var(--f-mono);font-size:.95rem}
+
+.timer{font-family:var(--f-mono);font-size:1.6rem;font-weight:600}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:5px}
+
+aside{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h2{font-size:1rem;margin-bottom:10px}
+.panel p{margin:0;color:var(--muted);font-size:.86rem}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:92px minmax(0,1fr) 42px;gap:8px;align-items:center;font-size:.84rem}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;font-size:.78rem;color:var(--muted)}
+.weak{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.weak button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:.85rem}
+.weak button:hover{border-color:var(--pen)}
+.weak .pct{font-family:var(--f-mono);color:var(--pen)}
+.tips{margin:0;padding-left:18px;font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.8rem;padding:0}
+@media (prefers-reduced-motion:no-preference){.result{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>GCSE Question Maker</h1>
+      <p>Retrieval and consolidation questions for OCR Maths, AQA Further Maths, AQA Combined Science and OCR Psychology. Answer from memory first, then mark it.</p>
+    </div>
+    <div class="today" aria-live="polite">
+      <div><b id="stToday">0</b>today</div>
+      <div><b id="stStreak">0</b>day streak</div>
+      <div><b id="stAcc">–</b>accuracy</div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Question settings">
+    <div class="row"><span class="label">Subject</span><div class="chips" id="subjChips"></div></div>
+    <div class="row">
+      <span class="label">Topic</span>
+      <select id="topicSel" aria-label="Topic"></select>
+      <label class="toggle"><input type="checkbox" id="weakToggle"> Prioritise my weak topics</label>
+    </div>
+    <div class="row"><span class="label">Mode</span><div class="chips" id="modeChips"></div></div>
+    <div class="row ai-row" id="aiRow" hidden>
+      <span class="label">Claude</span>
+      <input type="text" id="aiFocus" placeholder="Optional focus, e.g. Bickman 1974, moles, stopping distance">
+      <button class="btn ai" id="aiGen">Write 5 new questions</button>
+      <span class="hint" id="aiStatus"></span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <main class="card" id="card" aria-live="polite"></main>
+    <aside>
+      <section class="panel">
+        <h2>Weak spots</h2>
+        <ul class="weak" id="weakList"></ul>
+      </section>
+      <section class="panel">
+        <h2>By subject</h2>
+        <div class="bars" id="subjBars"></div>
+      </section>
+      <section class="panel">
+        <h2>How to use it</h2>
+        <ul class="tips">
+          <li>Write the answer before you look. Recognising it is not the same as recalling it.</li>
+          <li>Be honest with Got it / Partly / Missed. Weak spots are built from those ratings.</li>
+          <li>Blurt mode: 3 minutes, write everything you know on a topic, then check it against the key points.</li>
+          <li>Use Mixed subject for interleaving. It feels harder and works better.</li>
+        </ul>
+        <p style="margin-top:10px"><button class="link" id="resetBtn">Reset my progress</button> <span id="resetConfirm" hidden>Sure? <button class="link" id="resetYes">Yes, reset</button></span></p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const money=x=>Number.isInteger(x)?String(x):x.toFixed(2);
+const neg=n=>n<0?'−'+(-n):String(n);
+const sgn=n=>n<0?` − ${-n}`:` + ${n}`;
+const coef=(a,v)=>a===1?v:a===-1?'−'+v:neg(a)+v;
+const coefAbs=(a,v)=>Math.abs(a)===1?v:Math.abs(a)+v;
+const lin=(a,b,v='x')=>coef(a,v)+(b===0?'':sgn(b));
+const lin2=(a,b)=>coef(a,'x')+(b<0?' − ':' + ')+coefAbs(b,'y');
+function poly(cs){const n=cs.length-1;let out='';cs.forEach((c,i)=>{if(!c)return;const p=n-i;const ab=Math.abs(c);
+  const core=p===0?String(ab):(ab===1?'':ab)+'x'+(p===1?'':sup(p));out+=out===''?(c<0?'−':'')+core:(c<0?' − ':' + ')+core});return out||'0'}
+function polyA(cs){const n=cs.length-1;let out='';cs.forEach((c,i)=>{if(!c)return;const p=n-i;const ab=Math.abs(c);
+  const core=p===0?String(ab):(ab===1?'':ab)+'x'+(p===1?'':'^'+p);out+=out===''?(c<0?'-':'')+core:(c<0?'-':'+')+core});return out||'0'}
+function frac(n,d){const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):`${n}/${d}`}
+const mat=rows=>`<span class="mat" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(v=>`<span>${neg(v)}</span>`).join('')}</span>`;
+function norm(s){return String(s).toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+m.split('').map(c=>Object.keys(SUP).find(k=>SUP[k]===c)).join(''))
+  .replace(/−|–/g,'-').replace(/×/g,'x').replace(/√/g,'sqrt').replace(/\s+/g,'').replace(/\.$/,'')}
+function extractNums(s){s=String(s).replace(/−|–/g,'-').replace(/(\d),(\d{3})/g,'$1$2');
+  return (s.match(/-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?/g)||[]).map(t=>{const [a,b]=t.split('/');return b!==undefined?parseFloat(a)/parseFloat(b):parseFloat(a)})}
+
+/* ---------- subjects ---------- */
+const SUBJ={
+  maths:{name:'Maths',board:'OCR GCSE Mathematics (J560)',topics:['Number','Algebra','Ratio & proportion','Geometry','Probability & statistics']},
+  fm:{name:'Further Maths',board:'AQA Level 2 Certificate in Further Maths (8365)',topics:['Algebra','Calculus','Matrices','Coordinate geometry','Functions','Trigonometry']},
+  bio:{name:'Biology',board:'AQA GCSE Combined Science: Trilogy (8464), Biology',topics:['Cell biology','Organisation','Infection & response','Bioenergetics','Homeostasis','Inheritance & evolution','Ecology']},
+  chem:{name:'Chemistry',board:'AQA GCSE Combined Science: Trilogy (8464), Chemistry',topics:['Atomic structure','Bonding','Quantitative chemistry','Chemical changes','Energy changes','Rates & equilibrium','Organic chemistry','Analysis & atmosphere']},
+  phys:{name:'Physics',board:'AQA GCSE Combined Science: Trilogy (8464), Physics',topics:['Energy','Electricity','Particle model','Atomic structure','Forces','Waves','Magnetism']},
+  psych:{name:'Psychology',board:'OCR GCSE Psychology (J203)',topics:['Criminal psychology','Development','Psychological problems','Social influence','Memory','Perception','Sleep & dreaming','Research methods']}
+};
+
+/* ---------- question bank: [mode r|c, marks, question, mark scheme, check?] ---------- */
+const BANK={
+maths:{
+ 'Number':[
+  ['c',3,`Prove that the sum of two consecutive odd numbers is always a multiple of 4.`,`Let the numbers be 2n + 1 and 2n + 3 [1].\nSum = 4n + 4 [1] = 4(n + 1), which is a multiple of 4 [1].`],
+  ['c',3,`Use algebra to show that 0.454545… = 5/11.`,`x = 0.4545… so 100x = 45.4545… [1]\n100x − x: 99x = 45 [1]\nx = 45/99 = 5/11 [1]`],
+  ['r',1,`What is the difference between a factor and a multiple?`,`A factor divides exactly into a number (factors of 12: 1, 2, 3, 4, 6, 12). A multiple is in its times table (multiples of 12: 12, 24, 36 …).`],
+  ['r',2,`Work out 27^(2/3).`,`Cube root first: ∛27 = 3, then square: 3² = 9.`,{nums:[9]}],
+  ['r',1,`What do x⁰ and x⁻ⁿ equal?`,`x⁰ = 1 (for x ≠ 0). x⁻ⁿ = 1/xⁿ.`]],
+ 'Algebra':[
+  ['r',1,`Write down the quadratic formula for ax² + bx + c = 0.`,`x = (−b ± √(b² − 4ac)) / 2a`],
+  ['r',1,`Factorise x² − 49.`,`Difference of two squares: (x + 7)(x − 7).`,{accept:['(x+7)(x-7)','(x-7)(x+7)']}],
+  ['c',2,`Explain what the discriminant b² − 4ac tells you about the roots of a quadratic equation.`,`b² − 4ac > 0: two distinct real roots.\n= 0: one repeated root.\n< 0: no real roots.`],
+  ['r',1,`After completing the square, y = (x + a)² + b. What are the coordinates of the turning point?`,`(−a, b)`],
+  ['c',2,`Explain the difference between an equation, an expression, a formula and an identity.`,`Expression: terms with no equals sign (3x + 2).\nEquation: true for particular values (3x + 2 = 11).\nFormula: links quantities (A = πr²).\nIdentity (≡): true for all values (2(x + 1) ≡ 2x + 2).`]],
+ 'Ratio & proportion':[
+  ['r',1,`Give the formulas linking speed, distance and time, and density, mass and volume.`,`speed = distance ÷ time\ndensity = mass ÷ volume`],
+  ['r',2,`Write the decimal multiplier for a 15% decrease and for a 3% increase.`,`0.85 and 1.03`,{nums:[0.85,1.03],ordered:true}],
+  ['c',2,`y is inversely proportional to x. What happens to y when x is tripled? Explain.`,`y = k/x [1], so tripling x divides y by 3: y becomes a third of its value [1].`],
+  ['r',1,`What does the gradient of a distance–time graph represent? And of a velocity–time graph?`,`Distance–time: speed. Velocity–time: acceleration (area under it = distance).`]],
+ 'Geometry':[
+  ['r',1,`Write down the sine rule and the cosine rule (for a side).`,`a/sin A = b/sin B = c/sin C\na² = b² + c² − 2bc cos A`],
+  ['r',1,`What is the formula for the area of any triangle using an angle?`,`Area = ½ab sin C`],
+  ['r',1,`State the circle theorem about the angle at the centre.`,`The angle at the centre is twice the angle at the circumference subtended by the same arc.`],
+  ['r',1,`What do opposite angles in a cyclic quadrilateral add up to?`,`180°`,{nums:[180]}],
+  ['r',1,`What is the angle between a tangent and a radius at the point they meet?`,`90°`,{nums:[90]}],
+  ['r',1,`State the alternate segment theorem.`,`The angle between a tangent and a chord equals the angle in the alternate segment.`],
+  ['r',1,`What is the area of a trapezium?`,`½(a + b)h`],
+  ['r',1,`What do the exterior angles of any polygon add up to?`,`360°`,{nums:[360]}]],
+ 'Probability & statistics':[
+  ['r',1,`When do you multiply probabilities and when do you add them?`,`Multiply: independent events both happening (A and B).\nAdd: mutually exclusive events (A or B).`],
+  ['c',2,`Explain the difference between relative frequency and theoretical probability. When is relative frequency more reliable?`,`Relative frequency = frequency ÷ number of trials, from an experiment; theoretical probability comes from equally likely outcomes [1]. Relative frequency gets more reliable with more trials [1].`],
+  ['r',1,`How do you estimate the mean from a grouped frequency table?`,`Multiply each class midpoint by its frequency, add them up, divide by the total frequency.`],
+  ['r',1,`On a histogram, what does the area of a bar represent, and what is frequency density?`,`Area = frequency. Frequency density = frequency ÷ class width.`]]
+},
+fm:{
+ 'Algebra':[
+  ['r',1,`State the factor theorem.`,`If f(a) = 0 then (x − a) is a factor of f(x), and vice versa.`],
+  ['c',3,`Solve x² − x − 6 < 0.`,`(x − 3)(x + 2) < 0 [1]\nCritical values −2 and 3 [1]\nCurve is below the axis between the roots: −2 < x < 3 [1]`,{nums:[-2,3],ordered:true}]],
+ 'Calculus':[
+  ['r',1,`What is the derivative of axⁿ?`,`naxⁿ⁻¹`],
+  ['r',2,`How do you use the second derivative to decide the nature of a stationary point?`,`d²y/dx² > 0: minimum.\nd²y/dx² < 0: maximum.`],
+  ['c',3,`Describe how to find the equation of the tangent to a curve at a given x-value.`,`Differentiate and substitute x to get gradient m [1]. Find y at that x [1]. Use y − y₁ = m(x − x₁) [1].`],
+  ['c',2,`How is the gradient of the normal related to the gradient of the tangent?`,`They are perpendicular, so m(normal) = −1 / m(tangent).`]],
+ 'Matrices':[
+  ['r',1,`Write down the 2×2 identity matrix I. What is AI?`,`I = ${mat([[1,0],[0,1]])}. AI = A.`],
+  ['r',1,`Which matrix represents a rotation of 90° anticlockwise about the origin?`,`${mat([[0,-1],[1,0]])}`],
+  ['r',1,`Which matrix represents a reflection in the line y = x?`,`${mat([[0,1],[1,0]])}`],
+  ['r',1,`Is matrix multiplication commutative? Is AB always equal to BA?`,`No. In general AB ≠ BA.`],
+  ['c',2,`Explain how to find which transformation a matrix represents.`,`Multiply it by the unit vectors (1, 0) and (0, 1): their images are the columns of the matrix. Sketch where the unit square goes.`]],
+ 'Coordinate geometry':[
+  ['r',1,`If two lines are perpendicular, how are their gradients related?`,`m₁ × m₂ = −1`],
+  ['r',1,`What is the equation of a circle with centre (a, b) and radius r?`,`(x − a)² + (y − b)² = r²`],
+  ['r',1,`How is a tangent to a circle related to the radius at that point?`,`Perpendicular to it.`],
+  ['r',1,`What is the formula for the midpoint of (x₁, y₁) and (x₂, y₂)?`,`((x₁ + x₂)/2, (y₁ + y₂)/2)`]],
+ 'Functions':[
+  ['r',1,`What does fg(x) mean? Which function do you apply first?`,`Apply g first, then f.`],
+  ['r',1,`What is the difference between the domain and the range of a function?`,`Domain: the input values allowed. Range: the output values produced.`],
+  ['c',2,`Describe how to find the inverse function f⁻¹(x).`,`Write y = f(x), swap x and y (or rearrange to make x the subject), then write the result as f⁻¹(x).`]],
+ 'Trigonometry':[
+  ['r',1,`Write down the exact value of sin 60°.`,`√3/2`,{accept:['√3/2','sqrt3/2','sqrt(3)/2','(√3)/2']}],
+  ['r',1,`Write down the exact value of cos 45°.`,`√2/2 (or 1/√2)`,{accept:['√2/2','1/√2','sqrt2/2','1/sqrt2','sqrt(2)/2','1/sqrt(2)']}],
+  ['r',1,`Complete the identity: tan θ ≡ …`,`sin θ / cos θ`],
+  ['r',1,`Complete the identity: sin²θ + cos²θ ≡ …`,`1`,{nums:[1]}],
+  ['c',2,`Solve sin x = 0.5 for 0° ≤ x ≤ 360°.`,`x = 30° [1], 180° − 30° = 150° [1]`,{nums:[30,150]}],
+  ['c',2,`Solve 2cos x = 1 for 0° ≤ x ≤ 360°.`,`cos x = 0.5, x = 60° [1], 360° − 60° = 300° [1]`,{nums:[60,300]}]]
+},
+bio:{
+ 'Cell biology':[
+  ['r',1,`Which structure in a plant cell contains cell sap?`,`The permanent vacuole.`],
+  ['r',1,`What is the function of ribosomes?`,`Protein synthesis.`],
+  ['r',2,`Give two differences between prokaryotic and eukaryotic cells.`,`Any two: prokaryotes have no nucleus (DNA in a single loop in the cytoplasm); may have plasmids; much smaller; no mitochondria or chloroplasts.`],
+  ['c',2,`An image of a cell is 30 mm long at ×1500 magnification. Calculate the real length in micrometres (µm).`,`real size = image ÷ magnification = 30 ÷ 1500 = 0.02 mm [1] = 20 µm [1]`,{nums:[20]}],
+  ['c',3,`Explain how osmosis is different from diffusion.`,`Osmosis is the movement of water molecules only [1], from a dilute solution to a more concentrated solution [1], across a partially permeable membrane [1]. Diffusion is the net movement of any particles from higher to lower concentration.`],
+  ['c',3,`Explain how active transport differs from diffusion. Give an example in plants.`,`Moves substances from a dilute to a more concentrated solution (against the gradient) [1]. Needs energy from respiration [1]. Root hair cells absorb mineral ions from dilute soil water [1].`],
+  ['r',2,`What happens in mitosis and what does it produce?`,`Chromosome copies are pulled to opposite ends and the nucleus divides; the cytoplasm and membrane divide to give two genetically identical cells.`]],
+ 'Organisation':[
+  ['r',1,`What is the lock and key model of enzyme action?`,`The substrate fits the enzyme's active site because their shapes are complementary.`],
+  ['c',3,`Explain why enzyme activity falls above the optimum temperature.`,`Bonds holding the enzyme's shape break, so the active site changes shape (denatures) [1]. Substrate no longer fits [1]. Fewer enzyme–substrate complexes form [1].`],
+  ['r',2,`Which enzyme breaks down starch, what into, and where is it made?`,`Amylase, into sugars; made in salivary glands, pancreas and small intestine.`],
+  ['c',4,`Explain how the alveoli are adapted for efficient gas exchange.`,`Large surface area [1]. Thin walls, one cell thick, so short diffusion distance [1]. Rich blood supply [1] and ventilation keep a steep concentration gradient [1].`],
+  ['r',1,`Which blood vessel carries blood from the heart to the lungs?`,`Pulmonary artery.`],
+  ['c',2,`Explain why the left ventricle wall is thicker than the right.`,`The left ventricle pumps blood around the whole body [1], so it needs to produce a higher pressure; the right only pumps to the lungs [1].`]],
+ 'Infection & response':[
+  ['r',1,`Name the four types of pathogen.`,`Bacteria, viruses, fungi, protists.`],
+  ['c',4,`Explain how vaccination prevents someone becoming ill.`,`Small amount of dead or inactive pathogen injected [1]. Antigens stimulate white blood cells to produce antibodies [1]. Memory cells remain [1]. If infected later, antibodies are made rapidly and the pathogen is destroyed before symptoms [1].`],
+  ['r',1,`Why can't antibiotics treat viral infections?`,`Antibiotics kill bacteria. Viruses live and reproduce inside cells, so antibiotics can't reach them without damaging body tissue.`],
+  ['r',4,`Give one example each of a viral, bacterial, fungal and protist disease.`,`Viral: measles / HIV / TMV. Bacterial: salmonella / gonorrhoea. Fungal: rose black spot. Protist: malaria.`]],
+ 'Bioenergetics':[
+  ['r',1,`Write the word equation for photosynthesis.`,`carbon dioxide + water → glucose + oxygen (using light energy)`],
+  ['r',1,`Write the word equation for aerobic respiration.`,`glucose + oxygen → carbon dioxide + water`],
+  ['c',2,`Explain why the rate of photosynthesis stops increasing at high light intensity.`,`Another factor becomes limiting [1], such as carbon dioxide concentration or temperature [1].`],
+  ['r',2,`What are the products of anaerobic respiration in muscles and in yeast?`,`Muscles: lactic acid. Yeast: ethanol and carbon dioxide (fermentation).`],
+  ['c',3,`Explain what oxygen debt is.`,`After vigorous exercise, the extra oxygen needed [1] to react with lactic acid that built up in muscles [1]. Lactic acid is carried to the liver and converted back to glucose, so breathing stays fast [1].`]],
+ 'Homeostasis':[
+  ['r',1,`Define homeostasis.`,`Regulating the body's internal conditions to keep optimum conditions for enzymes and cell function, in response to internal and external changes.`],
+  ['r',1,`Which hormone lowers blood glucose, and which organ releases it?`,`Insulin, from the pancreas.`],
+  ['c',3,`Describe what happens when blood glucose concentration is too high.`,`Pancreas releases insulin [1]. Glucose moves from the blood into cells [1]. In the liver and muscles, excess glucose is converted to glycogen for storage [1].`],
+  ['c',4,`Compare type 1 and type 2 diabetes.`,`Type 1: pancreas doesn't produce enough insulin [1]; treated with insulin injections [1]. Type 2: body cells stop responding to insulin [1]; treated with a carbohydrate-controlled diet and exercise; obesity is a risk factor [1].`],
+  ['r',2,`Put a reflex arc in order.`,`stimulus → receptor → sensory neurone → relay neurone → motor neurone → effector → response`]],
+ 'Inheritance & evolution':[
+  ['r',1,`Define allele.`,`A different form of the same gene.`],
+  ['r',2,`What is the difference between homozygous and heterozygous?`,`Homozygous: two identical alleles (FF or ff). Heterozygous: two different alleles (Ff).`],
+  ['c',2,`Two parents are both heterozygous (Ff) for cystic fibrosis, a recessive disorder. What percentage chance does each child have of having CF?`,`Punnett square gives FF, Ff, Ff, ff [1]. Only ff has CF: 1 in 4 = 25% [1].`,{nums:[25]}],
+  ['r',1,`How many chromosomes are in a human gamete?`,`23`,{nums:[23]}],
+  ['c',4,`Explain how natural selection leads to evolution.`,`Variation exists from mutations [1]. Individuals with characteristics best suited to the environment are more likely to survive and reproduce [1]. They pass on their alleles [1]. Over many generations the advantageous allele becomes more common [1].`]],
+ 'Ecology':[
+  ['r',2,`What is the difference between biotic and abiotic factors? Give an example of each.`,`Biotic: living (predators, disease, competition). Abiotic: non-living (light, temperature, CO₂, water, soil pH).`],
+  ['c',4,`Describe how you would use a quadrat to estimate the number of daisies in a field.`,`Place quadrats at random coordinates (random number generator) [1]. Repeat many times and count daisies in each [1]. Calculate the mean per quadrat [1]. Multiply by field area ÷ quadrat area [1].`],
+  ['r',1,`What is the role of decomposers in the carbon cycle?`,`They break down dead material and waste, releasing carbon dioxide into the air by respiration.`]]
+},
+chem:{
+ 'Atomic structure':[
+  ['r',3,`Give the relative mass and charge of a proton, neutron and electron.`,`Proton: mass 1, charge +1. Neutron: mass 1, charge 0. Electron: very small mass, charge −1.`],
+  ['r',1,`What is an isotope?`,`Atoms of the same element with the same number of protons but different numbers of neutrons.`],
+  ['c',3,`Explain why the plum pudding model was replaced by the nuclear model.`,`Alpha particle scattering experiment [1]. Most alpha particles passed straight through, so the atom is mostly empty space [1]. Some were deflected, so the positive charge and mass are concentrated in a small nucleus [1].`],
+  ['r',1,`Write the electronic structure of sodium (atomic number 11).`,`2,8,1`,{nums:[2,8,1],ordered:true}],
+  ['c',3,`Explain why the reactivity of Group 1 metals increases down the group.`,`The outer electron is further from the nucleus [1]. More shielding by inner shells [1]. Weaker attraction, so the outer electron is lost more easily [1].`]],
+ 'Bonding':[
+  ['r',2,`What is ionic bonding?`,`Electrons are transferred from a metal to a non-metal, forming oppositely charged ions held by strong electrostatic attraction.`],
+  ['c',3,`Explain why sodium chloride has a high melting point.`,`Giant ionic lattice [1]. Strong electrostatic forces between oppositely charged ions in all directions [1]. Lots of energy needed to overcome them [1].`],
+  ['c',3,`Explain why graphite conducts electricity but diamond does not.`,`In graphite each carbon is bonded to three others [1], leaving one delocalised electron per atom that can move through the structure [1]. In diamond all four outer electrons are in covalent bonds, so none are free [1].`],
+  ['c',2,`Explain why simple molecular substances have low boiling points.`,`Intermolecular forces are weak [1]; these are overcome on boiling, not the covalent bonds [1].`]],
+ 'Quantitative chemistry':[
+  ['r',1,`What is the formula for number of moles from mass?`,`moles = mass ÷ Mr`],
+  ['c',2,`How many moles are in 22 g of CO₂? (C = 12, O = 16)`,`Mr = 12 + 32 = 44 [1]. 22 ÷ 44 = 0.5 mol [1]`,{nums:[0.5]}],
+  ['c',3,`2Mg + O₂ → 2MgO. What mass of MgO forms from 12 g of Mg? (Mg = 24, O = 16)`,`Moles Mg = 12 ÷ 24 = 0.5 [1]. Ratio 2:2, so 0.5 mol MgO [1]. 0.5 × 40 = 20 g [1]`,{nums:[20]}],
+  ['r',1,`State the law of conservation of mass.`,`No atoms are lost or made in a reaction, so the mass of products equals the mass of reactants.`],
+  ['c',2,`Explain why mass seems to decrease when a metal carbonate is heated in an open container.`,`Carbon dioxide gas is produced [1] and escapes into the air [1].`]],
+ 'Chemical changes':[
+  ['r',1,`What do oxidation and reduction mean in terms of electrons?`,`OIL RIG: Oxidation Is Loss, Reduction Is Gain of electrons.`],
+  ['r',1,`Complete: acid + metal carbonate → …`,`salt + water + carbon dioxide`],
+  ['c',2,`Explain why aluminium is extracted by electrolysis rather than by reduction with carbon.`,`Aluminium is more reactive than carbon [1], so carbon can't displace it from its oxide [1].`],
+  ['c',2,`In the electrolysis of molten lead bromide, what forms at each electrode?`,`Lead at the cathode (negative) [1]. Bromine at the anode (positive) [1].`],
+  ['c',2,`Explain the difference between a strong acid and a concentrated acid.`,`Strong: fully ionised in water [1]. Concentrated: a large amount of acid per unit volume [1].`]],
+ 'Energy changes':[
+  ['r',2,`What is an exothermic reaction? Give an example.`,`Transfers energy to the surroundings, so the temperature rises. Examples: combustion, neutralisation, many oxidation reactions.`],
+  ['c',2,`Explain, in terms of bonds, why a reaction is endothermic.`,`More energy is needed to break bonds in the reactants [1] than is released forming bonds in the products [1].`]],
+ 'Rates & equilibrium':[
+  ['r',2,`List four factors that affect the rate of a reaction.`,`Temperature, concentration (or pressure for gases), surface area, catalyst.`],
+  ['c',3,`Use collision theory to explain why increasing temperature increases rate.`,`Particles move faster [1], so they collide more often [1], and more collisions have energy ≥ activation energy, giving more successful collisions per second [1].`],
+  ['r',1,`What does a catalyst do?`,`Speeds up a reaction without being used up, by providing a pathway with lower activation energy.`],
+  ['c',2,`N₂ + 3H₂ ⇌ 2NH₃. What happens to the equilibrium if pressure is increased? Explain.`,`Shifts right, more ammonia [1], because the right side has fewer gas molecules (2 vs 4) [1].`]],
+ 'Organic chemistry':[
+  ['r',1,`What is the general formula of alkanes?`,`CₙH₂ₙ₊₂`],
+  ['r',1,`What is the test for an alkene?`,`Bromine water turns from orange to colourless.`],
+  ['c',4,`Explain how fractional distillation separates crude oil.`,`Crude oil is heated and vaporised [1]. Column is hot at the bottom and cooler at the top [1]. Fractions condense at different heights depending on boiling point [1]. Long-chain, high-boiling fractions condense near the bottom; short chains rise to the top [1].`],
+  ['c',2,`What is cracking and why is it done?`,`Breaking long-chain hydrocarbons into shorter, more useful ones and alkenes [1], to match supply with demand for fuels and make alkenes for polymers [1].`]],
+ 'Analysis & atmosphere':[
+  ['r',4,`Give the tests for hydrogen, oxygen, carbon dioxide and chlorine.`,`Hydrogen: squeaky pop with a lit splint. Oxygen: relights a glowing splint. CO₂: limewater turns milky. Chlorine: bleaches damp litmus paper.`],
+  ['r',1,`What is the formula for an Rf value?`,`Rf = distance moved by substance ÷ distance moved by solvent`],
+  ['c',4,`Explain how the early atmosphere changed into today's atmosphere.`,`Volcanoes released CO₂ and water vapour; water condensed into oceans [1]. CO₂ dissolved in the oceans [1]. Algae and plants photosynthesised, producing O₂ and removing CO₂ [1]. Carbon locked into sedimentary rocks and fossil fuels [1].`],
+  ['r',1,`What does "pure" mean in chemistry?`,`A single element or compound, not mixed with anything else. It melts and boils at a specific temperature.`]]
+},
+phys:{
+ 'Energy':[
+  ['r',1,`Write the equation for kinetic energy.`,`Eₖ = ½mv²`],
+  ['c',2,`Calculate the kinetic energy of a 70 kg runner moving at 8 m/s.`,`½ × 70 × 8² [1] = 2240 J [1]`,{nums:[2240]}],
+  ['r',1,`Write the equation for gravitational potential energy.`,`Eₚ = mgh`],
+  ['c',2,`A motor uses 500 J and transfers 350 J usefully. Calculate its efficiency as a percentage.`,`350 ÷ 500 = 0.7 [1] = 70% [1]`,{nums:[70]}],
+  ['r',1,`Define specific heat capacity.`,`Energy needed to raise the temperature of 1 kg of a substance by 1 °C.`],
+  ['c',3,`Describe three ways to reduce unwanted energy transfer from a house.`,`Loft insulation, cavity wall insulation, double glazing, draught excluders [1 each]. They use materials with low thermal conductivity / trap air.`]],
+ 'Electricity':[
+  ['r',3,`Write the equations linking V, I, R; Q, I, t; and P, I, V.`,`V = IR\nQ = It\nP = IV (also P = I²R)`],
+  ['c',2,`A 12 Ω resistor has a current of 0.5 A. Calculate the potential difference.`,`V = IR = 0.5 × 12 [1] = 6 V [1]`,{nums:[6]}],
+  ['c',3,`Explain the shape of the I–V graph for a filament lamp.`,`As current increases the filament heats up [1]. Ions vibrate more, so more collisions with electrons [1]. Resistance increases, so the graph curves and the gradient decreases [1].`],
+  ['r',2,`How do you find total resistance in series and in parallel?`,`Series: add them. Parallel: total is less than the smallest individual resistor.`],
+  ['r',3,`What colour is each wire in a UK plug?`,`Live: brown. Neutral: blue. Earth: green and yellow.`]],
+ 'Particle model':[
+  ['r',1,`Write the equation for density.`,`ρ = m ÷ V`],
+  ['r',1,`Define specific latent heat.`,`Energy needed to change the state of 1 kg of a substance with no change in temperature.`],
+  ['c',3,`Explain why gas pressure increases when temperature rises at constant volume.`,`Particles gain kinetic energy and move faster [1]. They collide with the walls more often [1] and with more force [1].`]],
+ 'Atomic structure':[
+  ['r',3,`Compare alpha, beta and gamma radiation: what each is, and what stops it.`,`Alpha: helium nucleus, stopped by paper, most ionising. Beta: fast electron, stopped by a few mm of aluminium. Gamma: EM wave, reduced by thick lead or concrete, least ionising.`],
+  ['r',1,`Define half-life.`,`Time for the number of unstable nuclei (or the activity) to halve.`],
+  ['c',2,`A source has an activity of 800 Bq and a half-life of 2 hours. What is its activity after 6 hours?`,`6 h = 3 half-lives [1]. 800 → 400 → 200 → 100 Bq [1]`,{nums:[100]}],
+  ['c',2,`What is the difference between irradiation and contamination?`,`Irradiation: exposed to radiation from an outside source; the object doesn't become radioactive [1]. Contamination: radioactive atoms get onto or into the object [1].`]],
+ 'Forces':[
+  ['r',1,`State Newton's second law as an equation.`,`F = ma`],
+  ['c',2,`A 1200 kg car accelerates at 2.5 m/s². Calculate the resultant force.`,`F = 1200 × 2.5 [1] = 3000 N [1]`,{nums:[3000]}],
+  ['r',2,`What is the difference between a scalar and a vector? Give an example of each.`,`Scalar: size only (speed, distance, mass). Vector: size and direction (velocity, displacement, force).`],
+  ['c',4,`Explain the factors that affect a car's stopping distance.`,`Stopping distance = thinking + braking distance [1]. Thinking distance increases with speed, tiredness, alcohol, drugs, distractions [1]. Braking distance increases with speed [1], wet or icy roads, worn tyres or brakes [1].`],
+  ['c',2,`Calculate the momentum of a 0.2 kg ball moving at 15 m/s.`,`p = mv = 0.2 × 15 [1] = 3 kg m/s [1]`,{nums:[3]}]],
+ 'Waves':[
+  ['r',1,`Write the wave equation.`,`v = fλ`],
+  ['c',2,`A wave has frequency 50 Hz and wavelength 0.4 m. Calculate its speed.`,`v = 50 × 0.4 [1] = 20 m/s [1]`,{nums:[20]}],
+  ['r',2,`What is the difference between transverse and longitudinal waves? Give an example of each.`,`Transverse: oscillations perpendicular to energy transfer (light, water ripples). Longitudinal: oscillations parallel (sound).`],
+  ['r',1,`List the EM spectrum from lowest to highest frequency.`,`Radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.`],
+  ['c',2,`Explain why ultraviolet is more hazardous than visible light.`,`Higher frequency so carries more energy [1]. Can damage skin cells, causing sunburn, premature ageing and skin cancer [1].`]],
+ 'Magnetism':[
+  ['r',1,`In Fleming's left-hand rule, what do the thumb, first finger and second finger represent?`,`Thumb: motion (force). First finger: field. Second finger: current.`],
+  ['c',3,`Give three ways to increase the strength of an electromagnet.`,`More turns on the coil [1]. Larger current [1]. Add an iron core [1].`],
+  ['r',1,`Write the equation for the force on a current-carrying wire in a magnetic field.`,`F = BIl`]]
+},
+psych:{
+ 'Criminal psychology':[
+  ['r',2,`Outline two key features of social learning theory.`,`Any two: observation of a role model; imitation; identification with the model; vicarious reinforcement (seeing the model rewarded); attention, retention, reproduction, motivation.`],
+  ['c',4,`Explain how social learning theory could explain criminal behaviour.`,`A person observes a role model (family member, peer) committing crime [1]. They identify with the model [1]. They see the model rewarded, e.g. money or status (vicarious reinforcement) [1]. They imitate the behaviour when they are motivated and able to [1].`],
+  ['c',4,`Evaluate social learning theory as an explanation of criminal behaviour.`,`Strength: supported by Bandura's Bobo doll study, children imitated aggression [1-2]. Weakness: ignores biological factors such as genes or brain structure [1]. Can't explain crime by people with no criminal role models; lab evidence lacks ecological validity [1].`],
+  ['r',1,`Give one biological explanation of criminal behaviour.`,`Genetic predisposition passed on from parents, or differences in brain structure or function (e.g. the amygdala or prefrontal cortex).`]],
+ 'Development':[
+  ['r',4,`Name Piaget's four stages of cognitive development, in order, with ages.`,`Sensorimotor (0–2), pre-operational (2–7), concrete operational (7–11), formal operational (11+).`],
+  ['r',1,`Define conservation.`,`Understanding that a quantity stays the same even when its appearance changes.`],
+  ['c',4,`Describe Piaget's conservation of liquid task and what it shows.`,`Child sees two identical glasses with the same amount of liquid and agrees they're equal [1]. One is poured into a taller, thinner glass while they watch [1]. Pre-operational children say the tall glass has more [1]. Shows they focus on one feature (centration) and can't conserve until the concrete operational stage [1].`],
+  ['r',2,`What is the difference between a fixed mindset and a growth mindset (Dweck)?`,`Fixed: believes ability is set and can't change. Growth: believes ability can be developed through effort and learning.`],
+  ['c',3,`Explain one way Dweck's mindset theory could be applied in schools.`,`Praise effort and strategy, not intelligence [1]. Use "not yet" style feedback so failure is seen as part of learning [1]. Teach students that the brain gets stronger with practice [1].`],
+  ['c',4,`Evaluate Piaget's theory of cognitive development.`,`Strength: major influence on education, e.g. discovery learning and readiness [1-2]. Weakness: may underestimate children; later studies with clearer tasks showed younger children could conserve or de-centre [1]. Early work relied on small samples including his own children [1].`]],
+ 'Psychological problems':[
+  ['r',2,`Give two symptoms of clinical depression.`,`Any two: persistent low mood; loss of interest or pleasure; fatigue / low energy; disturbed sleep; change in appetite; feelings of worthlessness or guilt; poor concentration; thoughts of suicide.`],
+  ['r',1,`What does the biological explanation of depression say about serotonin?`,`Low levels of serotonin (a neurotransmitter) are linked to depression.`],
+  ['c',4,`Outline the aim and main finding of Caspi et al. (2003).`,`Aim: whether a variant of the serotonin transporter gene (5-HTT) affects how likely stressful life events are to cause depression [1]. Longitudinal study of a large New Zealand birth cohort (Dunedin) [1]. Participants with one or two short alleles were more likely to become depressed after stressful life events [1]. Shows a gene–environment interaction [1].`],
+  ['c',4,`Evaluate the biological explanation of depression.`,`Strength: drugs that raise serotonin (SSRIs) reduce symptoms in many people [1]; supported by Caspi et al. [1]. Weakness: reductionist, ignores cognitive and social causes [1]; correlation between serotonin and depression doesn't prove cause [1].`]],
+ 'Social influence':[
+  ['r',2,`Define conformity and obedience.`,`Conformity: changing behaviour or beliefs to fit in with a group. Obedience: following a direct order from an authority figure.`],
+  ['c',4,`Outline the procedure and findings of Bickman (1974).`,`Field experiment on the streets of New York [1]. Experimenters dressed as a civilian, a milkman or a guard [1] gave orders to passers-by, e.g. pick up a bag, put a dime in a parking meter [1]. Most obedience to the guard's uniform, showing uniform signals authority [1].`],
+  ['c',4,`Outline Piliavin et al. (1969) and its main finding.`,`Field experiment on the New York subway [1]. A confederate collapsed, appearing either drunk or ill (carrying a cane) [1]. The ill victim was helped far more often and more quickly than the drunk one [1]. Diffusion of responsibility was not found; helping depended on cost-benefit [1].`],
+  ['r',2,`Give one situational and one dispositional factor that affects obedience.`,`Situational: perceived authority, e.g. uniform; proximity of authority; environment. Dispositional: authoritarian personality; locus of control.`],
+  ['r',1,`What is deindividuation?`,`Losing your sense of personal identity and responsibility when part of a crowd or anonymous, making antisocial behaviour more likely.`]],
+ 'Memory':[
+  ['r',3,`Name the three stores of the multi-store model and give the capacity of STM and LTM.`,`Sensory register, short-term memory, long-term memory. STM capacity about 7 ± 2 items. LTM capacity unlimited.`],
+  ['r',3,`Define encoding, storage and retrieval.`,`Encoding: converting information into a form that can be stored. Storage: keeping it over time. Retrieval: getting it back out when needed.`],
+  ['c',4,`Outline Murdock (1962) and explain what it shows about memory.`,`Participants heard word lists and recalled them in any order (free recall) [1]. Words at the start (primacy) and end (recency) were recalled best, middle words worst [1]. Primacy: early words rehearsed into LTM [1]. Recency: last words still in STM. Supports separate STM and LTM stores [1].`],
+  ['c',3,`Explain the theory of reconstructive memory.`,`Memories aren't exact recordings; they're rebuilt each time we recall them [1]. Gaps are filled using schemas, our existing knowledge [1]. Bartlett's War of the Ghosts: recalls got shorter and details were changed to fit the participants' own culture [1].`],
+  ['c',3,`Outline Braun et al. (2002) and what it shows.`,`Participants saw a fake advert showing them meeting Bugs Bunny at Disneyland [1]. Some later said they remembered meeting him there [1]. Impossible since Bugs Bunny is Warner Bros, so it shows false memories can be implanted and supports reconstructive memory [1].`]],
+ 'Perception':[
+  ['r',2,`What is the difference between sensation and perception?`,`Sensation: detecting information from the environment through the senses. Perception: interpreting and making sense of that information.`],
+  ['r',2,`Name two monocular depth cues.`,`Any two: height in the plane, relative size, occlusion (superimposition), linear perspective.`],
+  ['c',4,`Compare Gibson's direct theory of perception with Gregory's constructivist theory.`,`Gibson: bottom-up; all information needed is in the sensory input (optic array) [1]; uses motion parallax; innate [1]. Gregory: top-down; perception is an active guess using past experience and expectations [1]; illusions happen when the brain's hypothesis is wrong [1].`],
+  ['r',2,`Name two visual illusions and say what type each is.`,`E.g. Müller-Lyer and Ponzo (distortion), Ames room (distortion), Rubin's vase (ambiguous / figure–ground), Necker cube (ambiguous), Kanizsa triangle (fiction).`]],
+ 'Sleep & dreaming':[
+  ['r',2,`What is the main endogenous pacemaker and which hormone does it regulate?`,`Suprachiasmatic nucleus (SCN) in the hypothalamus; it controls melatonin release from the pineal gland.`],
+  ['r',2,`What is an exogenous zeitgeber? Give an example.`,`An external cue that resets the body clock, e.g. light, or social cues like mealtimes.`],
+  ['c',4,`Outline Siffre (1975) and what it shows about the sleep–wake cycle.`,`Siffre lived in a cave for around six months with no daylight or clocks [1]. He woke and slept when he felt like it [1]. His sleep–wake cycle lengthened beyond 24 hours [1]. Shows an endogenous pacemaker controls the cycle, but exogenous zeitgebers like light keep it to 24 hours [1].`],
+  ['c',4,`Describe Freud's theory of dreaming.`,`Dreams are wish fulfilment, the "royal road to the unconscious" [1]. Manifest content is what we remember; latent content is the hidden meaning [1]. Dreamwork disguises the latent content [1] using condensation, displacement and symbolism [1].`],
+  ['c',3,`Describe the activation-synthesis theory of dreaming.`,`Hobson and McCarley (1977) [1]. During REM sleep the brainstem sends random neural signals [1]. The cortex synthesises these into a story, so dreams have no hidden meaning [1].`],
+  ['r',2,`What is the difference between primary and secondary insomnia?`,`Primary: no other underlying cause. Secondary: caused by another condition, e.g. depression, pain, medication.`]],
+ 'Research methods':[
+  ['r',2,`What is the difference between the IV and the DV?`,`IV: the variable the researcher changes. DV: the variable the researcher measures.`],
+  ['r',2,`What is the difference between an alternative hypothesis and a null hypothesis?`,`Alternative: predicts a difference or relationship. Null: predicts no difference or relationship.`],
+  ['r',3,`Name the three experimental designs.`,`Independent groups, repeated measures, matched pairs.`],
+  ['c',4,`Give one strength and one weakness of a repeated measures design.`,`Strength: same people in every condition, so no participant variables [1-2]. Weakness: order effects such as practice or boredom; can be reduced by counterbalancing [1-2].`],
+  ['c',3,`Data: 4, 7, 7, 9, 13. Calculate the mean, median and mode.`,`Mean = 40 ÷ 5 = 8 [1]. Median = 7 [1]. Mode = 7 [1]`,{nums:[8,7,7],ordered:true}],
+  ['r',4,`Name four ethical guidelines from the BPS.`,`Informed consent, deception, right to withdraw, confidentiality, protection from harm, debriefing.`],
+  ['r',1,`What is ecological validity?`,`How far findings can be applied to real-life settings.`],
+  ['c',2,`Explain why a correlation does not show cause and effect.`,`It only shows two variables are related [1]. A third variable may cause both, or the direction is unknown [1].`]]
+}};
+
+/* ---------- maths generators ---------- */
+const G=(m,k,fn)=>({m,k,fn});
+const GENS={
+maths:{
+ 'Number':[
+  G('c',3,()=>{const pr=[2,3,4,5,7,9];let m,n;do{m=P(pr);n=P(pr)}while(m===n||gcd(m,n)!==1);const g=R(2,12);const l=g*m*n;
+    return{q:`Find the HCF and the LCM of ${g*m} and ${g*n}.`,a:`HCF = ${g}\nLCM = ${l}`,nums:[g,l],ordered:true}}),
+  G('r',1,()=>{if(Math.random()<.5){const a=R(2,9),b=R(2,9),c=R(1,6),k=a+b-c;
+      return{q:`Simplify x${sup(a)} × x${sup(b)} ÷ x${sup(c)}. Give your answer as a power of x.`,a:`x${sup(k)}  (add powers when multiplying, subtract when dividing)`,accept:[`x^${k}`],nums:[k]}}
+    const a=R(2,5),b=R(2,4),c=R(1,9),k=a*b-c;
+    return{q:`Simplify (x${sup(a)})${sup(b)} ÷ x${sup(c)}. Give your answer as a power of x.`,a:`x${sup(k)}  (multiply powers for a power of a power)`,accept:[`x^${k}`],nums:[k]}}),
+  G('c',2,()=>{const L=[1.2,1.5,2,2.5,3,3.5,4,4.5,6];const a=P(L),b=P(L),m=R(2,8),n=R(-4,6);let p=a*b,e=m+n;if(p>=10){p/=10;e++}p=+p.toFixed(4);
+    return{q:`Work out (${a} × 10${sup(m)}) × (${b} × 10${sup(n)}). Give your answer in standard form.`,a:`${p} × 10${sup(e)}`,accept:[`${p}x10^${e}`,`${p}*10^${e}`]}}),
+  G('r',2,()=>{const A=R(4,40)*5,pct=P([5,10,12,15,20,25,30,35,40]);const up=Math.random()<.5;const B=A*(100+(up?pct:-pct))/100;
+    return{q:`A price changes from £${money(A)} to £${money(B)}. Work out the percentage ${up?'increase':'decrease'}.`,a:`${pct}%  (change ÷ original × 100 = ${money(Math.abs(B-A))} ÷ ${A} × 100)`,nums:[pct]}})],
+ 'Algebra':[
+  G('r',2,()=>{const x=nz(-9,9),a=R(2,9),c=R(1,a-1),b=R(-12,12),d=a*x+b-c*x;
+    return{q:`Solve ${lin(a,b)} = ${lin(c,d)}.`,a:`${a-c}x = ${d-b}, so x = ${x}`,nums:[x]}}),
+  G('r',2,()=>{const p=nz(-9,9),q=nz(-9,9);const cs=[1,p+q,p*q];
+    return{q:`Expand and simplify (${lin(1,p)})(${lin(1,q)}).`,a:poly(cs),accept:[polyA(cs)]}}),
+  G('c',3,()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9)}while(a===b);
+    return{q:`Solve ${poly([1,-(a+b),a*b])} = 0.`,a:`(${lin(1,-a)})(${lin(1,-b)}) = 0\nx = ${a} or x = ${b}`,nums:[a,b]}}),
+  G('c',4,()=>{let x,y,a1,b1,a2,b2;do{x=nz(-6,6);y=nz(-6,6);a1=R(1,5);b1=nz(-5,5);a2=R(1,5);b2=nz(-5,5)}while(a1*b2-a2*b1===0);
+    return{q:`Solve the simultaneous equations:<br>${lin2(a1,b1)} = ${neg(a1*x+b1*y)}<br>${lin2(a2,b2)} = ${neg(a2*x+b2*y)}`,a:`x = ${x}, y = ${y}`,nums:[x,y],ordered:true}}),
+  G('r',2,()=>{const a=P([-5,-4,-3,-2,2,3,4,5,6,7]),b=R(-10,10);const t=[1,2,3,4,5].map(n=>a*n+b);
+    const A1=`${a===1?'':a===-1?'-':a}n${b>0?'+'+b:b<0?b:''}`;const acc=[A1];if(b)acc.push(`${b}${a>0?'+':'-'}${Math.abs(a)}n`);
+    return{q:`Find an expression for the nth term of: ${t.map(neg).join(', ')}, …`,a:`${lin(a,b,'n')}  (common difference ${neg(a)}, then adjust)`,accept:acc}})],
+ 'Ratio & proportion':[
+  G('r',2,()=>{let a,b;do{a=R(1,9);b=R(1,9)}while(a===b||gcd(a,b)!==1);const u=R(3,40);const [n1,n2]=P([['Amy','Ben'],['Kai','Lena'],['Sam','Priya'],['Jade','Tom']]);
+    return{q:`£${(a+b)*u} is shared between ${n1} and ${n2} in the ratio ${a} : ${b}. How much does each get?`,a:`One part = £${(a+b)*u} ÷ ${a+b} = £${u}\n${n1}: £${a*u}, ${n2}: £${b*u}`,nums:[a*u,b*u],ordered:true}}),
+  G('c',3,()=>{const O=R(8,80)*5,pct=P([10,15,20,25,30,40]),up=Math.random()<.5;const mlt=(100+(up?pct:-pct))/100;const N=O*mlt;
+    return{q:`After a ${pct}% ${up?'increase':'decrease'}, the price of a jacket is £${money(N)}. Work out the original price.`,a:`£${money(N)} ÷ ${mlt} = £${O}  (don't take ${pct}% of the new price)`,nums:[O]}}),
+  G('c',3,()=>{const Pr=R(5,50)*100,r=P([1.5,2,2.5,3,3.5,4,5]),n=R(2,6);const v=r2(Pr*Math.pow(1+r/100,n));
+    return{q:`£${Pr} is invested at ${r}% compound interest per year. Work out its value after ${n} years, to the nearest penny.`,a:`${Pr} × ${(100+r)/100}${sup(n)} = £${v.toFixed(2)}`,nums:[v],tol:.011}}),
+  G('c',3,()=>{const k=R(2,6),a=R(2,5);let c;do c=R(2,8);while(c===a);
+    return{q:`y is directly proportional to x². When x = ${a}, y = ${k*a*a}. Find y when x = ${c}.`,a:`y = kx², k = ${k*a*a} ÷ ${a*a} = ${k}\ny = ${k} × ${c}² = ${k*c*c}`,nums:[k*c*c]}})],
+ 'Geometry':[
+  G('c',2,()=>{if(Math.random()<.5){const a=R(3,15),b=R(3,15),h=r1(Math.hypot(a,b));
+      return{q:`A right-angled triangle has shorter sides ${a} cm and ${b} cm. Find the hypotenuse, to 1 d.p.`,a:`√(${a}² + ${b}²) = √${a*a+b*b} = ${h} cm`,nums:[h],tol:.051}}
+    const h=R(10,25),a=R(3,h-2),l=r1(Math.sqrt(h*h-a*a));
+    return{q:`A right-angled triangle has hypotenuse ${h} cm and one other side ${a} cm. Find the third side, to 1 d.p.`,a:`√(${h}² − ${a}²) = √${h*h-a*a} = ${l} cm`,nums:[l],tol:.051}}),
+  G('c',3,()=>{if(Math.random()<.5){const t=R(20,70),h=R(5,20),o=r1(h*Math.sin(t*Math.PI/180));
+      return{q:`In a right-angled triangle the hypotenuse is ${h} cm and one angle is ${t}°. Find the side opposite this angle, to 1 d.p.`,a:`SOH: opp = ${h} × sin ${t}° = ${o} cm`,nums:[o],tol:.051}}
+    const o=R(3,12),ad=R(3,12),t=r1(Math.atan(o/ad)*180/Math.PI);
+    return{q:`In a right-angled triangle, the side opposite angle θ is ${o} cm and the adjacent side is ${ad} cm. Find θ to 1 d.p.`,a:`TOA: θ = tan⁻¹(${o} ÷ ${ad}) = ${t}°`,nums:[t],tol:.051}}),
+  G('r',2,()=>{const r=R(2,15);if(Math.random()<.5){const A=r1(Math.PI*r*r);return{q:`Find the area of a circle with radius ${r} cm, to 1 d.p.`,a:`πr² = π × ${r}² = ${A} cm²`,nums:[A],tol:.051}}
+    const C=r1(2*Math.PI*r);return{q:`Find the circumference of a circle with radius ${r} cm, to 1 d.p.`,a:`2πr = 2 × π × ${r} = ${C} cm`,nums:[C],tol:.051}}),
+  G('r',2,()=>{const [n,nm]=P([[5,'pentagon'],[6,'hexagon'],[8,'octagon'],[9,'nonagon'],[10,'decagon'],[12,'12-sided polygon'],[15,'15-sided polygon'],[18,'18-sided polygon'],[20,'20-sided polygon']]);const ia=180*(n-2)/n;
+    return{q:`Find the size of one interior angle of a regular ${nm}.`,a:`Exterior = 360 ÷ ${n} = ${r1(360/n)}°, interior = 180 − ${r1(360/n)} = ${r1(ia)}°`,nums:[ia],tol:.051}}),
+  G('c',2,()=>{const r=R(2,10),h=R(3,20),V=r1(Math.PI*r*r*h);
+    return{q:`Find the volume of a cylinder with radius ${r} cm and height ${h} cm, to 1 d.p.`,a:`πr²h = π × ${r}² × ${h} = ${V} cm³`,nums:[V],tol:.051}})],
+ 'Probability & statistics':[
+  G('c',3,()=>{const r=R(2,7),b=R(2,7),g=R(1,5),t=r+b+g,w=Math.random()<.5;const num=w?r*r:r*(r-1),den=w?t*t:t*(t-1);
+    return{q:`A bag has ${r} red, ${b} blue and ${g} green counters. Two counters are taken ${w?'with':'without'} replacement. Find the probability that both are red.`,
+      a:w?`${r}/${t} × ${r}/${t} = ${frac(num,den)}`:`${r}/${t} × ${r-1}/${t-1} = ${frac(num,den)}`,nums:[num/den],tol:.0006}}),
+  G('c',3,()=>{const L=Array.from({length:7},()=>R(1,30));const s=[...L].sort((a,b)=>a-b);const mean=r1(L.reduce((a,b)=>a+b,0)/7);
+    return{q:`For the data ${L.join(', ')}, find the mean (to 1 d.p.), the median and the range.`,a:`Mean = ${L.reduce((a,b)=>a+b,0)} ÷ 7 = ${mean}\nMedian = ${s[3]} (ordered: ${s.join(', ')})\nRange = ${s[6]} − ${s[0]} = ${s[6]-s[0]}`,nums:[mean,s[3],s[6]-s[0]],ordered:true,tol:.051}})]
+},
+fm:{
+ 'Algebra':[
+  G('c',3,()=>{const a=nz(-4,4),p=R(-5,5),q=R(-5,5);const k=p-a,B=q-a*p,C=-a*q;
+    const tail=(B?(B<0?' − ':' + ')+(Math.abs(B)===1?'':Math.abs(B))+'x':'')+(C?sgn(C):'');
+    return{q:`(${lin(1,-a)}) is a factor of f(x) = x³ + kx²${tail}. Find the value of k.`,a:`Factor theorem: f(${a}) = 0\n${neg(a**3)} + ${a*a}k ${sgn(B*a+C).trim()} = 0, so k = ${k}`,nums:[k]}})],
+ 'Calculus':[
+  G('r',2,()=>{const a=nz(-5,5),b=R(-6,6),c=R(-9,9),d=R(-9,9);const ds=[3*a,2*b,c];
+    return{q:`y = ${poly([a,b,c,d])}. Find dy/dx.`,a:`dy/dx = ${poly(ds)}`,accept:[polyA(ds),'dy/dx='+polyA(ds)]}}),
+  G('r',2,()=>{const a=nz(-4,5),b=R(-8,8),c=R(-9,9),k=R(-4,4);
+    return{q:`Find the gradient of the curve y = ${poly([a,b,c])} at the point where x = ${k}.`,a:`dy/dx = ${poly([2*a,b])}\nAt x = ${k}: ${2*a*k+b}`,nums:[2*a*k+b]}}),
+  G('c',4,()=>{const h=nz(-6,6),c=R(-10,10);if(Math.random()<.5){const x=-h,y=c-h*h;
+      return{q:`Find the coordinates of the stationary point on y = ${poly([1,2*h,c])}, and state whether it is a maximum or minimum.`,a:`dy/dx = ${poly([2,2*h])} = 0 → x = ${x}\ny = ${y}, so (${x}, ${y})\nd²y/dx² = 2 > 0, minimum`,nums:[x,y],ordered:true}}
+    const x=h,y=h*h+c;return{q:`Find the coordinates of the stationary point on y = ${poly([-1,2*h,c])}, and state whether it is a maximum or minimum.`,a:`dy/dx = ${poly([-2,2*h])} = 0 → x = ${x}\ny = ${y}, so (${x}, ${y})\nd²y/dx² = −2 < 0, maximum`,nums:[x,y],ordered:true}})],
+ 'Matrices':[
+  G('r',2,()=>{const M=[[R(-3,4),R(-3,4)],[R(-3,4),R(-3,4)]],p=R(-5,5),q=R(-5,5);const X=M[0][0]*p+M[0][1]*q,Y=M[1][0]*p+M[1][1]*q;
+    return{q:`Find the image of the point (${p}, ${q}) under the transformation ${mat(M)}.`,a:`${mat(M)}${mat([[p],[q]])} = ${mat([[X],[Y]])}, so (${X}, ${Y})`,nums:[X,Y],ordered:true}}),
+  G('c',2,()=>{const A=[[R(-3,5),R(-3,5)],[R(-3,5),R(-3,5)]],B=[[R(-3,5),R(-3,5)],[R(-3,5),R(-3,5)]];
+    const C=[[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],[A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];
+    return{q:`Work out ${mat(A)} ${mat(B)}. Type the answer row by row.`,a:`${mat(C)}  (row × column)`,nums:C.flat(),ordered:true}})],
+ 'Coordinate geometry':[
+  G('r',1,()=>{const a=R(-6,6),b=R(-6,6),r=R(2,9);const t=(v,c)=>c===0?`${v}²`:`(${v} ${c>0?'−':'+'} ${Math.abs(c)})²`;const ta=(v,c)=>c===0?`${v}^2`:`(${v}${c>0?'-':'+'}${Math.abs(c)})^2`;
+    return{q:`Write down the equation of the circle with centre (${a}, ${b}) and radius ${r}.`,a:`${t('x',a)} + ${t('y',b)} = ${r*r}`,accept:[`${ta('x',a)}+${ta('y',b)}=${r*r}`]}}),
+  G('r',2,()=>{const [p,q,h]=P([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[9,12,15]]);const x1=R(-6,6),y1=R(-6,6),sx=P([1,-1]),sy=P([1,-1]);
+    return{q:`Find the distance between (${x1}, ${y1}) and (${x1+sx*p}, ${y1+sy*q}).`,a:`√(${p}² + ${q}²) = ${h}`,nums:[h]}})],
+ 'Functions':[
+  G('c',4,()=>{const a=R(2,5),b=R(-9,9),c=nz(-5,5),k=R(-4,4),t=R(-5,5);const m=a*t+b,gk=k*k+c,fg=a*gk+b;
+    return{q:`f(x) = ${lin(a,b)} and g(x) = x²${sgn(c)}.<br>(a) Find fg(${k}).<br>(b) Find f⁻¹(${m}).`,a:`(a) g(${k}) = ${gk}, f(${gk}) = ${fg}\n(b) f⁻¹(x) = ${b===0?'x':`(x${sgn(-b)})`} ÷ ${a}, so f⁻¹(${m}) = ${t}`,nums:[fg,t],ordered:true}}),
+  G('r',2,()=>{const a=R(1,9),b=R(-9,9),c=R(2,9),d=R(1,9);
+    return{q:`Find the limiting value of (${lin(a,b,'n')}) / (${lin(c,d,'n')}) as n → ∞.`,a:`Divide top and bottom by n: tends to ${a}/${c} = ${frac(a,c)}`,nums:[a/c],tol:.002}})],
+ 'Trigonometry':[]
+}};
+
+/* ---------- state & storage ---------- */
+const KEY='gcse-qm-v1';
+let store={topics:{},days:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.topics)store=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let ui={subj:'mixed',topic:'all',mode:'mix',weak:false};
+try{Object.assign(ui,JSON.parse(localStorage.getItem(KEY+'-ui')||'{}'))}catch(e){}
+const saveUi=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify(ui))}catch(e){}};
+let current=null, qCount=0, seen=new Set(), aiQueue=[], sample=null, blurtTimer=null;
+
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function record(item,res){
+  const k=item.s+'|'+item.t;const t=store.topics[k]||(store.topics[k]={g:0,p:0,m:0});t[res]++;t.last=Date.now();
+  store.days[todayKey()]=(store.days[todayKey()]||0)+1;save();renderStats();
+}
+function topicScore(k){const t=store.topics[k];if(!t)return null;const n=t.g+t.p+t.m;return n?(t.g+.5*t.p)/n:null}
+function streak(){let n=0;const d=new Date();if(!store.days[todayKey()])d.setDate(d.getDate()-1);
+  while(store.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- picking ---------- */
+function candidates(){
+  const subs=ui.subj==='mixed'?Object.keys(SUBJ):[ui.subj];const out=[];
+  subs.forEach(s=>{const tops=(ui.subj==='mixed'||ui.topic==='all')?SUBJ[s].topics:[ui.topic];
+    tops.forEach(t=>{(BANK[s]?.[t]||[]).forEach((b,i)=>{if(ui.mode==='mix'||b[0]===ui.mode)out.push({kind:'bank',s,t,id:`${s}|${t}|${i}`,b})});
+      (GENS[s]?.[t]||[]).forEach(g=>{if(ui.mode==='mix'||g.m===ui.mode)out.push({kind:'gen',s,t,g})})})});
+  return out;
+}
+function weightOf(c){if(!ui.weak)return 1;const sc=topicScore(c.s+'|'+c.t);return sc===null?1.5:1+4*(1-sc)}
+function pick(){
+  let cs=candidates();if(!cs.length)return null;
+  let fresh=cs.filter(c=>c.kind==='gen'||!seen.has(c.id));if(!fresh.length){cs.forEach(c=>c.id&&seen.delete(c.id));fresh=cs}
+  const tot=fresh.reduce((a,c)=>a+weightOf(c),0);let r=Math.random()*tot;let c=fresh[fresh.length-1];
+  for(const f of fresh){r-=weightOf(f);if(r<=0){c=f;break}}
+  if(c.kind==='bank'){seen.add(c.id);const [m,k,q,a,x]=c.b;return{s:c.s,t:c.t,m,k,q,a,html:true,src:'Bank',...(x||{})}}
+  const o=c.g.fn();return{s:c.s,t:c.t,m:c.g.m,k:c.g.k,html:true,src:'Generated',...o};
+}
+
+/* ---------- rendering ---------- */
+const $=id=>document.getElementById(id);
+function renderControls(){
+  const sc=$('subjChips');sc.innerHTML='';
+  [['mixed','Mixed'],...Object.entries(SUBJ).map(([k,v])=>[k,v.name])].forEach(([k,n])=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',ui.subj===k);
+    b.onclick=()=>{ui.subj=k;ui.topic='all';aiQueue=[];saveUi();renderControls();next()};sc.appendChild(b)});
+  const ts=$('topicSel');ts.innerHTML='';ts.disabled=ui.subj==='mixed';
+  const o=new Option(ui.subj==='mixed'?'All subjects, all topics':'All topics','all');ts.add(o);
+  if(ui.subj!=='mixed')SUBJ[ui.subj].topics.forEach(t=>ts.add(new Option(t,t)));ts.value=ui.topic;
+  const mc=$('modeChips');mc.innerHTML='';
+  [['r','Retrieval'],['c','Consolidate'],['mix','Mixed'],['blurt','Blurt']].forEach(([k,n])=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',ui.mode===k);
+    b.title={r:'Short recall: facts, definitions, formulas',c:'Explain, apply, calculate: exam-style',mix:'Both',blurt:'Write everything you know on a topic in 3 minutes'}[k];
+    b.onclick=()=>{ui.mode=k;saveUi();renderControls();next()};mc.appendChild(b)});
+  $('weakToggle').checked=ui.weak;
+  $('aiGen').textContent=ui.mode==='blurt'?'Write 5 new questions':'Write 5 new questions';
+}
+const modeName=m=>m==='r'?'Retrieval':'Consolidate';
+function next(){
+  clearInterval(blurtTimer);
+  if(ui.mode==='blurt')return renderBlurt();
+  if(aiQueue.length){current=aiQueue.shift();}else current=pick();
+  qCount++;renderCard();
+}
+function renderCard(){
+  const c=$('card');
+  if(!current){c.innerHTML=`<div class="qbody"><div></div><div class="qtext">No questions match these settings. Try Mixed mode, or ask Claude to write some.</div></div>`;return}
+  const it=current;const qhtml=it.html?it.q:esc(it.q);const checkable=!!(it.nums||it.accept);
+  c.innerHTML=`
+  <div class="card-head"><span><span class="tag">${esc(SUBJ[it.s].name)} · ${esc(it.t)}</span> &nbsp;${modeName(it.m)}</span>
+    <span class="tag src">${esc(it.src)}${it.src==='Claude'&&aiQueue.length?` · ${aiQueue.length} more`:''}</span></div>
+  <div class="qbody"><div class="qnum">${qCount}</div><div class="qtext">${qhtml}</div><div class="marks">[${it.k} mark${it.k>1?'s':''}]</div></div>
+  <div class="answer-wrap">
+    <label for="ans" class="hint">${checkable?'Type your answer. Numbers are checked automatically.':'Write your answer from memory, then reveal the mark scheme.'}</label>
+    <textarea id="ans" spellcheck="false" style="min-height:${it.k>2?180:96}px"></textarea>
+    <div class="actions">
+      ${checkable?'<button class="btn primary" id="checkBtn">Check</button>':'<button class="btn primary" id="showBtn">Show mark scheme</button>'}
+      ${sample?'<button class="btn ai" id="markBtn">Mark with Claude</button>':''}
+      ${checkable?'<button class="btn" id="showBtn">Show answer</button>':''}
+      <button class="btn" id="skipBtn">Skip</button>
+    </div>
+    <span class="hint">Ctrl + Enter to check</span>
+  </div>
+  <div id="resultSlot"></div>`;
+  $('ans').focus({preventScroll:true});
+  $('ans').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();(checkable?$('checkBtn'):$('showBtn')).click()}});
+  if(checkable)$('checkBtn').onclick=doCheck;
+  $('showBtn').onclick=()=>reveal(null);
+  $('skipBtn').onclick=next;
+  if(sample)$('markBtn').onclick=markWithClaude;
+}
+function autoCheck(it,input){
+  if(!input.trim())return false;
+  if(it.accept&&it.accept.some(x=>norm(x)===norm(input)))return true;
+  if(!it.nums)return false;
+  const got=extractNums(input);if(got.length<it.nums.length)return false;
+  const tol=it.tol??1e-6;let g=got.slice(0,it.nums.length),w=[...it.nums];
+  if(!it.ordered){g=[...g].sort((a,b)=>a-b);w=w.sort((a,b)=>a-b)}
+  return w.every((v,i)=>Math.abs(v-g[i])<=tol+1e-9);
+}
+function doCheck(){const ok=autoCheck(current,$('ans').value);reveal({ok});}
+function reveal(auto,claude){
+  const it=current;const slot=$('resultSlot');
+  let stamp='',verdict='';
+  if(claude){stamp=`${claude.score}/${claude.outOf}`}
+  else if(auto){stamp=auto.ok?'✓':'✗';verdict=auto.ok?'<span class="verdict-ok">Correct.</span> ':'<span class="verdict-no">Not quite.</span> '}
+  const ms=it.html?it.a:esc(it.a);
+  let fb='';
+  if(claude){fb=`<div class="feedback"><b>Examiner feedback</b><div>${esc(claude.feedback||'')}</div>${(claude.missing||[]).length?`<ul>${claude.missing.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`}
+  slot.innerHTML=`<div class="result"><div class="stamp" aria-hidden="true">${stamp}</div><div style="min-width:0">
+    <h3>${verdict}Mark scheme</h3><div class="ms">${ms}</div>${fb}
+    <div class="rate" role="group" aria-label="How did you do?"><span class="hint">How did you do?</span>
+      <button class="btn g" data-r="g">Got it</button><button class="btn p" data-r="p">Partly</button><button class="btn m" data-r="m">Missed</button>
+      <button class="btn primary" id="nextBtn">Next question →</button></div></div></div>`;
+  let rated=null;
+  const setR=r=>{if(rated===r)return;if(rated){const t=store.topics[it.s+'|'+it.t];if(t){t[rated]--;store.days[todayKey()]--}}rated=r;record(it,r);
+    slot.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r))};
+  slot.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setR(b.dataset.r));
+  if(claude){const f=claude.score/Math.max(1,claude.outOf);setR(f>=.8?'g':f>=.4?'p':'m')}
+  else if(auto)setR(auto.ok?'g':'m');
+  $('nextBtn').onclick=()=>{if(!rated)setR('m');next()};
+  $('nextBtn').focus({preventScroll:true});
+  slot.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+/* ---------- blurt ---------- */
+function blurtTopic(){
+  let s=ui.subj==='mixed'?P(Object.keys(SUBJ).filter(k=>!['maths','fm'].includes(k))):ui.subj;
+  let t=(ui.subj==='mixed'||ui.topic==='all')?P(SUBJ[s].topics.filter(t=>(BANK[s][t]||[]).length)):ui.topic;
+  return{s,t};
+}
+function renderBlurt(){
+  const {s,t}=blurtTopic();const pts=(BANK[s][t]||[]).map(b=>b[3]);current={s,t,m:'r',k:pts.length,src:'Blurt'};qCount++;
+  const c=$('card');let left=180;
+  c.innerHTML=`<div class="card-head"><span><span class="tag">${esc(SUBJ[s].name)} · ${esc(t)}</span> &nbsp;Blurt</span><span class="timer" id="timer">3:00</span></div>
+  <div class="qbody"><div class="qnum">${qCount}</div><div class="qtext">Write down everything you know about <b>${esc(t)}</b>: key terms, processes, studies, equations, evaluation points. No notes.</div><div></div></div>
+  <div class="answer-wrap"><textarea id="ans" style="min-height:240px" aria-label="Your blurt"></textarea>
+    <div class="actions"><button class="btn primary" id="doneBtn">Done, check it</button>${sample?'<button class="btn ai" id="blurtAI">Check with Claude</button>':''}<button class="btn" id="skipBtn">Different topic</button></div></div>
+  <div id="resultSlot"></div>`;
+  $('ans').focus({preventScroll:true});
+  blurtTimer=setInterval(()=>{left--;const el=$('timer');if(!el){clearInterval(blurtTimer);return}
+    el.textContent=`${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}`;if(left<=0){clearInterval(blurtTimer);el.style.color='var(--pen)';el.textContent="Time's up"}},1000);
+  $('skipBtn').onclick=next;
+  $('doneBtn').onclick=()=>{clearInterval(blurtTimer);showBlurtCheck(pts)};
+  if(sample)$('blurtAI').onclick=()=>{clearInterval(blurtTimer);blurtWithClaude(s,t,pts)};
+}
+function showBlurtCheck(pts,ai){
+  const slot=$('resultSlot');
+  slot.innerHTML=`<div class="result"><div class="stamp" id="bstamp">${ai?esc(ai.stamp):''}</div><div style="min-width:0">
+    <h3>Key points. Tick what you got.</h3>
+    ${ai?`<div class="feedback"><b>Claude's check</b><div>${esc(ai.feedback||'')}</div>${(ai.missed||[]).length?`<b>Missed</b><ul>${ai.missed.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}${(ai.wrong||[]).length?`<b>Wrong or unclear</b><ul>${ai.wrong.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`:''}
+    <ul class="checklist">${pts.map((p,i)=>`<li><label><input type="checkbox" id="bp${i}"><span class="ms">${p}</span></label></li>`).join('')}</ul>
+    <div class="rate"><button class="btn primary" id="nextBtn">Save and next →</button></div></div></div>`;
+  const upd=()=>{const n=slot.querySelectorAll('input:checked').length;if(!ai)$('bstamp').textContent=`${n}/${pts.length}`};
+  slot.querySelectorAll('input').forEach(i=>i.onchange=upd);upd();
+  $('nextBtn').onclick=()=>{const n=slot.querySelectorAll('input:checked').length,f=n/Math.max(1,pts.length);record(current,f>=.75?'g':f>=.4?'p':'m');next()};
+}
+
+/* ---------- Claude ---------- */
+const errCopy=c=>({not_granted:'Claude access was declined for this page.',sampling_disabled:'Claude isn’t available on this account.',rate_limited:'Too many requests. Wait a minute and try again.',
+  invalid_json:'Claude’s reply couldn’t be read. Try again.',refused:'Claude declined that request. Try a different focus.',session_expired:'Sign in again to use Claude.'}[c]||'Something went wrong reaching Claude. Try again.');
+function hideAI(){sample=null;$('aiRow').hidden=true;document.querySelectorAll('#markBtn,#blurtAI').forEach(b=>b.remove())}
+async function genWithClaude(){
+  const btn=$('aiGen'),st=$('aiStatus');
+  const s=ui.subj==='mixed'?P(Object.keys(SUBJ)):ui.subj;
+  const t=(ui.subj==='mixed'||ui.topic==='all')?P(SUBJ[s].topics):ui.topic;
+  const focus=$('aiFocus').value.trim().slice(0,200);
+  const mode=ui.mode==='r'?'retrieval (short recall: definitions, facts, formulas, key studies; 1-2 marks)':ui.mode==='c'?'consolidation (explain, apply, calculate, evaluate; exam-style, 2-6 marks)':'a mix of short retrieval questions and longer exam-style consolidation questions';
+  btn.disabled=true;st.textContent=`Writing ${SUBJ[s].name}: ${focus||t} questions…`;
+  const prompt=`You write revision questions for a UK Year 11 student sitting GCSEs in summer.
+Specification: ${SUBJ[s].board}. Subject: ${SUBJ[s].name}. Topic: ${t}.${focus?` Focus specifically on: ${focus}.`:''}
+Question type: ${mode}.
+Write 5 questions that match this exact specification's content and command words (State, Describe, Explain, Evaluate, Calculate). Range from grade 4 to grade 9. Do not repeat common textbook examples word for word.
+For each, give a concise mark scheme like an examiner's: list each creditworthy point with [1], and the final numerical answer with units where relevant. Plain text only: use ^ for powers, sqrt() for roots, no LaTeX, no markdown.
+Reply with only a JSON array: [{"q":"question text","marks":3,"type":"r or c","a":"mark scheme"}]`;
+  try{
+    const data=await sample.json(prompt,{cache:false});
+    const arr=(Array.isArray(data)?data:[]).filter(x=>x&&x.q&&x.a).slice(0,8);
+    if(!arr.length)throw{code:'invalid_json'};
+    aiQueue=arr.map(x=>({s,t:focus?`${t} (${focus})`:t,m:x.type==='r'?'r':'c',k:Math.max(1,Math.min(12,parseInt(x.marks)||2)),q:String(x.q),a:String(x.a),html:false,src:'Claude'}));
+    st.textContent=`${arr.length} questions ready.`;
+    if(ui.mode==='blurt'){ui.mode='mix';saveUi();renderControls()}
+    next();
+  }catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e?.code)){hideAI();return}st.textContent=errCopy(e?.code)}
+  finally{btn.disabled=false}
+}
+async function markWithClaude(){
+  const ans=$('ans').value.trim();const btn=$('markBtn');
+  if(!ans){$('ans').focus();btn.textContent='Write an answer first';setTimeout(()=>{if(btn.isConnected)btn.textContent='Mark with Claude'},1800);return}
+  const it=current;btn.disabled=true;btn.textContent='Marking…';
+  const tmp=document.createElement('div');tmp.innerHTML=it.html?it.q:esc(it.q);const qText=tmp.textContent;tmp.innerHTML=it.html?it.a:esc(it.a);const msText=tmp.textContent;
+  const prompt=`You are a GCSE examiner for ${SUBJ[it.s].board}. Mark the student's answer strictly but fairly against the mark scheme, crediting valid alternative points the way a real examiner would.
+Question (${it.k} marks): ${qText}
+Mark scheme: ${msText}
+Student answer: ${ans.slice(0,4000)}
+Feedback must be direct and specific: say exactly what earned marks and what to add or fix to get full marks. No praise padding.
+Reply with only JSON: {"score": integer, "outOf": ${it.k}, "feedback": "2-3 sentences", "missing": ["each missing or wrong point, short"]}`;
+  try{const r=await sample.json(prompt);const score=Math.max(0,Math.min(it.k,parseInt(r.score)||0));reveal(null,{score,outOf:it.k,feedback:r.feedback,missing:Array.isArray(r.missing)?r.missing.map(String):[]});}
+  catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e?.code)){hideAI();return}btn.disabled=false;btn.textContent=errCopy(e?.code)}
+}
+async function blurtWithClaude(s,t,pts){
+  const ans=$('ans').value.trim();const btn=$('blurtAI');if(!ans){$('ans').focus();return}
+  btn.disabled=true;btn.textContent='Checking…';
+  const tmp=document.createElement('div');tmp.innerHTML=pts.join('\n---\n');
+  const prompt=`A GCSE student (${SUBJ[s].board}) did a 3-minute blurt: writing everything they remember about "${t}" with no notes.
+Compare it with the key content for this topic in the specification. Reference points: ${tmp.textContent}
+Student's blurt: ${ans.slice(0,5000)}
+Be direct. Reply with only JSON: {"coveredPct": integer 0-100, "feedback": "2 sentences on the biggest gap and what to revise next", "missed": ["important points they left out"], "wrong": ["anything incorrect or muddled, with the correction"]}`;
+  try{const r=await sample.json(prompt);showBlurtCheck(pts,{stamp:`${Math.max(0,Math.min(100,parseInt(r.coveredPct)||0))}%`,feedback:r.feedback,missed:(r.missed||[]).map(String),wrong:(r.wrong||[]).map(String)})}
+  catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e?.code)){hideAI();showBlurtCheck(pts);return}btn.disabled=false;btn.textContent=errCopy(e?.code)}
+}
+
+/* ---------- stats ---------- */
+function renderStats(){
+  $('stToday').textContent=store.days[todayKey()]||0;$('stStreak').textContent=streak();
+  let g=0,n=0;Object.values(store.topics).forEach(t=>{g+=t.g+.5*t.p;n+=t.g+t.p+t.m});$('stAcc').textContent=n?Math.round(g/n*100)+'%':'–';
+  const weak=Object.keys(store.topics).map(k=>{const t=store.topics[k];return{k,n:t.g+t.p+t.m,sc:topicScore(k)}}).filter(x=>x.n>=2&&x.sc<.75).sort((a,b)=>a.sc-b.sc).slice(0,5);
+  const wl=$('weakList');
+  if(!weak.length){wl.innerHTML='<li><p>Answer a few questions and rate yourself. Topics under 75% show up here so you can drill them.</p></li>'}
+  else{wl.innerHTML='';weak.forEach(w=>{const [s,t]=w.k.split('|');if(!SUBJ[s])return;const li=document.createElement('li');const b=document.createElement('button');
+    b.innerHTML=`<span>${esc(SUBJ[s].name)} · ${esc(t)}</span><span class="pct">${Math.round(w.sc*100)}%</span>`;
+    b.onclick=()=>{ui.subj=s;ui.topic=SUBJ[s].topics.includes(t)?t:'all';if(ui.mode==='blurt'&&['maths','fm'].includes(s))ui.mode='mix';aiQueue=[];saveUi();renderControls();next();window.scrollTo({top:0,behavior:'smooth'})};
+    li.appendChild(b);wl.appendChild(li)})}
+  const sb=$('subjBars');sb.innerHTML='';
+  Object.entries(SUBJ).forEach(([k,v])=>{let g=0,n=0;Object.entries(store.topics).forEach(([tk,t])=>{if(tk.startsWith(k+'|')){g+=t.g+.5*t.p;n+=t.g+t.p+t.m}});
+    const pct=n?Math.round(g/n*100):0;sb.insertAdjacentHTML('beforeend',`<div class="bar-row"><span>${v.name}</span><div class="bar"><i style="width:${pct}%"></i></div><span class="num">${n?pct+'%':'–'}</span></div>`)});
+}
+
+/* ---------- wiring ---------- */
+$('topicSel').onchange=e=>{ui.topic=e.target.value;aiQueue=[];saveUi();next()};
+$('weakToggle').onchange=e=>{ui.weak=e.target.checked;saveUi()};
+$('aiGen').onclick=()=>sample&&genWithClaude();
+$('resetBtn').onclick=()=>{$('resetConfirm').hidden=false};
+$('resetYes').onclick=()=>{store={topics:{},days:{}};save();$('resetConfirm').hidden=true;renderStats()};
+if(ui.subj!=='mixed'&&!SUBJ[ui.subj])ui.subj='mixed';
+renderControls();renderStats();next();
+if(window.claude&&typeof window.claude.use==='function'){
+  window.claude.use('sample').then(s=>{if(!s)return;sample=s;$('aiRow').hidden=false;
+    const a=$('ans');if(ui.mode!=='blurt'&&current&&!$('resultSlot').innerHTML&&!(a&&a.value)){const n=qCount;renderCard();qCount=n}}).catch(()=>{});
+}
+</script>
