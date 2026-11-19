@@ -137,6 +137,12 @@ table.data th { background: #eee; }
 .ms td.r { white-space: nowrap; font-weight: 700; }
 .ms td.m { text-align: center; font-variant-numeric: tabular-nums; }
 .ms .g { color: #333; font-size: 12px; margin-top: 4px; }
+.ms td.m { font-weight: 700; white-space: nowrap; }
+.ms td.c { font-size: 12px; color: #222; }
+.ms td.alt { font-weight: 700; font-style: italic; background: #f3f3f3; }
+.ms td.ag { font-size: 12px; background: #fafafa; }
+.ms td.ag b { display: block; margin-bottom: 3px; }
+.ms td p { margin: 0 0 3px; }
 .mstable-wrap { overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -227,7 +233,7 @@ const FM_CONTENT = `AQA 8365 specification v1.4 content (refs as in the spec). N
 6 GEOMETRY: 6.1 perimeter, area, surface area and volume (rectangles, circles, triangles, parallelograms, trapezia, prisms, cylinders, spheres, cones, pyramids); angle facts; circle theorems (angle at centre twice the angle at circumference, same segment, cyclic quadrilateral, alternate segment, plus the 3.7 facts). 6.2 geometric proof with formal arguments. 6.3 sine and cosine rules, area = ½ab sin C (right-angled trig expected). 6.4 Pythagoras in 2D and 3D, Pythagorean triples (3,4,5; 5,12,13; 8,15,17; 7,24,25). 6.5 trig and Pythagoras in 3D incl. angle between a line and a plane and between two planes. 6.6 graphs of sin, cos, tan for any angle. 6.7 sin θ, cos θ, tan θ for angles up to 360°. 6.8 exact ratios from 30°-60°-90° (1 : √3 : 2) and 45°-45°-90° (1 : 1 : √2) triangles. 6.9 tan θ = sin θ/cos θ and sin²θ + cos²θ = 1: simplify, prove identities, solve equations. 6.10 simple trig equations in given intervals, single angles only (e.g. 2 sin x = cos x, sin²x = 1/4 for 0° ≤ x ≤ 360°).
 FORMULAE: students must recall the quadratic formula, trapezium, circle, prism, cylinder (incl. curved surface 2πrh), Pythagoras, right-angled trig, sine rule, cosine rule, ½ab sin C, tan θ = sin θ/cos θ, sin²θ + cos²θ = 1. Cone curved surface πrl, sphere surface 4πr², sphere volume 4/3πr³ and cone/pyramid volume 1/3 × base × h must be GIVEN in the question.`;
 // Question patterns taken from real 8365 papers (June 2022 Paper 1). Paraphrased archetypes, never the real questions.
-const FM_PAST_PAPER_STYLE = `STYLE OF REAL AQA 8365 PAPERS (from the June 2022 Paper 1). Write NEW questions in this style; never copy a real question.
+const FM_PAST_PAPER_STYLE = `STYLE OF REAL AQA 8365 PAPERS (from the June 2022 Paper 1 and the June 2022 and November 2021 Paper 2s). Write NEW questions in this style; never copy a real question.
 - Length: about 20–23 numbered questions for 80 marks, some with parts (a), (b). Most parts are 2–4 marks; the biggest parts are 5–6 marks (proofs, non-linear simultaneous equations, stationary points with their nature). No part over 6 marks.
 - Order: opens with short accessible 2–3 mark items, demand rises steadily, and the last questions are multi-step calculus, circle-geometry proof and trig identities. Topics are MIXED through the paper, not grouped, and all six topic areas appear.
 - Typical archetypes on Paper 1 (non-calculator) with tariffs:
@@ -252,8 +258,39 @@ const FM_PAST_PAPER_STYLE = `STYLE OF REAL AQA 8365 PAPERS (from the June 2022 P
   • write ax² + bx + c in the form a(x + b)² + c where a, b, c are integers [3]
   • all stationary points of a quartic such as y = x⁴ − kx² and their nature [6] (answer_line "Stationary point ( … , … ) Nature …")
   • prove a trig identity using sin²x + cos²x = 1 and tan x = sin x / cos x [3]
-- Paper 2 (calculator) keeps the same mixed format but leans on: sine rule, cosine rule and ½ab sin C in non-right-angled triangles; 3D Pythagoras and trig incl. the angle between a line and a plane; trig equations for 0° ≤ x ≤ 360°; factor theorem with cubics; three linear equations in three unknowns; quadratic inequalities; domain, range and composite functions; y = abˣ through two given points; the product rule for counting; matrices with unknown entries; (x − a)² + (y − b)² = r²; tangent and normal; maximum/minimum problems in context (area, volume); answers to 3 significant figures or 1 decimal place.
-- Wording to use: "Work out …", "Show that …", "Prove that …", "Write down …", "Circle the …", "Use an algebraic method to …", "Give your answer in the form … where a and b are integers", "Hence …", and "exact value" on Paper 1.`;
+- Paper 2 (calculator), from the June 2022 and November 2021 Paper 2s: same mixed format, 21–22 questions. Typical archetypes with tariffs:
+  • factorise fully, or expand and simplify into a given form such as a(bx + c) with integers [2–3]
+  • midpoint with an unknown coordinate, find a [2]; an algebraic expression decreased by a percentage equals another, find m [2]
+  • scalar multiple and product of 2×2 matrices as a single matrix [3]; matrix equation with unknown entries (e.g. a³ appears) to find a and b [3] (answer_line "a = … b = …")
+  • describe geometrically the single transformation for a matrix [1]; and for B² [2]
+  • line parallel to a given line through a point; a point (d, 2d) on it, find d [4]
+  • all negative integer values satisfying a quadratic inequality like 3x² < 48 [3]
+  • algebraic proof that an expression in n is always even / a multiple of k [3]
+  • product rule for counting: how many integers in a range from given digits without repetition [2]
+  • where dy/dx equals a value: form ax² + bx + c = 0 [2], hence solve to 3 significant figures [2]
+  • linear sequence with a constant k: 4th term in terms of k [1]; the 100th term is given, find k [3]
+  • "Circle the letter of the sketch graph" for y = a × bˣ [1]; "Circle the expression equivalent to" an algebraic fraction [1]
+  • right-angled triangle with a > 5: use trigonometry to find the range of values of x [2]
+  • gradient of a curve given as a quotient (simplify to powers first) at a point, "You must show your working" [5]
+  • equation of a circle from the ends of a diameter, in the form (x − a)² + (y − b)² = c [3]; area between two circles from their equations as a multiple of π [3]
+  • cyclic quadrilateral with angles in terms of x [3] (answer_line "… degrees"); circle-theorem proof "Prove that w = x + 90°" [5]
+  • simplify fully a sum and quotient of algebraic fractions [5]; simplify an algebraic fraction using difference of two squares [3]
+  • isosceles triangle with a given area: use ½ab sin C to find an angle [4]
+  • three linear equations in three unknowns, "Do not use trial and improvement" [5] (answer_line "a = … b = … c = …")
+  • cuboid or cube with a point dividing an edge in a ratio: angle between lines or between a line and a plane [5]
+  • expand fully a product of three binomials [3]; coefficient of x⁴ in (a + 2x)⁶ given, find the two values of a [3]
+  • factor theorem: show (2x − 1) is a factor [2]; show f(x) = 0 has exactly two solutions (repeated root) [4]
+  • solve a trig equation like 2 tan²x = 3 for 0° < x < 360° to 1 decimal place [4]; show an expression in tan x and sin x can be written as a cos x + b sin x [4]
+  • exponential/index equation using powers of 2 [4]; index laws to find m, or y in terms of w and x [2]
+  • piecewise function: all values of x for which f(x) = k [4]
+  • sphere volume given (formula printed in the question), radius in terms of k [3]
+  • ratio along a line between two lines, find a coordinate [5]; gradient of the normal at a point gives an unknown coefficient [4]
+  • use calculus to show a function has a minimum at a given x [5]
+  • composite functions: find g given gf(x), find kh(x) given hk(x) [1–2]
+  • completing the square with parameters, giving two possible pairs (a, b) [6]
+  Answers to 3 significant figures or 1 decimal place where not exact.
+- Wording to use: "Work out …", "Show that …", "Prove that …", "Write down …", "Circle the …", "Use an algebraic method to …", "Give your answer in the form … where a and b are integers", "Hence …", and "exact value" on Paper 1.
+MARK SCHEME: write it the way real AQA 8365 mark schemes are written (from the June 2022 and November 2021 schemes for both papers). For every part give "steps": rows of {"work": the working or answer that earns the mark, "mark": the code, "comment": what else to accept}. Codes: M1 method (could lead to a correct answer), M1dep (needs the previous M), A1 accuracy after a correct method (can be implied), A1ft follow-through from their earlier value, B1/B2 independent of method (B2 = full marks for the answer, with a B1 for a stated partial result), B1dep, SC special case. Comments use AQA phrases: "oe" (or equivalent), "allow", "condone", "may be implied", "their …", "must have brackets", "accept values in [a, b]", "3.14… accepts answers beginning 3.14". Where there are two good routes, write the rows for "Alternative method 1" and "Alternative method 2" (as a step whose work is that heading and mark is ""). Add "additional_guidance": 2–4 short lines showing how typical student responses are marked, e.g. "Answer −8 with no working: B2", "6w(2 + 3w) followed by further incorrect simplification: B1". The marks in "steps" must add up to the part's marks. "Show that" and proof parts need every step in the chain.`;
 // Builds the tier's content list from OCR_MATHS_SPEC (defined below) for the prompt.
 function ocrMathsContent(tier) {
   const tidy = (s) => s.replace(/(\s+2)+$/g, "").replace(/^2$/, "").trim();
@@ -557,7 +594,7 @@ Reply with ONLY one JSON object in this shape:
  "instructions": ["Answer all questions.", "..."],
  "sources": [{"label": "Source A", "intro": "who wrote it / context", "text": "line one\\nline two"}],
  "questions": [{"number": "1", "section": "", "stem": "", "table": null,${hasDiagrams ? ' "diagram": null,' : ""} "parts": [{"label": "a", "text": "question text", "marks": 2, "lines": 4, "options": null${hasDiagrams ? ', "diagram": null' : ""}${sub.kind === "maths" ? ', "answer_line": ""' : ""}}]}],
- "mark_scheme": [{"ref": "1(a)", "answer": "the answer", "marks": 2, "guidance": "how marks are awarded"}]}
+ "mark_scheme": [{"ref": "1(a)", "answer": "the answer", "marks": 2, "guidance": "how marks are awarded"${cfg.subject === "aqa_further" ? ', "steps": [{"work": "working or answer", "mark": "M1", "comment": "oe; allow …"}], "additional_guidance": ["typical response: mark"]' : ""}}]}
 
 Marks will be printed in the style ${markWord}, so do not write marks inside question text. Variation seed: ${Math.random().toString(36).slice(2, 8)}.`;
 }
@@ -630,7 +667,11 @@ function normalise(d) {
         diagram: pt.diagram && typeof pt.diagram === "object" && typeof pt.diagram.type === "string" ? pt.diagram : null,
       })),
     })),
-    mark_scheme: Array.isArray(d.mark_scheme) ? d.mark_scheme.map((m) => ({ ref: str(m.ref), answer: str(m.answer), marks: parseInt(m.marks, 10) || "", guidance: str(m.guidance) })) : [],
+    mark_scheme: Array.isArray(d.mark_scheme) ? d.mark_scheme.map((m) => ({
+      ref: str(m.ref), answer: str(m.answer), marks: parseInt(m.marks, 10) || "", guidance: str(m.guidance),
+      steps: Array.isArray(m.steps) ? m.steps.filter((s) => s && typeof s === "object").map((s) => ({ work: str(s.work), mark: str(s.mark), comment: str(s.comment) })) : null,
+      additional_guidance: Array.isArray(m.additional_guidance) ? m.additional_guidance.map(str).filter(Boolean) : null,
+    })) : [],
   };
 }
 
@@ -1021,9 +1062,31 @@ function paperHTML(p, forPdf) {
 }
 function schemeHTML(p) {
   const m = p.meta;
-  const rows = p.mark_scheme.length ? p.mark_scheme.map((r) => `<tr class="avoid"><td class="r">${esc(r.ref)}</td><td>${txt(r.answer)}${r.guidance ? `<div class="g">${txt(r.guidance)}</div>` : ""}</td><td class="m">${esc(r.marks)}</td></tr>`).join("") : `<tr><td colspan="3">No mark scheme was returned.</td></tr>`;
-  return `<div class="ms"><h2>Mark scheme</h2><p style="margin:0 0 14px">${esc(m.board)} ${esc(m.code)} · ${esc(m.paper)} · ${esc(p.title)} · ${totalMarks(p)} marks</p>
-  <div class="mstable-wrap"><table><tr><th style="width:64px">Question</th><th>Answer and guidance</th><th style="width:56px">Marks</th></tr>${rows}</table></div>
+  const aqaStyle = p.mark_scheme.some((r) => r.steps && r.steps.length);
+  let table;
+  if (aqaStyle) {
+    // AQA layout: Q | Answer | Mark | Comments, with Alternative method headings and Additional Guidance
+    const body = p.mark_scheme.map((r) => {
+      const steps = r.steps && r.steps.length ? r.steps : [{ work: r.answer, mark: String(r.marks), comment: r.guidance }];
+      const ag = r.additional_guidance && r.additional_guidance.length ? r.additional_guidance : null;
+      const span = steps.length + (ag ? 1 : 0);
+      let h = "";
+      steps.forEach((s, i) => {
+        const q = i === 0 ? `<td class="r" rowspan="${span}">${esc(r.ref)}${r.marks !== "" ? `<div class="g">[${esc(r.marks)}]</div>` : ""}</td>` : "";
+        if (!s.mark && /alternative method/i.test(s.work)) h += `<tr class="avoid">${q}<td colspan="3" class="alt">${esc(s.work)}</td></tr>`;
+        else h += `<tr class="avoid">${q}<td>${txt(s.work)}</td><td class="m">${esc(s.mark)}</td><td class="c">${s.comment ? txt(s.comment) : ""}</td></tr>`;
+      });
+      if (ag) h += `<tr class="avoid"><td colspan="3" class="ag"><b>Additional Guidance</b>${ag.map((l) => `<div>${esc(l)}</div>`).join("")}</td></tr>`;
+      return h;
+    }).join("");
+    table = `<table><tr><th style="width:54px">Q</th><th>Answer</th><th style="width:64px">Mark</th><th>Comments</th></tr>${body}</table>`;
+  } else {
+    const rows = p.mark_scheme.length ? p.mark_scheme.map((r) => `<tr class="avoid"><td class="r">${esc(r.ref)}</td><td>${txt(r.answer)}${r.guidance ? `<div class="g">${txt(r.guidance)}</div>` : ""}</td><td class="m">${esc(r.marks)}</td></tr>`).join("") : `<tr><td colspan="3">No mark scheme was returned.</td></tr>`;
+    table = `<table><tr><th style="width:64px">Question</th><th>Answer and guidance</th><th style="width:56px">Marks</th></tr>${rows}</table>`;
+  }
+  const key = aqaStyle ? `<p class="g" style="margin:0 0 10px">M method · M dep dependent on the previous M · A accuracy after a correct method · B independent of method · ft follow through · SC special case · oe or equivalent · [a, b] accept values from a to b inclusive</p>` : "";
+  return `<div class="ms"><h2>Mark scheme</h2><p style="margin:0 0 14px">${esc(m.board)} ${esc(m.code)} · ${esc(m.paper)} · ${esc(p.title)} · ${totalMarks(p)} marks</p>${key}
+  <div class="mstable-wrap">${table}</div>
   <p class="disclaim" style="margin-top:12px">AI-generated mark scheme. Check any answer that disagrees with your working; it can be wrong.</p></div>`;
 }
 function render() {
