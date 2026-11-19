@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>GCSE Question Maker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +130,13 @@ aside{display:flex;flex-direction:column;gap:14px}
       <label class="toggle"><input type="checkbox" id="weakToggle"> Prioritise my weak topics</label>
     </div>
     <div class="row"><span class="label">Mode</span><div class="chips" id="modeChips"></div></div>
+    <div class="row ai-row" id="pdfRow">
+      <span class="label">PDF</span>
+      <select id="pdfCount" aria-label="Number of questions"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select>
+      <label class="toggle"><input type="checkbox" id="pdfMS" checked> Mark scheme at the back</label>
+      <button class="btn" id="pdfBtn">Make PDF worksheet</button>
+      <span class="hint" id="pdfStatus">Uses the subject, topic and mode above.</span>
+    </div>
     <div class="row ai-row" id="aiRow" hidden>
       <span class="label">Claude</span>
       <input type="text" id="aiFocus" placeholder="Optional focus, e.g. Bickman 1974, moles, stopping distance">
@@ -162,6 +170,7 @@ aside{display:flex;flex-direction:column;gap:14px}
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---------- helpers ---------- */
 const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
@@ -184,7 +193,7 @@ function poly(cs){const n=cs.length-1;let out='';cs.forEach((c,i)=>{if(!c)return
 function polyA(cs){const n=cs.length-1;let out='';cs.forEach((c,i)=>{if(!c)return;const p=n-i;const ab=Math.abs(c);
   const core=p===0?String(ab):(ab===1?'':ab)+'x'+(p===1?'':'^'+p);out+=out===''?(c<0?'-':'')+core:(c<0?'-':'+')+core});return out||'0'}
 function frac(n,d){const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):`${n}/${d}`}
-const mat=rows=>`<span class="mat" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(v=>`<span>${neg(v)}</span>`).join('')}</span>`;
+const mat=rows=>`<span class="mat" data-cols="${rows[0].length}" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(v=>`<span>${neg(v)}</span>`).join('')}</span>`;
 function norm(s){return String(s).toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+m.split('').map(c=>Object.keys(SUP).find(k=>SUP[k]===c)).join(''))
   .replace(/−|–/g,'-').replace(/×/g,'x').replace(/√/g,'sqrt').replace(/\s+/g,'').replace(/\.$/,'')}
 function extractNums(s){s=String(s).replace(/−|–/g,'-').replace(/(\d),(\d{3})/g,'$1$2');
@@ -761,6 +770,91 @@ function renderStats(){
   const sb=$('subjBars');sb.innerHTML='';
   Object.entries(SUBJ).forEach(([k,v])=>{let g=0,n=0;Object.entries(store.topics).forEach(([tk,t])=>{if(tk.startsWith(k+'|')){g+=t.g+.5*t.p;n+=t.g+t.p+t.m}});
     const pct=n?Math.round(g/n*100):0;sb.insertAdjacentHTML('beforeend',`<div class="bar-row"><span>${v.name}</span><div class="bar"><i style="width:${pct}%"></i></div><span class="num">${n?pct+'%':'–'}</span></div>`)});
+}
+
+/* ---------- PDF worksheet ---------- */
+let downloads=null, fontCache=null;
+function toText(html){
+  const d=document.createElement('div');d.innerHTML=String(html).replace(/<br\s*\/?>/gi,'\n');
+  d.querySelectorAll('.mat').forEach(m=>{const c=+m.dataset.cols||1;const v=[...m.children].map(x=>x.textContent);const rows=[];
+    for(let i=0;i<v.length;i+=c)rows.push(v.slice(i,i+c).join('  '));m.replaceWith(' ['+rows.join(' ; ')+'] ')});
+  return d.textContent.replace(' Type the answer row by row.','').replace(/[ \t]+\n/g,'\n').trim();
+}
+async function loadFonts(){
+  if(fontCache)return fontCache;
+  const b64=async u=>{const buf=new Uint8Array(await (await fetch(u)).arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s)};
+  const [r,b]=await Promise.all([b64('fonts/DejaVuSans.ttf'),b64('fonts/DejaVuSans-Bold.ttf')]);
+  return fontCache={r,b};
+}
+function worksheetItems(n){
+  const out=[],seenQ=new Set();
+  aiQueue.forEach(x=>{if(out.length<n&&!seenQ.has(x.q)){seenQ.add(x.q);out.push(x)}});
+  const saveMode=ui.mode;if(ui.mode==='blurt')ui.mode='mix';
+  for(let tries=0;out.length<n&&tries<n*8;tries++){const it=pick();if(!it)break;const key=toText(it.q);if(seenQ.has(key))continue;seenQ.add(key);out.push(it)}
+  ui.mode=saveMode;return out;
+}
+async function makePdf(){
+  const btn=$('pdfBtn'),st=$('pdfStatus');
+  if(!window.jspdf){st.textContent='The PDF library didn’t load. Reload the page and try again.';return}
+  btn.disabled=true;st.textContent='Building PDF…';
+  try{
+    const items=worksheetItems(+$('pdfCount').value);
+    if(!items.length){st.textContent='No questions match these settings.';return}
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+    let F='helvetica';
+    try{const f=await loadFonts();doc.addFileToVFS('DejaVuSans.ttf',f.r);doc.addFont('DejaVuSans.ttf','DejaVu','normal');doc.addFileToVFS('DejaVuSans-Bold.ttf',f.b);doc.addFont('DejaVuSans-Bold.ttf','DejaVu','bold');F='DejaVu'}catch(e){}
+    const W=210,H=297,M=18,BOTTOM=H-18,LH=5.2,GAP=8.5;let y=M;
+    const font=(st,sz)=>{doc.setFont(F,st);doc.setFontSize(sz)};
+    const ensure=h=>{if(y+h>BOTTOM){doc.addPage();y=M}};
+    const subjName=ui.subj==='mixed'?'Mixed subjects':SUBJ[ui.subj].name;
+    const topicName=ui.subj==='mixed'||ui.topic==='all'?'All topics':ui.topic;
+    const modeLabel={r:'Retrieval',c:'Consolidate',mix:'Mixed',blurt:'Mixed'}[ui.mode];
+    const total=items.reduce((a,it)=>a+it.k,0);
+    const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    // header
+    font('bold',18);doc.setTextColor(20,28,51);doc.text(`${subjName}: ${topicName}`,M,y+4);y+=11;
+    font('normal',9.5);doc.setTextColor(90,100,121);doc.text(`${modeLabel} worksheet · ${items.length} questions · ${total} marks · ${date}`,M,y);y+=9;
+    doc.setTextColor(20,28,51);font('normal',10.5);doc.text('Name: ______________________________',M,y);doc.text(`Score: ______ / ${total}`,W-M,y,{align:'right'});y+=5;
+    doc.setDrawColor(20,28,51);doc.setLineWidth(.5);doc.line(M,y,W-M,y);y+=9;
+    items.forEach((it,i)=>{
+      font('normal',11);const qLines=doc.splitTextToSize(toText(it.q),W-2*M-8-24);
+      const nLines=it.m==='r'?Math.max(2,it.k+1):Math.min(14,it.k*2+1);
+      ensure(qLines.length*LH+GAP*Math.min(nLines,3)+6);
+      font('bold',11);doc.text(String(i+1),M,y);
+      font('normal',11);doc.text(qLines,M+8,y);
+      font('bold',9.5);doc.text(`[${it.k} mark${it.k>1?'s':''}]`,W-M,y+(qLines.length-1)*LH,{align:'right'});
+      font('normal',8);doc.setTextColor(120,128,145);doc.text(`${SUBJ[it.s].name} · ${it.t}`,M+8,y+qLines.length*LH);doc.setTextColor(20,28,51);
+      y+=qLines.length*LH+3;
+      doc.setDrawColor(200,206,218);doc.setLineWidth(.25);
+      for(let l=0;l<nLines;l++){ensure(GAP);y+=GAP;doc.line(M+8,y,W-M,y)}
+      y+=10;
+    });
+    if($('pdfMS').checked){
+      doc.addPage();y=M;font('bold',16);doc.text('Mark scheme',M,y+4);y+=12;
+      items.forEach((it,i)=>{
+        font('normal',10);const lines=doc.splitTextToSize(toText(it.a),W-2*M-8);
+        ensure(lines.length*4.8+8);
+        font('bold',10);doc.text(`${i+1}`,M,y);font('normal',8.5);doc.setTextColor(90,100,121);
+        const qs=doc.splitTextToSize(toText(it.q),W-2*M-8)[0];doc.text(qs+(toText(it.q).length>qs.length?' …':''),M+8,y);doc.setTextColor(20,28,51);y+=5;
+        font('normal',10);lines.forEach(ln=>{ensure(4.8);doc.text(ln,M+8,y);y+=4.8});y+=5;
+      });
+    }
+    const pages=doc.getNumberOfPages();
+    for(let p=1;p<=pages;p++){doc.setPage(p);font('normal',8);doc.setTextColor(140,148,165);doc.text('GCSE Question Maker',M,H-9);doc.text(`Page ${p} of ${pages}`,W-M,H-9,{align:'right'})}
+    const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const filename=`${slug(subjName)}-${slug(topicName)}-worksheet-${todayKey()}.pdf`;
+    const blob=doc.output('blob');
+    if(downloads){
+      await downloads.save({filename,data:blob});st.textContent=`Saved ${filename}.`;
+    }else if(!window.claude){doc.save(filename);st.textContent=`Saved ${filename}.`}
+    else st.textContent='Saving files isn’t available in this view. Open the artifact in claude.ai to download it.';
+  }catch(e){
+    st.textContent=e?.code==='declined'?'Download cancelled.':e?.code==='rate_limited'?'A save prompt is already open.':'Couldn’t make the PDF. Try again.';
+  }finally{btn.disabled=false}
+}
+$('pdfBtn').onclick=makePdf;
+if(window.claude&&typeof window.claude.use==='function'){
+  window.claude.use('downloads').then(d=>{downloads=d;if(!d){$('pdfBtn').disabled=true;$('pdfStatus').textContent='Saving files isn’t available in this view.'}}).catch(()=>{});
 }
 
 /* ---------- wiring ---------- */
