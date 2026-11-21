@@ -640,11 +640,91 @@ function bankKey() {
   return `${cfg.subject}|${cfg.paper}`;
 }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// ---------- Per-paper memory (this browser only): recently generated questions + bank questions already used ----------
+const MEM_KEY = "mpm-memory-v1";
+function memId() { return [cfg.subject, cfg.course || "", SUBJECTS[cfg.subject].tiers ? cfg.tier : "", cfg.paper].join("|"); }
+function loadMem() { try { const m = JSON.parse(localStorage.getItem(MEM_KEY) || "{}"); return m && typeof m === "object" ? m : {}; } catch (e) { return {}; } }
+function saveMem(m) { try { localStorage.setItem(MEM_KEY, JSON.stringify(m)); } catch (e) {} }
+function myMem() { const all = loadMem(), id = memId(); const me = all[id] || { recent: [], used: [] }; return { all, id, me }; }
+function rememberPaper(paper) {
+  const { all, id, me } = myMem();
+  const qs = [];
+  paper.questions.forEach((q) => q.parts.forEach((pt) => { const t = `${q.stem} ${pt.text}`.replace(/\s+/g, " ").trim(); if (t) qs.push(t.slice(0, 120)); }));
+  me.recent = qs.concat(me.recent || []).slice(0, 60);
+  all[id] = me; saveMem(all);
+}
+function recentBlock() {
+  const { me } = myMem();
+  if (!me.recent || !me.recent.length) return "";
+  return `
+ALREADY GIVEN TO THIS STUDENT (questions from their recent generated papers for this same paper). Do NOT repeat any of them: no same set-up, function, equation, shape, numbers, scenario, named context or the same question type in the same form. Pick different question types and contexts so this paper feels new:
+${me.recent.slice(0, 40).map((q) => "- " + q).join("\n")}
+`;
+}
+// Randomly thin and reorder the long example lists in the maths style guides, so no fixed checklist repeats.
+function varyStyle(text) {
+  const lines = text.split("\n"), out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s+•/.test(lines[i])) {
+      const run = []; while (i < lines.length && /^\s+•/.test(lines[i])) run.push(lines[i++]); i--;
+      const keep = run.length > 6 ? Math.max(5, Math.ceil(run.length * 0.5)) : run.length;
+      out.push(...shuffle(run).slice(0, keep));
+    } else if (/archetypes:\s/.test(lines[i]) && lines[i].includes("; ")) {
+      const [head, list] = [lines[i].slice(0, lines[i].indexOf(":") + 1), lines[i].slice(lines[i].indexOf(":") + 1)];
+      const items = list.split("; ").map((s) => s.trim().replace(/\.$/, "")).filter(Boolean);
+      out.push(`${head} ${shuffle(items).slice(0, Math.max(8, Math.ceil(items.length * 0.5))).join("; ")}.`);
+    } else out.push(lines[i]);
+  }
+  return "(The example question types below are a RANDOM selection for this paper; use them as a menu, not a checklist, and add other types from the content.)\n" + out.join("\n");
+}
+// A random topic plan for maths-type subjects, so each paper centres on a different mix of content.
+function topicPlan(len) {
+  const n = (full, half, quick) => (len.id === "full" ? full : len.id === "half" ? half : quick);
+  let items = [];
+  if (cfg.subject === "ocr_maths") {
+    Object.values(OCR_MATHS_SPEC).forEach((rows) => rows.forEach(([ref, title, f, h]) => {
+      if (cfg.tier === "Foundation" && !String(f).trim()) return;
+      if (/^(1\.01|1\.03|1\.04|8\.01)/.test(ref)) return; // basics, assumed everywhere
+      items.push(`${ref} ${title}`);
+    }));
+    items = shuffle(items).slice(0, n(22, 14, 8));
+  } else if (cfg.subject === "aqa_further") {
+    const re = /\b(\d\.\d{1,2}) ([^\n]*?)(?=\s\d\.\d{1,2} |\n|$)/g; let mt;
+    while ((mt = re.exec(FM_CONTENT))) if (!/^(1\.1|2\.1)$/.test(mt[1])) items.push(`${mt[1]} ${mt[2].replace(/\.$/, "").slice(0, 90)}`);
+    items = shuffle(items).slice(0, n(16, 10, 6));
+  } else if (cfg.subject === "edx_stats") {
+    STATS_CONTENT.split("\n").filter((l) => /^[123] /.test(l)).forEach((l) => l.slice(l.indexOf(":") + 1).split("; ").forEach((s) => { s = s.trim().replace(/\.$/, ""); if (s.length > 8) items.push(s.slice(0, 90)); }));
+    items = shuffle(items).slice(0, n(14, 9, 6));
+  } else return "";
+  return `
+THIS PAPER'S TOPIC MIX (chosen at random for this paper, so it is different every time): build most questions around these, spread through the whole paper and combined with each other where natural. Other content may appear, but these lead:
+${items.map((t) => "- " + t).join("\n")}
+`;
+}
+// Strict easy-to-hard order for subjects whose real papers are ordered that way.
+function rampRule() {
+  if (!["ocr_maths", "aqa_further", "edx_stats"].includes(cfg.subject)) return "";
+  const fnd = cfg.subject === "ocr_maths" && cfg.tier === "Foundation";
+  const g = fnd ? ["1–2", "3", "4–5"] : ["4–5", "6–7", "8–9"];
+  return `
+DIFFICULTY ORDER (strict, like the real papers): question 1 is the EASIEST and the LAST question is the HARDEST. First third of the paper: short, accessible questions (mostly 1–3 marks, about grade ${g[0]}). Middle third: multi-step questions (3–5 marks, about grade ${g[1]}). Final third: the most demanding problem solving, proof and unstructured questions with the largest tariffs (about grade ${g[2]}). Parts within a question also get harder from (a) to (b) to (c). If the chosen difficulty setting shifts the grades, keep this rising order within that band. Before replying, check the order and move any question that is out of place.
+`;
+}
 function bankBlock(len) {
   const key = bankKey(), pool = BANK && key && Array.isArray(BANK[key]) ? BANK[key] : null;
   if (!pool || !pool.length) return "";
   const n = Math.min(pool.length, len.id === "full" ? 45 : len.id === "half" ? 30 : 18);
-  const pick = shuffle(pool).slice(0, n);
+  // rotate through the bank: unused questions first, starting a new cycle once they run out
+  const { all, id, me } = myMem();
+  let used = new Set(me.used || []);
+  const fresh = shuffle(pool.filter((q) => !used.has(q)));
+  let pick = fresh.slice(0, n);
+  if (pick.length < n) {
+    // bank nearly exhausted: use every unused question, top up with already-used ones, and start a new cycle
+    pick = pick.concat(shuffle(pool.filter((q) => used.has(q))).slice(0, n - pick.length));
+    used = new Set();
+  }
+  pick.forEach((q) => used.add(q)); me.used = [...used]; all[id] = me; saveMem(all);
   const series = [...new Set(pool.map((q) => (q.match(/\(([A-Z]{3}\d{2})\)\s*$/) || [])[1]).filter(Boolean))];
   return `
 REAL PAST-PAPER QUESTIONS FOR INSPIRATION: a random mix of ${n} out of ${pool.length} real questions from ${series.length} exam series (${series.join(", ")}), each with its [marks] and (series). The text was extracted automatically from PDFs, so some maths notation and numbering may be garbled; read them for the idea.
@@ -668,8 +748,8 @@ ${sub.tiers ? "Tier: " + cfg.tier + "\n" : ""}Paper: ${p.name}. The real paper i
 Content for this paper: ${p.content === OCR_CONTENT ? ocrMathsContent(cfg.tier) : p.content}
 Length: ${len.label}. ${len.id === "full" ? `Match the real paper: ${p.total} marks, ${p.time} minutes.` : `Aim for about ${marks} marks and ${mins} minutes. If the paper's structure doesn't scale (e.g. English), keep the real question types but include fewer of them.`}
 Difficulty: ${diff.text}.
-${cfg.topics.trim() ? `Student's focus / options: ${cfg.topics.trim()}\n` : ""}Style notes: ${sub.style}
-${bankBlock(len)}
+${cfg.topics.trim() ? `Student's focus / options: ${cfg.topics.trim()}\n` : ""}Style notes: ${sub.kind === "maths" ? varyStyle(sub.style) : sub.style}
+${rampRule()}${topicPlan(len)}${bankBlock(len)}${recentBlock()}
 
 Rules:
 - Plain text only, no markdown, no LaTeX. Write maths with Unicode: x², x³, √, π, ×, ÷, −, ≤, ≥, ≠, °, fractions as a/b or (x + 1)/(x − 2). Use \\n for line breaks inside text.
@@ -722,6 +802,7 @@ $("#form").addEventListener("submit", async (e) => {
     const paper = normalise(data);
     paper.meta = { subject: cfg.subject, name: r.name, code: r.code, board: sub.board, marks: sub.marks, kind: sub.kind, tier: sub.tiers ? cfg.tier : null, paper: p.name, calc: p.calc, length: LENGTHS.find((l) => l.id === cfg.length).label };
     current = paper; isSample = false; view = "paper";
+    rememberPaper(paper);
     persist(); render();
     setStatus(`Done: ${totalMarks(paper)} marks. Save it as a PDF below.`, "ok");
   } catch (err) {
