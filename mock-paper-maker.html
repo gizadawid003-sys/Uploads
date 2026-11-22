@@ -55,6 +55,21 @@ select:focus-visible, textarea:focus-visible, button:focus-visible, .seg input:f
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg label { flex: 1 1 auto; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
+.markcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.markcard input[type=file] { font: inherit; color: var(--fg); max-width: 100%; }
+.report h2 { font-size: 22px; margin: 0 0 4px; }
+.report h3 { font-size: 16px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid #111; }
+.report ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.scorebox { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; border: 2px solid #111; padding: 12px 16px; margin: 14px 0 10px; }
+.scorebox .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scorebox .sub { font-size: 15px; font-weight: 700; }
+.report table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.report th, .report td { border: 1px solid #111; padding: 6px 8px; vertical-align: top; text-align: left; }
+.report th { background: #eee; }
+.report td.m { text-align: center; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.report td.code { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.report .lost { color: #8a1c1c; }
+.report .empty { color: #555; font-style: italic; }
 .paperseg label { flex: 1 1 100%; }
 .paperseg span { white-space: normal; }
 [hidden] { display: none !important; }
@@ -210,8 +225,27 @@ table.data th { background: #eee; }
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tabPaper" aria-selected="true">Question paper</button>
           <button type="button" role="tab" id="tabMs" aria-selected="false">Mark scheme</button>
+          <button type="button" role="tab" id="tabMark" aria-selected="false">Mark my answers</button>
         </div>
         <span class="badge" id="sampleBadge">Example paper. Generate your own.</span>
+      </div>
+      <div class="markcard" id="markPanel" hidden>
+        <div class="field">
+          <span class="lbl">Which paper did you answer?</span>
+          <div class="seg" id="markSrc" role="radiogroup" aria-label="Which paper"></div>
+          <p class="hint" id="markSrcHint"></p>
+        </div>
+        <div class="field">
+          <label for="markFile">Your answered paper</label>
+          <input type="file" id="markFile" accept="application/pdf,image/*" multiple>
+          <p class="hint">The PDF you wrote on, or a photo of each page in order. Up to 40 pages. Write clearly and keep the question numbers visible.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="markBtn">Mark my paper</button>
+          <button type="button" id="markStop" hidden>Stop</button>
+          <button type="button" id="markPdf" hidden>Save feedback as PDF</button>
+        </div>
+        <p class="status" id="markStatus" aria-live="polite"></p>
       </div>
       <div class="sheet" id="sheet"></div>
     </section>
@@ -616,6 +650,7 @@ $("#form").addEventListener("change", (e) => {
   else if (t.name === "course") cfg.course = t.value;
   else return;
   buildForm(); persist();
+  if (view === "mark") renderMarkPanel();
 });
 $("#topics").addEventListener("input", (e) => { cfg.topics = e.target.value; persist(); });
 
@@ -1312,27 +1347,179 @@ function schemeHTML(p) {
   <div class="mstable-wrap">${table}</div>
   <p class="disclaim" style="margin-top:12px">AI-generated mark scheme. Check any answer that disagrees with your working; it can be wrong.</p></div>`;
 }
+// ---------- AI examiner: mark a completed paper (PDF written on, or photos) ----------
+const MARK_LS = "mpm-mark-v1";
+let markResult = null, markCtl = null, markSrc = "screen";
+try { markResult = JSON.parse(localStorage.getItem(MARK_LS) || "null"); } catch (e) {}
+function setMarkStatus(msg, kind) { const s = $("#markStatus"); s.textContent = msg || ""; s.className = "status" + (kind ? " " + kind : ""); }
+function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = () => rej(new Error("load")); document.head.appendChild(el); }); }
+async function ensurePdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  // the worker script runs on the page itself (no separate worker needed)
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js");
+  return window.pdfjsLib;
+}
+async function filesToImages(files, say) {
+  const out = [];
+  for (const f of files) {
+    if (out.length >= 40) break;
+    if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) {
+      const lib = await ensurePdfJs();
+      const pdf = await lib.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false }).promise;
+      for (let i = 1; i <= pdf.numPages && out.length < 40; i++) {
+        say(`Reading page ${i} of ${pdf.numPages}…`);
+        const page = await pdf.getPage(i);
+        const vp1 = page.getViewport({ scale: 1 }), scale = Math.min(2.5, 1400 / vp1.width), vp = page.getViewport({ scale });
+        const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+        const ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+        // draw handwriting/ink annotations too (written-on PDFs from tablets store them as annotations)
+        await page.render({ canvasContext: ctx, viewport: vp, annotationMode: lib.AnnotationMode ? lib.AnnotationMode.ENABLE : undefined }).promise;
+        out.push(await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85)));
+      }
+    } else if (/^image\//.test(f.type)) out.push(f);
+  }
+  return out.filter(Boolean);
+}
+function markContext() {
+  const useScreen = markSrc === "screen";
+  const m = useScreen ? current.meta : null;
+  const r = resolve(), sub = useScreen ? SUBJECTS[m.subject] || r.sub : r.sub;
+  const p = r.papers.find((x) => x.id === cfg.paper);
+  const meta = useScreen ? { ...m } : { subject: cfg.subject, name: r.name, code: r.code, board: sub.board, marks: sub.marks, kind: sub.kind, tier: sub.tiers ? cfg.tier : null, paper: p.name };
+  const paperData = useScreen ? JSON.stringify({ title: current.title, sources: current.sources.map((s) => ({ label: s.label, intro: s.intro })), questions: current.questions, mark_scheme: current.mark_scheme }).slice(0, 120000) : "";
+  return { sub, meta, paperData, useScreen };
+}
+function markPrompt(ctx, from, to, totalPages, single) {
+  const { sub, meta, paperData, useScreen } = ctx;
+  const shape = `{"questions": [{"ref": "3(b)", "awarded": 2, "available": 3, "marking": "M1 A1 B0  (or e.g. 'Level 3: 6/8')", "comment": "what earned marks and exactly where marks were lost", "readable": true}]${single ? `, "total_awarded": 0, "total_available": 0, "grade_estimate": "e.g. 6 (rough)", "summary": "2–3 sentences, like an examiner's report", "went_well": ["specific strength with question numbers"], "improve": ["specific, actionable fix with question numbers"], "revise": ["topic to revise"]` : ""}}`;
+  return `You are a senior ${meta.board} examiner marking a GCSE student's script for ${meta.name} (${meta.code}), ${meta.paper}${meta.tier ? ", " + meta.tier + " tier" : ""}. Mark exactly as a real ${meta.board} examiner would, to the board's standard.
+The attached images are pages ${from}–${to} of ${totalPages} of the student's completed paper (their handwriting is on the question paper).
+${useScreen ? `This is the question paper and its mark scheme (JSON). Mark against this mark scheme, accepting any equivalent correct method or answer, as the board would:\n${paperData}` : `You do not have the mark scheme. Read each question from the printed page, work out the correct answer yourself carefully, and apply the board's real mark scheme conventions and level descriptors.`}
+Board conventions for this subject (use the same marking codes and level wording in your marking): ${sub.style.slice(0, 9000)}
+RULES:
+- Mark every question or part that appears on these pages, in order, using the printed question numbers. If a question is unanswered, award 0 and say "No response".
+- Award method marks for correct working even when the final answer is wrong; follow through where the board allows; give benefit of the doubt only where a real examiner would.
+- For extended answers, decide the level from the descriptors, then the mark within the level, and justify it with a short quote of the student's own words.
+- Read the handwriting carefully. If something is unreadable, say so in the comment, set "readable": false and mark only what you can read. Never invent what the student wrote.
+- Comments must be specific: name the exact error (e.g. "sign error expanding −3(x − 2)", "described rather than explained", "no unit") and what would have earned the mark.
+- Do not mark the cover page, instructions or formulae sheet.
+${single ? `- Then give the totals, a rough grade estimate based on typical recent grade boundaries for this paper (say it is approximate), an examiner-style summary, 3–5 things that went well, 3–5 specific improvements, and 3–6 topics to revise. Base all of it on this script.` : ""}
+Reply with ONLY JSON in this shape: ${shape}`;
+}
+function summaryPrompt(ctx, all) {
+  const { meta } = ctx;
+  return `You are a senior ${meta.board} examiner. Here is your question-by-question marking of a GCSE student's script for ${meta.name} (${meta.code}), ${meta.paper}${meta.tier ? ", " + meta.tier + " tier" : ""}:
+${JSON.stringify(all).slice(0, 100000)}
+Write the overall feedback. Reply with ONLY JSON: {"total_awarded": number, "total_available": number, "grade_estimate": "rough grade from typical recent grade boundaries, say it is approximate", "summary": "2–3 sentences like an examiner's report", "went_well": ["3–5 specific strengths with question numbers"], "improve": ["3–5 specific, actionable improvements with question numbers"], "revise": ["3–6 topics to revise"]}`;
+}
+async function runMarking() {
+  if (!sampleFn) { setMarkStatus("Marking needs Claude, which isn't available in this view. Open this page on claude.ai.", "err"); return; }
+  const files = [...($("#markFile").files || [])];
+  if (!files.length) { setMarkStatus("Choose your answered PDF or photos first.", "err"); return; }
+  const lim = await sampleFn.limits().catch(() => null);
+  const maxImg = lim && lim.images ? lim.images.maxCount : 0;
+  if (!maxImg) { setMarkStatus("Sending page images to Claude isn't available in this view. Open this page on claude.ai in a browser or the desktop app.", "err"); return; }
+  markCtl = new AbortController();
+  $("#markBtn").disabled = true; $("#markStop").hidden = false;
+  try {
+    const imgs = await filesToImages(files, (t) => setMarkStatus(t));
+    if (!imgs.length) throw { code: "no_pages" };
+    const ctx = markContext(), per = Math.max(1, Math.min(maxImg, 8));
+    const batches = []; for (let i = 0; i < imgs.length; i += per) batches.push([i, imgs.slice(i, i + per)]);
+    const single = batches.length === 1;
+    let questions = [], head = null;
+    for (const [start, batch] of batches) {
+      setMarkStatus(`Marking pages ${start + 1}–${start + batch.length} of ${imgs.length}… (about a minute per batch)`);
+      const res = await sampleFn.json(markPrompt(ctx, start + 1, start + batch.length, imgs.length, single), { images: batch, signal: markCtl.signal, cache: false });
+      if (res && Array.isArray(res.questions)) questions = questions.concat(res.questions);
+      if (single) head = res;
+    }
+    if (!single) { setMarkStatus("Writing your overall feedback…"); head = await sampleFn.json(summaryPrompt(ctx, questions), { signal: markCtl.signal, cache: false }); }
+    const qs = questions.filter((q) => q && q.ref != null).map((q) => ({ ref: String(q.ref), awarded: Number(q.awarded) || 0, available: Number(q.available) || 0, marking: String(q.marking || ""), comment: String(q.comment || ""), readable: q.readable !== false }));
+    const sumA = qs.reduce((a, q) => a + q.awarded, 0), sumT = qs.reduce((a, q) => a + q.available, 0);
+    const list = (v) => (Array.isArray(v) ? v.map(String).filter(Boolean) : []);
+    markResult = { meta: ctx.meta, date: new Date().toISOString().slice(0, 10), pages: imgs.length, questions: qs,
+      total_awarded: sumA, total_available: sumT, grade_estimate: String((head && head.grade_estimate) || ""),
+      summary: String((head && head.summary) || ""), went_well: list(head && head.went_well), improve: list(head && head.improve), revise: list(head && head.revise) };
+    try { localStorage.setItem(MARK_LS, JSON.stringify(markResult)); } catch (e) {}
+    render();
+    setMarkStatus(`Marked: ${sumA} / ${sumT}. Feedback is below.`, "ok");
+  } catch (err) {
+    const code = err && err.code;
+    if (code === "cancelled") setMarkStatus("Stopped.");
+    else if (code === "no_pages") setMarkStatus("No pages found. Upload a PDF or image files (JPG, PNG).", "err");
+    else if (code === "image_rejected") setMarkStatus("One of the images couldn't be read. Try a clearer photo or re-export the PDF.", "err");
+    else if (code === "images_unavailable") setMarkStatus("Sending images to Claude isn't available in this view. Open this page on claude.ai.", "err");
+    else if (code && ERR[code]) setMarkStatus(ERR[code], "err");
+    else if (err && err.message === "load") setMarkStatus("The PDF reader didn't load. Check your connection and try again, or upload photos instead.", "err");
+    else setMarkStatus("Marking failed. Try again, or upload fewer pages at a time.", "err");
+  } finally { $("#markBtn").disabled = false; $("#markStop").hidden = true; }
+}
+function markHTML(r) {
+  const m = r.meta, pct = r.total_available ? Math.round((100 * r.total_awarded) / r.total_available) : 0;
+  const li = (a, empty) => (a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="empty">${empty}</p>`);
+  const rows = r.questions.map((q) => `<tr class="avoid"><td><b>${esc(q.ref)}</b></td><td class="m${q.awarded < q.available ? " lost" : ""}">${q.awarded} / ${q.available}</td><td class="code">${esc(q.marking)}</td><td>${esc(q.comment)}${q.readable ? "" : ' <span class="lost">(handwriting partly unreadable)</span>'}</td></tr>`).join("");
+  return `<div class="report">
+    <div class="kicker" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#444;border-bottom:2px solid #111;padding-bottom:6px">${esc(m.board)} · ${esc(m.code)} · AI examiner marking · ${esc(r.date)}</div>
+    <h2 style="margin-top:12px">${esc(m.name.replace(/^(AQA|OCR) /, ""))}</h2>
+    <p style="margin:0">${esc(m.paper)}${m.tier && !/Higher|Foundation/.test(m.paper) ? " · " + esc(m.tier) + " tier" : ""} · ${r.pages} page${r.pages === 1 ? "" : "s"} marked</p>
+    <div class="scorebox avoid"><span class="big">${r.total_awarded} / ${r.total_available}</span><span class="sub">${pct}%</span>${r.grade_estimate ? `<span class="sub">Grade ≈ ${esc(r.grade_estimate)}</span>` : ""}</div>
+    ${r.summary ? `<p class="avoid">${esc(r.summary)}</p>` : ""}
+    <h3 class="avoid">What went well</h3>${li(r.went_well, "No strengths were returned.")}
+    <h3 class="avoid">What to improve</h3>${li(r.improve, "No improvements were returned.")}
+    <h3 class="avoid">Revise next</h3>${li(r.revise, "No topics were returned.")}
+    <h3 class="avoid">Question by question</h3>
+    <div style="overflow-x:auto"><table><tr><th style="width:58px">Q</th><th style="width:70px">Mark</th><th style="width:110px">Marking</th><th>Examiner comment</th></tr>${rows || '<tr><td colspan="4">No questions were marked.</td></tr>'}</table></div>
+    <p class="disclaim" style="margin-top:14px">AI marking that follows the board's conventions. It can misread handwriting or misjudge an answer, so check any mark you disagree with against the mark scheme. The grade is a rough estimate: real grade boundaries change every year.</p>
+  </div>`;
+}
+function markEmptyHTML() {
+  return `<div class="report"><h2>Mark my answers</h2>
+    <p>Answer a paper on paper or on a tablet, then upload it above. The AI examiner reads your handwriting, marks every question in the board's style, and tells you what went well, what to improve and what to revise.</p>
+    <ul><li><b>Paper on screen:</b> marks against the mark scheme generated with it.</li><li><b>A different paper</b> (e.g. a real past paper): reads the questions from your pages and marks it for the subject and paper selected on the left.</li><li>PDFs written on with a tablet app work, and so do photos of each page. Keep pages in order and question numbers visible.</li></ul></div>`;
+}
+function renderMarkPanel() {
+  const r = resolve(), p = r.papers.find((x) => x.id === cfg.paper);
+  const screenLabel = isSample ? "The example paper on screen" : "The paper on screen";
+  seg($("#markSrc"), "marksrc", [{ id: "screen", label: screenLabel }, { id: "other", label: "A different paper" }], markSrc);
+  $("#markSrcHint").textContent = markSrc === "screen"
+    ? `${current.meta.board} ${current.meta.code}, ${current.meta.paper}: “${current.title}”. Marked against its mark scheme.`
+    : `Marked as ${r.name}, ${p.name}${r.sub.tiers ? ` (${cfg.tier})` : ""}. Change the subject, tier and paper on the left to match.`;
+  $("#markPdf").hidden = !markResult;
+}
+$("#markPanel").addEventListener("change", (e) => { if (e.target.name === "marksrc") { markSrc = e.target.value; renderMarkPanel(); } });
+$("#markBtn").addEventListener("click", runMarking);
+$("#markStop").addEventListener("click", () => markCtl && markCtl.abort());
+$("#markPdf").addEventListener("click", () => savePdf("mark"));
+
 function render() {
-  $("#sheet").innerHTML = view === "paper" ? paperHTML(current) : schemeHTML(current);
+  $("#markPanel").hidden = view !== "mark";
+  $("#sheet").innerHTML = view === "paper" ? paperHTML(current) : view === "ms" ? schemeHTML(current) : markResult ? markHTML(markResult) : markEmptyHTML();
+  if (view === "mark") renderMarkPanel();
   $("#tabPaper").setAttribute("aria-selected", view === "paper");
   $("#tabMs").setAttribute("aria-selected", view === "ms");
-  $("#sampleBadge").hidden = !isSample;
+  $("#tabMark").setAttribute("aria-selected", view === "mark");
+  $("#sampleBadge").hidden = !isSample || view === "mark";
 }
 $("#tabPaper").addEventListener("click", () => { view = "paper"; render(); });
 $("#tabMs").addEventListener("click", () => { view = "ms"; render(); });
+$("#tabMark").addEventListener("click", () => { view = "mark"; render(); });
 
 // ---------- PDF ----------
 async function savePdf(which) {
-  if (!downloads) { setStatus("PDF saving isn't available in this view. Open this page on claude.ai.", "err"); return; }
-  if (typeof html2pdf === "undefined") { setStatus("The PDF tool didn't load. Reload the page.", "err"); return; }
-  const btns = [$("#pdfPaper"), $("#pdfMs")]; btns.forEach((b) => (b.disabled = true));
-  setStatus("Building PDF…");
+  const say = which === "mark" ? setMarkStatus : setStatus;
+  if (!downloads) { say("PDF saving isn't available in this view. Open this page on claude.ai.", "err"); return; }
+  if (typeof html2pdf === "undefined") { say("The PDF tool didn't load. Reload the page.", "err"); return; }
+  if (which === "mark" && !markResult) return;
+  const btns = [$("#pdfPaper"), $("#pdfMs"), $("#markPdf")]; btns.forEach((b) => (b.disabled = true));
+  say("Building PDF…");
   const el = document.createElement("div");
   el.className = "sheet pdf";
   // trailing spacer: html2pdf's page-break spacers can push the last lines past the captured canvas
-  el.innerHTML = (which === "paper" ? paperHTML(current, true) : schemeHTML(current)) + `<div style="height:${Math.max(400, el.childElementCount)}px"></div>`;
-  const m = current.meta;
-  const footer = `${m.board} ${m.code} practice · ${which === "paper" ? "Question paper" : "Mark scheme"}`;
+  el.innerHTML = (which === "paper" ? paperHTML(current, true) : which === "mark" ? markHTML(markResult) : schemeHTML(current)) + `<div style="height:${Math.max(400, el.childElementCount)}px"></div>`;
+  const m = which === "mark" ? markResult.meta : current.meta;
+  const footer = `${m.board} ${m.code} practice · ${which === "paper" ? "Question paper" : which === "mark" ? "Examiner marking" : "Mark scheme"}`;
   let canvas = null;
   try {
     const blob = await html2pdf().set({
@@ -1357,16 +1544,16 @@ async function savePdf(which) {
       for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(120); pdf.text(`${footer} · Page ${i} of ${n}`, 105, 290, { align: "center" }); }
     }).outputPdf("blob");
     const base = `${SUBJECTS[m.subject]?.short || "GCSE"}${m.tier ? "-" + m.tier : ""}-${(m.paper.match(/Paper \w+|\w+ Paper \d/) || ["paper"])[0].replace(/\s+/g, "")}`;
-    const filename = `${base}-${which === "paper" ? "questions" : "markscheme"}-${new Date().toISOString().slice(0, 10)}.pdf`;
-    setStatus("Confirm the download…");
+    const filename = `${base}-${which === "paper" ? "questions" : which === "mark" ? "marked" : "markscheme"}-${new Date().toISOString().slice(0, 10)}.pdf`;
+    say("Confirm the download…");
     await downloads.save({ filename, data: blob });
-    setStatus("PDF saved.", "ok");
+    say("PDF saved.", "ok");
   } catch (err) {
     const code = err && err.code;
-    if (code === "declined") setStatus("Download cancelled.");
-    else if (code === "rate_limited") setStatus("A download prompt is already open. Finish that one first.", "err");
-    else if (code) setStatus("Saving files isn't available here. Open this page on claude.ai.", "err");
-    else setStatus("Couldn't build the PDF. Try again.", "err");
+    if (code === "declined") say("Download cancelled.");
+    else if (code === "rate_limited") say("A download prompt is already open. Finish that one first.", "err");
+    else if (code) say("Saving files isn't available here. Open this page on claude.ai.", "err");
+    else say("Couldn't build the PDF. Try again.", "err");
   } finally { btns.forEach((b) => (b.disabled = false)); }
 }
 $("#pdfPaper").addEventListener("click", () => savePdf("paper"));
