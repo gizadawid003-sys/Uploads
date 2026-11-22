@@ -55,6 +55,9 @@ select:focus-visible, textarea:focus-visible, button:focus-visible, .seg input:f
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg label { flex: 1 1 auto; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
+.paperseg label { flex: 1 1 100%; }
+.paperseg span { white-space: normal; }
+[hidden] { display: none !important; }
 .seg span { display: block; text-align: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; cursor: pointer; font-size: 14px; background: var(--bg); white-space: nowrap; }
 .seg input:checked + span { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
 .hint { font-size: 12.5px; color: var(--muted); margin: 0; }
@@ -171,6 +174,7 @@ table.data th { background: #eee; }
       <div class="field">
         <label for="paper">Paper</label>
         <select id="paper"></select>
+        <div class="seg paperseg" id="paperSeg" role="radiogroup" aria-label="Paper" hidden></div>
         <p class="hint" id="paperHint"></p>
       </div>
       <div class="field">
@@ -590,6 +594,10 @@ function buildForm() {
   const ps = resolve().papers;
   if (!ps.some((p) => p.id === cfg.paper)) cfg.paper = ps[0].id;
   $("#paper").innerHTML = ps.map((p) => `<option value="${p.id}" ${p.id === cfg.paper ? "selected" : ""}>${esc(p.name)}</option>`).join("");
+  // few papers: show them all as buttons so Paper 2 is visible at a glance
+  const asButtons = ps.length <= 3;
+  $("#paper").hidden = asButtons; $("#paperSeg").hidden = !asButtons;
+  if (asButtons) seg($("#paperSeg"), "paper", ps.map((p) => ({ id: p.id, label: p.name })), cfg.paper);
   const p = ps.find((x) => x.id === cfg.paper);
   $("#paperHint").textContent = `Real paper: ${fmtTime(p.time)}, ${p.total} marks.`;
   seg($("#length"), "length", LENGTHS, cfg.length);
@@ -602,7 +610,7 @@ $("#form").addEventListener("change", (e) => {
   const t = e.target;
   if (t.id === "subject") { cfg.subject = t.value; cfg.topics = ""; }
   else if (t.name === "tier") cfg.tier = t.value;
-  else if (t.id === "paper") cfg.paper = t.value;
+  else if (t.id === "paper" || t.name === "paper") cfg.paper = t.value;
   else if (t.name === "length") cfg.length = t.value;
   else if (t.name === "diff") cfg.diff = t.value;
   else if (t.name === "course") cfg.course = t.value;
