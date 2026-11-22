@@ -56,6 +56,22 @@ select:focus-visible, textarea:focus-visible, button:focus-visible, .seg input:f
 .seg label { flex: 1 1 auto; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .markcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.hist { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.hist h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+.hist .note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.hgroup { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.hhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 12px; background: var(--bg); }
+.hhead b { font-size: 14px; }
+.hhead .stats { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.trend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 12px 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.trend .pt { padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.hrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
+.hrow .meta { font-size: 13.5px; font-variant-numeric: tabular-nums; min-width: 0; }
+.hrow .meta .pct { font-weight: 700; }
+.hrow .btns { display: flex; gap: 6px; }
+.hrow button { padding: 6px 10px; font-size: 13px; }
+.hrow button.danger { border-color: var(--bad); color: var(--bad); }
+.hrow.viewing { background: var(--accent-soft); }
 .mrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px dashed var(--line); border-radius: 8px; }
 .markas { margin: 0; padding: 10px 12px; border-radius: 7px; background: var(--accent-soft); color: var(--fg); font-weight: 500; }
 .markas b { color: var(--accent); }
@@ -264,6 +280,7 @@ table.data th { background: #eee; }
           <button type="button" id="markPdf" hidden>Save feedback as PDF</button>
         </div>
         <p class="status" id="markStatus" aria-live="polite"></p>
+        <div class="hist" id="markHist" aria-live="polite"></div>
       </div>
       <div class="sheet" id="sheet"></div>
     </section>
@@ -1465,8 +1482,9 @@ async function runMarking() {
       total_awarded: sumA, total_available: sumT, grade_estimate: String((head && head.grade_estimate) || ""),
       summary: String((head && head.summary) || ""), went_well: list(head && head.went_well), improve: list(head && head.improve), revise: list(head && head.revise) };
     try { localStorage.setItem(MARK_LS, JSON.stringify(markResult)); } catch (e) {}
+    await addHistory(markResult);
     render();
-    setMarkStatus(`Marked: ${sumA} / ${sumT}. Feedback is below.`, "ok");
+    setMarkStatus(`Marked: ${sumA} / ${sumT}. Saved to your marked papers. Feedback is below.`, "ok");
   } catch (err) {
     const code = err && err.code;
     if (code === "cancelled") setMarkStatus("Stopped.");
@@ -1478,6 +1496,85 @@ async function runMarking() {
     else setMarkStatus("Marking failed. Try again, or upload fewer pages at a time.", "err");
   } finally { $("#markBtn").disabled = false; $("#markStop").hidden = true; }
 }
+// ---------- Marking history: saved privately per person in the artifact database (browser fallback) ----------
+const HIST_LS = "mpm-history-v1";
+let MHIST = [], histMode = "local", histDb = null, histUid = null, histReady = false, histConfirm = null, histViewing = null;
+const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
+function histLocal() { try { const a = JSON.parse(localStorage.getItem(HIST_LS) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function histLocalSave(a) { try { localStorage.setItem(HIST_LS, JSON.stringify(a.slice(0, 60))); } catch (e) {} }
+function histCol() { return histDb.doc(`data/users/${histUid}/profile`).collection("marks"); }
+function histKey(m) { return [m.subject, m.tier || "", m.paper].join("|"); }
+async function initHistory() {
+  try {
+    const [db, user] = await Promise.all([use("db"), use("user")]);
+    const uid = user ? await user.id() : null;
+    if (db && uid) { histDb = db; histUid = uid; histMode = "db"; }
+  } catch (e) {}
+  if (histMode === "db") {
+    try {
+      const snap = await withTimeout(histCol().orderBy("createdAt", "desc").limit(300).get(), 10000);
+      MHIST = snap.docs.filter((d) => d.exists).map((d) => ({ ...d.data(), id: d.id }));
+    } catch (e) { histMode = "local"; MHIST = histLocal(); }
+  } else MHIST = histLocal();
+  histReady = true; renderHistory();
+}
+async function addHistory(r) {
+  const clip = (v, n) => String(v || "").slice(0, n);
+  const entry = { ...r, questions: r.questions.slice(0, 150).map((q) => ({ ...q, comment: clip(q.comment, 700), marking: clip(q.marking, 120) })), createdAt: Date.now(), key: histKey(r.meta) };
+  delete entry.id;
+  if (histMode === "db") {
+    try { const ref = histCol().doc(); await ref.set(entry); entry.id = ref.id; }
+    catch (e) { histMode = "local"; }
+  }
+  if (histMode === "local") { entry.id = "local-" + entry.createdAt; histLocalSave([entry, ...histLocal()]); }
+  MHIST = [entry, ...MHIST.filter((h) => h.id !== entry.id)];
+  histViewing = entry.id; renderHistory();
+}
+async function deleteHistory(id) {
+  try {
+    if (histMode === "db" && !String(id).startsWith("local-")) await histCol().doc(id).delete();
+    else histLocalSave(histLocal().filter((h) => h.id !== id));
+    MHIST = MHIST.filter((h) => h.id !== id);
+    if (histViewing === id) histViewing = null;
+    setMarkStatus("Deleted that marked paper.");
+  } catch (e) { setMarkStatus("Couldn't delete it right now. Try again in a moment.", "err"); }
+  histConfirm = null; renderHistory();
+}
+function renderHistory() {
+  const box = $("#markHist"); if (!box) return;
+  if (!histReady) { box.innerHTML = `<h3>Your marked papers</h3><p class="note">Loading your marked papers…</p>`; return; }
+  const where = histMode === "db" ? "Saved to your account. Only you can see them." : "Saved in this browser only. Open this page on claude.ai, signed in, to keep them on every device.";
+  if (!MHIST.length) { box.innerHTML = `<h3>Your marked papers</h3><p class="note">Nothing marked yet. Each paper you mark is saved here, grouped by paper, so you can see your scores improve. ${where}</p>`; return; }
+  const groups = new Map();
+  MHIST.slice().sort((a, b) => b.createdAt - a.createdAt).forEach((h) => { const k = h.key || histKey(h.meta); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(h); });
+  const pctOf = (h) => (h.total_available ? Math.round((100 * h.total_awarded) / h.total_available) : 0);
+  const day = (h) => new Date(h.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  let html = `<h3>Your marked papers</h3><p class="note">${MHIST.length} marked paper${MHIST.length === 1 ? "" : "s"} across ${groups.size} paper${groups.size === 1 ? "" : "s"}. ${where}</p>`;
+  groups.forEach((list) => {
+    const m = list[0].meta, pcts = list.map(pctOf), best = Math.max(...pcts);
+    const oldestFirst = list.slice().reverse().slice(-8);
+    const trend = oldestFirst.length > 1 ? `<div class="trend">Trend:${oldestFirst.map((h, i) => `${i ? "→" : ""}<span class="pt">${pctOf(h)}%</span>`).join("")}</div>` : "";
+    html += `<div class="hgroup"><div class="hhead"><b>${esc(m.name.replace(/^(AQA|OCR|Pearson) /, ""))} · ${esc(m.paper)}${m.tier && !/Higher|Foundation/.test(m.paper) ? ` · ${esc(m.tier)}` : ""}</b><span class="stats">${list.length} attempt${list.length === 1 ? "" : "s"} · best ${best}% · latest ${pcts[0]}%</span></div>${trend}`;
+    list.forEach((h) => {
+      const confirm = histConfirm === h.id;
+      html += `<div class="hrow${histViewing === h.id ? " viewing" : ""}"><div class="meta">${esc(day(h))} · ${h.total_awarded} / ${h.total_available} · <span class="pct">${pctOf(h)}%</span>${h.grade_estimate ? ` · grade ≈ ${esc(h.grade_estimate)}` : ""}</div><div class="btns">${confirm
+        ? `<button type="button" class="danger" data-act="del" data-id="${esc(h.id)}">Delete for good</button><button type="button" data-act="cancel">Keep</button>`
+        : `<button type="button" data-act="view" data-id="${esc(h.id)}">${histViewing === h.id ? "Viewing" : "View"}</button><button type="button" data-act="ask" data-id="${esc(h.id)}" aria-label="Delete this marked paper">Delete</button>`}</div></div>`;
+    });
+    html += `</div>`;
+  });
+  box.innerHTML = html;
+}
+$("#markHist").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  if (act === "view") { const h = MHIST.find((x) => x.id === id); if (h) { markResult = h; histViewing = id; try { localStorage.setItem(MARK_LS, JSON.stringify(h)); } catch (er) {} render(); document.getElementById("sheet").scrollIntoView({ behavior: "smooth", block: "start" }); } }
+  else if (act === "ask") { histConfirm = id; renderHistory(); }
+  else if (act === "cancel") { histConfirm = null; renderHistory(); }
+  else if (act === "del") deleteHistory(id);
+});
+initHistory();
+
 function markHTML(r) {
   const m = r.meta, pct = r.total_available ? Math.round((100 * r.total_awarded) / r.total_available) : 0;
   const li = (a, empty) => (a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="empty">${empty}</p>`);
@@ -1538,7 +1635,7 @@ $("#markPdf").addEventListener("click", () => savePdf("mark"));
 function render() {
   $("#markPanel").hidden = view !== "mark";
   $("#sheet").innerHTML = view === "paper" ? paperHTML(current) : view === "ms" ? schemeHTML(current) : markResult ? markHTML(markResult) : markEmptyHTML();
-  if (view === "mark") renderMarkPanel();
+  if (view === "mark") { renderMarkPanel(); renderHistory(); }
   $("#tabPaper").setAttribute("aria-selected", view === "paper");
   $("#tabMs").setAttribute("aria-selected", view === "ms");
   $("#tabMark").setAttribute("aria-selected", view === "mark");
