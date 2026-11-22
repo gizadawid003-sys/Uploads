@@ -56,6 +56,9 @@ select:focus-visible, textarea:focus-visible, button:focus-visible, .seg input:f
 .seg label { flex: 1 1 auto; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .markcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px dashed var(--line); border-radius: 8px; }
+.markas { margin: 0; padding: 10px 12px; border-radius: 7px; background: var(--accent-soft); color: var(--fg); font-weight: 500; }
+.markas b { color: var(--accent); }
 .markcard input[type=file] { font: inherit; color: var(--fg); max-width: 100%; }
 .report h2 { font-size: 22px; margin: 0 0 4px; }
 .report h3 { font-size: 16px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid #111; }
@@ -235,11 +238,26 @@ table.data th { background: #eee; }
           <div class="seg" id="markSrc" role="radiogroup" aria-label="Which paper"></div>
           <p class="hint" id="markSrcHint"></p>
         </div>
+        <div class="mrow" id="markPick">
+          <div class="field">
+            <label for="markSubject">Subject</label>
+            <select id="markSubject"></select>
+          </div>
+          <div class="field" id="markTierField">
+            <span class="lbl">Tier</span>
+            <div class="seg" id="markTier" role="radiogroup" aria-label="Tier to mark"></div>
+          </div>
+          <div class="field">
+            <span class="lbl">Paper</span>
+            <div class="seg paperseg" id="markPaper" role="radiogroup" aria-label="Paper to mark"></div>
+          </div>
+        </div>
         <div class="field">
           <label for="markFile">Your answered paper</label>
           <input type="file" id="markFile" accept="application/pdf,image/*" multiple>
           <p class="hint">The PDF you wrote on, or a photo of each page in order. Up to 40 pages. Write clearly and keep the question numbers visible.</p>
         </div>
+        <p class="markas" id="markAs"></p>
         <div class="actions">
           <button type="button" class="primary" id="markBtn">Mark my paper</button>
           <button type="button" id="markStop" hidden>Stop</button>
@@ -604,14 +622,16 @@ use("downloads").then((d) => { downloads = d; if (!d) $("#pdfHint").textContent 
 
 // ---------- Form ----------
 // One place that works out name, code and paper list for the current choices.
-function resolve() {
-  const sub = SUBJECTS[cfg.subject];
+function resolve(c = cfg) {
+  if (!SUBJECTS[c.subject]) c.subject = "ocr_maths";
+  const sub = SUBJECTS[c.subject];
+  if (sub.tiers && !sub.tiers.includes(c.tier)) c.tier = sub.tiers[0];
   if (sub.courses) {
-    if (!sub.courses[cfg.course]) cfg.course = "combined";
-    const c = sub.courses[cfg.course];
-    return { sub, name: c.name, code: c.code, papers: c.papers };
+    if (!sub.courses[c.course]) c.course = "combined";
+    const k = sub.courses[c.course];
+    return { sub, name: k.name, code: k.code, papers: k.papers };
   }
-  return { sub, name: sub.name, code: sub.code, papers: (sub.tiers && sub.papers[cfg.tier]) || sub.papers._ };
+  return { sub, name: sub.name, code: sub.code, papers: (sub.tiers && sub.papers[c.tier]) || sub.papers._ };
 }
 const COURSES = [{ id: "combined", label: "Combined (Trilogy)" }];
 function seg(container, name, items, value) {
@@ -650,7 +670,6 @@ $("#form").addEventListener("change", (e) => {
   else if (t.name === "course") cfg.course = t.value;
   else return;
   buildForm(); persist();
-  if (view === "mark") renderMarkPanel();
 });
 $("#topics").addEventListener("input", (e) => { cfg.topics = e.target.value; persist(); });
 
@@ -1349,7 +1368,10 @@ function schemeHTML(p) {
 }
 // ---------- AI examiner: mark a completed paper (PDF written on, or photos) ----------
 const MARK_LS = "mpm-mark-v1";
-let markResult = null, markCtl = null, markSrc = "screen";
+let markResult = null, markCtl = null, markSrc = isSample ? "other" : "screen";
+let mcfg = { subject: cfg.subject, tier: cfg.tier, course: "combined", paper: cfg.paper };
+try { const saved = JSON.parse(localStorage.getItem("mpm-markcfg-v1") || "null"); if (saved && SUBJECTS[saved.subject]) mcfg = Object.assign(mcfg, saved); } catch (e) {}
+function saveMcfg() { try { localStorage.setItem("mpm-markcfg-v1", JSON.stringify(mcfg)); } catch (e) {} }
 try { markResult = JSON.parse(localStorage.getItem(MARK_LS) || "null"); } catch (e) {}
 function setMarkStatus(msg, kind) { const s = $("#markStatus"); s.textContent = msg || ""; s.className = "status" + (kind ? " " + kind : ""); }
 function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = () => rej(new Error("load")); document.head.appendChild(el); }); }
@@ -1384,9 +1406,9 @@ async function filesToImages(files, say) {
 function markContext() {
   const useScreen = markSrc === "screen";
   const m = useScreen ? current.meta : null;
-  const r = resolve(), sub = useScreen ? SUBJECTS[m.subject] || r.sub : r.sub;
-  const p = r.papers.find((x) => x.id === cfg.paper);
-  const meta = useScreen ? { ...m } : { subject: cfg.subject, name: r.name, code: r.code, board: sub.board, marks: sub.marks, kind: sub.kind, tier: sub.tiers ? cfg.tier : null, paper: p.name };
+  const r = resolve(mcfg), sub = useScreen ? SUBJECTS[m.subject] || r.sub : r.sub;
+  const p = r.papers.find((x) => x.id === mcfg.paper) || r.papers[0];
+  const meta = useScreen ? { ...m } : { subject: mcfg.subject, name: r.name, code: r.code, board: sub.board, marks: sub.marks, kind: sub.kind, tier: sub.tiers ? mcfg.tier : null, paper: p.name };
   const paperData = useScreen ? JSON.stringify({ title: current.title, sources: current.sources.map((s) => ({ label: s.label, intro: s.intro })), questions: current.questions, mark_scheme: current.mark_scheme }).slice(0, 120000) : "";
   return { sub, meta, paperData, useScreen };
 }
@@ -1480,15 +1502,35 @@ function markEmptyHTML() {
     <ul><li><b>Paper on screen:</b> marks against the mark scheme generated with it.</li><li><b>A different paper</b> (e.g. a real past paper): reads the questions from your pages and marks it for the subject and paper selected on the left.</li><li>PDFs written on with a tablet app work, and so do photos of each page. Keep pages in order and question numbers visible.</li></ul></div>`;
 }
 function renderMarkPanel() {
-  const r = resolve(), p = r.papers.find((x) => x.id === cfg.paper);
   const screenLabel = isSample ? "The example paper on screen" : "The paper on screen";
   seg($("#markSrc"), "marksrc", [{ id: "screen", label: screenLabel }, { id: "other", label: "A different paper" }], markSrc);
-  $("#markSrcHint").textContent = markSrc === "screen"
-    ? `${current.meta.board} ${current.meta.code}, ${current.meta.paper}: “${current.title}”. Marked against its mark scheme.`
-    : `Marked as ${r.name}, ${p.name}${r.sub.tiers ? ` (${cfg.tier})` : ""}. Change the subject, tier and paper on the left to match.`;
+  const other = markSrc === "other";
+  $("#markPick").hidden = !other;
+  const r = resolve(mcfg), sub = r.sub;
+  if (!r.papers.some((p) => p.id === mcfg.paper)) mcfg.paper = r.papers[0].id;
+  const p = r.papers.find((x) => x.id === mcfg.paper);
+  if (other) {
+    $("#markSubject").innerHTML = Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${k === mcfg.subject ? "selected" : ""}>${esc(v.label || `${v.board} ${v.name.replace(/^(AQA|OCR) /, "")} (${v.code})`)}</option>`).join("");
+    $("#markTierField").hidden = !sub.tiers;
+    if (sub.tiers) seg($("#markTier"), "marktier", sub.tiers.map((t) => ({ id: t, label: t })), mcfg.tier);
+    seg($("#markPaper"), "markpaper", r.papers.map((x) => ({ id: x.id, label: x.name })), mcfg.paper);
+  }
+  const cm = current.meta;
+  $("#markSrcHint").textContent = other ? "Pick the subject, tier and paper you actually answered. This is separate from the generator settings on the left." : `Uses the mark scheme generated with “${current.title}”.`;
+  $("#markAs").innerHTML = other
+    ? `Marking as: <b>${esc(r.name)}</b> · ${esc(p.name)}${sub.tiers ? ` · ${esc(mcfg.tier)} tier` : ""}`
+    : `Marking as: <b>${esc(cm.name)}</b> · ${esc(cm.paper)}${cm.tier && !/Higher|Foundation/.test(cm.paper) ? ` · ${esc(cm.tier)} tier` : ""} (the paper on screen)`;
   $("#markPdf").hidden = !markResult;
 }
-$("#markPanel").addEventListener("change", (e) => { if (e.target.name === "marksrc") { markSrc = e.target.value; renderMarkPanel(); } });
+$("#markPanel").addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.name === "marksrc") markSrc = t.value;
+  else if (t.id === "markSubject") { mcfg.subject = t.value; mcfg.paper = ""; }
+  else if (t.name === "marktier") mcfg.tier = t.value;
+  else if (t.name === "markpaper") mcfg.paper = t.value;
+  else return;
+  saveMcfg(); renderMarkPanel();
+});
 $("#markBtn").addEventListener("click", runMarking);
 $("#markStop").addEventListener("click", () => markCtl && markCtl.abort());
 $("#markPdf").addEventListener("click", () => savePdf("mark"));
