@@ -178,6 +178,16 @@ table.data th { background: #eee; }
 .ms td.m { font-weight: 700; white-space: nowrap; }
 .ms td.c { font-size: 12px; color: #222; }
 .ms td.alt { font-weight: 700; font-style: italic; background: #f3f3f3; }
+.mskey { margin: 0 0 12px; padding: 6px 8px; border: 1px solid #bbb; }
+.ms table.lv { margin: 6px 0; }
+.ms table.lv th[colspan] { background: #ddd; text-align: left; }
+.ms .ind { margin: 8px 0 4px; font-size: 12.5px; }
+.ms .ind ul { margin: 4px 0 0; padding-left: 18px; }
+.msq { border: 1px solid #111; padding: 10px 12px; margin-bottom: 12px; }
+.msqhead { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+.msqhead .qt { flex: 1 1 260px; font-size: 13px; }
+.msqhead .mk2 { font-weight: 700; margin-left: auto; }
+.ms .tgt { margin: 4px 0 8px; font-size: 13px; }
 .ms td.ag { font-size: 12px; background: #fafafa; }
 .ms td.ag b { display: block; margin-bottom: 3px; }
 .ms td p { margin: 0 0 3px; }
@@ -882,7 +892,8 @@ Reply with ONLY one JSON object in this shape:
  "instructions": ["Answer all questions.", "..."],
  "sources": [{"label": "Source A", "intro": "who wrote it / context", "text": "line one\\nline two"}],
  "questions": [{"number": "1", "section": "", "stem": "", "table": null,${hasDiagrams ? ' "diagram": null,' : ""} "parts": [{"label": "a", "text": "question text", "marks": 2, "lines": 4, "options": null${hasDiagrams ? ', "diagram": null' : ""}${sub.kind === "maths" ? ', "answer_line": ""' : ""}}]}],
- "mark_scheme": [{"ref": "1(a)", "answer": "the answer", "marks": 2, "guidance": "how marks are awarded"${cfg.subject === "aqa_further" ? ', "steps": [{"work": "working or answer", "mark": "M1", "comment": "oe; allow …"}], "additional_guidance": ["typical response: mark"]' : ""}}]}
+ "mark_scheme": [${MS_FORMATS[msFamily(cfg.subject)].shape}]}
+MARK SCHEME FORMAT (copy the real ${sub.board} mark scheme layout for this subject): ${MS_FORMATS[msFamily(cfg.subject)].rules}
 
 Marks will be printed in the style ${markWord}, so do not write marks inside question text. Variation seed: ${Math.random().toString(36).slice(2, 8)}.`;
 }
@@ -960,6 +971,9 @@ function normalise(d) {
       ref: str(m.ref), answer: str(m.answer), marks: parseInt(m.marks, 10) || "", guidance: str(m.guidance),
       steps: Array.isArray(m.steps) ? m.steps.filter((s) => s && typeof s === "object").map((s) => ({ work: str(s.work), mark: str(s.mark), comment: str(s.comment) })) : null,
       additional_guidance: Array.isArray(m.additional_guidance) ? m.additional_guidance.map(str).filter(Boolean) : null,
+      extra: str(m.extra), ao: str(m.ao), target: str(m.target),
+      levels: Array.isArray(m.levels) ? m.levels.filter((l) => l && typeof l === "object").map((l) => ({ level: str(l.level), marks: str(l.marks), descriptor: str(l.descriptor), grid: str(l.grid) })) : null,
+      indicative: Array.isArray(m.indicative) ? m.indicative.map(str).filter(Boolean) : null,
     })) : [],
   };
 }
@@ -1352,10 +1366,100 @@ function paperHTML(p, forPdf) {
   h += `<div class="endq">END OF QUESTION PAPER</div>`;
   return h;
 }
+// ---------- Board-style mark schemes: each subject gets the layout of its real mark schemes ----------
+function msFamily(subject) {
+  return { aqa_further: "aqa-maths", aqa_bio: "aqa-sci", aqa_chem: "aqa-sci", aqa_phys: "aqa-sci", aqa_history: "aqa-levels", aqa_eng_lang: "aqa-levels", aqa_eng_lit: "aqa-levels", ocr_maths: "ocr-maths", ocr_psych: "ocr-psych", edx_stats: "edx" }[subject] || "generic";
+}
+const LEVELS_EX = '"levels": [{"level": "Level 3", "marks": "5–6", "descriptor": "what an answer at this level does"}, {"level": "Level 2", "marks": "3–4", "descriptor": "…"}, {"level": "Level 1", "marks": "1–2", "descriptor": "…"}], "indicative": ["indicative point", "…"]';
+const MS_FORMATS = {
+  "aqa-maths": {
+    shape: '{"ref": "1(a)", "answer": "the final answer", "marks": 2, "guidance": "", "steps": [{"work": "working or answer", "mark": "M1", "comment": "oe; allow …"}], "additional_guidance": ["typical response: mark"]}',
+    rules: "AQA 8365 style as described in the style notes: one entry per part with steps (Answer | Mark | Comments), Alternative method headings and Additional Guidance.",
+    key: "M method · M dep dependent on the previous M · A accuracy after a correct method · B independent of method · ft follow through · SC special case · oe or equivalent · [a, b] accept values from a to b inclusive",
+  },
+  "aqa-sci": {
+    shape: '{"ref": "01.2", "answer": "each creditworthy point on its own line, ending (1) when that line earns a mark; OR on its own line between alternative answers", "extra": "allow … / ignore … / do not accept … / ecf notes, one per line", "marks": 2, "ao": "AO2 4.1.2.2", "levels": null, "indicative": null}',
+    rules: "real AQA GCSE science mark scheme columns: Question | Answers | Extra information | Mark | AO / Spec. Ref. Number parts like 01.1, 01.2. Write each creditworthy point on its own line with (1). In Extra information use AQA's words: allow, ignore, do not accept, ecf (error carried forward). For calculations, list the working steps each worth (1) and the final answer with unit. For every 6-mark (levels) question, set answer to \"\" and fill levels (Level 3 5–6, Level 2 3–4, Level 1 1–2, with AQA-style descriptors) and indicative (the indicative content). Give the AO and a plausible spec reference in ao.",
+    key: "/ alternative answers on one line · ; separate points · allow: accept this answer · ignore: irrelevant, doesn't lose the mark · do not accept: this answer loses the mark · ecf: error carried forward · (1) one mark",
+  },
+  "aqa-levels": {
+    shape: '{"ref": "01", "marks": 8, "target": "the assessment objectives and their marks, e.g. Explain and analyse historical events using second-order concepts (AO2:4); Demonstrate knowledge and understanding (AO1:4)", "answer": "", "guidance": "", ' + LEVELS_EX + '}',
+    rules: "real AQA levels-of-response mark scheme: for each question a Target line naming the AOs with their marks, then the levels from highest to lowest, each with its mark band and a one-line AQA descriptor (History: e.g. 'Level 4: Complex explanation of both bullets leading to a sustained judgement'; English: 'Perceptive, detailed' / 'Clear, relevant' / 'Some, attempts' / 'Simple, limited', or for Literature 6 levels 'Convincing, critical' to 'Simple, explicit'), then indicative (History: 'Students may include' points with specific facts, dates and names; English: indicative content). For SPaG or AO4 add levels with grid \"SPaG\" (High 4, Intermediate 2–3, Threshold 1). For a points-based question (e.g. English Q1, list four things), put the acceptable points in answer, one per line, and leave levels empty.",
+    key: "Decide the level first from the descriptor, then the mark within the level (upper marks for strong performance in all the AOs). Indicative content is a guide to what students may include, not a checklist.",
+  },
+  "ocr-maths": {
+    shape: '{"ref": "3", "answer": "the final answer, e.g. 55.7 to 55.71", "marks": 4, "guidance": "part marks and guidance, one per line: B1 for …, M1 for …, M2 for … or M1 for …, SC1 for …, plus oe / isw / soi / nfww / FT notes"}',
+    rules: "real OCR J560 mark scheme columns: Question | Answer | Marks | Part marks and guidance. One entry per part (ref like 4(a) or 16(c)(i)); answer is the final answer (or ranges such as 55.7 to 55.71), marks is the part total, guidance lists the part marks and acceptable alternatives in OCR's wording.",
+    key: "M method mark · A accuracy mark (depends on M) · B independent mark · SC special case · FT follow through · oe or equivalent · isw ignore subsequent working · soi seen or implied · nfww not from wrong working · figs 237: any answer with these digits · rot rounded or truncated · [ ] not required, but must be correct if present",
+  },
+  "ocr-psych": {
+    shape: '{"ref": "2(b)", "answer": "1 mark for …\\n1 mark for …\\nExample 2-mark answer: … (1) … (1)", "marks": 2, "guidance": "accept … / do not accept …", "levels": null, "indicative": null}',
+    rules: "real OCR J203 mark scheme columns: Question | Answer | Mark | Guidance. Multiple choice: answer is the letter and option, e.g. 'B (Prison)'. Short answers: '1 mark for …' lines and an 'Example n-mark answer' with (1) after each creditworthy point. For the 6-mark question fill levels (Level 3 5–6, Level 2 3–4, Level 1 1–2). For the 13-mark question fill levels with grid \"AO1\" (Level 3 5–6, Level 2 3–4, Level 1 1–2) AND grid \"AO3\" (Level 3 6–7, Level 2 4–5, Level 1 1–3), put the Level 2 condition in guidance, and the creditworthy AO3 points in indicative.",
+    key: "Level-marked answers: find the level from the descriptor, then the mark within the level. (1) shows where a mark is earned in an example answer.",
+  },
+  "edx": {
+    shape: '{"ref": "2(b)(i)", "answer": "the marks written inline, one per line: M1 for …, A1 for awrt 36.6, B1 for …, B2 for a correct decision and complete reason", "marks": 3, "guidance": "additional guidance: accept … / condone … / B0 for …"}',
+    rules: "real Pearson 1ST0 mark scheme columns: Question number | Answer | Additional guidance. Write the marks inline in answer (M1 for …, A1 for …, B1 for …, dep B1ft …), marks is the part total, and guidance holds what to accept, condone or reject.",
+    key: "M method mark · A accuracy mark (awarded after a correct method) · B unconditional mark · ft follow through · dep dependent on the marks named · awrt answers which round to · cao correct answer only · oe or equivalent · isw ignore subsequent working",
+  },
+  generic: { shape: '{"ref": "1(a)", "answer": "the answer", "marks": 2, "guidance": "how marks are awarded"}', rules: "one entry per part.", key: "" },
+};
+function levelsHTML(r) {
+  let h = "";
+  if (r.levels && r.levels.length) {
+    const grids = [...new Set(r.levels.map((l) => l.grid || ""))];
+    grids.forEach((g) => {
+      const ls = r.levels.filter((l) => (l.grid || "") === g);
+      h += `<table class="lv avoid">${g ? `<tr><th colspan="3">${esc(g)}</th></tr>` : ""}<tr><th style="width:90px">Level</th><th>Descriptor</th><th style="width:70px">Marks</th></tr>${ls.map((l) => `<tr><td><b>${esc(l.level)}</b></td><td>${txt(l.descriptor)}</td><td class="m">${esc(l.marks)}</td></tr>`).join("")}</table>`;
+    });
+  }
+  if (r.indicative && r.indicative.length) h += `<div class="ind avoid"><b>${/history/.test(r._subject || "") ? "Students may include:" : "Indicative content"}</b><ul>${r.indicative.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  return h;
+}
+function qTextFor(p, ref) {
+  const k = (x) => String(x).replace(/[^0-9a-z]/gi, "").replace(/^0+/, "").toLowerCase();
+  const want = k(ref);
+  for (const q of p.questions) for (const pt of q.parts) if (k(q.number + pt.label) === want || (!pt.label && k(q.number) === want)) return `${q.stem ? q.stem + " " : ""}${pt.text}`.trim();
+  return "";
+}
 function schemeHTML(p) {
-  const m = p.meta;
+  const m = p.meta, fam = msFamily(m.subject), F = MS_FORMATS[fam] || MS_FORMATS.generic;
+  const empty = (n) => `<tr><td colspan="${n}">No mark scheme was returned.</td></tr>`;
+  const head = (cols) => `<tr>${cols.map(([t, w]) => `<th${w ? ` style="width:${w}px"` : ""}>${t}</th>`).join("")}</tr>`;
+  let table = null;
+  if (fam === "aqa-sci") {
+    const rows = p.mark_scheme.map((r) => {
+      let h = `<tr class="avoid"><td class="r">${esc(r.ref)}</td><td>${r.answer ? txt(r.answer) : r.levels && r.levels.length ? "<i>Level of response marking – see below</i>" : ""}</td><td class="c">${r.extra ? txt(r.extra) : ""}</td><td class="m">${esc(r.marks)}</td><td class="c">${esc(r.ao || "")}</td></tr>`;
+      const lv = levelsHTML(r); if (lv) h += `<tr class="avoid"><td></td><td colspan="4">${lv}</td></tr>`;
+      return h;
+    }).join("");
+    table = `<table>${head([["Question", 64], ["Answers"], ["Extra information"], ["Mark", 50], ["AO / Spec. Ref.", 90]])}${rows || empty(5)}</table>`;
+  } else if (fam === "aqa-levels") {
+    const blocks = p.mark_scheme.map((r) => {
+      const qt = qTextFor(p, r.ref);
+      return `<div class="msq"><div class="msqhead avoid"><b>${esc(r.ref)}</b>${qt ? `<span class="qt">${esc(qt.length > 260 ? qt.slice(0, 260) + "…" : qt)}</span>` : ""}<span class="mk2">[${esc(r.marks)} marks]</span></div>
+        ${r.target ? `<p class="avoid tgt"><b>Target</b> ${esc(r.target)}</p>` : ""}
+        ${r.answer ? `<div class="avoid">${txt(r.answer)}</div>` : ""}${levelsHTML({ ...r, _subject: m.subject })}${r.guidance ? `<div class="g avoid">${txt(r.guidance)}</div>` : ""}</div>`;
+    }).join("");
+    table = blocks || "<p>No mark scheme was returned.</p>";
+  } else if (fam === "ocr-maths" || fam === "ocr-psych") {
+    const rows = p.mark_scheme.map((r) => {
+      let h = `<tr class="avoid"><td class="r">${esc(r.ref)}</td><td>${txt(r.answer)}</td><td class="m">${esc(r.marks)}</td><td class="c">${r.guidance ? txt(r.guidance) : ""}</td></tr>`;
+      const lv = levelsHTML(r); if (lv) h += `<tr class="avoid"><td></td><td colspan="3">${lv}</td></tr>`;
+      return h;
+    }).join("");
+    table = `<table>${head([["Question", 64], ["Answer"], [fam === "ocr-maths" ? "Marks" : "Mark", 56], [fam === "ocr-maths" ? "Part marks and guidance" : "Guidance"]])}${rows || empty(4)}</table>`;
+  } else if (fam === "edx") {
+    const rows = p.mark_scheme.map((r) => `<tr class="avoid"><td class="r">${esc(r.ref)}${r.marks !== "" ? `<div class="g">[${esc(r.marks)}]</div>` : ""}</td><td>${txt(r.answer)}</td><td class="c">${r.guidance ? txt(r.guidance) : ""}</td></tr>`).join("");
+    table = `<table>${head([["Question number", 90], ["Answer"], ["Additional guidance"]])}${rows || empty(3)}</table>`;
+  }
+  if (table !== null) {
+    return `<div class="ms"><h2>Mark scheme</h2><p style="margin:0 0 6px">${esc(m.board)} ${esc(m.code)} · ${esc(m.paper)} · ${esc(p.title)} · ${totalMarks(p)} marks</p>${F.key ? `<p class="g mskey">${esc(F.key)}</p>` : ""}
+  <div class="mstable-wrap">${table}</div>
+  <p class="disclaim" style="margin-top:12px">AI-generated mark scheme in the ${esc(m.board)} layout. Check any answer that disagrees with your working; it can be wrong.</p></div>`;
+  }
   const aqaStyle = p.mark_scheme.some((r) => r.steps && r.steps.length);
-  let table;
+  let table2;
   if (aqaStyle) {
     // AQA layout: Q | Answer | Mark | Comments, with Alternative method headings and Additional Guidance
     const body = p.mark_scheme.map((r) => {
@@ -1371,16 +1475,16 @@ function schemeHTML(p) {
       if (ag) h += `<tr class="avoid"><td colspan="3" class="ag"><b>Additional Guidance</b>${ag.map((l) => `<div>${esc(l)}</div>`).join("")}</td></tr>`;
       return h;
     }).join("");
-    table = `<table><tr><th style="width:54px">Q</th><th>Answer</th><th style="width:64px">Mark</th><th>Comments</th></tr>${body}</table>`;
+    table2 = `<table><tr><th style="width:54px">Q</th><th>Answer</th><th style="width:64px">Mark</th><th>Comments</th></tr>${body}</table>`;
   } else {
     // Board layouts: OCR "Part Marks and Guidance", Pearson "Notes", AQA "Guidance"
     const gHead = m.marks === "edx" ? "Additional guidance" : m.board === "OCR" && m.kind === "maths" ? "Part Marks and Guidance" : "Guidance";
     const rows = p.mark_scheme.length ? p.mark_scheme.map((r) => `<tr class="avoid"><td class="r">${esc(r.ref)}</td><td>${txt(r.answer)}</td><td class="m">${esc(r.marks)}</td><td class="c">${r.guidance ? txt(r.guidance) : ""}</td></tr>`).join("") : `<tr><td colspan="4">No mark scheme was returned.</td></tr>`;
-    table = `<table><tr><th style="width:64px">Question</th><th>Answer</th><th style="width:56px">Mark</th><th>${gHead}</th></tr>${rows}</table>`;
+    table2 = `<table><tr><th style="width:64px">Question</th><th>Answer</th><th style="width:56px">Mark</th><th>${gHead}</th></tr>${rows}</table>`;
   }
   const key = aqaStyle ? `<p class="g" style="margin:0 0 10px">M method · M dep dependent on the previous M · A accuracy after a correct method · B independent of method · ft follow through · SC special case · oe or equivalent · [a, b] accept values from a to b inclusive</p>` : "";
   return `<div class="ms"><h2>Mark scheme</h2><p style="margin:0 0 14px">${esc(m.board)} ${esc(m.code)} · ${esc(m.paper)} · ${esc(p.title)} · ${totalMarks(p)} marks</p>${key}
-  <div class="mstable-wrap">${table}</div>
+  <div class="mstable-wrap">${table2}</div>
   <p class="disclaim" style="margin-top:12px">AI-generated mark scheme. Check any answer that disagrees with your working; it can be wrong.</p></div>`;
 }
 // ---------- AI examiner: mark a completed paper (PDF written on, or photos) ----------
