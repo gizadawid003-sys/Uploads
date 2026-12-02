@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GCSE Recall Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: focused, no-nonsense revision tool for a GCSE student.
+   IDEA: a box of ruled revision index cards (red header rule, blue lines).
+   PICTURE: the live card you are recalling, big, on a cobalt desk.
+   COLOUR and TYPE: cobalt ground, white cards, highlighter yellow accent; Archivo 800 + Atkinson Hyperlegible.
+   LAYOUT: title + tabs strip; review = filter column + big card; stacks under 760px. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#1f3fd1,#0a1040);--bg2:light-dark(#1a36b8,#0e1650);
+ --card:light-dark(#ffffff,#141c52);--ink:light-dark(#14182b,#e8ebff);--muted:light-dark(#596079,#a7afd8);
+ --rule:light-dark(#d6def8,#263070);--red:light-dark(#e2383f,#ff6b70);--hi:#ffe14d;--hiInk:#1b1a05;
+ --on:#ffffff;--onMuted:light-dark(#cdd7ff,#a9b3e6);--line:light-dark(#e3e7f5,#29326e);
+ --good:light-dark(#127a3e,#5fd394);--bad:light-dark(#b42318,#ff8a80);--warn:light-dark(#9a5b00,#f3b65a);
+ --ui:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 var(--ui);overflow-x:clip;min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:18px}
+h1{font:800 clamp(26px,4vw,36px)/1.05 var(--head);margin:0;letter-spacing:-.01em}
+.sub{color:var(--onMuted);margin:2px 0 0;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+nav button{background:transparent;border:2px solid rgba(255,255,255,.35);color:var(--on);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+nav button[aria-current=true]{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg2);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.lbl{font-size:13px;font-weight:700;color:var(--onMuted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;min-height:40px;background:transparent;color:var(--on);font-size:14px;font-weight:700}
+.chip[aria-pressed=true]{background:#fff;color:#14182b;border-color:#fff}
+.chip .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.chip .n{font-weight:400;opacity:.75}
+.stat{display:flex;gap:14px;flex-wrap:wrap}
+.stat div{flex:1 1 70px}
+.stat b{display:block;font:800 26px/1.1 var(--head);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--onMuted)}
+.note{font-size:13px;color:var(--onMuted);margin:0}
+select,input[type=text],input[type=date],input[type=number],textarea{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px;font-size:16px}
+textarea{resize:vertical}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;background:rgba(255,255,255,.14);color:var(--on)}
+.btn.pri{background:var(--hi);color:var(--hiInk)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* the index card */
+.stage{display:flex;flex-direction:column;gap:14px}
+.card{position:relative;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.12),0 18px 40px rgba(5,12,60,.35);padding:22px clamp(16px,3vw,34px) 26px;min-height:380px;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);background-position:0 78px;background-repeat:no-repeat;background-size:100% calc(100% - 78px)}
+.card::before{content:"";position:absolute;left:0;right:0;top:66px;height:2px;background:var(--red)}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:34px;font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.tag i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.pill{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;background:var(--card)}
+.pill.mk{border-color:var(--ink);color:var(--ink);font-weight:700}
+.q{font-size:clamp(19px,2.3vw,23px);line-height:1.4;margin:26px 0 14px;white-space:pre-wrap;font-weight:700}
+.ans{white-space:pre-wrap;margin:0;line-height:32px;font-size:17px}
+.pts{margin:6px 0 0;padding-left:22px;line-height:32px}
+.reveal{border-top:2px dashed var(--line);margin-top:14px;padding-top:6px}
+.reveal h3,.fb h3{font:700 13px/32px var(--ui);color:var(--red);margin:0}
+.mine{width:100%;min-height:96px;line-height:32px;padding:0 10px;background:transparent;border:2px dashed var(--line);border-radius:6px;color:var(--ink)}
+.fb{background:light-dark(#fffbe0,#2a2a12);border-radius:8px;padding:8px 14px;margin-top:10px;line-height:1.5}
+.fb .sc{font:800 22px var(--head)}
+.fb ul{margin:4px 0;padding-left:20px}
+.ok{color:var(--good)}.miss{color:var(--bad)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grades button{border:0;border-radius:10px;min-height:58px;font-weight:700;padding:6px 4px;line-height:1.2}
+.grades small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.g1{background:#ffd5d3;color:#5c0d08}.g2{background:#ffe8c2;color:#4a2c00}.g3{background:#d4f5df;color:#0b3d1f}.g4{background:#d8e4ff;color:#10225c}
+.kbd{font-size:13px;color:var(--onMuted)}
+.empty{text-align:center;padding:40px 10px}
+.empty h2{font:800 28px/1.1 var(--head);margin:6px 0 8px;color:var(--ink)}
+.empty p{color:var(--muted);margin:0 auto 14px;max-width:46ch}
+.empty .btn{background:var(--bg);color:#fff}
+
+/* white sheets for make / deck / progress */
+.sheet{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.sheet h2{font:800 26px/1.1 var(--head);margin:0 0 4px}
+.sheet .lbl{color:var(--muted)}
+.sheet .btn{background:light-dark(#eef1fb,#232c6a);color:var(--ink)}
+.sheet .btn.pri{background:light-dark(var(--bg),var(--hi));color:light-dark(#fff,var(--hiInk))}
+.sheet .note{color:var(--muted)}
+.sheet .chip{border-color:var(--line);color:var(--ink)}
+.sheet .chip[aria-pressed=true]{background:light-dark(var(--bg),var(--hi));color:light-dark(#fff,var(--hiInk));border-color:transparent}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin:16px 0}
+.f{display:flex;flex-direction:column;gap:5px}
+.papers{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.papers li{border-left:3px solid var(--line);padding-left:10px}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .rq{font-weight:700;white-space:pre-wrap}
+.row .ra{color:var(--muted);font-size:14px;white-space:pre-wrap;max-height:4.6em;overflow:hidden}
+.row .rm{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}
+.row .act{display:flex;gap:6px;align-items:start}
+.row .act button{min-height:40px;padding:6px 10px;font-size:14px}
+.row input[type=checkbox]{width:22px;height:22px;margin:2px 0 0}
+.genrow{grid-template-columns:auto minmax(0,1fr)}
+.status{font-size:14px;color:var(--muted);min-height:1.5em;margin:8px 0 0}
+.status.err{color:var(--bad)}
+.subj{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.subj h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;font:700 18px var(--ui)}
+.bar{height:12px;border-radius:6px;background:light-dark(#eef1fb,#232c6a);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.weak{margin:8px 0 0;padding-left:18px;font-size:14px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.big div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.big b{display:block;font:800 30px/1.1 var(--head);font-variant-numeric:tabular-nums}
+.big span{font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14182b;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;z-index:9}
+.toast button{background:var(--hi);color:var(--hiInk);border:0;border-radius:8px;padding:6px 12px;font-weight:700;min-height:36px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.card.flip{animation:fl .28s ease-out}@keyframes fl{from{transform:translateY(8px) rotate(-.4deg);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div><h1>GCSE Recall Cards</h1><p class="sub" id="sub">Spaced-repetition flashcards built on your exam board specs.</p></div>
+  <nav id="nav">
+   <button data-v="review" aria-current="true">Review</button>
+   <button data-v="make">Make cards</button>
+   <button data-v="deck">Deck</button>
+   <button data-v="progress">Progress</button>
+  </nav>
+ </header>
+
+ <section id="v-review" class="grid">
+  <aside class="panel">
+   <div class="stat"><div><b id="sDue">0</b><span>due now</span></div><div><b id="sNew">0</b><span>new left today</span></div><div><b id="sDays">–</b><span>days to exams</span></div></div>
+   <div><div class="lbl">Subjects in this session</div><div class="chips" id="revSubs"></div></div>
+   <div><div class="lbl">Paper</div><select id="revGrp" aria-label="Paper filter"></select></div>
+   <p class="note" id="syncNote">Saving on this device.</p>
+  </aside>
+  <div class="stage" id="stage"></div>
+ </section>
+
+ <section id="v-make" hidden><div class="sheet" id="makeSheet"></div></section>
+ <section id="v-deck" hidden><div class="sheet" id="deckSheet"></div></section>
+ <section id="v-progress" hidden><div class="sheet" id="progSheet"></div></section>
+</div>
+<div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastBtn">Undo</button></div>
+
+<script>
+{
+// ================= SPECIFICATIONS (same boards, papers and content as the GCSE Mock Paper Maker) =================
+const SUBJECTS = [
+ {id:"ocrm",name:"Maths",full:"OCR GCSE (9–1) Mathematics",code:"J560",board:"OCR",col:"#ff8a3d",tiered:true,
+  papers:{Higher:["Paper 4 (Higher) – calculator · 1h30 · 100 marks","Paper 5 (Higher) – non-calculator · 1h30 · 100 marks","Paper 6 (Higher) – calculator · 1h30 · 100 marks"],
+          Foundation:["Paper 1 (Foundation) – calculator · 1h30 · 100 marks","Paper 2 (Foundation) – non-calculator · 1h30 · 100 marks","Paper 3 (Foundation) – calculator · 1h30 · 100 marks"]},
+  paperNote:"Any topic can appear on any paper in your tier, so cards are grouped by spec strand.",
+  style:"OCR J560. Answer lines with units (\"… cm\", \"£ …\"). Command words: Work out, Show that, Explain, Is X correct? Show how you decide. Mark schemes use M1/A1/B1, FT, oe, isw, soi. Higher tier formulae sheet gives quadratic formula, sine/cosine rule, ½ab sin C; sphere/cone/pyramid formulae are given in questions. Non-calculator cards must work out by hand.",
+  groups:[
+   {id:"num",name:"Number (spec 1–4)",topics:[
+     ["1 Number operations & integers","four rules with negatives; primes, factors, multiples; product of prime factors in index form; HCF and LCM from prime factorisations; order of operations; inverse operations"],
+     ["2 Fractions, decimals & percentages","fraction arithmetic incl. mixed numbers; fraction of an amount; recurring decimals to fractions (H); FDP conversions; percentage change with multipliers; reverse percentages; ordering"],
+     ["3 Indices & surds","index laws; negative and fractional indices (H); standard form calculations with and without calculator; exact calculations with π and surds; simplify surds and rationalise denominators (H)"],
+     ["4 Approximation & estimation","rounding to dp/sf; estimation; error intervals for rounding and truncation; upper and lower bounds of calculations (H); discrete vs continuous bounds (H)"]]},
+   {id:"rat",name:"Ratio, proportion & rates (spec 5)",topics:[
+     ["5.01 Ratio","simplify ratios, 1 : n form, sharing in a ratio, ratio as fractions, ratio problems, best buys"],
+     ["5.02 Proportion","direct and inverse proportion incl. y = kx, y = k/x, and to powers/roots (H); proportion graphs"],
+     ["5.03 Growth and decay","simple interest; compound interest and depreciation with multipliers; exponential formula A = P × rⁿ (H)"]]},
+   {id:"alg",name:"Algebra (spec 6)",topics:[
+     ["6.01 Expressions","collect like terms; index laws in algebra; expand single and double brackets, triple brackets (H); factorise incl. difference of two squares and ax² + bx + c (H); completing the square (H); algebraic fractions (H); identities and algebraic proof"],
+     ["6.02 Formulae","substitution; rearranging incl. subject appearing twice; standard formulae to recall; kinematics v = u + at, s = ut + ½at², v² = u² + 2as"],
+     ["6.03 Equations","linear equations; quadratics by factorising, formula and completing the square (H); simultaneous linear and linear/quadratic (H); graphical solutions; iteration and sign change (H)"],
+     ["6.04 Inequalities","linear inequalities on number lines; quadratic inequalities and set notation (H); regions on graphs (H)"],
+     ["6.05–6.06 Functions & sequences","inverse and composite functions (H, no f(x) notation); term-to-term and nth term of linear sequences; quadratic sequences nth term (H); Fibonacci, geometric, subscript notation (H)"]]},
+   {id:"gra",name:"Graphs (spec 7)",topics:[
+     ["7.01 Graphs of functions","plot linear/quadratic/cubic/reciprocal; roots, intercepts and turning points; exponential graphs (H); sin, cos, tan graphs (H); circle x² + y² = r² (H)"],
+     ["7.02 Straight lines","y = mx + c; gradient and intercept; line through two points; parallel lines; perpendicular lines and tangent to a circle (H)"],
+     ["7.03 Transformations of graphs (H)","translations and reflections of graphs, e.g. y = (x + 2)² − 1, y = −x², y = sin x + 2"],
+     ["7.04 Real-life graphs","distance–time, conversion graphs; gradient as rate of change; average vs instantaneous rate via chords/tangents (H); area under velocity–time graphs (H)"]]},
+   {id:"geo",name:"Geometry & measures (spec 8–10)",topics:[
+     ["8 Basic geometry","angle facts, parallel lines, polygons interior/exterior angles; properties of triangles and quadrilaterals; constructions and loci; circle theorems with proofs (H); plans and elevations"],
+     ["9 Congruence & similarity","reflection, rotation, translation, enlargement incl. fractional and negative scale factors (H); congruent triangles SSS SAS ASA RHS; similar shapes incl. area and volume scale factors (H); vectors and vector proof (H)"],
+     ["10 Mensuration","units and compound units (speed, density, pressure); bearings and scale drawings; perimeter, arcs, sectors; area of triangle, parallelogram, trapezium, circle; surface area and volume of prisms, cylinders, cones, spheres, pyramids; Pythagoras and trig in 2D and 3D (H); exact trig values; sine and cosine rules, ½ab sin C (H)"]]},
+   {id:"pro",name:"Probability (spec 11)",topics:[
+     ["11.01 Probability basics","probability scale; relative frequency and expected outcomes; equally likely outcomes"],
+     ["11.02 Combined events","sample spaces, systematic listing, product rule for counting (H); Venn diagrams and set notation; tree diagrams with and without replacement; P(A or B) = P(A) + P(B) − P(A and B); conditional probability and independence (H)"]]},
+   {id:"sta",name:"Statistics (spec 12)",topics:[
+     ["12.01–12.02 Sampling & charts","populations and samples, random sampling, bias; bar, pie, pictogram, line charts, time series; cumulative frequency and histograms with unequal widths (H)"],
+     ["12.03 Analysing data","mean, median, mode, range incl. grouped estimates; quartiles, IQR and box plots (H); misleading graphs; scatter graphs, correlation vs causation, line of best fit, interpolation vs extrapolation; outliers"]]}]},
+
+ {id:"fm",name:"Further Maths",full:"AQA Level 2 Certificate in Further Mathematics",code:"8365",board:"AQA",col:"#c86bfa",
+  papers:["Paper 1 – non-calculator · 1h45 · 80 marks","Paper 2 – calculator · 1h45 · 80 marks"],
+  paperNote:"Content from any part of the spec can appear on either paper.",
+  style:"AQA 8365. Command words: Work out, Show that, Prove that, Hence, Write down, Circle the…, Use an algebraic method. Paper 1 wants exact answers (surds, π, exact trig values). Mark schemes use M1, M1dep, A1, A1ft, B1/B2, SC with oe, condone, may be implied. Must recall quadratic formula, sine/cosine rule, ½ab sin C, sin²θ + cos²θ = 1, tan θ = sin θ/cos θ; sphere/cone formulae are given in the question.",
+  groups:[
+   {id:"num",name:"Number (spec 1)",topics:[["1 Number","product rule for counting; surds incl. rationalising denominators like 3√3 − 5; fractions, ratio, proportion"]]},
+   {id:"alg",name:"Algebra (spec 2)",topics:[
+     ["2.2–2.5 Functions","f(x) notation; domain and range; composite fg(x) = f(g(x)); inverse functions"],
+     ["2.6–2.12 Manipulation","expanding incl. (a + b)ⁿ and Pascal's triangle; factorising incl. x⁴ − 25x²; algebraic fractions; rearranging; factor theorem for cubics; completing the square a(x + b)² + c"],
+     ["2.13–2.17 Graphs, equations, inequalities","sketching linear, quadratic, exponential y = abˣ, piecewise functions; quadratics; simultaneous incl. one non-linear; three linear unknowns; linear and quadratic inequalities"],
+     ["2.18–2.22 Indices, proof, sequences","index laws with fractional/negative indices; algebraic proof; nth terms of linear and quadratic sequences; limiting value as n → ∞"]]},
+   {id:"coo",name:"Coordinate geometry (spec 3)",topics:[["3 Coordinate geometry","gradient; parallel and perpendicular; distance; dividing a line in a ratio, midpoint; equations of lines; x² + y² = r² and (x − a)² + (y − b)² = r²; circle facts; tangent at a point on a circle"]]},
+   {id:"cal",name:"Calculus (spec 4)",topics:[["4 Calculus","dy/dx as gradient and rate of change; differentiate kxⁿ (n integer) incl. simplifying first; tangents and normals; increasing/decreasing functions; second derivative; stationary points and their nature; max/min problems"]]},
+   {id:"mat",name:"Matrices (spec 5)",topics:[["5 Matrix transformations","2×2 and 2×1 multiplication; identity matrix I; rotations 90°, 180°, 270° about origin; reflections in x = 0, y = 0, y = x, y = −x; enlargements centre origin; combined transformations"]]},
+   {id:"geo",name:"Geometry & trig (spec 6)",topics:[
+     ["6.1–6.5 Geometry","mensuration; circle theorems; geometric proof; sine and cosine rules, ½ab sin C; Pythagoras in 2D/3D and triples; angle between line and plane, two planes"],
+     ["6.6–6.10 Trigonometry","graphs of sin, cos, tan; angles to 360°; exact values from 30-60-90 and 45-45-90 triangles; identities tan θ = sin θ/cos θ, sin²θ + cos²θ = 1; solving trig equations in an interval"]]}]},
+
+ {id:"stats",name:"Statistics",full:"Pearson Edexcel GCSE (9–1) Statistics – Higher",code:"1ST0",board:"Edexcel",col:"#2bd4c5",
+  papers:["Paper 1H – calculator · 1h30 · 80 marks","Paper 2H – calculator · 1h30 · 80 marks"],
+  paperNote:"Both papers assess all content. Formulae sheet gives standard deviation, skew 3(mean − median)/sd and Spearman's rank.",
+  style:"Edexcel 1ST0. Real-data contexts. Wording: Write down, Work out, Give a reason, Comment on, Compare, Interpret the value of, Describe one advantage. Comparisons must be in context (average AND spread). Marks shown as (2). Mark scheme: M1, A1 awrt, B1, B1ft, dep, oe, cao.",
+  groups:[
+   {id:"col",name:"Collection of data",topics:[["1 Collection of data","hypotheses; constraints; data types; explanatory/response variables; primary/secondary; population, sampling frame; random, systematic, stratified, quota, cluster, judgement, opportunity sampling; questionnaires, leading questions, pilot studies; random response technique; experiments, control groups, matched pairs; cleaning data"]]},
+   {id:"rep",name:"Processing, representing & analysing",topics:[
+     ["2 Representing","pie charts incl. comparative (radius ∝ √frequency), population pyramids, choropleth maps, histograms with frequency density, cumulative frequency, box plots, misleading graphs, skew"],
+     ["2 Summary statistics","mean, median by interpolation, mode, weighted and geometric mean; quartiles, percentiles, interdecile range; standard deviation; outliers (LQ − 1.5×IQR, UQ + 1.5×IQR, mean ± 3sd); standardised scores"],
+     ["2 Index numbers, rates & time series","simple, chain base and weighted index numbers, RPI, CPI, GDP; crude and standardised birth/death rates; moving averages, trend lines, mean seasonal variation"],
+     ["2 Correlation & regression","scatter diagrams, causation, line of best fit through the double mean point, y = a + bx interpretation, interpolation vs extrapolation, Spearman's rank, PMCC interpretation"],
+     ["2 Quality assurance & estimation","control charts with warning (±2sd) and action (±3sd) lines; distribution of sample means; Petersen capture–recapture and assumptions"]]},
+   {id:"prob",name:"Probability",topics:[["3 Probability","relative frequency, expected frequency, absolute and relative risk; Venn and tree diagrams; independence and conditional probability; binomial B(n, p) with mean np; normal distribution properties"]]}]},
+
+ {id:"bio",name:"Biology",full:"AQA GCSE Combined Science: Trilogy – Biology",code:"8464",board:"AQA",col:"#5fd36b",tiered:true,sci:true,
+  papers:["Biology Paper 1 – topics 4.1–4.4 · 1h15 · 70 marks","Biology Paper 2 – topics 4.5–4.7 · 1h15 · 70 marks"],
+  tripleOnly:"culturing microorganisms, monoclonal antibodies, plant disease detail, the brain, the eye, kidneys, plant hormones beyond auxins, DNA structure/protein synthesis, cloning, speciation, decomposition, food security, biotechnology",
+  groups:[
+   {id:"p1",name:"Paper 1",topics:[["4.1 Cell biology","eukaryotic and prokaryotic cells, organelles, specialised cells, microscopy and magnification, cell division (mitosis, cell cycle), stem cells, diffusion, osmosis, active transport; RP microscopy, RP osmosis"],["4.2 Organisation","enzymes, digestive system, food tests, heart and blood vessels, blood, coronary heart disease and treatments, health and risk factors, cancer, plant tissues, transpiration and translocation; RP food tests, RP enzymes (amylase pH)"],["4.3 Infection and response","pathogens (viral, bacterial, fungal, protist diseases), human defence systems, vaccination, antibiotics and painkillers, drug discovery and development"],["4.4 Bioenergetics","photosynthesis, rate of photosynthesis and limiting factors, inverse square law (HT), uses of glucose, aerobic and anaerobic respiration, response to exercise, metabolism; RP light intensity"]]},
+   {id:"p2",name:"Paper 2",topics:[["4.5 Homeostasis and response","homeostasis, nervous system, reflex arc, endocrine system, blood glucose control, diabetes, hormones in reproduction, contraception, IVF and fertility (HT), adrenaline and thyroxine (HT negative feedback); RP reaction time"],["4.6 Inheritance, variation and evolution","sexual and asexual reproduction, meiosis, DNA and the genome, genetic inheritance, Punnett squares, inherited disorders, sex determination, variation, evolution and natural selection, selective breeding, genetic engineering, evidence for evolution, fossils, extinction, antibiotic resistance, classification"],["4.7 Ecology","communities, abiotic and biotic factors, adaptations, organisation, food chains, quadrats and transects, carbon and water cycles, biodiversity, waste management, land use, deforestation, global warming, maintaining biodiversity; RP field investigation"]]}]},
+ {id:"chem",name:"Chemistry",full:"AQA GCSE Combined Science: Trilogy – Chemistry",code:"8464",board:"AQA",col:"#ffd23f",tiered:true,sci:true,
+  papers:["Chemistry Paper 1 – topics 5.1–5.5 · 1h15 · 70 marks","Chemistry Paper 2 – topics 5.6–5.10 · 1h15 · 70 marks"],
+  tripleOnly:"transition metals, nanoparticles, yield and atom economy, titrations, gas volumes, fuel cells, alcohols, carboxylic acids, condensation polymers, amino acids, flame tests and ion tests, instrumental analysis, corrosion, alloys, ceramics, the Haber process, NPK fertilisers",
+  groups:[
+   {id:"p1",name:"Paper 1",topics:[["5.1 Atomic structure and the periodic table","atoms, elements, compounds, mixtures and separation, development of the atomic model, subatomic particles, isotopes, electronic structure, the periodic table, groups 0, 1, 7"],["5.2 Bonding, structure and properties","ionic, covalent and metallic bonding, states of matter, properties of ionic and simple molecular substances, giant covalent structures, diamond, graphite, graphene, fullerenes, metals and alloys"],["5.3 Quantitative chemistry","conservation of mass, relative formula mass, moles (HT), reacting masses (HT), limiting reactants (HT), concentration in g/dm³"],["5.4 Chemical changes","reactivity series, extraction of metals, oxidation and reduction, ionic equations (HT), reactions of acids, salts, pH, neutralisation, strong and weak acids (HT), electrolysis of molten and aqueous compounds, half equations (HT); RP making salts, RP electrolysis"],["5.5 Energy changes","exothermic and endothermic reactions, reaction profiles, bond energies (HT); RP temperature changes"]]},
+   {id:"p2",name:"Paper 2",topics:[["5.6 Rate and extent of chemical change","measuring rates, factors affecting rate, collision theory, catalysts, reversible reactions, equilibrium, Le Chatelier's principle (HT); RP rates"],["5.7 Organic chemistry","crude oil, hydrocarbons, alkanes, fractional distillation, properties of hydrocarbons, combustion, cracking and alkenes"],["5.8 Chemical analysis","pure substances, formulations, chromatography and Rf values, tests for hydrogen, oxygen, carbon dioxide, chlorine; RP chromatography"],["5.9 Chemistry of the atmosphere","evolution of the atmosphere, greenhouse gases, climate change, carbon footprint, atmospheric pollutants"],["5.10 Using resources","sustainable development, potable water, waste water treatment, life cycle assessment, reducing use of resources; RP water purification"]]}]},
+ {id:"phys",name:"Physics",full:"AQA GCSE Combined Science: Trilogy – Physics",code:"8464",board:"AQA",col:"#4cc9ff",tiered:true,sci:true,
+  papers:["Physics Paper 1 – topics 6.1–6.4 · 1h15 · 70 marks","Physics Paper 2 – topics 6.5–6.7 · 1h15 · 70 marks"],
+  tripleOnly:"static electricity, nuclear fission and fusion, moments, levers and gears, pressure in fluids, sound and ultrasound, seismic waves, lenses, black body radiation, microphones, transformers, space physics",
+  groups:[
+   {id:"p1",name:"Paper 1",topics:[["6.1 Energy","energy stores and systems, kinetic and gravitational potential energy, elastic potential energy, specific heat capacity, power, conservation and dissipation, efficiency, energy resources; RP specific heat capacity"],["6.2 Electricity","circuit symbols, charge and current Q = It, V = IR, resistors, I–V characteristics, series and parallel circuits, mains electricity, power P = VI = I²R, energy transfers E = Pt = QV, the National Grid; RP resistance, RP I–V characteristics"],["6.3 Particle model of matter","density, changes of state, internal energy, specific latent heat, particle motion in gases, gas pressure and temperature; RP density"],["6.4 Atomic structure","model of the atom and its history, isotopes, radioactive decay, alpha, beta, gamma, nuclear equations, half-life, contamination and irradiation"]]},
+   {id:"p2",name:"Paper 2",topics:[["6.5 Forces","scalars and vectors, contact and non-contact forces, weight W = mg, resultant forces, work done W = Fs, elasticity F = ke, distance, speed, velocity, acceleration, motion graphs, Newton's laws, terminal velocity, stopping distances, reaction time, momentum (HT); RP force and extension, RP acceleration"],["6.6 Waves","transverse and longitudinal waves, wave properties, v = fλ, EM spectrum, properties and uses of EM waves, refraction (HT), dangers of radiation; RP waves, RP infrared radiation"],["6.7 Magnetism and electromagnetism","poles, magnetic fields, Earth's field, electromagnets, Fleming's left-hand rule, F = BIl (HT), electric motors (HT)"]]}]},
+
+ {id:"psy",name:"Psychology",full:"OCR GCSE (9–1) Psychology",code:"J203",board:"OCR",col:"#ff6fae",
+  papers:["Paper 1 (J203/01) – Studies and applications 1 · 1h30 · 90 marks","Paper 2 (J203/02) – Studies and applications 2 · 1h30 · 90 marks"],
+  style:"OCR J203. Each topic: key concepts, two theories, two core studies (background, aim, method: design, sample, materials, procedure; results; conclusions; criticisms), an application, and a named debate (nature/nurture, free will/determinism, reductionism/holism, individual differences, generalisability). Brain and neuropsychology is embedded. Command words: Identify, Outline, Describe, Explain, Using the source, Evaluate. Mark scheme '1 mark for…', levels for 6 and 13-markers (AO1 /6, AO3 /7). Never invent a core study.",
+  groups:[
+   {id:"p1",name:"Paper 1",topics:[
+    ["Criminal psychology","types of crime; crime as a social construct; measuring crime (official statistics, self-report). Social Learning Theory (role models, observation, imitation, vicarious and direct reinforcement, internalisation; nature/nurture). Core study: Cooper and Mackie (1986) video games and aggression in children. Eysenck's Criminal Personality Theory: extraversion, neuroticism, psychoticism; arousal, CNS, dopamine, reticular activating system, ANS and limbic system; early socialisation; individual differences. Core study: Heaven (1996) delinquency, extroversion, psychoticism and self-esteem. Application: rehabilitation incl. restorative justice and role models; punishment and deterrents (prisons, community sentences, fines)."],
+    ["Development","stages of development; brain development (nervous system, neurons, synapses); IQ tests. Piaget's theory: sensori-motor, pre-operational, concrete operational, formal operational; assimilation, accommodation; object permanence, animism, egocentrism, decentration, reversibility, conservation; reductionism/holism. Core study: Piaget (1952) conservation of number. Dweck's Mindset Theory and Willingham's Learning Theory (myth of learning styles, meaning); nature/nurture. Core study: Blackwell et al. (2007) fixed and growth mindsets. Application: the changing role of education."],
+    ["Psychological problems","defining mental health and the continuum; prevalence; incidence over time and the 1959 Mental Health Act; stigma and discrimination; care in the community. Schizophrenia: ICD characteristics, statistics; dopamine hypothesis and brain structure (frontal lobes, hippocampus, temporal lobes); social drift theory. Core study: Daniel et al. (1991) amphetamine and regional cerebral blood flow in schizophrenia. Clinical depression: ICD characteristics; social rank theory; ABC model (Ellis). Core study: Tandoc et al. (2015) Facebook use, envy and depression. Application: anti-psychotics, anti-depressants, psychotherapy, neuropsychology and brain imaging."],
+    ["Research methods – design an investigation","Section D on Paper 1: plan an investigation from a brief: hypotheses (null/alternative), IV/DV, extraneous variables, standardisation, design (independent/repeated measures), target population and sampling (random, opportunity, self-selected), ethics (consent, protection from harm, deception, debrief, withdrawal, confidentiality, BPS code), methods (experiments, interviews, questionnaires, observations, case studies, correlations), data analysis and maths."]]},
+   {id:"p2",name:"Paper 2",topics:[
+    ["Social influence","conformity and majority influence; collective and crowd behaviour (pro-social, anti-social); obedience. Situational factors (majority influence, deindividuation, culture, authority). Core study: Bickman (1974) the social power of a uniform. Dispositional factors (self-esteem, locus of control, morality, authoritarian personality; hippocampal volume and pre-frontal cortex). Core study: NatCen (2011) the August 2011 riots in England (Tottenham). Application: minority and majority influence in changing attitudes to mental health stigma."],
+    ["Memory","stages of information processing; forgetting (decay, displacement, retrieval failure); hippocampus and anterograde amnesia, frontal lobe and retrograde amnesia, cerebellum and procedural memory. Multi-store Model (sensory, STM, LTM duration, capacity, encoding). Core study: Wilson, Kopelman and Kapur (2008) Clive Wearing. Reconstructive memory (schemas, confabulation, distortion, leading questions). Core study: Braun, Ellis and Loftus (2002) advertising and memories of the past. Application: recall techniques in advertising; Wechsler Memory Scale."],
+    ["Sleep and dreaming","functions and benefits of sleep; stages of the sleep cycle and REM; pineal gland and melatonin; insomnia types; endogenous pacemakers and exogenous zeitgebers. Freudian theory of dreaming (unconscious, repression, wish fulfilment, manifest and latent content). Core study: Freud (1918) the Wolfman. Activation Synthesis theory (REM, pons, limbic system, cortex synthesis). Core study: Williams et al. (1992) bizarreness in dreams and fantasies. Application: insomnia treatments (relaxation, sleep hygiene, hypothalamus damage)."],
+    ["Research methods – novel source","Section D on Paper 2: respond to an unfamiliar study: IV/DV, design strengths/weaknesses, primary/secondary, quantitative/qualitative data, extraneous variables, sampling, reliability, validity (ecological, population, construct), bias (demand characteristics, social desirability, observer effects), ethics, maths: mean, median, mode, range, percentages, fractions, ratios, standard form, sig figs, graphs."]]}]},
+
+ {id:"lang",name:"English Language",full:"AQA GCSE English Language",code:"8700",board:"AQA",col:"#ff5d5d",
+  papers:["Paper 1 – Explorations in creative reading and writing · 1h45 · 80 marks","Paper 2 – Writers' viewpoints and perspectives · 1h45 · 80 marks"],
+  style:"AQA 8700. P1: Q1 list four things (4), Q2 language (8), Q3 structure (8), Q4 evaluate a statement (20), Q5 description or narrative (40 = 24 content/organisation + 16 technical accuracy). P2: Q1 four true statements (4), Q2 summary of differences (8), Q3 language (12), Q4 compare perspectives (16), Q5 viewpoint writing (40). AO1–AO6. Level descriptors: Level 4 perceptive/detailed, Level 3 clear/relevant.",
+  groups:[
+   {id:"p1",name:"Paper 1",topics:[["P1 Q1–Q2 Retrieval and language","Q1 list four explicit things from given lines (AO1); Q2 language analysis (AO2): word classes, imagery, simile, metaphor, personification, sensory language, semantic fields, sentence forms, effect on the reader, embedded quotes, subject terminology"],["P1 Q3 Structure","structure of the whole fiction extract (AO2): openings, shifts in focus, zooming in/out, perspective, time shifts, flashback, foreshadowing, cyclical structure, paragraph lengths, climax, dialogue, endings"],["P1 Q4 Evaluation","evaluate a student statement about the second half of the extract (AO4): agree to what extent, writer's methods, critical judgement, references"],["P1 Q5 Creative writing","descriptive or narrative writing (AO5 content and organisation, AO6 technical accuracy): planning, narrative structure, vocabulary, sentence variety, punctuation range, paragraphing, cohesion"]]},
+   {id:"p2",name:"Paper 2",topics:[["P2 Q1–Q2 True statements and summary","Q1 choose four true statements (AO1); Q2 synthesise and summarise differences between two sources with inferences (AO1)"],["P2 Q3 Language","language analysis of non-fiction (AO2), incl. 19th-century writing, rhetoric, tone, register"],["P2 Q4 Comparing perspectives","compare writers' ideas and perspectives and how they are conveyed across both texts (AO3)"],["P2 Q5 Viewpoint writing","argue a point of view in an article, letter, speech, leaflet or essay (AO5, AO6): form, audience, purpose, rhetorical devices, counter-argument, structure, discourse markers"]]}]},
+ {id:"lit",name:"English Literature",full:"AQA GCSE English Literature",code:"8702",board:"AQA",col:"#ffa24c",lit:true,
+  papers:["Paper 1 – Shakespeare and the 19th-century novel · 1h45 · 64 marks","Paper 2 – Modern texts and poetry · 2h15 · 96 marks"],
+  style:"AQA 8702. Extract-to-whole essays (30 marks, + 4 AO4 SPaG for Shakespeare and modern text). AO1 informed personal response with references, AO2 language/form/structure, AO3 context, AO4 SPaG. Levels: Level 6 convincing critical analysis, Level 5 thoughtful developed consideration. Never reproduce in-copyright poems or modern texts beyond brief quotations.",
+  groups:[
+   {id:"p1",name:"Paper 1",topics:[["Shakespeare","the student's Shakespeare play: plot, characters, themes, key quotations, dramatic methods, context (AO3)"],["19th-century novel","the student's 19th-century novel: plot, characters, themes, key quotations, narrative methods, context"]]},
+   {id:"p2",name:"Paper 2",topics:[["Modern text","the student's modern prose or drama text: characters, themes, key quotations, methods, context"],["Poetry anthology","the student's AQA anthology cluster (e.g. Power and Conflict or Love and Relationships): each poem's themes, poet, form, structure, key lines, comparisons"],["Unseen poetry","methods for unseen poems: 27.1 single poem (24), 27.2 comparison of methods (8); terminology: enjambment, caesura, volta, meter, rhyme, imagery, tone, speaker"]]}]},
+
+ {id:"hist",name:"History",full:"AQA GCSE History",code:"8145",board:"AQA",col:"#d9a066",
+  papers:["Paper 1 – Germany 1890–1945 & Conflict and tension 1918–1939 · 2h · 84 marks","Paper 2 – Health and the people & Elizabethan England · 2h · 84 marks"],
+  style:"AQA 8145. Germany: interpretations differ (4), why differ (4), more convincing (8), describe two (4), in what ways affected (8), more important reason with two bullets (12). Conflict: source supports/critical (4), how useful are B and C (12), write an account (8), how far do you agree (16 + 4 SPaG). Health: how useful is Source A (8), explain the significance (8), explain two ways similar (8), main factor (16 + 4 SPaG). Elizabethan: how convincing is Interpretation A (8), explain what was important (8), write an account (8), Spanish Armada essay (16, always the Armada for this student). Mark schemes: levels plus 'Students may include' with specific facts, dates and names.",
+  groups:[
+   {id:"ger",name:"Paper 1 · A: Germany 1890–1945",topics:[["Part 1 Kaiser and Weimar","Kaiser Wilhelm II, Prussian militarism, Navy Laws, Weltpolitik; impact of WW1, abdication, November revolution; Weimar constitution; Treaty of Versailles; Spartacists, Kapp Putsch, Ruhr, hyperinflation 1923, Munich Putsch; Stresemann's Golden Age: Rentenmark, Dawes and Young Plans, Locarno, League, Kellogg-Briand; Weimar culture"],["Part 2 Depression and Hitler's rise","Depression and unemployment, Nazi and Communist support, Hitler's appeal; 1932 elections, Papen, Schleicher, Hitler Chancellor January 1933; Reichstag Fire, Enabling Act, banning parties and trade unions, Night of the Long Knives, Hindenburg's death, army oath"],["Part 3 Life in Nazi Germany","Schacht, rearmament, autobahns, Four Year Plan, Labour Front, Strength Through Joy, Beauty of Labour; women and the family; Hitler Youth and League of German Maidens; education; churches and the Concordat; persecution of Jews: boycott 1933, Nuremberg Laws 1935, Kristallnacht 1938, Final Solution; Goebbels, propaganda, censorship, Gestapo, SS, SD, concentration camps; opposition: Edelweiss Pirates, Swing Youth, Niemöller, July 1944 Bomb Plot"]]},
+   {id:"con",name:"Paper 1 · B: Conflict and tension 1918–1939",topics:[["Part 1 Peacemaking","armistice; aims of Clemenceau, Lloyd George, Wilson and the Fourteen Points; Treaty of Versailles terms (war guilt, £6.6 billion reparations, 100,000 army, no air force, demilitarised Rhineland, Alsace-Lorraine, Polish Corridor, colonies) and German reactions (Diktat); Saint-Germain, Trianon, Neuilly, Sèvres"],["Part 2 The League of Nations","aims, membership (USA absent), structure (Assembly, Council, Court, agencies); 1920s successes and failures (Aaland Islands, Upper Silesia, Corfu, Bulgaria); Locarno, Kellogg-Briand; Depression; Manchuria 1931–33 and Lytton Report; Abyssinia 1935–36 and Hoare-Laval Pact"],["Part 3 Origins of WW2","Hitler's aims; rearmament; Saar plebiscite 1935; Rhineland 1936; Anschluss 1938; Sudetenland and Munich Agreement 1938; Czechoslovakia March 1939; appeasement for and against; Nazi-Soviet Pact August 1939; invasion of Poland; responsibility for war"]]},
+   {id:"hea",name:"Paper 2 · A: Health and the people",topics:[["Part 1 Medieval medicine","supernatural and religious ideas, Four Humours, Hippocrates and Galen; the Church; Islamic medicine (Ibn Sina); medieval surgery; public health in towns and monasteries; Black Death 1348–49"],["Part 2 Beginnings of change","Renaissance: Vesalius, Harvey, Paré; hospitals; John Hunter; inoculation (Lady Mary Wortley Montagu); Jenner's vaccination 1796 and opposition; Great Plague 1665"],["Part 3 Revolution in medicine","germ theory (Pasteur 1861, Koch); anaesthetics (Simpson, chloroform 1847); antiseptics (Lister, carbolic acid 1867); aseptic surgery; cholera and John Snow 1854; Great Stink 1858, Bazalgette; Public Health Acts 1848 and 1875; Florence Nightingale"],["Part 4 Modern medicine","Ehrlich's magic bullets (Salvarsan 606); Fleming, Florey and Chain, penicillin; pharmaceutical industry; war and surgery: blood transfusion, Gillies and plastic surgery, X-rays; transplants, keyhole and robotic surgery; Boer War and Liberal reforms; Beveridge Report 1942; NHS 1948 (Bevan); Clean Air Acts; lifestyle campaigns. Factors: war, religion, chance, government, communication, science and technology, individuals"]]},
+   {id:"eli",name:"Paper 2 · B: Elizabethan England",topics:[["Part 1 Court and Parliament","Elizabeth's background and character; court, patronage; Cecil, Walsingham, Leicester, Essex; female ruler; Parliament; marriage and succession; Essex Rebellion 1601"],["Part 2 Life in Elizabethan times","Golden Age: fashions, gentry, great houses, theatre and the Globe; the poor: vagabonds, causes of poverty, Poor Laws incl. 1601; Hawkins and Drake, circumnavigation 1577–80, Raleigh and Virginia"],["Part 3 Troubles at home and abroad","Religious Settlement 1559; Puritans; Catholic threat: Papal Bull 1570, Jesuits, Northern Rebellion 1569; Mary Queen of Scots, Ridolfi, Throckmorton and Babington plots, execution 1587; conflict with Spain, Netherlands, Cadiz 1587"],["Spanish Armada (your Q4 focus)","causes: religion, Dutch revolt, privateering, execution of Mary; Spanish plan to escort Parma's army; Medina Sidonia replacing Santa Cruz; ~130 ships from Lisbon May 1588; crescent formation; Channel skirmishes; beacons; Tilbury speech; anchoring at Calais, fireships, Battle of Gravelines; the 'Protestant wind'; return round Scotland and Ireland; consequences: propaganda (Armada Portrait), Protestant identity, war continued (armadas 1596, 1597)"]]}]}
+];
+const SUB = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
+const SCI_STYLE = "AQA Combined Science Trilogy 8464. Command words: Describe, Explain, Calculate, Compare, Evaluate, Suggest, Determine, Give, Name. Tick-one-box items, calculations with units and significant figures, required practicals (variables, method, errors, improvements), data interpretation, 6-mark levels questions. Students recall the equations in the spec; others are on the equation sheet. Mark schemes list acceptable answers with 'allow' and 'ignore'.";
+
+// ================= STARTER CARDS (stable ids; grade them to schedule them) =================
+// [subject, group, topicIndex, question, answer, higherOnly?]
+const SEED = [
+ ["ocrm","num",0,"Write 360 as a product of its prime factors in index form.","2³ × 3² × 5"],
+ ["ocrm","num",1,"Convert 0.454545… (0.4̇5̇) to a fraction in its simplest form.","x = 0.4545…\n100x = 45.4545…\n99x = 45\nx = 45/99 = 5/11",1],
+ ["ocrm","num",1,"After a 30% discount a jacket costs £84. What was the original price?","84 ÷ 0.7 = £120\n(not 84 × 1.3 – that's the classic trap)"],
+ ["ocrm","num",2,"Work out 16^(−3/4) without a calculator.","16^(1/4) = 2 → 2³ = 8 → negative power means reciprocal → 1/8",1],
+ ["ocrm","num",2,"Rationalise the denominator of 6/√3.","6/√3 × √3/√3 = 6√3/3 = 2√3",1],
+ ["ocrm","num",3,"x = 7.6 rounded to 1 decimal place. Write the error interval for x.","7.55 ≤ x < 7.65"],
+ ["ocrm","rat",1,"y is inversely proportional to x². y = 5 when x = 4. Find y when x = 10.","y = k/x² → k = 5 × 16 = 80 → y = 80/100 = 0.8"],
+ ["ocrm","rat",2,"£2000 is invested at 3% compound interest per year. How much after 4 years?","2000 × 1.03⁴ = £2251.02"],
+ ["ocrm","alg",0,"Factorise 2x² + 5x − 3.","(2x − 1)(x + 3)",1],
+ ["ocrm","alg",0,"Write x² + 6x − 4 in the form (x + a)² + b.","(x + 3)² − 9 − 4 = (x + 3)² − 13",1],
+ ["ocrm","alg",2,"State the quadratic formula.","x = (−b ± √(b² − 4ac)) / 2a  (for ax² + bx + c = 0)",1],
+ ["ocrm","alg",3,"Solve x² − 2x < 3.","x² − 2x − 3 < 0 → (x − 3)(x + 1) < 0 → critical values −1 and 3 → −1 < x < 3",1],
+ ["ocrm","alg",4,"Find the nth term of 5, 8, 11, 14, …","3n + 2"],
+ ["ocrm","gra",1,"What is the gradient of a line perpendicular to y = 2x + 1?","−1/2 (negative reciprocal: m₁ × m₂ = −1)",1],
+ ["ocrm","gra",0,"Write the equation of the circle with centre the origin and radius 5.","x² + y² = 25",1],
+ ["ocrm","gra",2,"Describe the transformation that maps y = x² onto y = (x + 2)² − 1.","Translation by the vector (−2, −1)",1],
+ ["ocrm","gra",3,"What does the area under a velocity–time graph represent?","The distance travelled",1],
+ ["ocrm","geo",0,"State the circle theorem linking the angle at the centre and the angle at the circumference.","The angle subtended by an arc at the centre is twice the angle subtended at the circumference.",1],
+ ["ocrm","geo",0,"State the alternate segment theorem.","The angle between a tangent and a chord equals the angle in the alternate segment.",1],
+ ["ocrm","geo",0,"Work out the interior angle of a regular hexagon.","Exterior = 360 ÷ 6 = 60° → interior = 180 − 60 = 120°"],
+ ["ocrm","geo",2,"Write down the cosine rule for finding a side, and the formula for the area of any triangle.","a² = b² + c² − 2bc cos A\nArea = ½ab sin C",1],
+ ["ocrm","geo",2,"Give the exact values of sin 60°, cos 60°, tan 30° and tan 45°.","sin 60° = √3/2, cos 60° = 1/2, tan 30° = 1/√3 = √3/3, tan 45° = 1"],
+ ["ocrm","geo",1,"Two similar solids have a length scale factor k. What are the area and volume scale factors?","Area k², volume k³",1],
+ ["ocrm","pro",1,"Write the formula for P(A or B) when A and B are not mutually exclusive.","P(A or B) = P(A) + P(B) − P(A and B)"],
+ ["ocrm","pro",1,"How do you show two events A and B are independent?","P(A and B) = P(A) × P(B)  (equivalently P(A given B) = P(A))",1],
+ ["ocrm","sta",0,"How do you calculate frequency density for a histogram?","Frequency density = frequency ÷ class width",1],
+ ["ocrm","sta",1,"Why is a mean from a grouped frequency table only an estimate?","It uses the midpoint of each class because the actual data values are unknown."],
+
+ ["fm","alg",0,"For functions f and g, what does fg(x) mean and which goes first?","fg(x) = f(g(x)): apply g first, then f."],
+ ["fm","alg",1,"State the factor theorem as used for (2x − 3).","(2x − 3) is a factor of f(x) if and only if f(3/2) = 0."],
+ ["fm","alg",1,"Expand (1 + x)⁴.","1 + 4x + 6x² + 4x³ + x⁴  (Pascal's row 1 4 6 4 1)"],
+ ["fm","alg",3,"Write down the limiting value of (3n + 1)/(n + 2) as n → ∞.","3  (divide top and bottom by n: (3 + 1/n)/(1 + 2/n) → 3)"],
+ ["fm","coo",0,"How do you find the equation of the tangent to x² + y² = r² at the point P?","Gradient of radius OP = y/x; tangent gradient = −x/y (negative reciprocal); then y − y₁ = m(x − x₁)."],
+ ["fm","coo",0,"Write the equation of a circle with centre (a, b) and radius r.","(x − a)² + (y − b)² = r²"],
+ ["fm","cal",0,"Differentiate y = 2x⁴ − x³ + 2/x.","Rewrite 2/x = 2x⁻¹ → dy/dx = 8x³ − 3x² − 2x⁻² = 8x³ − 3x² − 2/x²"],
+ ["fm","cal",0,"How do you decide the nature of a stationary point using d²y/dx²?","Substitute the x-value: d²y/dx² > 0 → minimum; d²y/dx² < 0 → maximum."],
+ ["fm","cal",0,"What is the gradient of the normal if the tangent's gradient is m?","−1/m"],
+ ["fm","mat",0,"Write the matrix for a rotation of 90° anticlockwise about the origin.","(0 −1)\n(1  0)"],
+ ["fm","mat",0,"Write the matrix for a reflection in the line y = x.","(0 1)\n(1 0)"],
+ ["fm","mat",0,"Matrix A then matrix B is applied to a shape. What single matrix represents this?","BA (the first transformation goes on the right)."],
+ ["fm","geo",1,"State the two trig identities you must recall.","tan θ = sin θ / cos θ\nsin²θ + cos²θ = 1"],
+ ["fm","geo",1,"Solve sin x = 0.5 for 0° ≤ x ≤ 360°.","x = 30° or x = 150° (180 − 30)"],
+ ["fm","num",0,"How many 4-digit numbers can be made from 1, 2, 3, 4, 5, 6 with no digit repeated?","6 × 5 × 4 × 3 = 360 (product rule for counting)"],
+
+ ["stats","col",0,"How do you work out the number to sample from one stratum in a stratified sample?","(size of stratum ÷ population size) × total sample size"],
+ ["stats","col",0,"What is the difference between quota and stratified sampling?","Both sample groups in proportion, but stratified picks randomly within each group; quota lets the interviewer choose people until each quota is filled (non-random, can be biased)."],
+ ["stats","col",0,"What is a pilot study used for?","A small-scale trial before the main survey to check questions are clear, find problems and estimate time/cost."],
+ ["stats","rep",1,"State the two outlier rules you must know.","Outlier if < LQ − 1.5 × IQR or > UQ + 1.5 × IQR; or outside mean ± 3 standard deviations."],
+ ["stats","rep",1,"Write the formula for a standardised score.","(value − mean) ÷ standard deviation"],
+ ["stats","rep",0,"What does a skew of 3(mean − median)/sd > 0 tell you?","Positive skew: tail to the right, mean > median."],
+ ["stats","rep",3,"Through which point must a line of best fit pass?","The double mean point (x̄, ȳ)."],
+ ["stats","rep",2,"How is a chain base index number calculated?","(value this year ÷ value last year) × 100"],
+ ["stats","rep",4,"On a quality-assurance control chart, what are the warning and action lines, and what do you do at an action line?","Warning: mean ± 2 sd. Action: mean ± 3 sd. A point outside the action line → stop the process and reset/adjust the machine."],
+ ["stats","prob",0,"Give the mean of a binomial distribution B(n, p) and two conditions for using it.","Mean = np. Conditions: fixed number of trials n; each trial has two outcomes; constant probability p; trials independent."],
+ ["stats","prob",0,"For a normal distribution, roughly what percentage lies within 1 sd and within 2 sd of the mean?","About 68% within 1 sd, about 95% within 2 sd; beyond 3 sd is very unusual."],
+
+ ["bio","p1",0,"State the magnification equation.","magnification = size of image ÷ size of real object"],
+ ["bio","p1",0,"Define osmosis.","The diffusion of water from a dilute solution to a more concentrated solution through a partially permeable membrane."],
+ ["bio","p1",1,"Why does an enzyme stop working at a high temperature?","The active site changes shape (the enzyme is denatured), so the substrate no longer fits."],
+ ["bio","p1",1,"Give the reagent and positive result for: starch, protein, glucose (sugar).","Starch: iodine, orange-brown → blue-black.\nProtein: Biuret, blue → purple.\nGlucose: Benedict's, heat, blue → brick-red."],
+ ["bio","p1",2,"Explain how a vaccine protects you.","It contains dead/inactive pathogen (antigens) → white blood cells produce antibodies and memory cells → on real infection antibodies are made quickly in large numbers, so you don't become ill."],
+ ["bio","p1",3,"Write the word equation for photosynthesis.","carbon dioxide + water → glucose + oxygen (light energy)"],
+ ["bio","p1",3,"What happens in muscles during anaerobic respiration, and what is the oxygen debt?","Glucose → lactic acid. Oxygen debt = the extra oxygen needed after exercise to react with the lactic acid and remove it from cells.",1],
+ ["bio","p2",0,"Put the reflex arc in order.","stimulus → receptor → sensory neurone → relay neurone → motor neurone → effector → response"],
+ ["bio","p2",0,"What happens when blood glucose concentration is too high?","Pancreas releases insulin → glucose moves into cells → in liver and muscle, excess glucose is converted to glycogen for storage."],
+ ["bio","p2",0,"Compare Type 1 and Type 2 diabetes.","Type 1: pancreas makes too little insulin; treated with insulin injections.\nType 2: body cells no longer respond to insulin; treated with a carbohydrate-controlled diet and exercise. Obesity is a risk factor."],
+ ["bio","p2",1,"What does meiosis produce?","Four genetically different gametes, each with half the number of chromosomes."],
+ ["bio","p2",1,"Explain natural selection in four steps.","Variation from mutations → some individuals better adapted → they survive and reproduce → pass on their alleles; over many generations the characteristic becomes more common."],
+ ["bio","p2",2,"How do you estimate a population with quadrats?","Mean number per quadrat × (total area ÷ quadrat area)."],
+
+ ["chem","p1",0,"Give the relative charge and mass of a proton, neutron and electron.","Proton +1, mass 1. Neutron 0, mass 1. Electron −1, very small mass."],
+ ["chem","p1",0,"Why does reactivity increase down Group 1?","Outer electron is further from the nucleus with more shielding, so it is lost more easily."],
+ ["chem","p1",1,"Describe ionic bonding.","Electrons transfer from metal to non-metal atoms, forming oppositely charged ions held in a giant lattice by strong electrostatic forces."],
+ ["chem","p1",1,"Why does graphite conduct electricity?","Each carbon bonds to 3 others, leaving one delocalised electron per atom that can move through the structure."],
+ ["chem","p1",2,"Give the equation linking moles, mass and Mr.","moles = mass (g) ÷ Mr",1],
+ ["chem","p1",3,"In electrolysis of an aqueous solution, what forms at each electrode?","Cathode: hydrogen, unless the metal is less reactive than hydrogen.\nAnode: oxygen, unless halide ions are present (then the halogen)."],
+ ["chem","p1",3,"Define oxidation and reduction in terms of electrons.","OIL RIG: Oxidation Is Loss, Reduction Is Gain of electrons.",1],
+ ["chem","p1",4,"In an exothermic reaction, how do bond breaking and making compare?","More energy is released making new bonds than is needed to break bonds, so energy is given out to the surroundings.",1],
+ ["chem","p2",0,"Using collision theory, why does a higher temperature increase rate?","Particles move faster → more frequent collisions, and more collisions have energy ≥ activation energy → more successful collisions per second."],
+ ["chem","p2",0,"State Le Chatelier's principle.","If a system at equilibrium has its conditions changed, the position of equilibrium shifts to counteract the change.",1],
+ ["chem","p2",1,"What is the general formula of the alkanes, and the test for an alkene?","CₙH₂ₙ₊₂. Alkene: bromine water goes from orange to colourless."],
+ ["chem","p2",2,"Give the test and result for hydrogen, oxygen, carbon dioxide and chlorine.","H₂: lit splint → squeaky pop.\nO₂: glowing splint relights.\nCO₂: limewater turns milky.\nCl₂: damp litmus paper is bleached white."],
+ ["chem","p2",2,"How is an Rf value calculated?","Rf = distance moved by substance ÷ distance moved by solvent"],
+ ["chem","p2",4,"How is fresh water made potable in the UK?","Choose a source, pass through filter beds, then sterilise (chlorine, ozone or UV)."],
+
+ ["phys","p1",0,"Write the equations for kinetic energy and gravitational potential energy.","Ek = ½mv²\nEp = mgh"],
+ ["phys","p1",0,"State the specific heat capacity equation with units.","ΔE = m c Δθ (J = kg × J/kg°C × °C)"],
+ ["phys","p1",1,"Compare current and potential difference in series and parallel circuits.","Series: same current everywhere; pd shared between components.\nParallel: same pd across each branch; current splits between branches."],
+ ["phys","p1",1,"Why does the National Grid use step-up transformers?","Increasing pd reduces current, so less energy is wasted heating the cables → more efficient."],
+ ["phys","p1",1,"Give the equations linking charge, current, time, energy and pd.","Q = It\nE = QV"],
+ ["phys","p1",2,"State the density equation.","ρ = m ÷ V"],
+ ["phys","p1",3,"Define half-life.","The time for the number of unstable nuclei in a sample (or the count rate) to halve."],
+ ["phys","p1",3,"Rank alpha, beta and gamma by ionising power and penetration.","Alpha: most ionising, stopped by paper. Beta: stopped by a few mm of aluminium. Gamma: least ionising, reduced by thick lead/concrete."],
+ ["phys","p2",0,"State Newton's second law as an equation.","F = ma (resultant force = mass × acceleration)"],
+ ["phys","p2",0,"What makes up stopping distance, and name a factor affecting each part.","Stopping = thinking + braking distance. Thinking: tiredness, drugs, alcohol, distractions, speed. Braking: wet/icy road, worn brakes/tyres, speed, mass."],
+ ["phys","p2",0,"State the equation for momentum.","p = mv",1],
+ ["phys","p2",0,"State Hooke's law as an equation.","F = ke (force = spring constant × extension), until the limit of proportionality."],
+ ["phys","p2",1,"List the EM spectrum from longest to shortest wavelength.","radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma"],
+ ["phys","p2",1,"State the wave speed equation.","v = fλ"],
+ ["phys","p2",2,"What does Fleming's left-hand rule show?","Thumb = motion (force), first finger = field (N→S), second finger = current; gives direction of force on a current-carrying wire in a magnetic field.",1],
+
+ ["psy","p1",0,"Name Eysenck's three personality dimensions.","Extraversion, neuroticism, psychoticism"],
+ ["psy","p1",0,"List the elements of Social Learning Theory of criminality.","Identification with role models; observation and imitation; vicarious reinforcement; direct reinforcement and internalisation."],
+ ["psy","p1",1,"Give Piaget's four stages with approximate ages.","Sensori-motor 0–2; pre-operational 2–7; concrete operational 7–11; formal operational 11+"],
+ ["psy","p1",1,"Describe the procedure of Piaget (1952) conservation of number.","Children saw two equal rows of counters and agreed they had the same number; one row was then spread out and they were asked again whether the rows had the same number. Pre-operational children said the longer row had more; older children could conserve."],
+ ["psy","p1",1,"What is the difference between a fixed and a growth mindset?","Fixed: ability is innate and can't change. Growth: ability can develop through effort and learning."],
+ ["psy","p1",2,"Outline the dopamine hypothesis of schizophrenia.","Schizophrenia is linked to an overactive dopamine system: too much dopamine activity at synapses (dopaminergic neurons), e.g. causing hallucinations."],
+ ["psy","p1",2,"What do A, B and C stand for in the ABC model?","Activating event, Beliefs (rational or irrational), Consequences (emotional/behavioural)."],
+ ["psy","p1",3,"Compare independent measures and repeated measures designs.","Independent: different participants in each condition (no order effects, but participant variables). Repeated: same participants in all conditions (controls participant variables, but order effects)."],
+ ["psy","p2",0,"Outline the aim and finding of Bickman (1974).","Tested whether uniform affects obedience: experimenters dressed as a guard, milkman or civilian gave orders to passers-by in New York. People obeyed the guard most."],
+ ["psy","p2",0,"Define deindividuation.","Loss of personal identity and responsibility in a crowd, making anti-social behaviour more likely."],
+ ["psy","p2",1,"Give the capacity and duration of STM in the Multi-store Model.","Capacity about 7 ± 2 items; duration about 18–30 seconds without rehearsal. Encoding mainly acoustic."],
+ ["psy","p2",1,"What happened to Clive Wearing and what type of amnesia did he have?","A viral infection (herpes simplex encephalitis) damaged his hippocampus → severe anterograde amnesia (plus retrograde amnesia); procedural memory (piano) remained."],
+ ["psy","p2",1,"Summarise Braun, Ellis and Loftus (2002).","Participants who saw a fake Disneyland advert featuring Bugs Bunny were more likely to 'remember' meeting Bugs Bunny at Disney – impossible, as he's a Warner Bros character → supports reconstructive memory."],
+ ["psy","p2",2,"What is the role of the pineal gland in sleep?","It releases melatonin, which makes us sleepy; release increases in darkness."],
+ ["psy","p2",2,"What is the difference between manifest and latent content?","Manifest: what the dream appears to be about (remembered storyline). Latent: the hidden, unconscious meaning (wish fulfilment)."],
+ ["psy","p2",3,"What is the difference between primary and secondary data?","Primary: collected first-hand by the researcher for this study. Secondary: collected by someone else for another purpose."],
+
+ ["lang","p1",0,"What three things does the Q2 language question ask you to analyse?","Words and phrases; language features and techniques; sentence forms – always linked to their effect on the reader."],
+ ["lang","p1",1,"Name five structural features you can write about in P1 Q3.","Opening focus, shifts in focus (zoom in/out), changes in time or perspective, foreshadowing, cyclical structure, paragraph or sentence length, dialogue, climax and ending."],
+ ["lang","p1",2,"How should you respond to the student statement in P1 Q4?","Evaluate to what extent you agree, give your own impressions, analyse the writer's methods and support with references (AO4, 20 marks)."],
+ ["lang","p1",3,"How are the 40 marks for Q5 split?","24 for content and organisation (AO5) + 16 for technical accuracy (AO6)."],
+ ["lang","p2",0,"What is the key skill in P2 Q2 (summary of differences)?","Synthesise both sources: make inferences about the differences, supported with quotations from each (AO1, 8 marks). No language analysis needed."],
+ ["lang","p2",2,"What does P2 Q4 assess and how many marks?","AO3 (16 marks): compare writers' ideas and perspectives and how they convey them across both sources."],
+ ["lang","p2",3,"Give five persuasive devices for P2 Q5.","Rhetorical questions, direct address, anecdote, statistics/facts, rule of three, counter-argument and rebuttal, emotive language, hyperbole, imperatives."],
+
+ ["lit","p1",0,"What do AO1, AO2, AO3 and AO4 assess in Literature?","AO1 informed personal response with references; AO2 language, form and structure; AO3 context; AO4 spelling, punctuation and grammar (Shakespeare and modern text only)."],
+ ["lit","p1",0,"How should you use the extract in a Paper 1 question?","Start with the extract and analyse it closely, then move to the play/novel as a whole – the bullet points require both."],
+ ["lit","p2",2,"How are 27.1 and 27.2 marked in unseen poetry?","27.1: one poem, 24 marks (AO1 + AO2). 27.2: compare methods only, 8 marks (AO2)."],
+ ["lit","p2",2,"Define enjambment and caesura.","Enjambment: a sentence runs over a line break. Caesura: a pause in the middle of a line, often from punctuation."],
+ ["lit","p2",1,"What does the anthology question give you and what must you do?","One named poem printed; compare it with ONE other poem of your choice from the same cluster (30 marks)."],
+
+ ["hist","ger",0,"What was Article 48 of the Weimar Constitution, and why was it a weakness?","It let the President rule by decree in an emergency, bypassing the Reichstag – later used to undermine democracy."],
+ ["hist","ger",0,"What caused hyperinflation in 1923 and how did Stresemann end it?","French and Belgian occupation of the Ruhr (January 1923) cut production; passive resistance was paid for by printing money. Stresemann introduced the Rentenmark (Nov 1923) and the Dawes Plan (1924) brought US loans."],
+ ["hist","ger",1,"What did the Enabling Act (March 1933) do?","Allowed Hitler to make laws without the Reichstag for four years – the legal basis of his dictatorship."],
+ ["hist","ger",1,"What was the Night of the Long Knives?","30 June 1934: Hitler had Röhm and other SA leaders (and opponents) killed, removing a threat and winning army support."],
+ ["hist","ger",2,"What were the Nuremberg Laws (1935)?","Removed German citizenship from Jews and banned marriage and relationships between Jews and non-Jewish Germans."],
+ ["hist","ger",2,"What was Strength Through Joy (KdF)?","Part of the Labour Front: cheap holidays, trips and leisure for workers to keep them loyal and productive."],
+ ["hist","con",0,"List five terms of the Treaty of Versailles.","War guilt (Article 231); reparations £6.6 billion; army 100,000, no air force, no tanks, 6 battleships; Rhineland demilitarised; Alsace-Lorraine to France, Polish Corridor; colonies lost; Anschluss banned."],
+ ["hist","con",0,"What did Clemenceau, Lloyd George and Wilson each want?","Clemenceau: harsh treaty, security and revenge for France. Lloyd George: punish Germany but not too harshly (trade, avoid revenge). Wilson: fair peace, self-determination, League of Nations (Fourteen Points)."],
+ ["hist","con",1,"Why did the League fail over Abyssinia (1935–36)?","Sanctions excluded oil; Suez Canal stayed open; Britain and France made the secret Hoare-Laval Pact to give Italy much of Abyssinia – the League lost credibility."],
+ ["hist","con",2,"What was agreed at Munich (September 1938)?","Britain, France, Italy and Germany agreed Germany could take the Sudetenland; Czechoslovakia was not consulted."],
+ ["hist","con",2,"Why was the Nazi-Soviet Pact (August 1939) significant?","Germany and USSR agreed not to attack each other and secretly to divide Poland – it let Hitler invade Poland without a two-front war."],
+ ["hist","hea",0,"What were the Four Humours?","Blood, phlegm, yellow bile and black bile – illness was thought to come from an imbalance (Hippocrates; developed by Galen)."],
+ ["hist","hea",1,"What did Edward Jenner do in 1796?","Used cowpox to protect James Phipps against smallpox – the first vaccination."],
+ ["hist","hea",2,"What did John Snow prove in 1854?","Cholera spread through dirty water: he mapped deaths around the Broad Street pump and had its handle removed."],
+ ["hist","hea",2,"What did Lister introduce in 1867 and why did it matter?","Carbolic acid antiseptic on wounds, instruments and dressings – greatly reduced infection after surgery."],
+ ["hist","hea",3,"Who mass-produced penicillin and what helped?","Florey and Chain developed it (1940s); WW2 and US government funding allowed mass production by 1944."],
+ ["hist","hea",3,"When was the NHS founded and who led it?","1948, Aneurin Bevan – free healthcare at the point of use, based on the Beveridge Report (1942)."],
+ ["hist","eli",2,"What was the Religious Settlement of 1559?","Act of Supremacy (Elizabeth Supreme Governor of the Church) and Act of Uniformity (Book of Common Prayer, church attendance) – a 'middle way' Protestant church."],
+ ["hist","eli",2,"What was the Babington Plot and what was its result?","1586 Catholic plot to kill Elizabeth and crown Mary, Queen of Scots; Walsingham intercepted the letters → Mary executed February 1587."],
+ ["hist","eli",3,"Give four reasons the Spanish Armada failed.","English fireships at Calais broke the crescent formation; Battle of Gravelines; English ships faster with better guns; failure to link with Parma; storms ('Protestant wind') on the return round Scotland and Ireland; Medina Sidonia's inexperience."],
+ ["hist","eli",3,"Give three consequences of the Armada's defeat.","Huge propaganda boost (Armada Portrait, medals); strengthened Protestant national identity; but war with Spain continued (armadas 1596 and 1597)."],
+ ["hist","eli",1,"What did the 1601 Poor Law do?","Made each parish responsible for its poor, funded by a compulsory poor rate; deserving poor helped, idle poor punished."],
+];
+
+// ================= STATE =================
+const DAY = 864e5, LS = "gcse-recall-v1";
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); };
+const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+let S = { st:{}, cards:{}, hidden:{}, settings:{newPerDay:20, exam:"2027-05-11", mathsTier:"Higher", sciTier:"Higher", texts:"", subs:SUBJECTS.map(s=>s.id), grp:"all"}, log:{}, updated:0 };
+const seedCards = SEED.map(([s,g,t,q,a,h]) => ({ id:"s_"+s+"_"+g+"_"+hash(q), sub:s, grp:g, top:t, q, a, ht:!!h, type:"fact", src:"seed" }));
+function hash(str){ let h=5381; for (const c of str) h=((h<<5)+h+c.charCodeAt(0))|0; return (h>>>0).toString(36); }
+try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j && j.st) S = merge(S, j); } catch(e) {}
+function merge(base, j){ return { ...base, ...j, settings:{...base.settings, ...(j.settings||{})} }; }
+function allCards(){ return seedCards.filter(c => !S.hidden[c.id]).concat(Object.values(S.cards)); }
+const DEF = Object.freeze({ reps:0, ivl:0, ef:2.5, due:0, lapses:0, seen:0, again:0, n:0 });
+function st(c){ return S.st[c.id] || DEF; }
+function stW(id){ return S.st[id] || (S.st[id] = { ...DEF }); }
+function tierOk(c){ const sub = SUB[c.sub]; if (!c.ht) return true; if (sub.id==="ocrm") return S.settings.mathsTier==="Higher"; if (sub.sci) return S.settings.sciTier==="Higher"; return true; }
+
+// ---------- persistence: this browser + (when available) your private cloud store ----------
+let db = null, uid = null, saveTimer = null, saving = false, dirty = false;
+function saveLocal(){ S.updated = Date.now(); try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} }
+function save(){ saveLocal(); if (!db) return; dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 1500); }
+async function flush(){
+ if (!db || !uid || saving || !dirty) return; saving = true; dirty = false;
+ try {
+  const col = db.collection("data/users/" + uid);
+  // one document per subject keeps each well under the size limit
+  for (const sub of SUBJECTS) {
+   const ids = new Set(allCards().filter(c => c.sub === sub.id).map(c => c.id));
+   const body = { st:{}, cards:{}, hidden:{} };
+   for (const id in S.st) if (ids.has(id)) body.st[id] = S.st[id];
+   for (const id in S.cards) if (S.cards[id].sub === sub.id) body.cards[id] = S.cards[id];
+   for (const id in S.hidden) if (id.startsWith("s_" + sub.id + "_")) body.hidden[id] = 1;
+   const js = JSON.stringify(body);
+   if (js === lastSent[sub.id]) continue;
+   await col.doc("deck_" + sub.id).set(body); lastSent[sub.id] = js;
+  }
+  const meta = JSON.stringify({ settings:S.settings, log:S.log });
+  if (meta !== lastSent._meta) { await col.doc("meta").set({ settings:S.settings, log:S.log, updated:S.updated }); lastSent._meta = meta; }
+  $("#syncNote").textContent = "Saved to your Claude account – works on any device.";
+ } catch(e) {
+  $("#syncNote").textContent = e && e.code === "quota_exceeded" ? "Cloud storage is full – delete some cards. Still saving on this device." : "Couldn't reach cloud save – still saving on this device.";
+ }
+ saving = false; if (dirty) flush();
+}
+const lastSent = {};
+async function connect(){
+ if (!window.claude || !window.claude.use) return;
+ const [d, u] = await Promise.all([claude.use("db"), claude.use("user")]);
+ if (!d || !u) return;
+ uid = await u.id(); if (!uid) return; db = d;
+ const timer = setTimeout(() => { $("#syncNote").textContent = "Cloud save is slow to answer – saving on this device for now."; }, 10000);
+ try {
+  const snap = await db.collection("data/users/" + uid).get(); clearTimeout(timer);
+  const docs = {}; snap.docs.forEach(x => docs[x.id] = x.data());
+  const meta = docs.meta;
+  if (meta && (meta.updated || 0) > (S.updated || 0)) {
+   // cloud is newer: take it
+   const N = { st:{}, cards:{}, hidden:{}, settings:{...S.settings, ...(meta.settings||{})}, log:meta.log || {}, updated:meta.updated };
+   for (const k in docs) if (k.startsWith("deck_")) { const b = docs[k]; Object.assign(N.st, b.st||{}); Object.assign(N.cards, b.cards||{}); Object.assign(N.hidden, b.hidden||{}); }
+   S = N; saveLocal(); for (const k in docs) lastSent[k.replace("deck_","")] = null;
+   buildQueue(); renderAll();
+  } else { dirty = true; flush(); }
+  $("#syncNote").textContent = "Saved to your Claude account – works on any device.";
+ } catch(e) { clearTimeout(timer); $("#syncNote").textContent = "Couldn't reach cloud save – saving on this device."; }
+}
+
+// ================= SCHEDULER (SM-2 style, capped so every card is seen before the exams) =================
+function daysToExam(){ const t = new Date(S.settings.exam + "T00:00:00").getTime(); return isNaN(t) ? null : Math.ceil((t - today0()) / DAY); }
+function schedule(s0, g){
+ const s = { ...s0 }, now = Date.now(); s.n = (s.n||0) + 1; s.last = now;
+ if (!s.seen) s.seen = now;
+ if (g === 1) { if (s.reps > 0) s.lapses++; s.again = (s.again||0) + 1; s.reps = 0; s.ivl = 0; s.ef = Math.max(1.3, s.ef - 0.2); s.due = now + 60e3; return s; }
+ if (s.reps === 0) {
+  if (g === 2) { s.due = now + 6 * 60e3; s.ivl = 0; return s; }
+  s.ivl = g === 3 ? 1 : 4; s.reps = 1;
+ } else {
+  if (g === 2) { s.ivl = Math.max(1, s.ivl * 1.2); s.ef = Math.max(1.3, s.ef - 0.15); }
+  if (g === 3) s.ivl = Math.max(s.ivl + 1, s.ivl * s.ef);
+  if (g === 4) { s.ivl = Math.max(s.ivl + 2, s.ivl * s.ef * 1.3); s.ef += 0.15; }
+  s.reps++;
+ }
+ const left = daysToExam();
+ if (left && left > 0) s.ivl = Math.min(s.ivl, Math.max(1, Math.round(left / 3)));
+ s.ivl = Math.round(s.ivl);
+ s.due = today0() + s.ivl * DAY + 4 * 3600e3; // due from 4am on that day
+ return s;
+}
+function fmtIvl(s){ const m = (s.due - Date.now()) / 60e3; if (m < 60) return Math.max(1, Math.round(m)) + " min"; const d = Math.round(s.ivl); return d < 31 ? d + (d === 1 ? " day" : " days") : (d / 30).toFixed(1) + " mo"; }
+
+// ================= REVIEW =================
+let queue = [], cur = null, revealed = false, marking = null;
+function inFilter(c){ return S.settings.subs.includes(c.sub) && (S.settings.grp === "all" || S.settings.grp === c.sub + "|" + c.grp) && tierOk(c) && !(st(c).sus); }
+function newLeft(){ return Math.max(0, S.settings.newPerDay - (S.log["new_" + dkey()] || 0)); }
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function buildQueue(){
+ const now = Date.now(), cs = allCards().filter(inFilter);
+ const due = cs.filter(c => st(c).seen && st(c).due <= now);
+ // new cards: spread across subjects so a session is interleaved, not blocked
+ const fresh = cs.filter(c => !st(c).seen), bySub = {};
+ shuffle(fresh).forEach(c => (bySub[c.sub] = bySub[c.sub] || []).push(c));
+ const picks = []; let k = 0; const lists = Object.values(bySub);
+ while (picks.length < newLeft() && lists.some(l => l.length)) { const l = lists[k++ % lists.length]; if (l.length) picks.push(l.shift()); }
+ queue = shuffle(due.concat(picks));
+ cur = null; nextCard();
+}
+function nextCard(){
+ const now = Date.now();
+ // relearning cards come back once their minutes are up
+ let ready = queue.findIndex(c => !st(c).seen || st(c).due <= now);
+ // nothing else left: show the soonest relearning card early rather than stopping
+ if (ready < 0 && queue.length) ready = queue.reduce((b, c, i) => st(c).due < st(queue[b]).due ? i : b, 0);
+ cur = ready >= 0 ? queue.splice(ready, 1)[0] : null; revealed = false; marking = null;
+ renderStage(); renderSide();
+}
+function grade(g){
+ if (!cur || !revealed) return;
+ const before = S.st[cur.id] ? { ...S.st[cur.id] } : null, wasNew = !st(cur).seen, nk = "new_" + dkey();
+ S.st[cur.id] = schedule(st(cur), g);
+ S.log[dkey()] = (S.log[dkey()] || 0) + 1; if (wasNew) S.log[nk] = (S.log[nk] || 0) + 1;
+ if (g <= 2 && S.st[cur.id].due - Date.now() < 30 * 60e3) queue.splice(Math.min(queue.length, 3), 0, cur);
+ const card = cur; save();
+ toast("Graded " + ["","Again","Hard","Good","Easy"][g], () => { if (before) S.st[card.id] = before; else delete S.st[card.id]; S.log[dkey()]--; if (wasNew) S.log[nk]--; queue = queue.filter(c => c !== card); queue.unshift(card); save(); nextCard(); });
+ nextCard();
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+function topicName(c){ const g = SUB[c.sub].groups.find(x => x.id === c.grp); return g ? (g.topics[c.top] || g.topics[0])[0] : ""; }
+function grpName(c){ const g = SUB[c.sub].groups.find(x => x.id === c.grp); return g ? g.name : ""; }
+
+function renderStage(){
+ const el = $("#stage");
+ if (!cur) {
+  const total = allCards().filter(inFilter).length, upcoming = allCards().filter(inFilter).filter(c => st(c).seen).sort((a,b) => st(a).due - st(b).due)[0];
+  el.innerHTML = `<div class="card"><div class="meta"></div><div class="empty"><h2>${total ? "All caught up" : "No cards here yet"}</h2>
+   <p>${total ? (upcoming ? "Next card due " + esc(new Date(st(upcoming).due).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})) + ". " : "") + "Make new cards on a weak topic, or widen the filter to other subjects." : "Pick more subjects on the left, or make cards for this paper."}</p>
+   <div class="btns" style="justify-content:center"><button class="btn" data-go="make">Make cards</button>${newLeft() === 0 ? `<button class="btn" id="moreNew">Add 10 more new today</button>` : ""}</div></div></div>`;
+  return;
+ }
+ const s = SUB[cur.sub], x = st(cur);
+ const pts = Array.isArray(cur.pts) && cur.pts.length ? `<ol class="pts">${cur.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ol>` : "";
+ el.innerHTML = `<article class="card flip" aria-live="polite">
+  <div class="meta"><span class="tag"><i style="background:${s.col}"></i>${esc(s.name)}</span><span>${esc(grpName(cur))}</span><span>· ${esc(topicName(cur))}</span>
+   ${cur.marks ? `<span class="pill mk">${esc(cur.marks)} mark${cur.marks == 1 ? "" : "s"}</span>` : ""}${cur.ht ? `<span class="pill">Higher only</span>` : ""}${!x.seen ? `<span class="pill">New</span>` : ""}${x.lapses > 2 ? `<span class="pill">Leech · forgotten ${x.lapses}×</span>` : ""}</div>
+  <p class="q">${esc(cur.q)}</p>
+  <label class="lbl" for="mine" style="color:var(--muted)">${revealed ? "Your answer" : "Recall it before you look – type it or say it out loud"}</label>
+  <textarea id="mine" class="mine" rows="3" ${revealed && !marking ? "" : ""} placeholder="Ctrl + Enter to reveal">${esc(window.__draft || "")}</textarea>
+  ${revealed ? `<div class="reveal"><h3>Answer</h3><p class="ans">${esc(cur.a)}</p>${pts ? `<h3>Mark scheme points</h3>${pts}` : ""}<div id="fb">${fbHtml()}</div></div>` : ""}
+ </article>
+ ${revealed ? `<div class="btns">${sampleFn ? `<button class="btn" id="markBtn" ${marking === "busy" ? "disabled" : ""}>${marking === "busy" ? "Marking…" : "Mark my answer with Claude"}</button>` : ""}</div>
+ <div class="grades" role="group" aria-label="How well did you recall it?">${[1,2,3,4].map(g => `<button class="g${g}" data-g="${g}">${["","Again","Hard","Good","Easy"][g]}<small>${fmtIvl(schedule(x, g))}</small></button>`).join("")}</div>
+ <p class="kbd">Keys: 1 Again · 2 Hard · 3 Good · 4 Easy. Be honest – "Again" brings it back in a minute.</p>`
+ : `<div class="btns"><button class="btn pri" id="showBtn">Show answer</button><button class="btn" id="skipBtn">Skip for now</button></div>`}`;
+ const ta = $("#mine"); ta.addEventListener("input", () => { window.__draft = ta.value; });
+ if (!revealed && matchMedia("(pointer:fine)").matches) ta.focus({ preventScroll:true });
+}
+function fbHtml(){
+ if (!marking || marking === "busy") return "";
+ if (marking.err) return `<div class="fb">${esc(marking.err)}</div>`;
+ const m = marking;
+ return `<div class="fb"><h3>Claude's marking</h3><div class="sc">${esc(m.score)} / ${esc(m.max)}</div>
+  ${m.got && m.got.length ? `<ul>${m.got.map(t => `<li class="ok">✓ ${esc(t)}</li>`).join("")}</ul>` : ""}
+  ${m.missed && m.missed.length ? `<ul>${m.missed.map(t => `<li class="miss">✗ ${esc(t)}</li>`).join("")}</ul>` : ""}
+  ${m.tip ? `<p style="margin:4px 0">${esc(m.tip)}</p>` : ""}${m.grade ? `<p style="margin:4px 0"><b>Suggested grade:</b> ${esc(m.grade)}</p>` : ""}</div>`;
+}
+function reveal(){ if (!cur) return; revealed = true; renderStage(); }
+
+$("#stage").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ if (b.id === "showBtn") reveal();
+ else if (b.id === "skipBtn") { queue.push(cur); window.__draft = ""; nextCard(); }
+ else if (b.dataset.g) { window.__draft = ""; grade(+b.dataset.g); }
+ else if (b.id === "markBtn") markAnswer();
+ else if (b.id === "moreNew") { S.log["new_" + dkey()] = Math.max(0, (S.log["new_" + dkey()] || 0) - 10); save(); buildQueue(); }
+ else if (b.dataset.go) show(b.dataset.go);
+});
+document.addEventListener("keydown", e => {
+ if (view !== "review" || !cur) return;
+ if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !revealed) { e.preventDefault(); reveal(); return; }
+ if (e.target.matches("textarea,input,select")) return;
+ if (!revealed && (e.key === " " || e.key === "Enter")) { e.preventDefault(); reveal(); }
+ else if (revealed && /^[1-4]$/.test(e.key)) { window.__draft = ""; grade(+e.key); }
+});
+
+// ---------- Claude ----------
+let sampleFn = null;
+async function markAnswer(){
+ const mine = ($("#mine") || {}).value || "";
+ if (!mine.trim()) { marking = { err:"Type your answer in the box first, then Claude can mark it." }; renderStage(); return; }
+ const s = SUB[cur.sub], card = cur; marking = "busy"; renderStage();
+ const prompt = `You are a strict but fair ${s.board} examiner for ${s.full} (${s.code}). Mark a GCSE student's flashcard answer.
+Exam style: ${s.style || SCI_STYLE}
+Topic: ${grpName(card)} – ${topicName(card)}
+Question: ${card.q}
+${card.marks ? "Marks available: " + card.marks : "Treat as a recall card worth 1–3 marks depending on how many separate points the model answer has."}
+Model answer: ${card.a}
+${card.pts && card.pts.length ? "Mark scheme points: " + card.pts.join(" | ") : ""}
+Student's answer: """${mine.slice(0, 2500)}"""
+Credit correct alternatives and equivalent wording (oe). Do not credit vague answers that would not score in the real exam. Be specific about what is missing.
+Reply with JSON only: {"score": number, "max": number, "got": ["point credited", ...], "missed": ["point missing or wrong", ...], "tip": "one sentence on how to get full marks next time", "grade": "Again" | "Hard" | "Good" | "Easy"}`;
+ try {
+  const r = await sampleFn.json(prompt, { modelTier:"quick" });
+  if (cur !== card) return;
+  marking = r && typeof r === "object" ? r : { err:"Couldn't read Claude's marking – grade yourself." };
+ } catch(e) {
+  if (cur !== card) return;
+  marking = { err: e && e.code === "rate_limited" ? "Claude is busy – wait a moment and try again." : e && e.code === "not_granted" ? "Marking needs permission to use Claude." : "Marking didn't work – grade yourself this time." };
+ }
+ renderStage();
+}
+
+// ================= SIDE PANEL =================
+function renderSide(){
+ const now = Date.now(), cs = allCards().filter(tierOk);
+ $("#sDue").textContent = cs.filter(inFilter).filter(c => st(c).seen && st(c).due <= now).length + (cur && st(cur).seen ? 1 : 0);
+ $("#sNew").textContent = newLeft();
+ const d = daysToExam(); $("#sDays").textContent = d == null ? "–" : Math.max(0, d);
+ $("#revSubs").innerHTML = SUBJECTS.map(s => { const due = cs.filter(c => c.sub === s.id && st(c).seen && st(c).due <= now).length;
+  return `<button class="chip" data-sub="${s.id}" aria-pressed="${S.settings.subs.includes(s.id)}"><span class="dot" style="background:${s.col}"></span>${esc(s.name)}${due ? `<span class="n">${due}</span>` : ""}</button>`; }).join("");
+ const opts = [`<option value="all">All papers</option>`];
+ SUBJECTS.filter(s => S.settings.subs.includes(s.id)).forEach(s => s.groups.forEach(g => opts.push(`<option value="${s.id}|${g.id}" ${S.settings.grp === s.id + "|" + g.id ? "selected" : ""}>${esc(s.name + " – " + g.name)}</option>`)));
+ $("#revGrp").innerHTML = opts.join("");
+ if (S.settings.grp !== "all" && !$("#revGrp").value) S.settings.grp = "all";
+}
+$("#revSubs").addEventListener("click", e => {
+ const b = e.target.closest("[data-sub]"); if (!b) return;
+ const id = b.dataset.sub, on = S.settings.subs.includes(id);
+ S.settings.subs = on ? S.settings.subs.filter(x => x !== id) : S.settings.subs.concat(id);
+ save(); buildQueue();
+});
+$("#revGrp").addEventListener("change", e => { S.settings.grp = e.target.value; save(); buildQueue(); });
+
+// ================= MAKE CARDS =================
+let mk = { sub:"bio", grp:"p1", top:"all", n:15, style:"mix", gen:null, busy:false, ctl:null, msg:"" };
+function renderMake(){
+ const s = SUB[mk.sub]; if (!s.groups.some(g => g.id === mk.grp)) mk.grp = s.groups[0].id;
+ const g = s.groups.find(x => x.id === mk.grp);
+ const papers = Array.isArray(s.papers) ? s.papers : s.papers[S.settings.mathsTier];
+ $("#makeSheet").innerHTML = `<h2>Make cards</h2><p class="note">Claude writes cards from your exam board's specification and past-paper style. You review them before they join your deck.</p>
+ <div class="form">
+  <div class="f"><label class="lbl" for="mkSub">Subject</label><select id="mkSub">${SUBJECTS.map(x => `<option value="${x.id}" ${x.id === mk.sub ? "selected" : ""}>${esc(x.name)} – ${esc(x.board)} ${esc(x.code)}</option>`).join("")}</select></div>
+  <div class="f"><label class="lbl" for="mkGrp">${s.paperNote ? "Spec area" : "Paper"}</label><select id="mkGrp">${s.groups.map(x => `<option value="${x.id}" ${x.id === mk.grp ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
+  <div class="f"><label class="lbl" for="mkTop">Topic</label><select id="mkTop"><option value="all">All topics – mixed</option>${g.topics.map((t, i) => `<option value="${i}" ${String(i) === String(mk.top) ? "selected" : ""}>${esc(t[0])}</option>`).join("")}</select></div>
+  ${s.tiered ? `<div class="f"><span class="lbl">Tier</span><div class="chips" id="mkTier">${["Higher","Foundation"].map(t => `<button class="chip" data-tier="${t}" aria-pressed="${(s.id === "ocrm" ? S.settings.mathsTier : S.settings.sciTier) === t}">${t}</button>`).join("")}</div></div>` : ""}
+  <div class="f"><span class="lbl">Card type</span><div class="chips" id="mkStyle">${[["facts","Key facts"],["exam","Exam questions"],["mix","Mix"]].map(([k, l]) => `<button class="chip" data-style="${k}" aria-pressed="${mk.style === k}">${l}</button>`).join("")}</div></div>
+  <div class="f"><span class="lbl">How many</span><div class="chips" id="mkN">${[10,15,25].map(n => `<button class="chip" data-n="${n}" aria-pressed="${mk.n === n}">${n}</button>`).join("")}</div></div>
+  ${s.lit ? `<div class="f" style="grid-column:1/-1"><label class="lbl" for="mkTexts">Your set texts (needed for good Literature cards)</label><input type="text" id="mkTexts" value="${esc(S.settings.texts)}" placeholder="e.g. Macbeth, A Christmas Carol, An Inspector Calls, Power and Conflict"></div>` : ""}
+ </div>
+ <div><span class="lbl">Real papers</span><ul class="papers">${papers.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${s.paperNote ? `<p class="note" style="margin-top:6px">${esc(s.paperNote)}</p>` : ""}</div>
+ <div class="btns" style="margin-top:16px"><button class="btn pri" id="mkGo" ${mk.busy || !sampleFn ? "disabled" : ""}>${mk.busy ? "Writing cards…" : "Generate cards"}</button>${mk.busy ? `<button class="btn" id="mkStop">Stop</button>` : ""}</div>
+ <p class="status ${mk.err ? "err" : ""}" id="mkStatus">${esc(sampleFn ? mk.msg : "Generating needs Claude – open this page on claude.ai. You can still review the starter cards and add your own in Deck.")}</p>
+ ${mk.gen ? genList() : ""}`;
+}
+function genList(){
+ const sel = mk.gen.filter(c => c.keep).length;
+ return `<div class="btns" style="margin-top:10px"><button class="btn pri" id="mkAdd" ${sel ? "" : "disabled"}>Add ${sel} card${sel === 1 ? "" : "s"} to deck</button><button class="btn" id="mkDiscard">Discard</button></div>
+ <div class="list">${mk.gen.map((c, i) => `<div class="row genrow"><input type="checkbox" data-k="${i}" ${c.keep ? "checked" : ""} aria-label="Keep card ${i + 1}"><div><div class="rq">${esc(c.q)}</div><div class="ra" style="max-height:none">${esc(c.a)}</div>${c.pts && c.pts.length ? `<div class="rm">${c.pts.map(p => `<span>• ${esc(p)}</span>`).join("")}</div>` : ""}<div class="rm"><span>${esc(topicName(c))}</span>${c.marks ? `<span>${esc(c.marks)} marks</span>` : ""}${c.ht ? "<span>Higher only</span>" : ""}</div></div></div>`).join("")}</div>`;
+}
+async function generate(){
+ const s = SUB[mk.sub], g = s.groups.find(x => x.id === mk.grp);
+ const tops = mk.top === "all" ? g.topics.map((t, i) => [i, t]) : [[+mk.top, g.topics[+mk.top]]];
+ const tier = s.id === "ocrm" ? S.settings.mathsTier : s.sci ? S.settings.sciTier : null;
+ const existing = allCards().filter(c => c.sub === s.id && c.grp === g.id).map(c => "- " + c.q.slice(0, 110)).slice(-70);
+ const styleTxt = { facts:"KEY FACT cards: short precise questions (definitions, equations with units, dates, names, key quotes, core study details, method steps) with concise answers.",
+  exam:"EXAM QUESTION cards: short exam-style questions in this board's exact wording with a [marks] tariff of 1–6, and the mark-scheme points that earn each mark. No essay questions over 6 marks; for long essays instead ask for a plan or the key arguments.",
+  mix:"A MIX: about 60% key-fact cards and 40% short exam-style questions (1–6 marks) with mark-scheme points." }[mk.style];
+ const prompt = `You write active-recall flashcards for a UK GCSE student revising ${s.full} (${s.board}, spec ${s.code}).
+Paper: ${g.name}.${tier ? " Tier: " + tier + "." : ""} ${s.paperNote || ""}
+Exam style: ${s.style || SCI_STYLE}
+${s.sci ? "Combined Science: Trilogy content ONLY. Never use Triple-only content (" + s.tripleOnly + ")." + (tier === "Foundation" ? " Foundation tier: no (HT) content." : " Mark Higher-tier-only content with ht: true.") : ""}
+${s.id === "ocrm" ? (tier === "Foundation" ? "Foundation tier: no Higher-only content (marked (H))." : "Mark Higher-only content (H) with ht: true.") : ""}
+${s.lit ? "The student's set texts: " + (S.settings.texts || "not given – write cards on methods, terminology and assessment objectives that apply to any text, and do not assume a text") + ". Quote public-domain texts (Shakespeare, 19th-century novels) only where you are sure of the exact wording; never reproduce in-copyright poems." : ""}
+${s.id === "hist" ? "Use only accurate, specific facts, dates and names. Do not invent quotations from real people." : ""}
+${s.id === "psy" ? "Only use the core studies named in the specification. Never invent study details you are unsure of." : ""}
+SPECIFICATION CONTENT (never test anything outside it):
+${tops.map(([i, t]) => `[topic ${i}] ${t[0]}: ${t[1]}`).join("\n")}
+Write ${mk.n} NEW cards. ${styleTxt}
+Rules: one idea per card; the question must make sense alone; answers must be accurate and exam-ready (include units, key terms the mark scheme wants); spread cards across the listed topics; prioritise what is most commonly examined and what students most often lose marks on; maths and science calculation cards give a worked method then the answer; plain text with Unicode symbols (x², √, π, ≤, →), no LaTeX or markdown.
+Do NOT repeat or rephrase these existing cards:
+${existing.join("\n") || "(none yet)"}
+Reply with JSON only: {"cards":[{"topic": <topic number>, "q": "question", "a": "model answer", "marks": <number or null>, "points": ["mark-scheme point", ...] or [], "ht": true|false}]}`;
+ mk.busy = true; mk.err = false; mk.msg = "Claude is writing your cards…"; mk.gen = null; renderMake();
+ mk.ctl = new AbortController();
+ try {
+  const r = await sampleFn.json(prompt, { signal:mk.ctl.signal, modelTier:"default" });
+  const list = r && Array.isArray(r.cards) ? r.cards : [];
+  mk.gen = list.filter(c => c && c.q && c.a).map(c => {
+   const t = Number.isInteger(+c.topic) && g.topics[+c.topic] ? +c.topic : tops[0][0];
+   return { id:"c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), sub:s.id, grp:g.id, top:t, q:String(c.q).slice(0, 1200), a:String(c.a).slice(0, 2500),
+    marks: c.marks ? Math.min(20, +c.marks || 0) || null : null, pts: Array.isArray(c.points) ? c.points.slice(0, 12).map(String) : [], ht: !!c.ht, type: c.marks ? "exam" : "fact", src:"ai", keep:true, created:Date.now() };
+  });
+  mk.msg = mk.gen.length ? `${mk.gen.length} cards ready. Untick any you don't want, then add them.` : "Claude didn't return any cards – try again.";
+  mk.err = !mk.gen.length;
+ } catch(e) {
+  mk.err = true;
+  mk.msg = e && e.name === "AbortError" ? "Stopped." : e && e.code === "rate_limited" ? "Claude is busy – try again in a minute." : e && e.code === "not_granted" ? "Generating needs permission to use Claude." : "Couldn't generate cards – try again.";
+ }
+ mk.busy = false; renderMake();
+}
+$("#makeSheet").addEventListener("change", e => {
+ const t = e.target;
+ if (t.id === "mkSub") { mk.sub = t.value; mk.top = "all"; mk.gen = null; }
+ else if (t.id === "mkGrp") { mk.grp = t.value; mk.top = "all"; }
+ else if (t.id === "mkTop") mk.top = t.value;
+ else if (t.id === "mkTexts") { S.settings.texts = t.value.slice(0, 300); save(); return; }
+ else if (t.dataset.k != null) { mk.gen[+t.dataset.k].keep = t.checked; const b = $("#mkAdd"); const n = mk.gen.filter(c => c.keep).length; b.textContent = `Add ${n} card${n === 1 ? "" : "s"} to deck`; b.disabled = !n; return; }
+ renderMake();
+});
+$("#makeSheet").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ if (b.dataset.tier) { if (mk.sub === "ocrm") S.settings.mathsTier = b.dataset.tier; else S.settings.sciTier = b.dataset.tier; save(); renderMake(); }
+ else if (b.dataset.style) { mk.style = b.dataset.style; renderMake(); }
+ else if (b.dataset.n) { mk.n = +b.dataset.n; renderMake(); }
+ else if (b.id === "mkGo") generate();
+ else if (b.id === "mkStop" && mk.ctl) mk.ctl.abort();
+ else if (b.id === "mkDiscard") { mk.gen = null; mk.msg = ""; renderMake(); }
+ else if (b.id === "mkAdd") {
+  const add = mk.gen.filter(c => c.keep); add.forEach(c => { const { keep, ...card } = c; S.cards[card.id] = card; });
+  if (!S.settings.subs.includes(mk.sub)) S.settings.subs.push(mk.sub);
+  mk.gen = null; mk.msg = `Added ${add.length} cards. They'll appear as new cards in Review (up to ${S.settings.newPerDay} new a day).`; save(); renderMake(); buildQueue();
+ }
+});
+
+// ================= DECK =================
+let dk = { sub:"all", q:"", showAdd:false };
+function renderDeck(){
+ const cs = allCards().filter(c => (dk.sub === "all" || c.sub === dk.sub) && (!dk.q || (c.q + " " + c.a).toLowerCase().includes(dk.q.toLowerCase())));
+ const shown = cs.slice(0, 200);
+ $("#deckSheet").innerHTML = `<h2>Deck</h2><p class="note">${allCards().length} cards. Starter cards are built in; cards you make or write are yours to edit.</p>
+ <div class="form">
+  <div class="f"><label class="lbl" for="dkSub">Subject</label><select id="dkSub"><option value="all">All subjects</option>${SUBJECTS.map(s => `<option value="${s.id}" ${dk.sub === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+  <div class="f"><label class="lbl" for="dkQ">Search</label><input type="text" id="dkQ" value="${esc(dk.q)}" placeholder="e.g. osmosis, Versailles, quadratic"></div>
+  <div class="f"><span class="lbl">Settings</span><div class="btns"><button class="btn" id="dkNew">${dk.showAdd ? "Close" : "Write a card"}</button></div></div>
+ </div>
+ ${dk.showAdd ? addForm() : ""}
+ <details style="margin:8px 0 4px"><summary class="lbl" style="cursor:pointer">Study settings</summary>
+  <div class="form"><div class="f"><label class="lbl" for="setNew">New cards per day</label><input type="number" id="setNew" min="0" max="200" value="${S.settings.newPerDay}"></div>
+  <div class="f"><label class="lbl" for="setExam">First exam date</label><input type="date" id="setExam" value="${esc(S.settings.exam)}"></div>
+  <div class="f"><label class="lbl" for="setMT">Maths tier</label><select id="setMT">${["Higher","Foundation"].map(t => `<option ${S.settings.mathsTier === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+  <div class="f"><label class="lbl" for="setST">Science tier</label><select id="setST">${["Higher","Foundation"].map(t => `<option ${S.settings.sciTier === t ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+  <p class="note">Intervals are capped at a third of the days left before your first exam, so nothing drops out of sight before May.</p>
+ </details>
+ <div class="list">${shown.map(c => { const x = st(c), sb = SUB[c.sub];
+  return `<div class="row"><div><div class="rq">${esc(c.q)}</div><div class="ra">${esc(c.a)}</div>
+   <div class="rm"><span class="tag"><i style="background:${sb.col}"></i>${esc(sb.name)}</span><span>${esc(grpName(c))}</span><span>${esc(topicName(c))}</span>
+   <span>${x.seen ? (x.due <= Date.now() ? "Due now" : "Due " + esc(new Date(x.due).toLocaleDateString("en-GB", { day:"numeric", month:"short" }))) : "New"}</span>${x.lapses ? `<span>Forgotten ${x.lapses}×</span>` : ""}${x.sus ? "<span>Suspended</span>" : ""}${c.src === "seed" ? "<span>Starter</span>" : c.src === "ai" ? "<span>Claude</span>" : "<span>Yours</span>"}</div></div>
+   <div class="act"><button class="btn" data-sus="${esc(c.id)}">${x.sus ? "Unsuspend" : "Suspend"}</button>${x.seen ? `<button class="btn" data-reset="${esc(c.id)}">Reset</button>` : ""}<button class="btn" data-del="${esc(c.id)}">Delete</button></div></div>`; }).join("")}
+ </div>${cs.length > shown.length ? `<p class="note">Showing 200 of ${cs.length}. Search to narrow it down.</p>` : ""}${!cs.length ? `<p class="note" style="padding:14px 0">No cards match.</p>` : ""}`;
+}
+function addForm(){
+ const s = SUB[dk.sub === "all" ? "bio" : dk.sub];
+ return `<div class="subj" id="addCard"><div class="form" style="margin-top:0">
+  <div class="f"><label class="lbl" for="acSub">Subject</label><select id="acSub">${SUBJECTS.map(x => `<option value="${x.id}" ${x.id === s.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
+  <div class="f"><label class="lbl" for="acGrp">Paper / area</label><select id="acGrp">${s.groups.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join("")}</select></div>
+  <div class="f"><label class="lbl" for="acTop">Topic</label><select id="acTop">${s.groups[0].topics.map((t, i) => `<option value="${i}">${esc(t[0])}</option>`).join("")}</select></div></div>
+  <div class="f"><label class="lbl" for="acQ">Question</label><textarea id="acQ" rows="2"></textarea></div>
+  <div class="f" style="margin-top:10px"><label class="lbl" for="acA">Answer</label><textarea id="acA" rows="3"></textarea></div>
+  <div class="btns" style="margin-top:10px"><button class="btn pri" id="acSave">Save card</button></div></div>`;
+}
+$("#deckSheet").addEventListener("change", e => {
+ const t = e.target;
+ if (t.id === "dkSub") { dk.sub = t.value; renderDeck(); }
+ else if (t.id === "setNew") { S.settings.newPerDay = Math.max(0, Math.min(200, +t.value || 0)); save(); }
+ else if (t.id === "setExam") { S.settings.exam = t.value; save(); }
+ else if (t.id === "setMT") { S.settings.mathsTier = t.value; save(); }
+ else if (t.id === "setST") { S.settings.sciTier = t.value; save(); }
+ else if (t.id === "acSub") { const s = SUB[t.value]; $("#acGrp").innerHTML = s.groups.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join(""); $("#acTop").innerHTML = s.groups[0].topics.map((x, i) => `<option value="${i}">${esc(x[0])}</option>`).join(""); }
+ else if (t.id === "acGrp") { const g = SUB[$("#acSub").value].groups.find(x => x.id === t.value); $("#acTop").innerHTML = g.topics.map((x, i) => `<option value="${i}">${esc(x[0])}</option>`).join(""); }
+});
+let dkTimer; $("#deckSheet").addEventListener("input", e => { if (e.target.id === "dkQ") { clearTimeout(dkTimer); dkTimer = setTimeout(() => { dk.q = e.target.value; renderDeck(); const i = $("#dkQ"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); } });
+$("#deckSheet").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ const find = id => allCards().find(c => c.id === id);
+ if (b.id === "dkNew") { dk.showAdd = !dk.showAdd; renderDeck(); }
+ else if (b.id === "acSave") {
+  const q = $("#acQ").value.trim(), a = $("#acA").value.trim();
+  if (!q || !a) { $("#acQ").focus(); return; }
+  const id = "m_" + Date.now().toString(36);
+  S.cards[id] = { id, sub:$("#acSub").value, grp:$("#acGrp").value, top:+$("#acTop").value, q, a, type:"fact", src:"me", created:Date.now() };
+  save(); renderDeck(); buildQueue(); toast("Card saved");
+ }
+ else if (b.dataset.sus) { const x = stW(b.dataset.sus); x.sus = !x.sus; save(); renderDeck(); buildQueue(); }
+ else if (b.dataset.reset) { const id = b.dataset.reset, old = S.st[id]; delete S.st[id]; save(); renderDeck(); buildQueue(); toast("Progress reset", () => { S.st[id] = old; save(); renderDeck(); buildQueue(); }); }
+ else if (b.dataset.del) {
+  const id = b.dataset.del, c = find(id), oldSt = S.st[id];
+  if (c.src === "seed") S.hidden[id] = 1; else delete S.cards[id];
+  delete S.st[id]; save(); renderDeck(); buildQueue();
+  toast("Card deleted", () => { if (c.src === "seed") delete S.hidden[id]; else S.cards[id] = c; if (oldSt) S.st[id] = oldSt; save(); renderDeck(); buildQueue(); });
+ }
+});
+
+// ================= PROGRESS =================
+function renderProgress(){
+ const now = Date.now(), cs = allCards().filter(tierOk);
+ let streak = 0; for (let d = today0(); S.log[dkey(d)]; d -= DAY) streak++;
+ if (!S.log[dkey()]) { for (let d = today0() - DAY; S.log[dkey(d)]; d -= DAY) streak++; }
+ const week = Array.from({ length:7 }, (_, i) => S.log[dkey(today0() - i * DAY)] || 0).reduce((a, b) => a + b, 0);
+ const seen = cs.filter(c => st(c).n), totN = seen.reduce((a, c) => a + st(c).n, 0), totA = seen.reduce((a, c) => a + (st(c).again || 0), 0);
+ $("#progSheet").innerHTML = `<h2>Progress</h2><p class="note">Mature = interval of 3+ weeks. Weakest topics are the ones you press "Again" on most.</p>
+ <div class="big"><div><b>${S.log[dkey()] || 0}</b><span>reviews today</span></div><div><b>${week}</b><span>last 7 days</span></div><div><b>${streak}</b><span>day streak</span></div><div><b>${totN ? Math.round(100 - 100 * totA / totN) : "–"}${totN ? "%" : ""}</b><span>recalled first time</span></div><div><b>${daysToExam() ?? "–"}</b><span>days to first exam</span></div></div>
+ ${SUBJECTS.map(s => {
+  const sc = cs.filter(c => c.sub === s.id), n = sc.length || 1;
+  const mat = sc.filter(c => st(c).seen && st(c).ivl >= 21).length, lrn = sc.filter(c => st(c).seen && st(c).ivl < 21).length, nw = sc.length - mat - lrn, due = sc.filter(c => st(c).seen && st(c).due <= now).length;
+  const topics = {}; sc.forEach(c => { const k = grpName(c) + " · " + topicName(c), x = st(c); const t = topics[k] = topics[k] || { n:0, a:0 }; t.n += x.n || 0; t.a += x.again || 0; });
+  const weak = Object.entries(topics).filter(([, t]) => t.n >= 3 && t.a).sort((a, b) => b[1].a / b[1].n - a[1].a / a[1].n).slice(0, 3);
+  return `<div class="subj"><h3><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${s.col};display:inline-block"></span>${esc(s.name)} <span class="note" style="font-weight:400">${esc(s.board)} ${esc(s.code)} · ${sc.length} cards · ${due} due</span></h3>
+   <div class="bar" role="img" aria-label="${mat} mature, ${lrn} learning, ${nw} new"><span style="width:${100 * mat / n}%;background:var(--good)"></span><span style="width:${100 * lrn / n}%;background:${s.col}"></span></div>
+   <div class="legend"><span><i style="background:var(--good)"></i>${mat} mature</span><span><i style="background:${s.col}"></i>${lrn} learning</span><span><i style="background:var(--line)"></i>${nw} new</span></div>
+   ${weak.length ? `<ul class="weak">${weak.map(([k, t]) => `<li>${esc(k)} – forgot ${Math.round(100 * t.a / t.n)}% of reviews <button class="btn" style="min-height:34px;padding:2px 10px;font-size:13px" data-mk="${s.id}|${esc(k)}">Make more cards</button></li>`).join("")}</ul>` : ""}</div>`; }).join("")}`;
+}
+$("#progSheet").addEventListener("click", e => {
+ const b = e.target.closest("[data-mk]"); if (!b) return;
+ const [sid, k] = b.dataset.mk.split("|"), s = SUB[sid];
+ for (const g of s.groups) { const i = g.topics.findIndex(t => k === g.name + " · " + t[0]); if (i >= 0) { mk.sub = sid; mk.grp = g.id; mk.top = String(i); mk.gen = null; mk.msg = ""; break; } }
+ show("make");
+});
+
+// ================= SHELL =================
+let view = "review", toastFn = null, toastT;
+function toast(msg, undo){ $("#toastMsg").textContent = msg; toastFn = undo || null; $("#toastBtn").hidden = !undo; $("#toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $("#toast").hidden = true, 5000); }
+$("#toastBtn").addEventListener("click", () => { if (toastFn) toastFn(); $("#toast").hidden = true; });
+function show(v){
+ view = v; document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v));
+ ["review","make","deck","progress"].forEach(x => $("#v-" + x).hidden = x !== v);
+ if (v === "review") { renderSide(); if (!cur) buildQueue(); } if (v === "make") renderMake(); if (v === "deck") renderDeck(); if (v === "progress") renderProgress();
+}
+function renderAll(){ show(view); }
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+
+buildQueue(); renderSide();
+if (window.claude && window.claude.use) {
+ claude.use("sample").then(f => { sampleFn = f; if (view === "make") renderMake(); if (cur && revealed) renderStage(); });
+ connect();
+}
+}
+</script>
+</body>
+</html>
