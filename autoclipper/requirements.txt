@@ -1,0 +1,8 @@
+anthropic>=2.20
+faster-whisper>=1.1
+opencv-python-headless>=4.9,<5   # OpenCV 5 removed the Haar face detector used for reframing
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0
+yt-dlp>=2025.1.1
+pytest>=8

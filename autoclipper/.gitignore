@@ -1,0 +1,8 @@
+.env
+.tokens/
+out/
+downloads/
+fonts/*.ttf
+fonts/*.otf
+__pycache__/
+.pytest_cache/
