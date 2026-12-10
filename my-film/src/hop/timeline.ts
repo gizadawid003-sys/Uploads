@@ -25,116 +25,42 @@ export type Segment = {
 };
 
 // Relative caption frames are measured from the segment start.
+const S = (
+  world: WorldId,
+  from: number,
+  to: number,
+  h0: number,
+  h1: number,
+  compare: string,
+  captions: Segment["captions"],
+  climbStart = 0,
+  climbEnd = 110,
+): Segment => ({ world, from, to, h0, h1, climbStart, climbEnd, compare, captions });
+
 export const SEGMENTS: Segment[] = [
-  {
-    world: "garden",
-    from: 0,
-    to: 180,
-    h0: 0,
-    h1: 0.5,
-    climbStart: 112,
-    climbEnd: 150,
-    compare: "Taller than a garden gnome",
-    captions: [
-      { from: 6, to: 95, text: "Meet Pip. Pip can jump.", hl: "Pip" },
-      { from: 100, to: 180, text: "Every 5 seconds, 10× higher.", hl: "10× higher" },
-    ],
-  },
-  {
-    world: "rooftops",
-    from: 180,
-    to: 330,
-    h0: 0.5,
-    h1: 5,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "Rooftop height",
-    captions: [{ from: 10, to: 150, text: "5 m. Level with the chimneys.", hl: "5 m." }],
-  },
-  {
-    world: "town",
-    from: 330,
-    to: 480,
-    h0: 5,
-    h1: 50,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "As tall as Nelson's Column",
-    captions: [{ from: 10, to: 150, text: "50 m. The whole street is watching.", hl: "50 m." }],
-  },
-  {
-    world: "high",
-    from: 480,
-    to: 630,
-    h0: 50,
-    h1: 500,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "Higher than The Shard",
-    captions: [{ from: 10, to: 150, text: "500 m. The pigeons are confused.", hl: "500 m." }],
-  },
-  {
-    world: "clouds",
-    from: 630,
-    to: 780,
-    h0: 500,
-    h1: 5000,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "Above the clouds",
-    captions: [{ from: 10, to: 150, text: "5 km. Seat 23A can't believe it.", hl: "5 km." }],
-  },
-  {
-    world: "stratosphere",
-    from: 780,
-    to: 930,
-    h0: 5000,
-    h1: 50000,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "Higher than a weather balloon",
-    captions: [{ from: 10, to: 150, text: "50 km. The sky turns black.", hl: "black" }],
-  },
-  {
-    world: "orbit",
-    from: 930,
-    to: 1080,
-    h0: 50000,
-    h1: 500000,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "Past the Space Station",
-    captions: [{ from: 10, to: 150, text: "500 km. The astronauts wave.", hl: "500 km." }],
-  },
-  {
-    world: "globe",
-    from: 1080,
-    to: 1230,
-    h0: 500000,
-    h1: 5000000,
-    climbStart: 0,
-    climbEnd: 110,
-    compare: "The whole planet in one look",
-    captions: [{ from: 10, to: 150, text: "5,000 km. Earth looks tiny.", hl: "tiny" }],
-  },
-  {
-    world: "moon",
-    from: 1230,
-    to: 1650,
-    h0: 5000000,
-    h1: 384400000,
-    climbStart: 0,
-    climbEnd: 130,
-    compare: "Distance to the Moon",
-    captions: [
-      { from: 10, to: 140, text: "One last hop…", hl: "last" },
-      { from: 150, to: 255, text: "384,400 km. Touchdown.", hl: "Touchdown." },
-      { from: 262, to: 420, text: "One small hop for Pip.", hl: "small hop" },
-    ],
-  },
+  S("garden", 0, 120, 0, 0.5, "Taller than a garden gnome", [
+    { from: 0, to: 58, text: "What if every jump went 10× higher?", hl: "10× higher?" },
+    { from: 62, to: 120, text: "Pip is about to find out.", hl: "find out." },
+  ], 62, 92),
+  S("rooftops", 120, 270, 0.5, 5, "Rooftop height", [{ from: 10, to: 150, text: "5 m. Level with the chimneys.", hl: "chimneys." }]),
+  S("town", 270, 420, 5, 50, "As tall as Nelson's Column", [{ from: 10, to: 150, text: "50 m. The whole street looks up.", hl: "looks up." }]),
+  S("high", 420, 570, 50, 500, "Higher than The Shard", [{ from: 10, to: 150, text: "500 m. The pigeons file a complaint.", hl: "complaint." }]),
+  S("clouds", 570, 720, 500, 5000, "Above the clouds", [{ from: 10, to: 150, text: "5 km. Seat 23A can't believe it.", hl: "can't believe it." }]),
+  S("stratosphere", 720, 870, 5000, 50000, "Higher than a weather balloon", [{ from: 10, to: 150, text: "50 km. The sky runs out of blue.", hl: "out of blue." }]),
+  S("orbit", 870, 1020, 50000, 500000, "Past the Space Station", [{ from: 10, to: 150, text: "500 km. The astronauts wave back.", hl: "wave back." }]),
+  S("globe", 1020, 1170, 500000, 5000000, "The whole planet in one look", [{ from: 10, to: 150, text: "5,000 km. Home fits in one look.", hl: "one look." }]),
+  S("moon", 1170, 1590, 5000000, 384400000, "Distance to the Moon", [
+    { from: 10, to: 140, text: "One last hop…", hl: "last" },
+    { from: 150, to: 255, text: "384,400 km. Touchdown.", hl: "Touchdown." },
+    { from: 262, to: 330, text: "One small hop for Pip.", hl: "small hop" },
+  ], 0, 130),
 ];
 
-export const TOTAL_FRAMES = 1650;
+export const MOON_START = 1170;
+export const MOON_LAND_CUT = 130; // local frame: cut from approach to surface
+export const MOON_TOUCHDOWN = 158; // local frame: feet hit the ground
+export const END_CARD = MOON_START + 330;
+export const TOTAL_FRAMES = 1590;
 
 export const segmentAt = (frame: number): Segment => {
   for (const s of SEGMENTS) {
@@ -159,9 +85,16 @@ export const climbProgress = (s: Segment, local: number) =>
 export const altitudeAt = (frame: number): number => {
   const s = segmentAt(frame);
   const local = frame - s.from;
-  const p = s.world === "garden" ? easeOut(climbProgress(s, local)) : easeOut(climbProgress(s, local));
+  const p = easeOut(climbProgress(s, local));
   if (s.h0 <= 0) return s.h1 * p;
   return s.h0 * Math.pow(s.h1 / s.h0, p);
+};
+
+// Secondary imperial line, like the "0 mph" under the km/h in the references.
+export const formatImperial = (m: number) => {
+  const ft = m * 3.28084;
+  if (ft < 5280) return `${ft < 10 ? ft.toFixed(1) : Math.round(ft).toLocaleString("en-GB")} ft`;
+  return `${Math.round(m / 1609.344).toLocaleString("en-GB")} miles`;
 };
 
 export const formatAltitude = (m: number) => {

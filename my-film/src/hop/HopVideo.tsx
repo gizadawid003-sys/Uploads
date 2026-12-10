@@ -3,8 +3,8 @@ import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Overlay } from "./Overlay";
-import { SEGMENTS, segmentAt } from "./timeline";
-import { MOON_LAND_CUT, MOON_TOUCHDOWN, WORLD_COMPONENTS } from "./worlds";
+import { MOON_LAND_CUT, MOON_TOUCHDOWN, SEGMENTS, segmentAt } from "./timeline";
+import { WORLD_COMPONENTS } from "./worlds";
 
 const Scene3D: React.FC = () => {
   const frame = useCurrentFrame();

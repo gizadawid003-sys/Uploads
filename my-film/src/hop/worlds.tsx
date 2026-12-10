@@ -25,7 +25,7 @@ import {
   roofGeo,
 } from "./props";
 import { Flat, rng } from "./materials";
-import { Segment, altitudeAt, climbProgress, easeInOut, easeOut } from "./timeline";
+import { MOON_LAND_CUT, MOON_TOUCHDOWN, Segment, altitudeAt, climbProgress, easeInOut, easeOut, segmentAt } from "./timeline";
 
 type V3 = [number, number, number];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -110,6 +110,52 @@ const flyPose = (local: number, seed = 0): PipPose => ({
   blink: local % 70 > 66 ? 1 : 0,
 });
 
+
+/* ---------- Pure camera functions (shared by the 3D worlds and the callout labels) ---------- */
+type Cam = { pos: V3; look: V3; fov: number };
+const camTown = (seg: Segment, local: number, frame: number): Cam => {
+  const pipY = altitudeAt(frame);
+  const sh = shake(local, seg.to - seg.from, 0.05);
+  const p = climbProgress(seg, local);
+  return { pos: [1.6 + sh[0], pipY + lerp(0.6, 2.4, p) + sh[1], lerp(4.6, 5.4, p)], look: [0, pipY - 0.15, 0], fov: 46 };
+};
+const camClouds = (seg: Segment, local: number): Cam => {
+  const sh = shake(local, seg.to - seg.from, 0.06);
+  return { pos: [1.6 + sh[0], 0.4 + sh[1], 4.6], look: [0, -0.2, -2], fov: 48 };
+};
+const camStrato = (seg: Segment, local: number): Cam => {
+  const sh = shake(local, seg.to - seg.from, 0.06);
+  return { pos: [1.4 + sh[0], 0.6 + sh[1], 4.8], look: [0, -0.4, -2], fov: 50 };
+};
+const camOrbit = (seg: Segment, local: number): Cam => {
+  const sh = shake(local, seg.to - seg.from, 0.06);
+  return { pos: [1.3 + sh[0], 0.5 + sh[1], 4.8], look: [0, -0.3, -2], fov: 50 };
+};
+const camGlobe = (seg: Segment, local: number): Cam => {
+  const sh = shake(local, seg.to - seg.from, 0.06);
+  return { pos: [0.9 + sh[0], 0.9 + sh[1], 3.8], look: [0, -0.6, -2], fov: 52 };
+};
+const camMoonSurface = (local: number): Cam => {
+  const f = local - MOON_LAND_CUT;
+  const tdown = MOON_TOUCHDOWN - MOON_LAND_CUT;
+  const fall = clamp01(f / tdown);
+  const yAir = (1 - fall * fall) * 7;
+  const sinceLand = f - tdown;
+  const pull = easeInOut(win(sinceLand, 120, 260));
+  const shakeLand = sinceLand >= 0 && sinceLand < 10 ? (10 - sinceLand) * 0.012 : 0;
+  return {
+    pos: [lerp(1.0, 0.4, pull) + shakeLand * Math.sin(f * 3), lerp(1.0, 1.7, pull) + yAir * 0.55 + shakeLand, lerp(4.0, 6.6, pull)],
+    look: [0, lerp(0.7, 1.9, pull) + yAir * 0.7, lerp(0, -4, pull)],
+    fov: 44,
+  };
+};
+const planePos = (local: number): V3 => [lerp(-70, 70, win(local, 20, 130)), -3.5, -26];
+const balloonPos = (local: number): V3 => [-3.2, lerp(14, -16, win(local, 15, 120)), -7];
+const issPos = (local: number): V3 => [lerp(60, -60, win(local, 10, 140)), 2.2, -26];
+const COLUMN_TOP: V3 = [13, 50, -66];
+const GLOBE_MOON: V3 = [34, 30, -260];
+const SURFACE_EARTH: V3 = [-9, 11, -60];
+
 export type WorldProps = { seg: Segment; local: number; frame: number };
 
 /* =========================================================
@@ -121,21 +167,21 @@ export const GardenWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   const footOffset = 0.56;
 
   let pose: PipPose;
-  if (local < 95) {
-    const waveIn = win(local, 22, 32) * (1 - win(local, 80, 90));
+  if (local < 45) {
+    const waveIn = win(local, 6, 14) * (1 - win(local, 34, 42));
     pose = {
       ...defaultPose,
       squash: 1 + Math.sin(local * 0.25) * 0.025,
       wave: waveIn,
       wavePhase: local * 0.55,
       mouth: 0.35 + waveIn * 0.4,
-      blink: (local > 12 && local < 16) || (local > 62 && local < 66) ? 1 : 0,
-      lookX: local < 40 ? lerp(-0.6, 0.1, win(local, 0, 14)) : 0.1,
+      blink: local > 28 && local < 32 ? 1 : 0,
+      lookX: lerp(-0.5, 0.1, win(local, 0, 10)),
       lookY: 0.05,
       tilt: Math.sin(local * 0.12) * 0.04,
     };
   } else if (local < seg.climbStart) {
-    const c = easeOut(win(local, 95, 110));
+    const c = easeOut(win(local, 45, 58));
     pose = { ...defaultPose, squash: lerp(1, 0.7, c), armsUp: 0, mouth: 0.1, lookY: lerp(0, 0.9, c), tuck: 0 };
   } else {
     pose = flyPose(local - seg.climbStart);
@@ -143,7 +189,7 @@ export const GardenWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
     pose.lookY = 0.6;
   }
   const pipY = footOffset + h;
-  const intro = easeInOut(win(local, 0, 100));
+  const intro = easeInOut(win(local, 0, 70));
   const sh = shake(local, seg.to - seg.from, 0.03);
 
   const fence = useMemo(() => {
@@ -381,7 +427,7 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
       <Instanced geometry={icoGeo} items={data.trees} castShadow />
       {fields && <Instanced geometry={boxGeo} items={data.patches} />}
       {/* church tower */}
-      <group position={[-40, 0, -52]}>
+      <group position={[-18, 0, -50]}>
         <mesh geometry={boxGeo} scale={[8, 26, 8]} castShadow>
           <Flat color="#d8d2c4" />
         </mesh>
@@ -394,7 +440,7 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
         </mesh>
       </group>
       {/* column with a statue on top */}
-      <group position={[34, 0, -78]}>
+      <group position={[13, 0, -66]}>
         <mesh geometry={boxGeo} scale={[8, 4, 8]}>
           <Flat color="#cfc7b6" />
         </mesh>
@@ -424,19 +470,13 @@ export const TownWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   const h = altitudeAt(frame);
   const pipY = h;
   const pose = flyPose(local, 2);
-  const sh = shake(local, seg.to - seg.from, 0.05);
-  const p = climbProgress(seg, local);
+  const cam = camTown(seg, local, frame);
   return (
     <>
       <SkyDome top="#3f9cff" bottom="#d6efff" />
       <fog attach="fog" args={["#d6efff", 120, 900]} />
       <DayLights target={[0, 0, -10]} shadowSize={70} sun={[40, 70, 30]} />
-      <CameraRig
-        pos={[1.6 + sh[0], pipY + lerp(0.6, 2.4, p) + sh[1], lerp(4.6, 5.4, p)]}
-        look={[0, pipY - 0.15, 0]}
-        fov={46}
-        far={9000}
-      />
+      <CameraRig pos={cam.pos} look={cam.look} fov={cam.fov} far={9000} />
       <TownGround extent={260} fields={false} />
       <Cloud position={[-60, 120, -400]} s={14} seed={8} />
       <Cloud position={[90, 150, -520]} s={16} seed={9} />
@@ -502,7 +542,6 @@ export const CloudWorld: React.FC<WorldProps> = ({ seg, local }) => {
   const planeT = win(local, 20, 130);
   pose.lookX = lerp(-0.8, 0.8, planeT);
   pose.lookY = 0.1;
-  const sh = shake(local, seg.to - seg.from, 0.06);
   const sea = useMemo(() => {
     const r = rng(50);
     const items: InstanceItem[] = [];
@@ -531,7 +570,7 @@ export const CloudWorld: React.FC<WorldProps> = ({ seg, local }) => {
       <fog attach="fog" args={["#cde7ff", 80, 700]} />
       <hemisphereLight args={["#dcefff", "#8fb6d6", 1.4]} />
       <directionalLight position={[40, 60, 30]} intensity={2.8} color="#fff1d6" />
-      <CameraRig pos={[1.6 + sh[0], 0.4 + sh[1], 4.6]} look={[0, -0.2, -2]} fov={48} far={9000} />
+      <CameraRig {...camClouds(seg, local)} far={9000} />
       <group position={[0, seaY, 0]}>
         <Instanced geometry={icoGeo} items={sea} />
       </group>
@@ -539,7 +578,7 @@ export const CloudWorld: React.FC<WorldProps> = ({ seg, local }) => {
         const y = 40 - ((local * 1.6 + c.off) % 160);
         return <Cloud key={i} position={[c.x, y, c.z]} s={c.s} seed={c.seed} opacity={0.95} />;
       })}
-      <Airliner position={[lerp(-70, 70, planeT), -3.5, -26]} s={1.1} rotation={0} />
+      <Airliner position={planePos(local)} s={1.1} rotation={0} />
       <Pip pose={pose} position={[0, 0, 0]} scale={0.6} />
     </>
   );
@@ -551,7 +590,6 @@ export const CloudWorld: React.FC<WorldProps> = ({ seg, local }) => {
 export const StratoWorld: React.FC<WorldProps> = ({ seg, local }) => {
   const p = easeOut(climbProgress(seg, local));
   const pose = flyPose(local, 5);
-  const sh = shake(local, seg.to - seg.from, 0.06);
   const R = 600;
   const earthY = -R - lerp(30, 140, p);
   const top = new THREE.Color("#1d5fd0").lerp(new THREE.Color("#02030b"), p).getStyle();
@@ -564,9 +602,9 @@ export const StratoWorld: React.FC<WorldProps> = ({ seg, local }) => {
       <Stars opacity={p * 0.9} />
       <hemisphereLight args={["#cfe0ff", "#335577", 1.1]} />
       <directionalLight position={[50, 30, 40]} intensity={3} color="#fff4e0" />
-      <CameraRig pos={[1.4 + sh[0], 0.6 + sh[1], 4.8]} look={[0, -0.4, -2]} fov={50} far={6000} />
+      <CameraRig {...camStrato(seg, local)} far={6000} />
       <Earth position={[0, earthY, -250]} radius={R} rotation={local * 0.002} />
-      <Balloon position={[-3.2, lerp(14, -16, bt), -7]} s={0.8} />
+      <Balloon position={balloonPos(local)} s={0.8} />
       <Pip pose={pose} position={[0, 0, 0]} scale={0.6} />
     </>
   );
@@ -585,7 +623,6 @@ export const OrbitWorld: React.FC<WorldProps> = ({ seg, local }) => {
   pose.wavePhase = local * 0.5;
   pose.lookX = lerp(0.8, -0.8, issT);
   pose.mouth = 0.9;
-  const sh = shake(local, seg.to - seg.from, 0.06);
   const R = 400;
   return (
     <>
@@ -603,9 +640,9 @@ export const OrbitWorld: React.FC<WorldProps> = ({ seg, local }) => {
         <sphereGeometry args={[90, 24, 16]} />
         <meshBasicMaterial color="#ffe7a8" transparent opacity={0.18} fog={false} depthWrite={false} />
       </mesh>
-      <CameraRig pos={[1.3 + sh[0], 0.5 + sh[1], 4.8]} look={[0, -0.3, -2]} fov={50} far={6000} />
+      <CameraRig {...camOrbit(seg, local)} far={6000} />
       <Earth position={[0, -R - lerp(60, 160, p), -200]} radius={R} rotation={local * 0.003 + 1} />
-      <SpaceStation position={[lerp(60, -60, issT), 2.2, -26]} s={0.9} rotation={[0.25, 0.4, 0.1]} />
+      <SpaceStation position={issPos(local)} s={0.9} rotation={[0.25, 0.4, 0.1]} />
       <Pip pose={pose} position={[0, 0, 0]} scale={0.6} />
     </>
   );
@@ -619,17 +656,16 @@ export const GlobeWorld: React.FC<WorldProps> = ({ seg, local }) => {
   const pose = flyPose(local, 7);
   pose.lookY = -0.6;
   pose.lookX = -0.2;
-  const sh = shake(local, seg.to - seg.from, 0.06);
   return (
     <>
       <color attach="background" args={["#02030a"]} />
       <Stars count={2500} />
       <ambientLight intensity={0.3} />
       <directionalLight position={[30, 20, 20]} intensity={3.4} color="#fff6e8" />
-      <CameraRig pos={[0.9 + sh[0], 0.9 + sh[1], 3.8]} look={[0, -0.6, -2]} fov={52} far={6000} />
+      <CameraRig {...camGlobe(seg, local)} far={6000} />
       <Earth position={[0, lerp(-9, -6, p), lerp(-14, -70, p)]} radius={8} rotation={local * 0.01 + 2} />
       {/* the Moon, far away, top right: where Pip is going */}
-      <mesh geometry={moonGeo} position={[34, 30, -260]} scale={lerp(3, 5, p)}>
+      <mesh geometry={moonGeo} position={GLOBE_MOON} scale={lerp(3, 5, p)}>
         <meshStandardMaterial vertexColors flatShading roughness={1} />
       </mesh>
       <Pip pose={{ ...pose, spin: Math.sin(local * 0.03) * 0.2 }} position={[0, 0, 0]} scale={0.6} />
@@ -640,8 +676,8 @@ export const GlobeWorld: React.FC<WorldProps> = ({ seg, local }) => {
 /* =========================================================
    9. Moon: approach, landing, flag, wave
    ========================================================= */
-const LAND_CUT = 130;
-const TOUCHDOWN = 158;
+const LAND_CUT = MOON_LAND_CUT;
+const TOUCHDOWN = MOON_TOUCHDOWN;
 
 const moonSurfaceGeo = (() => {
   const g = new THREE.PlaneGeometry(260, 260, 90, 90);
@@ -754,9 +790,7 @@ export const MoonWorld: React.FC<WorldProps> = ({ local }) => {
 
   const flagRaise = easeOut(win(sinceLand, 78, 100));
   const dustK = clamp01(sinceLand / 40);
-  const pull = easeInOut(win(sinceLand, 120, 260));
   const pipY = 0.56 + yAir;
-  const shakeLand = sinceLand >= 0 && sinceLand < 10 ? (10 - sinceLand) * 0.012 : 0;
 
   return (
     <>
@@ -764,18 +798,13 @@ export const MoonWorld: React.FC<WorldProps> = ({ local }) => {
       <Stars count={2500} />
       <hemisphereLight args={["#b8c4ff", "#2a2733", 0.7]} />
       <DayLights target={[0, 0, -2]} shadowSize={12} sun={[-12, 10, 8]} intensity={3.4} />
-      <CameraRig
-        pos={[lerp(1.0, 0.4, pull) + shakeLand * Math.sin(f * 3), lerp(1.0, 1.7, pull) + yAir * 0.55 + shakeLand, lerp(4.0, 6.6, pull)]}
-        look={[0, lerp(0.7, 1.9, pull) + yAir * 0.7, lerp(0, -4, pull)]}
-        fov={44}
-        far={6000}
-      />
+      <CameraRig {...camMoonSurface(local)} far={6000} />
       <mesh geometry={moonSurfaceGeo} receiveShadow>
         <meshStandardMaterial color="#c4c1cc" flatShading roughness={1} />
       </mesh>
       <Instanced geometry={icoGeo} items={rocks} castShadow />
       {/* Earth hanging in the sky */}
-      <Earth position={[-9, 11, -60]} radius={5} rotation={local * 0.004} />
+      <Earth position={SURFACE_EARTH} radius={5} rotation={local * 0.004} />
       {/* landing dust */}
       {sinceLand >= 0 && dustK < 1 &&
         dust.map((d, i) => (
@@ -811,5 +840,50 @@ export const WORLD_COMPONENTS = {
   moon: MoonWorld,
 } as const;
 
-export const MOON_LAND_CUT = LAND_CUT;
-export const MOON_TOUCHDOWN = TOUCHDOWN;
+
+/* ---------- Callout labels (thin line + caption pointing at real objects) ---------- */
+export type Callout = { x: number; y: number; label: string; sub: string; opacity: number; key: string };
+
+const project = (cam: Cam, p: V3, width: number, height: number) => {
+  const c = new THREE.PerspectiveCamera(cam.fov, width / height, 0.1, 10000);
+  c.position.set(...cam.pos);
+  c.lookAt(...cam.look);
+  c.updateMatrixWorld();
+  c.updateProjectionMatrix();
+  const v = new THREE.Vector3(...p).project(c);
+  if (v.z > 1) return null;
+  return { x: (v.x * 0.5 + 0.5) * width, y: (1 - (v.y * 0.5 + 0.5)) * height };
+};
+
+export const getCallouts = (frame: number, width: number, height: number): Callout[] => {
+  const seg = segmentAt(frame);
+  const local = frame - seg.from;
+  const fade = (a: number, b: number) => Math.min(win(local, a, a + 8), 1 - win(local, b - 8, b));
+  const items: { cam: Cam; p: V3; label: string; sub: string; o: number }[] = [];
+  if (seg.world === "town") items.push({ cam: camTown(seg, local, frame), p: COLUMN_TOP, label: "NELSON'S COLUMN", sub: "52 m tall", o: fade(20, 120) });
+  if (seg.world === "clouds") {
+    const pp = planePos(local);
+    items.push({ cam: camClouds(seg, local), p: [pp[0] + 2, pp[1] + 1.2, pp[2]], label: "AIRLINER", sub: "climbing to 11 km", o: fade(45, 112) });
+  }
+  if (seg.world === "stratosphere") {
+    const bp = balloonPos(local);
+    items.push({ cam: camStrato(seg, local), p: [bp[0], bp[1] + 4.6, bp[2]], label: "WEATHER BALLOON", sub: "tops out near 35 km", o: fade(22, 85) });
+  }
+  if (seg.world === "orbit") {
+    const ip = issPos(local);
+    items.push({ cam: camOrbit(seg, local), p: [ip[0], ip[1] + 0.5, ip[2]], label: "SPACE STATION", sub: "orbits at 408 km", o: fade(30, 105) });
+  }
+  if (seg.world === "globe") items.push({ cam: camGlobe(seg, local), p: GLOBE_MOON, label: "THE MOON", sub: "384,400 km away", o: fade(30, 140) });
+  if (seg.world === "moon" && local > MOON_LAND_CUT) {
+    const since = local - MOON_TOUCHDOWN;
+    items.push({ cam: camMoonSurface(local), p: SURFACE_EARTH, label: "HOME", sub: "everyone you know", o: Math.min(win(since, 175, 185), 1 - win(since, 300, 310)) });
+  }
+  const out: Callout[] = [];
+  items.forEach((it, i) => {
+    if (it.o <= 0) return;
+    const sp = project(it.cam, it.p, width, height);
+    if (!sp || sp.x < 60 || sp.x > width - 60 || sp.y < 80 || sp.y > height - 80) return;
+    out.push({ ...sp, label: it.label, sub: it.sub, opacity: it.o, key: `${seg.world}-${i}` });
+  });
+  return out;
+};
