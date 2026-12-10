@@ -21,10 +21,15 @@ import {
   coneGeo,
   cylGeo,
   icoGeo,
-  moonGeo,
+  Moon,
+  PhysicalSky,
+  foliageGeo,
+  rep as texRep,
+  rockGeo,
   roofGeo,
 } from "./props";
 import { Flat, rng } from "./materials";
+import { asphaltTex, cloudDeckTex, cloudSprite, facadeTex, fieldsTex, grassTex, pavingTex, regolithTex, roofTex, woodTex } from "./textures";
 import { MOON_LAND_CUT, MOON_TOUCHDOWN, Segment, altitudeAt, climbProgress, easeInOut, easeOut, segmentAt } from "./timeline";
 
 type V3 = [number, number, number];
@@ -58,13 +63,14 @@ const CameraRig: React.FC<{ pos: V3; look: V3; fov?: number; near?: number; far?
 const DayLights: React.FC<{ target?: V3; shadowSize?: number; sun?: V3; intensity?: number }> = ({
   target = [0, 0, 0],
   shadowSize = 14,
-  sun = [10, 16, 8],
-  intensity = 2.6,
+  sun = [14, 11, 9],
+  intensity = 3.2,
 }) => {
   const light = useMemo(() => {
-    const l = new THREE.DirectionalLight("#fff3dc", intensity);
+    const l = new THREE.DirectionalLight("#ffeed6", intensity);
     l.castShadow = true;
-    l.shadow.mapSize.set(2048, 2048);
+    l.shadow.mapSize.set(4096, 4096);
+    l.shadow.radius = 3;
     l.shadow.bias = -0.0004;
     l.shadow.normalBias = 0.02;
     return l;
@@ -84,7 +90,7 @@ const DayLights: React.FC<{ target?: V3; shadowSize?: number; sun?: V3; intensit
   });
   return (
     <>
-      <hemisphereLight args={["#cfe8ff", "#6c8a4a", 1.25]} />
+      <hemisphereLight args={["#cfe8ff", "#6c7a4a", 0.35]} />
       <primitive object={light} />
       <primitive object={light.target} />
     </>
@@ -210,18 +216,19 @@ export const GardenWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   }, []);
   const grassTufts = useMemo(() => {
     const r = rng(9);
-    return Array.from({ length: 160 }).map(() => ({
-      p: [r() * 24 - 12, 0, r() * 8 - 2] as V3,
-      s: [0.05, 0.12 + r() * 0.12, 0.05] as V3,
-      r: r() * 3,
-      c: r() > 0.5 ? "#5fae45" : "#6dbd52",
-    }));
+    const cols = ["#4e7f33", "#5d8f3c", "#6a9a44", "#7aa04a", "#567f36"];
+    return Array.from({ length: 5000 }).map(() => {
+      const x = r() * 16 - 8;
+      const z = r() * 9 - 2.4;
+      const tall = 0.06 + r() * 0.1;
+      return { p: [x, 0, z] as V3, s: [0.012, tall, 0.012] as V3, r: r() * 3, c: cols[Math.floor(r() * cols.length)] };
+    });
   }, []);
 
   return (
     <>
-      <SkyDome top="#3f9cff" bottom="#d6efff" />
-      <fog attach="fog" args={["#d6efff", 30, 140]} />
+<PhysicalSky sun={[14, 11, 9]} />
+      <fogExp2 attach="fog" args={["#c9dcea", 0.006]} />
       <DayLights target={[0, 0, -2]} shadowSize={14} />
       <CameraRig
         pos={[lerp(1.8, 0.7, intro) + sh[0], 1.15 + h * 0.7 + sh[1], lerp(6.0, 4.5, intro)]}
@@ -231,21 +238,20 @@ export const GardenWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
       {/* ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[400, 400]} />
-        <Flat color="#7cc35a" />
+        <Flat color="#ffffff" map={texRep(grassTex(), 90, 90)} roughness={0.95} />
       </mesh>
-      <Instanced geometry={coneGeo} items={grassTufts} />
+      <Instanced geometry={coneGeo} items={grassTufts} receiveShadow />
       {/* stepping stones */}
       {[0.4, 1.3, 2.2, 3.1].map((z, i) => (
-        <mesh key={z} position={[i % 2 ? 0.25 : -0.2, 0.01, z]} scale={[0.35, 0.03, 0.28]}>
-          <cylinderGeometry args={[1, 1, 1, 7]} />
-          <Flat color="#c9c3b8" />
+        <mesh key={z} position={[i % 2 ? 0.25 : -0.2, 0.0, z]} scale={[0.35, 0.03, 0.28]} geometry={rockGeo} receiveShadow castShadow>
+          <Flat color="#b9b2a6" roughness={0.9} />
         </mesh>
       ))}
-      <Instanced geometry={boxGeo} items={fence} castShadow />
+      <Instanced geometry={boxGeo} items={fence} castShadow receiveShadow map={woodTex()} roughness={0.8} />
       <Instanced geometry={icoGeo} items={flowers} />
-      <House position={[0, 0, -9]} w={10} h={6} d={6} wall="#f1d9b5" roof="#c2553f" door="#2f6fdb" />
-      <House position={[-12, 0, -11]} w={8} h={5.5} d={6} wall="#a9cbe3" roof="#4a3f55" door="#e8283c" />
-      <House position={[12, 0, -11]} w={8} h={5.5} d={6} wall="#f3b8a5" roof="#4a3f55" door="#ffd23f" />
+      <House position={[0, 0, -9]} w={10} h={6} d={6} roof="#9a5a48" door="#244f8f" />
+      <House position={[-12, 0, -11]} w={8} h={5.5} d={6} wall="#efe6d6" brick={false} roof="#6d6066" door="#8d1f2a" />
+      <House position={[12, 0, -11]} w={8} h={5.5} d={6} roof="#6d6066" door="#2d5a3d" />
       <Tree position={[-4.2, 0, -4.5]} s={1.2} />
       <Tree position={[4.8, 0, -5.5]} s={1.4} color="#4f9e40" />
       <Tree position={[-18, 0, -20]} s={2} />
@@ -254,19 +260,18 @@ export const GardenWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
       {/* flower pot */}
       <group position={[1.4, 0, -0.8]}>
         <mesh geometry={cylGeo} scale={[0.22, 0.32, 0.22]} castShadow>
-          <Flat color="#d0643a" />
+          <Flat color="#b85a3a" roughness={0.9} />
         </mesh>
-        <mesh geometry={icoGeo} position={[0, 0.48, 0]} scale={0.26} castShadow>
-          <Flat color="#4cc95a" />
+        <mesh geometry={foliageGeo} position={[0, 0.48, 0]} scale={0.26} castShadow>
+          <Flat color="#3f7f34" />
         </mesh>
       </group>
-      <Cloud position={[-30, 38, -160]} s={6} seed={1} />
-      <Cloud position={[40, 46, -190]} s={7} seed={2} />
-      <Cloud position={[5, 60, -230]} s={6} seed={4} />
+      <Cloud position={[-60, 70, -260]} s={14} seed={1} />
+      <Cloud position={[70, 85, -300]} s={16} seed={2} />
       {/* Pip's shadow helper: blob on the ground so the hop reads */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={lerp(0.36, 0.22, clamp01(h / 0.5))}>
         <circleGeometry args={[1, 24]} />
-        <meshBasicMaterial color="#2a3d1a" transparent opacity={lerp(0.35, 0.15, clamp01(h / 0.5))} depthWrite={false} />
+        <meshBasicMaterial color="#1e2a14" transparent opacity={lerp(0.25, 0.1, clamp01(h / 0.5))} depthWrite={false} />
       </mesh>
       <Pip pose={pose} position={[0, pipY, 0]} scale={PIP_SCALE} />
     </>
@@ -281,28 +286,38 @@ export const RooftopWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   const pipY = 0.56 + h;
   const pose = flyPose(local, 1);
   const sh = shake(local, seg.to - seg.from, 0.04);
-  const walls = ["#c9654b", "#e6a35a", "#a9cbe3", "#f1d9b5", "#9ccf8f", "#e58fa0", "#c9654b", "#f3d27a"];
-  const doors = ["#2f6fdb", "#e8283c", "#ffd23f", "#2a9d8f"];
+  const walls = ["#ffffff", "#efe4cf", "#ffffff", "#d9e4e8", "#ffffff", "#f0dcd2", "#ffffff", "#e8e2c8"];
+  const doors = ["#244f8f", "#8d1f2a", "#2d5a3d", "#1f1f24"];
   const birdX = lerp(-6, 7, win(local, 30, 140));
   return (
     <>
-      <SkyDome top="#3f9cff" bottom="#d6efff" />
-      <fog attach="fog" args={["#d6efff", 40, 180]} />
+<PhysicalSky sun={[14, 11, 9]} />
+      <fogExp2 attach="fog" args={["#c9dcea", 0.005]} />
       <DayLights target={[0, h, -3]} shadowSize={16} />
       <CameraRig pos={[1.4 + sh[0], pipY + 0.35 + sh[1], 4.4]} look={[0, pipY + 0.1, -1]} fov={44} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[400, 400]} />
-        <Flat color="#7cc35a" />
+        <Flat color="#ffffff" map={texRep(grassTex(), 90, 90)} roughness={0.95} />
       </mesh>
-      {/* pavement + road */}
-      <mesh position={[0, 0.02, -1]} scale={[60, 0.04, 4]}>
+      {/* pavement, kerb + road with markings */}
+      <mesh position={[0, 0.02, -1]} scale={[60, 0.04, 4]} receiveShadow>
         <boxGeometry />
-        <Flat color="#c9c6c0" />
+        <Flat color="#ffffff" map={texRep(pavingTex(), 40, 2.6)} roughness={0.9} />
       </mesh>
-      <mesh position={[0, 0.01, 4]} scale={[60, 0.02, 6]}>
+      <mesh position={[0, 0.03, 1.02]} scale={[60, 0.08, 0.15]} receiveShadow>
         <boxGeometry />
-        <Flat color="#4d4f57" />
+        <Flat color="#bdb8ae" roughness={0.9} />
       </mesh>
+      <mesh position={[0, 0.01, 4]} scale={[60, 0.02, 6]} receiveShadow>
+        <boxGeometry />
+        <Flat color="#ffffff" map={texRep(asphaltTex(), 30, 3)} roughness={0.95} />
+      </mesh>
+      {Array.from({ length: 20 }).map((_, i) => (
+        <mesh key={i} position={[(i - 10) * 3, 0.025, 4]} scale={[1.6, 0.01, 0.12]}>
+          <boxGeometry />
+          <Flat color="#e9e6dc" roughness={0.7} />
+        </mesh>
+      ))}
       {Array.from({ length: 12 }).map((_, i) => (
         <House
           key={i}
@@ -311,7 +326,8 @@ export const RooftopWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
           h={4}
           d={5}
           wall={walls[i % walls.length]}
-          roof={i % 3 === 0 ? "#3d3a4f" : "#5a4b63"}
+          brick={i % 2 === 0}
+          roof={i % 3 === 0 ? "#6d6066" : "#8a5a4a"}
           door={doors[i % doors.length]}
         />
       ))}
@@ -319,7 +335,7 @@ export const RooftopWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
       {[-6, 6].map((x) => (
         <group key={x} position={[x, 0, 0.6]}>
           <mesh geometry={cylGeo} scale={[0.08, 4.2, 0.08]} castShadow>
-            <Flat color="#2d2f36" />
+            <Flat color="#2d2f36" metalness={0.6} roughness={0.4} />
           </mesh>
           <mesh position={[0, 4.25, 0]} scale={[0.25, 0.18, 0.25]}>
             <boxGeometry />
@@ -329,14 +345,22 @@ export const RooftopWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
       ))}
       {/* parked car */}
       <group position={[-3.5, 0, 3]}>
-        <mesh position={[0, 0.55, 0]} scale={[3.6, 0.8, 1.7]} castShadow>
-          <boxGeometry />
-          <Flat color="#e8283c" />
+        <mesh position={[0, 0.62, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.42, 1, 0.82]} castShadow>
+          <capsuleGeometry args={[1, 2.2, 12, 24]} />
+          <meshPhysicalMaterial color="#b3192b" roughness={0.3} clearcoat={1} clearcoatRoughness={0.05} />
         </mesh>
-        <mesh position={[-0.2, 1.2, 0]} scale={[2, 0.6, 1.5]} castShadow>
-          <boxGeometry />
-          <Flat color="#ffd6d6" />
+        <mesh position={[-0.2, 1.05, 0]} scale={[1.1, 0.42, 0.72]} castShadow>
+          <sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshPhysicalMaterial color="#1a222c" roughness={0.05} clearcoat={1} />
         </mesh>
+        {[-1.2, 1.2].map((x) =>
+          [-0.78, 0.78].map((z) => (
+            <mesh key={`${x}${z}`} position={[x, 0.34, z]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+              <cylinderGeometry args={[0.34, 0.34, 0.22, 24]} />
+              <Flat color="#1c1c1f" roughness={0.8} />
+            </mesh>
+          )),
+        )}
       </group>
       <Tree position={[9, 0, -1]} s={1.5} />
       <Tree position={[-10, 0, -1]} s={1.3} color="#4f9e40" />
@@ -356,8 +380,7 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
     const roofs: InstanceItem[] = [];
     const trees: InstanceItem[] = [];
     const trunks: InstanceItem[] = [];
-    const patches: InstanceItem[] = [];
-    const walls = ["#c9654b", "#e6a35a", "#a9cbe3", "#f1d9b5", "#9ccf8f", "#e58fa0", "#f3d27a", "#d8d2c4"];
+        const walls = ["#c97a5e", "#e9dcc4", "#b8694e", "#f1ece2", "#d9c2a0", "#a85a44", "#ece6da", "#cfb89a"];
     const block = 26;
     const n = Math.ceil(extent / block);
     for (let bx = -n; bx <= n; bx++) {
@@ -376,31 +399,19 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
             const z = cz + side * 5.5;
             const rot = side > 0 ? Math.PI : 0;
             houses.push({ p: [x, 0, z], s: [w, hh, 6], r: rot, c: walls[Math.floor(r() * walls.length)] });
-            roofs.push({ p: [x, hh, z], s: [w * 1.08, 2.6, 6.6], r: rot, c: r() > 0.5 ? "#4a3f55" : "#b4513b" });
+            roofs.push({ p: [x, hh, z], s: [w * 1.08, 2.6, 6.6], r: rot, c: r() > 0.5 ? "#6a5e64" : "#9a5b48" });
           }
         }
         for (let k = 0; k < 3; k++) {
           const tx = cx + (r() - 0.5) * 20;
           const tz = cz + (r() > 0.5 ? 12 : -12) + (r() - 0.5) * 2;
           const s = 1.2 + r() * 1.5;
-          trunks.push({ p: [tx, 0, tz], s: [0.3 * s, 1.6 * s, 0.3 * s], c: "#7a4f2e" });
-          trees.push({ p: [tx, 2.4 * s, tz], s: [1.4 * s, 1.3 * s, 1.4 * s], c: r() > 0.5 ? "#5fb04a" : "#4f9e40" });
+          trunks.push({ p: [tx, 0, tz], s: [0.3 * s, 1.8 * s, 0.3 * s], c: "#5b4030" });
+          trees.push({ p: [tx, 2.6 * s, tz], s: [1.5 * s, 1.35 * s, 1.5 * s], r: r() * 6, c: r() > 0.5 ? "#4f7f36" : "#5e8a3c" });
         }
       }
     }
-    if (fields) {
-      const fieldCols = ["#8fcf5e", "#6fb348", "#c8d66a", "#e2cf6d", "#5fa24a", "#a3c95b"];
-      const F = 90;
-      for (let x = -40; x <= 40; x++) {
-        for (let z = -40; z <= 40; z++) {
-          const px = x * F;
-          const pz = z * F;
-          if (Math.hypot(px, pz) < extent + 40) continue;
-          patches.push({ p: [px, 0.05, pz], s: [F - 4, 0.1, F - 4], c: fieldCols[Math.floor(r() * fieldCols.length)] });
-        }
-      }
-    }
-    return { houses, roofs, trees, trunks, patches };
+    return { houses, roofs, trees, trunks };
   }, [extent, fields]);
 
   const roads = useMemo(() => {
@@ -408,8 +419,8 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
     const block = 26;
     const n = Math.ceil(extent / block);
     for (let i = -n; i <= n; i++) {
-      items.push({ p: [0, 0.03, i * block], s: [extent * 2, 0.04, 4], c: "#55575f" });
-      items.push({ p: [i * block + 13, 0.035, 0], s: [4, 0.04, extent * 2], c: "#55575f" });
+      items.push({ p: [0, 0.03, i * block], s: [extent * 2, 0.04, 4], c: "#8a8a8e" });
+      items.push({ p: [i * block + 13, 0.035, 0], s: [4, 0.04, extent * 2], c: "#8a8a8e" });
     }
     return items;
   }, [extent]);
@@ -417,22 +428,25 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
   return (
     <>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[12000, 12000]} />
-        <Flat color="#86c95f" />
+        <planeGeometry args={[extent * 2.6, extent * 2.6]} />
+        <Flat color="#ffffff" map={texRep(grassTex(), extent / 6, extent / 6)} roughness={0.95} />
       </mesh>
-      <Instanced geometry={boxGeo} items={roads} receiveShadow />
-      <Instanced geometry={boxGeo} items={data.houses} castShadow receiveShadow />
-      <Instanced geometry={roofGeo} items={data.roofs} castShadow />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow>
+        <planeGeometry args={[14000, 14000]} />
+        <Flat color="#ffffff" map={texRep(fieldsTex(), fields ? 14 : 30, fields ? 14 : 30)} roughness={0.95} />
+      </mesh>
+      <Instanced geometry={boxGeo} items={roads} receiveShadow map={texRep(asphaltTex(), 8, 1)} roughness={0.95} />
+      <Instanced geometry={boxGeo} items={data.houses} castShadow receiveShadow map={facadeTex()} roughness={0.9} />
+      <Instanced geometry={roofGeo} items={data.roofs} castShadow receiveShadow map={texRep(roofTex(), 2, 2)} roughness={0.8} />
       <Instanced geometry={cylGeo} items={data.trunks} />
-      <Instanced geometry={icoGeo} items={data.trees} castShadow />
-      {fields && <Instanced geometry={boxGeo} items={data.patches} />}
+      <Instanced geometry={foliageGeo} items={data.trees} castShadow receiveShadow roughness={0.9} />
       {/* church tower */}
       <group position={[-18, 0, -50]}>
-        <mesh geometry={boxGeo} scale={[8, 26, 8]} castShadow>
-          <Flat color="#d8d2c4" />
+        <mesh geometry={boxGeo} scale={[8, 26, 8]} castShadow receiveShadow>
+          <Flat color="#d8cfbc" roughness={0.95} />
         </mesh>
         <mesh geometry={coneGeo} position={[0, 26, 0]} scale={[6, 16, 6]} castShadow>
-          <Flat color="#4a3f55" />
+          <Flat color="#5d6166" roughness={0.6} metalness={0.3} />
         </mesh>
         <mesh position={[0, 20, 4.05]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[2, 2, 0.1, 20]} />
@@ -457,7 +471,7 @@ const TownGround: React.FC<{ extent: number; fields: boolean }> = ({ extent, fie
       {/* river */}
       <mesh position={[0, 0.06, extent * 0.25 - 220]} rotation={[0, 0.3, 0]} scale={[extent * 6, 0.05, 22]}>
         <boxGeometry />
-        <Flat color="#4fa7e6" />
+        <meshPhysicalMaterial color="#3f6f86" roughness={0.08} metalness={0.1} clearcoat={1} />
       </mesh>
     </>
   );
@@ -473,9 +487,9 @@ export const TownWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   const cam = camTown(seg, local, frame);
   return (
     <>
-      <SkyDome top="#3f9cff" bottom="#d6efff" />
-      <fog attach="fog" args={["#d6efff", 120, 900]} />
-      <DayLights target={[0, 0, -10]} shadowSize={70} sun={[40, 70, 30]} />
+      <PhysicalSky sun={[14, 11, 9]} />
+      <fogExp2 attach="fog" args={["#c9dcea", 0.0022]} />
+      <DayLights target={[0, 0, -10]} shadowSize={70} sun={[56, 44, 36]} />
       <CameraRig pos={cam.pos} look={cam.look} fov={cam.fov} far={9000} />
       <TownGround extent={260} fields={false} />
       <Cloud position={[-60, 120, -400]} s={14} seed={8} />
@@ -495,12 +509,6 @@ export const HighWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   pose.lookX = lerp(-0.6, 0.8, win(local, 30, 120));
   const sh = shake(local, seg.to - seg.from, 0.05);
   const p = climbProgress(seg, local);
-  // pigeons flying past at Pip's height
-  const flock = useMemo(() => {
-    const r = rng(21);
-    return Array.from({ length: 9 }).map(() => ({ dx: r() * 3, dy: r() * 1.6 - 0.8, dz: r() * 2 - 3, ph: r() * 6 }));
-  }, []);
-  const fx = lerp(-12, 12, win(local, 25, 125));
   const clouds = useMemo(() => {
     const r = rng(33);
     return Array.from({ length: 14 }).map((_, i) => ({
@@ -511,9 +519,9 @@ export const HighWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
   }, []);
   return (
     <>
-      <SkyDome top="#3a92fb" bottom="#d6efff" />
-      <fog attach="fog" args={["#cfe9ff", 300, 3200]} />
-      <DayLights target={[0, 0, -10]} shadowSize={120} sun={[80, 140, 60]} intensity={2.4} />
+      <PhysicalSky sun={[14, 11, 9]} />
+      <fogExp2 attach="fog" args={["#c4d8e8", 0.00045]} />
+      <DayLights target={[0, 0, -10]} shadowSize={140} sun={[112, 88, 72]} intensity={3.0} />
       <CameraRig
         pos={[1.8 + sh[0], pipY + lerp(2.4, 3.0, p) + sh[1], 5.6]}
         look={[0, pipY - 0.15, 0]}
@@ -524,9 +532,6 @@ export const HighWorld: React.FC<WorldProps> = ({ seg, local, frame }) => {
       <TownGround extent={420} fields />
       {clouds.map((c, i) => (
         <Cloud key={i} position={c.p} s={c.s} seed={c.seed} />
-      ))}
-      {flock.map((b, i) => (
-        <Bird key={i} position={[fx - b.dx * 1.6, pipY - 0.4 + b.dy, b.dz - 5]} flap={local * 0.8 + b.ph} s={0.3} />
       ))}
       <Pip pose={pose} position={[0, pipY, 0]} scale={0.6} />
     </>
@@ -545,19 +550,20 @@ export const CloudWorld: React.FC<WorldProps> = ({ seg, local }) => {
   const sea = useMemo(() => {
     const r = rng(50);
     const items: InstanceItem[] = [];
-    for (let i = 0; i < 900; i++) {
-      const x = (r() - 0.5) * 900;
-      const z = -r() * 700 + 60;
-      const s = 6 + r() * 12;
-      items.push({ p: [x, r() * 4, z], s: [s * 1.4, s * 0.6, s], c: r() > 0.7 ? "#eef3fb" : "#ffffff" });
+    for (let i = 0; i < 260; i++) {
+      const z = -r() * 600 + 40;
+      const spread = 120 + Math.abs(z) * 1.2;
+      const x = (r() - 0.5) * spread * 2;
+      const s = 18 + r() * 30;
+      items.push({ p: [x, 2 + r() * 6, z], s: [s * 1.5, s, 1], r: Math.floor(r() * 8), c: "" });
     }
     return items;
   }, []);
   const passing = useMemo(() => {
     const r = rng(51);
     return Array.from({ length: 8 }).map((_, i) => ({
-      x: (r() - 0.5) * 40,
-      z: -8 - r() * 30,
+      x: (r() > 0.5 ? 1 : -1) * (6 + r() * 14),
+      z: -6 - r() * 10,
       off: r() * 160,
       s: 2 + r() * 2.5,
       seed: 60 + i,
@@ -566,17 +572,25 @@ export const CloudWorld: React.FC<WorldProps> = ({ seg, local }) => {
   const seaY = lerp(-25, -70, easeOut(p));
   return (
     <>
-      <SkyDome top="#1f6fe0" bottom="#bfe2ff" />
-      <fog attach="fog" args={["#cde7ff", 80, 700]} />
-      <hemisphereLight args={["#dcefff", "#8fb6d6", 1.4]} />
-      <directionalLight position={[40, 60, 30]} intensity={2.8} color="#fff1d6" />
+      <PhysicalSky sun={[14, 7, 9]} turbidity={2} rayleigh={1.6} />
+      <fogExp2 attach="fog" args={["#d4e4f2", 0.0016]} />
+      <hemisphereLight args={["#dcefff", "#c8d8e8", 0.5]} />
+      <directionalLight position={[40, 26, 30]} intensity={3} color="#ffecd0" />
       <CameraRig {...camClouds(seg, local)} far={9000} />
       <group position={[0, seaY, 0]}>
-        <Instanced geometry={icoGeo} items={sea} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[6000, 6000]} />
+          <meshStandardMaterial map={texRep(cloudDeckTex(), 30, 30)} roughness={1} />
+        </mesh>
+        {sea.map((c, i) => (
+          <sprite key={i} position={c.p} scale={c.s}>
+            <spriteMaterial map={cloudSprite(c.r ?? 0)} transparent depthWrite={false} fog />
+          </sprite>
+        ))}
       </group>
       {passing.map((c, i) => {
         const y = 40 - ((local * 1.6 + c.off) % 160);
-        return <Cloud key={i} position={[c.x, y, c.z]} s={c.s} seed={c.seed} opacity={0.95} />;
+        return <Cloud key={i} position={[c.x, y, c.z]} s={c.s * 0.6} seed={c.seed} opacity={0.85} />;
       })}
       <Airliner position={planePos(local)} s={1.1} rotation={0} />
       <Pip pose={pose} position={[0, 0, 0]} scale={0.6} />
@@ -665,9 +679,7 @@ export const GlobeWorld: React.FC<WorldProps> = ({ seg, local }) => {
       <CameraRig {...camGlobe(seg, local)} far={6000} />
       <Earth position={[0, lerp(-9, -6, p), lerp(-14, -70, p)]} radius={8} rotation={local * 0.01 + 2} />
       {/* the Moon, far away, top right: where Pip is going */}
-      <mesh geometry={moonGeo} position={GLOBE_MOON} scale={lerp(3, 5, p)}>
-        <meshStandardMaterial vertexColors flatShading roughness={1} />
-      </mesh>
+      <Moon position={GLOBE_MOON} radius={lerp(3, 5, p)} rotation={local * 0.002} />
       <Pip pose={{ ...pose, spin: Math.sin(local * 0.03) * 0.2 }} position={[0, 0, 0]} scale={0.6} />
     </>
   );
@@ -702,9 +714,8 @@ const moonSurfaceGeo = (() => {
     if (dl < 6) y *= dl / 6;
     pos.setY(i, y);
   }
-  const ng = g.toNonIndexed();
-  ng.computeVertexNormals();
-  return ng;
+  g.computeVertexNormals();
+  return g;
 })();
 
 export const MoonWorld: React.FC<WorldProps> = ({ local }) => {
@@ -741,9 +752,7 @@ export const MoonWorld: React.FC<WorldProps> = ({ local }) => {
         <ambientLight intensity={0.25} />
         <directionalLight position={[40, 20, 30]} intensity={3.6} color="#fff6e8" />
         <CameraRig pos={[0.8 + sh[0], 1.2 + sh[1], 3.6]} look={[0, -0.8, -4]} fov={52} far={6000} />
-        <mesh geometry={moonGeo} position={[0, lerp(-6, -46, p), lerp(-300, -60, p)]} scale={lerp(14, 40, p)} rotation={[0.3, local * 0.004, 0]}>
-          <meshStandardMaterial vertexColors flatShading roughness={1} />
-        </mesh>
+        <Moon position={[0, lerp(-6, -46, p), lerp(-300, -60, p)]} radius={lerp(14, 40, p)} rotation={local * 0.004} />
         <Earth position={[-60, 40, -900]} radius={lerp(30, 20, p)} rotation={2} glow />
         <Pip pose={{ ...pose, tilt: -0.1 }} position={[0, 0, 0]} scale={0.6} />
       </>
@@ -800,9 +809,9 @@ export const MoonWorld: React.FC<WorldProps> = ({ local }) => {
       <DayLights target={[0, 0, -2]} shadowSize={12} sun={[-12, 10, 8]} intensity={3.4} />
       <CameraRig {...camMoonSurface(local)} far={6000} />
       <mesh geometry={moonSurfaceGeo} receiveShadow>
-        <meshStandardMaterial color="#c4c1cc" flatShading roughness={1} />
+        <meshStandardMaterial color="#d2d0d6" map={texRep(regolithTex(), 40, 40)} bumpMap={texRep(regolithTex(), 40, 40)} bumpScale={2} roughness={1} />
       </mesh>
-      <Instanced geometry={icoGeo} items={rocks} castShadow />
+      <Instanced geometry={rockGeo} items={rocks} castShadow receiveShadow roughness={0.95} />
       {/* Earth hanging in the sky */}
       <Earth position={SURFACE_EARTH} radius={5} rotation={local * 0.004} />
       {/* landing dust */}

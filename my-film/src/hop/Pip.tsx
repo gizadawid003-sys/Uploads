@@ -1,21 +1,22 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { Toon, outlineMaterial } from "./materials";
+import { peelBump } from "./textures";
 
-// Pip: an original character. A living tangerine with rubber-hose limbs,
-// white cartoon gloves, big red sneakers and a leaf on top.
+// Pip: an original character. A living tangerine with rubbery limbs, cloth
+// gloves, big glossy eyes and red sneakers. Shaded like a feature-animation
+// character (soft, physically based materials) rather than flat toon.
 export type PipPose = {
-  squash: number; // 1 = normal, <1 squashed, >1 stretched
-  armsUp: number; // 0 = by sides, 1 = straight up
-  wave: number; // 0..1 how much the right arm waves
-  wavePhase: number; // radians, drives the wave
-  tuck: number; // 0 = legs straight, 1 = legs tucked
-  mouth: number; // 0 = smile, 1 = wide open
-  blink: number; // 0 open, 1 closed
-  lookX: number; // -1..1
-  lookY: number; // -1..1
-  tilt: number; // body roll (radians)
-  spin: number; // body yaw (radians)
+  squash: number;
+  armsUp: number;
+  wave: number;
+  wavePhase: number;
+  tuck: number;
+  mouth: number;
+  blink: number;
+  lookX: number;
+  lookY: number;
+  tilt: number;
+  spin: number;
 };
 
 export const defaultPose: PipPose = {
@@ -32,120 +33,109 @@ export const defaultPose: PipPose = {
   spin: 0,
 };
 
-const ORANGE = "#ff8a1f";
-const LIMB = "#2a1a2e";
+const sphere = new THREE.SphereGeometry(1, 64, 48);
+const midSphere = new THREE.SphereGeometry(1, 32, 24);
 
-const Outlined: React.FC<{
-  geometry: THREE.BufferGeometry;
-  color: string;
-  thickness?: number;
-  position?: [number, number, number];
-  scale?: [number, number, number];
-  rotation?: [number, number, number];
-}> = ({ geometry, color, thickness = 1.06, position, scale, rotation }) => (
-  <group position={position} scale={scale} rotation={rotation}>
-    <mesh geometry={geometry} castShadow>
-      <Toon color={color} />
-    </mesh>
-    <mesh geometry={geometry} scale={thickness} material={outlineMaterial} />
-  </group>
-);
+// Shared materials (created once).
+const peel = peelBump();
+peel.repeat.set(3, 2);
+const M = {
+  body: new THREE.MeshPhysicalMaterial({
+    color: "#f47a12",
+    roughness: 0.48,
+    bumpMap: peel,
+    bumpScale: 1.6,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.4,
+    sheen: 0.4,
+    sheenColor: new THREE.Color("#ffb070"),
+    sheenRoughness: 0.6,
+  }),
+  stem: new THREE.MeshStandardMaterial({ color: "#5a3a1e", roughness: 0.9 }),
+  leaf: new THREE.MeshPhysicalMaterial({ color: "#3e9a3a", roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide }),
+  sclera: new THREE.MeshPhysicalMaterial({ color: "#fbfaf6", roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 }),
+  iris: new THREE.MeshStandardMaterial({ color: "#6b4524", roughness: 0.35 }),
+  pupil: new THREE.MeshStandardMaterial({ color: "#0c0708", roughness: 0.2 }),
+  spec: new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }),
+  lid: new THREE.MeshPhysicalMaterial({ color: "#e86f10", roughness: 0.5, bumpMap: peel, bumpScale: 1.2 }),
+  limb: new THREE.MeshStandardMaterial({ color: "#2b2026", roughness: 0.55 }),
+  glove: new THREE.MeshPhysicalMaterial({ color: "#f4f1ea", roughness: 0.85, sheen: 1, sheenColor: new THREE.Color("#ffffff"), sheenRoughness: 0.8 }),
+  shoe: new THREE.MeshPhysicalMaterial({ color: "#d81f33", roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
+  sole: new THREE.MeshStandardMaterial({ color: "#f2efe8", roughness: 0.8 }),
+  lace: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.7 }),
+  mouth: new THREE.MeshStandardMaterial({ color: "#3a0c16", roughness: 0.6, side: THREE.DoubleSide }),
+  tongue: new THREE.MeshStandardMaterial({ color: "#e8607c", roughness: 0.4, side: THREE.DoubleSide }),
+  teeth: new THREE.MeshStandardMaterial({ color: "#fbf8f0", roughness: 0.3, side: THREE.DoubleSide }),
+  blush: new THREE.MeshStandardMaterial({ color: "#ff5a52", roughness: 0.6, transparent: true, opacity: 0.35, depthWrite: false }),
+};
 
-const sphere = new THREE.SphereGeometry(1, 32, 24);
-const lowSphere = new THREE.SphereGeometry(1, 16, 12);
-
-const Limb: React.FC<{ from: THREE.Vector3; mid: THREE.Vector3; to: THREE.Vector3; radius: number }> = ({
-  from,
-  mid,
-  to,
-  radius,
-}) => {
+const Limb: React.FC<{ from: THREE.Vector3; mid: THREE.Vector3; to: THREE.Vector3; radius: number }> = ({ from, mid, to, radius }) => {
   const geo = useMemo(() => {
     const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
-    return new THREE.TubeGeometry(curve, 16, radius, 8, false);
+    return new THREE.TubeGeometry(curve, 24, radius, 12, false);
   }, [from, mid, to, radius]);
   useEffect(() => () => geo.dispose(), [geo]);
-  return (
-    <mesh geometry={geo} castShadow>
-      <Toon color={LIMB} />
-    </mesh>
-  );
+  return <mesh geometry={geo} material={M.limb} castShadow />;
 };
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number }> = ({
-  pose,
-  position = [0, 0, 0],
-  scale = 1,
-}) => {
+export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number }> = ({ pose, position = [0, 0, 0], scale = 1 }) => {
   const p = pose;
   const sx = 1 / Math.sqrt(p.squash);
   const sy = p.squash;
 
-  // Arms: shoulder -> hand, hands raise with armsUp, right one can wave.
   const arms = [-1, 1].map((side) => {
     const isRight = side === 1;
     const up = p.armsUp;
     const waveAmt = isRight ? p.wave : 0;
     const waveSwing = Math.sin(p.wavePhase) * 0.18 * waveAmt;
-    const hx = side * lerp(0.78, 0.62, up) + side * waveSwing;
-    const hy = lerp(-0.42, 0.78, Math.max(up, waveAmt * 0.95));
-    const hz = lerp(0.12, 0.05, up);
-    const shoulder = v(side * 0.44, -0.02, 0);
-    const hand = v(hx, hy, hz);
+    const hand = v(side * lerp(0.78, 0.62, up) + side * waveSwing, lerp(-0.42, 0.78, Math.max(up, waveAmt * 0.95)), lerp(0.12, 0.05, up));
     const mid = v(side * lerp(0.74, 0.62, up), lerp(-0.08, 0.32, Math.max(up, waveAmt)), 0.08);
-    return { side, shoulder, mid, hand };
+    return { side, shoulder: v(side * 0.44, -0.02, 0), mid, hand };
   });
 
   const legs = [-1, 1].map((side) => {
     const t = p.tuck;
-    const hip = v(side * 0.2, -0.4, 0);
-    const foot = v(side * lerp(0.24, 0.28, t), lerp(-0.86, -0.62, t), lerp(0.04, 0.22, t));
-    const mid = v(side * lerp(0.24, 0.34, t), lerp(-0.64, -0.5, t), lerp(0.0, 0.08, t));
-    return { side, hip, mid, foot };
+    return {
+      side,
+      hip: v(side * 0.2, -0.4, 0),
+      mid: v(side * lerp(0.24, 0.34, t), lerp(-0.64, -0.5, t), lerp(0.0, 0.08, t)),
+      foot: v(side * lerp(0.24, 0.28, t), lerp(-0.86, -0.62, t), lerp(0.04, 0.22, t)),
+    };
   });
 
-  const eyeOpen = Math.max(0.08, 1 - p.blink);
+  const lid = Math.min(1, p.blink);
 
   return (
     <group position={position} scale={scale} rotation={[0, p.spin, p.tilt]}>
-      {/* squash & stretch around the feet */}
       <group scale={[sx, sy, sx]}>
         {/* Body */}
-        <Outlined geometry={sphere} color={ORANGE} scale={[0.5, 0.47, 0.48]} thickness={1.045} />
-        {/* Peel dimples (subtle darker dots) */}
-        {[
-          [-0.28, 0.25, 0.36],
-          [0.31, 0.2, 0.35],
-          [-0.36, -0.12, 0.33],
-          [0.22, -0.3, 0.38],
-          [0.05, 0.38, 0.3],
-        ].map((d, i) => (
-          <mesh key={i} position={d as [number, number, number]} scale={0.018} geometry={lowSphere}>
-            <meshBasicMaterial color="#e06a10" />
-          </mesh>
-        ))}
-        {/* Stem + leaf */}
-        <mesh position={[0, 0.5, 0]} scale={[0.035, 0.08, 0.035]}>
-          <cylinderGeometry args={[1, 1.3, 1, 8]} />
-          <Toon color="#6b3d1f" />
+        <mesh geometry={sphere} material={M.body} scale={[0.5, 0.46, 0.48]} castShadow receiveShadow />
+        {/* navel-like flower end at the bottom, stem on top */}
+        <mesh geometry={midSphere} material={M.stem} position={[0, 0.455, 0]} scale={[0.05, 0.03, 0.05]} />
+        <mesh position={[0, 0.49, 0]} scale={[0.022, 0.06, 0.022]} material={M.stem}>
+          <cylinderGeometry args={[1, 1.3, 1, 12]} />
         </mesh>
-        <group position={[0.12, 0.56, 0]} rotation={[0.2, 0, -0.5]}>
-          <Outlined geometry={sphere} color="#4cc95a" scale={[0.16, 0.035, 0.08]} thickness={1.12} />
+        <group position={[0.1, 0.53, 0]} rotation={[0.25, 0.2, -0.55]}>
+          <mesh geometry={midSphere} material={M.leaf} scale={[0.15, 0.012, 0.065]} castShadow />
         </group>
 
-        {/* Eyes: big, slightly popped out, cartoon style */}
+        {/* Eyes */}
         {[-1, 1].map((side) => (
-          <group key={side} position={[side * 0.15, 0.13, 0.38]}>
-            <group scale={[1, eyeOpen, 1]}>
-              <Outlined geometry={sphere} color="#ffffff" scale={[0.15, 0.18, 0.12]} thickness={1.08} />
-              <mesh position={[p.lookX * 0.045, p.lookY * 0.05, 0.11]} scale={[0.065, 0.075, 0.04]} geometry={sphere}>
-                <meshBasicMaterial color="#140a18" />
-              </mesh>
-              <mesh position={[p.lookX * 0.045 + 0.025, p.lookY * 0.05 + 0.03, 0.145]} scale={0.02} geometry={lowSphere}>
-                <meshBasicMaterial color="#ffffff" />
+          <group key={side} position={[side * 0.15, 0.12, 0.37]} rotation={[0, side * 0.18, 0]}>
+            <mesh geometry={sphere} material={M.sclera} scale={[0.14, 0.17, 0.12]} />
+            <group position={[p.lookX * 0.045, p.lookY * 0.05, 0.095]}>
+              <mesh geometry={midSphere} material={M.iris} scale={[0.072, 0.082, 0.03]} />
+              <mesh geometry={midSphere} material={M.pupil} position={[0, 0, 0.012]} scale={[0.04, 0.046, 0.025]} />
+              <mesh geometry={midSphere} material={M.spec} position={[0.022, 0.03, 0.03]} scale={0.014} />
+              <mesh geometry={midSphere} material={M.spec} position={[-0.018, -0.022, 0.03]} scale={0.006} />
+            </group>
+            {/* eyelid: a peel-coloured shell that slides down to blink */}
+            <group rotation={[lerp(-1.2, 1.55, lid), 0, 0]}>
+              <mesh material={M.lid} scale={[0.148, 0.178, 0.128]}>
+                <sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
               </mesh>
             </group>
           </group>
@@ -153,46 +143,49 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
 
         {/* Cheeks */}
         {[-1, 1].map((side) => (
-          <mesh key={side} position={[side * 0.3, -0.05, 0.38]} rotation={[0, side * 0.6, 0]} scale={[0.07, 0.04, 0.01]} geometry={lowSphere}>
-            <meshBasicMaterial color="#ff5d6c" transparent opacity={0.8} />
-          </mesh>
+          <mesh key={side} geometry={midSphere} material={M.blush} position={[side * 0.29, -0.05, 0.375]} rotation={[0, side * 0.62, 0]} scale={[0.075, 0.045, 0.012]} />
         ))}
 
-        {/* Mouth: half disc that opens wider, with a tongue */}
-        <group position={[0, -0.12, 0.468]} rotation={[-0.25, 0, 0]}>
-          <mesh scale={[0.13, lerp(0.05, 0.14, p.mouth), 1]}>
-            <circleGeometry args={[1, 24, Math.PI, Math.PI]} />
-            <meshBasicMaterial color="#2a0d1c" side={THREE.DoubleSide} />
+        {/* Mouth */}
+        <group position={[0, -0.12, 0.462]} rotation={[-0.28, 0, 0]}>
+          <mesh material={M.mouth} scale={[0.13, lerp(0.05, 0.14, p.mouth), 1]}>
+            <circleGeometry args={[1, 32, Math.PI, Math.PI]} />
           </mesh>
-          <mesh position={[0, lerp(-0.03, -0.09, p.mouth), 0.003]} scale={[0.07, lerp(0.015, 0.045, p.mouth), 1]}>
-            <circleGeometry args={[1, 16]} />
-            <meshBasicMaterial color="#ff6f91" side={THREE.DoubleSide} />
+          <mesh material={M.teeth} position={[0, -0.012, 0.002]} scale={[0.1, lerp(0.006, 0.02, p.mouth), 1]}>
+            <planeGeometry args={[1, 1]} />
+          </mesh>
+          <mesh material={M.tongue} position={[0, lerp(-0.03, -0.09, p.mouth), 0.003]} scale={[0.07, lerp(0.015, 0.045, p.mouth), 1]}>
+            <circleGeometry args={[1, 24]} />
           </mesh>
         </group>
 
         {/* Arms + gloves */}
         {arms.map((a) => (
           <group key={a.side}>
-            <Limb from={a.shoulder} mid={a.mid} to={a.hand} radius={0.035} />
-            <Outlined
-              geometry={sphere}
-              color="#ffffff"
-              position={[a.hand.x, a.hand.y, a.hand.z]}
-              scale={[0.1, 0.11, 0.09]}
-              thickness={1.12}
-            />
+            <Limb from={a.shoulder} mid={a.mid} to={a.hand} radius={0.033} />
+            <group position={[a.hand.x, a.hand.y, a.hand.z]}>
+              <mesh geometry={midSphere} material={M.glove} scale={[0.095, 0.105, 0.085]} castShadow />
+              <mesh geometry={midSphere} material={M.glove} position={[a.side * -0.06, 0.03, 0.04]} scale={[0.035, 0.05, 0.035]} castShadow />
+              <mesh material={M.glove} position={[0, -0.09, 0]} scale={[0.07, 0.03, 0.07]}>
+                <cylinderGeometry args={[1, 0.9, 1, 16]} />
+              </mesh>
+            </group>
           </group>
         ))}
 
         {/* Legs + sneakers */}
         {legs.map((l) => (
           <group key={l.side}>
-            <Limb from={l.hip} mid={l.mid} to={l.foot} radius={0.04} />
+            <Limb from={l.hip} mid={l.mid} to={l.foot} radius={0.038} />
             <group position={[l.foot.x, l.foot.y - 0.04, l.foot.z + 0.07]}>
-              <Outlined geometry={sphere} color="#e8283c" scale={[0.12, 0.08, 0.18]} thickness={1.1} />
-              <mesh position={[0, -0.05, 0]} scale={[0.125, 0.03, 0.185]} geometry={sphere}>
-                <Toon color="#ffffff" />
-              </mesh>
+              <mesh geometry={midSphere} material={M.shoe} scale={[0.115, 0.08, 0.18]} castShadow />
+              <mesh geometry={midSphere} material={M.sole} position={[0, -0.045, 0]} scale={[0.122, 0.035, 0.188]} castShadow />
+              <mesh geometry={midSphere} material={M.sole} position={[0, 0.0, 0.14]} scale={[0.07, 0.04, 0.05]} />
+              {[0, 1, 2].map((k) => (
+                <mesh key={k} material={M.lace} position={[0, 0.07 - k * 0.005, 0.02 + k * 0.04]} rotation={[0.5, 0, 0]} scale={[0.07, 0.008, 0.01]}>
+                  <boxGeometry />
+                </mesh>
+              ))}
             </group>
           </group>
         ))}

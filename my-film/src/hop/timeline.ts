@@ -44,7 +44,7 @@ export const SEGMENTS: Segment[] = [
   ], 62, 92),
   S("rooftops", 120, 270, 0.5, 5, "Rooftop height", [{ from: 10, to: 150, text: "5 m. Level with the chimneys.", hl: "chimneys." }]),
   S("town", 270, 420, 5, 50, "As tall as Nelson's Column", [{ from: 10, to: 150, text: "50 m. The whole street looks up.", hl: "looks up." }]),
-  S("high", 420, 570, 50, 500, "Higher than The Shard", [{ from: 10, to: 150, text: "500 m. The pigeons file a complaint.", hl: "complaint." }]),
+  S("high", 420, 570, 50, 500, "Higher than The Shard", [{ from: 10, to: 150, text: "500 m. Even the pigeons gave up.", hl: "gave up." }]),
   S("clouds", 570, 720, 500, 5000, "Above the clouds", [{ from: 10, to: 150, text: "5 km. Seat 23A can't believe it.", hl: "can't believe it." }]),
   S("stratosphere", 720, 870, 5000, 50000, "Higher than a weather balloon", [{ from: 10, to: 150, text: "50 km. The sky runs out of blue.", hl: "out of blue." }]),
   S("orbit", 870, 1020, 50000, 500000, "Past the Space Station", [{ from: 10, to: 150, text: "500 km. The astronauts wave back.", hl: "wave back." }]),

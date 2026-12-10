@@ -15,17 +15,20 @@ export const Toon: React.FC<{ color: string; side?: THREE.Side }> = ({ color, si
 // Inverted-hull outline material (render back faces of a slightly bigger copy, in black).
 export const outlineMaterial = new THREE.MeshBasicMaterial({ color: "#1b1020", side: THREE.BackSide });
 
-// Low-poly flat material for the environments.
-export const Flat: React.FC<{ color: string; emissive?: string; emissiveIntensity?: number }> = ({
-  color,
-  emissive,
-  emissiveIntensity,
-}) => (
+// Smooth physically based material for the environments.
+export const Flat: React.FC<{
+  color: string;
+  emissive?: string;
+  emissiveIntensity?: number;
+  map?: THREE.Texture;
+  roughness?: number;
+  metalness?: number;
+}> = ({ color, emissive, emissiveIntensity, map, roughness = 0.85, metalness = 0 }) => (
   <meshStandardMaterial
     color={color}
-    flatShading
-    roughness={0.95}
-    metalness={0}
+    map={map ?? null}
+    roughness={roughness}
+    metalness={metalness}
     emissive={emissive ?? "#000000"}
     emissiveIntensity={emissiveIntensity ?? 0}
   />

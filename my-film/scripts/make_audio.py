@@ -116,7 +116,7 @@ def place(buf, x, at, gain=1.0):
 
 
 # ---------------- music ----------------
-DUR = 55.0
+DUR = 53.0
 BEAT = 0.5  # 120 bpm
 music = np.zeros(int(DUR * SR))
 chords = [  # C, G, Am, F  (midi roots + triads)
@@ -125,13 +125,13 @@ chords = [  # C, G, Am, F  (midi roots + triads)
     (45, [60, 64, 69]),
     (41, [60, 65, 69]),
 ]
-DROP = 45.33  # cut to the Moon surface
-LAND = 46.27
+DROP = 43.33  # cut to the Moon surface
+LAND = 44.27
 
 # Intro marimba (garden)
-intro_mel = [72, 76, 79, 76, 74, 77, 81, 79]
+intro_mel = [72, 76, 79, 84]
 for i, n in enumerate(intro_mel):
-    place(music, marimba(note(n)), 0.3 + i * 0.45, 0.5)
+    place(music, marimba(note(n)), 0.1 + i * 0.45, 0.5)
 
 beat = 0
 t = 0.0
@@ -139,31 +139,31 @@ while t < DROP - 0.01:
     bar = int(t // 2.0)
     root, triad = chords[bar % 4]
     pos = beat % 4
-    if t >= 4.0:
+    if t >= 2.0:
         place(music, kick(), t, 0.9)
-        if t >= 16.0 and pos in (1, 3):
+        if t >= 14.0 and pos in (1, 3):
             place(music, clap(), t, 0.55)
         # hats
         place(music, hat(), t + BEAT / 2, 0.5)
-        if t >= 26.0:
+        if t >= 24.0:
             place(music, hat(), t + BEAT / 4, 0.25)
             place(music, hat(), t + 3 * BEAT / 4, 0.25)
         # bass: root on beat, octave on offbeat
         place(music, bass(note(root), BEAT * 0.48), t, 0.55)
         place(music, bass(note(root + 12), BEAT * 0.45), t + BEAT / 2, 0.4)
     # arp (16ths) everywhere after the jump
-    if t >= 3.7:
+    if t >= 2.0:
         arp = triad + [triad[0] + 12]
-        for k in range(4 if t >= 11 else 2):
-            n = arp[(beat * 2 + k) % len(arp)] + (12 if t >= 31.0 and k % 2 else 0)
-            place(music, pluck(note(n), 0.3, 1.2), t + k * BEAT / (4 if t >= 11 else 2), 0.22)
+        for k in range(4 if t >= 9 else 2):
+            n = arp[(beat * 2 + k) % len(arp)] + (12 if t >= 29.0 and k % 2 else 0)
+            place(music, pluck(note(n), 0.3, 1.2), t + k * BEAT / (4 if t >= 9 else 2), 0.22)
     beat += 1
     t = beat * BEAT
 
 # Riser into the Moon section
-rt = t_(DROP - 41.0)
+rt = t_(DROP - 39.0)
 riser = bp(rs.standard_normal(len(rt)), 500, 6000) * (rt / rt[-1]) ** 2 * 0.35
-place(music, riser, 41.0)
+place(music, riser, 39.0)
 
 # Outro after touchdown: warm pad + slow marimba
 place(music, pad([note(60), note(64), note(67)], 4.0), LAND + 0.4, 0.9)
