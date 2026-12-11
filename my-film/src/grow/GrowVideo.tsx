@@ -64,7 +64,7 @@ const Sounds: React.FC<{ voiceover: string }> = ({ voiceover }) => {
     <>
       <Audio
         src={staticFile("grow/music.wav")}
-        volume={(f) => duck * 0.8 * interpolate(f, [0, r(0.3)], [0, 1], clamp)}
+        volume={(f) => duck * interpolate(f, [0, r(0.3)], [0, 1], clamp)}
       />
       <Sequence from={0} durationInFrames={r(11)} layout="none">
         <Audio src={staticFile("grow/ticks.wav")} volume={0.55} />

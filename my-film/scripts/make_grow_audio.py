@@ -32,7 +32,7 @@ def section(a, b):
 for bar_i, bar_t in enumerate(np.arange(0, 40, BAR)):
     root, tri = prog[bar_i % 4]
     place(music, pad([note(n) for n in tri], BAR + 0.6), bar_t, 0.5 if bar_t < 21 else 0.7)
-    if bar_t >= 4:
+    if True:
         for k in range(4):
             place(music, bass(note(root), BEAT * 0.9), bar_t + k * BEAT, 0.5)
     # pluck arpeggio, 8ths; octave up from 21 s
@@ -42,7 +42,7 @@ for bar_i, bar_t in enumerate(np.arange(0, 40, BAR)):
         if bar_t >= 1.2 or k % 2 == 0:
             place(music, pluck(note(n), 0.45, 0.8), bar_t + k * BEAT / 2, 0.22)
 
-for t in section(4, 40):
+for t in section(0.6, 40):
     i = round(t / BEAT)
     if t < 21:
         if i % 2 == 0:
@@ -74,6 +74,26 @@ i0, i1 = int(40.0 * SR), int(40.06 * SR)
 music[i0:i1] *= np.linspace(1, 0, i1 - i0)
 music[i1 : int(46.3 * SR)] = 0
 music[int(53.6 * SR) : int(54.05 * SR)] = 0
+
+# No voiceover: never leave dead air. After the scratch (40.0) and a short beat of silence,
+# a ticking clock + rising sub drone carries the pause, the rewind and the first cards (40.6-46.4).
+bed_from, bed_to = 40.6, 46.45
+t = t_(bed_to - bed_from)
+L = bed_to - bed_from
+sub = (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 82.4 * t)) * (0.25 + 0.75 * t / L)
+sub *= np.minimum(1, t / 0.6) * np.minimum(1, (L - t) / 0.08)
+place(music, lp(sub, 400), bed_from, 0.55)
+k = 0
+for tt in np.arange(bed_from, bed_to - 0.05, BEAT):
+    tk_t = t_(0.06)
+    f = 1800 if k % 2 == 0 else 1350
+    tk = np.sin(2 * np.pi * f * tk_t) * np.exp(-tk_t * 120) + hp(rs.standard_normal(len(tk_t)), 4000) * np.exp(-tk_t * 260) * 0.4
+    place(music, tk, tt, 0.35)
+    k += 1
+# low pulse on every other beat once the cards start (42.9+)
+for tt in np.arange(42.9, bed_to - 0.1, BEAT * 2):
+    place(music, kick(0.35), tt, 0.35)
+
 write("music.wav", lp(music, 12000))
 
 # ---------------- SFX ----------------
