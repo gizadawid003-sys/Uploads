@@ -17,6 +17,12 @@ export type PipPose = {
   lookY: number;
   tilt: number;
   spin: number;
+  pitch?: number; // forward/back flip (radians)
+  pedal?: number; // 0..1 legs cycle out of phase
+  flail?: number; // 0..1 arms wobble out of phase
+  phase?: number; // drives pedal / flail / flutter (time in frames)
+  spread?: number; // 0..1 arms out to the sides ("whoa")
+  flutter?: number; // 0..1 leaf flapping in the wind
 };
 
 export const defaultPose: PipPose = {
@@ -41,7 +47,7 @@ const peel = peelBump();
 peel.repeat.set(3, 2);
 const M = {
   body: new THREE.MeshPhysicalMaterial({
-    color: "#f47a12",
+    color: "#ff7000",
     roughness: 0.48,
     bumpMap: peel,
     bumpScale: 1.6,
@@ -60,7 +66,7 @@ const M = {
   lid: new THREE.MeshPhysicalMaterial({ color: "#e86f10", roughness: 0.5, bumpMap: peel, bumpScale: 1.2 }),
   limb: new THREE.MeshStandardMaterial({ color: "#2b2026", roughness: 0.55 }),
   glove: new THREE.MeshPhysicalMaterial({ color: "#f4f1ea", roughness: 0.85, sheen: 1, sheenColor: new THREE.Color("#ffffff"), sheenRoughness: 0.8 }),
-  shoe: new THREE.MeshPhysicalMaterial({ color: "#d81f33", roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
+  shoe: new THREE.MeshPhysicalMaterial({ color: "#ff1838", roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
   sole: new THREE.MeshStandardMaterial({ color: "#f2efe8", roughness: 0.8 }),
   lace: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.7 }),
   mouth: new THREE.MeshStandardMaterial({ color: "#3a0c16", roughness: 0.6, side: THREE.DoubleSide }),
@@ -86,18 +92,26 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   const sx = 1 / Math.sqrt(p.squash);
   const sy = p.squash;
 
+  const ph = p.phase ?? 0;
+  const pedal = p.pedal ?? 0;
+  const flail = p.flail ?? 0;
+  const spread = p.spread ?? 0;
+  const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
   const arms = [-1, 1].map((side) => {
     const isRight = side === 1;
-    const up = p.armsUp;
+    const up = clamp01(p.armsUp + flail * 0.35 * Math.sin(ph * 0.42 + (side > 0 ? 0 : 2.1)));
     const waveAmt = isRight ? p.wave : 0;
     const waveSwing = Math.sin(p.wavePhase) * 0.18 * waveAmt;
-    const hand = v(side * lerp(0.78, 0.62, up) + side * waveSwing, lerp(-0.42, 0.78, Math.max(up, waveAmt * 0.95)), lerp(0.12, 0.05, up));
+    const handBase = v(side * lerp(0.78, 0.62, up) + side * waveSwing, lerp(-0.42, 0.78, Math.max(up, waveAmt * 0.95)), lerp(0.12, 0.05, up));
+    const handSpread = v(side * 0.98, 0.28 + 0.06 * Math.sin(ph * 0.5 + side), 0.1);
+    const hand = handBase.clone().lerp(handSpread, spread);
     const mid = v(side * lerp(0.74, 0.62, up), lerp(-0.08, 0.32, Math.max(up, waveAmt)), 0.08);
     return { side, shoulder: v(side * 0.44, -0.02, 0), mid, hand };
   });
 
   const legs = [-1, 1].map((side) => {
-    const t = p.tuck;
+    const t = clamp01(p.tuck + pedal * 0.45 * Math.sin(ph * 0.55 + (side > 0 ? 0 : Math.PI)));
     return {
       side,
       hip: v(side * 0.2, -0.4, 0),
@@ -109,7 +123,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   const lid = Math.min(1, p.blink);
 
   return (
-    <group position={position} scale={scale} rotation={[0, p.spin, p.tilt]}>
+    <group position={position} scale={scale} rotation={[p.pitch ?? 0, p.spin, p.tilt]}>
       <group scale={[sx, sy, sx]}>
         {/* Body */}
         <mesh geometry={sphere} material={M.body} scale={[0.5, 0.46, 0.48]} castShadow receiveShadow />
@@ -118,7 +132,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
         <mesh position={[0, 0.49, 0]} scale={[0.022, 0.06, 0.022]} material={M.stem}>
           <cylinderGeometry args={[1, 1.3, 1, 12]} />
         </mesh>
-        <group position={[0.1, 0.53, 0]} rotation={[0.25, 0.2, -0.55]}>
+        <group position={[0.1, 0.53, 0]} rotation={[0.25 + Math.sin(ph * 1.3) * 0.35 * (p.flutter ?? 0), 0.2, -0.55 + Math.sin(ph * 1.7 + 1) * 0.3 * (p.flutter ?? 0)]}>
           <mesh geometry={midSphere} material={M.leaf} scale={[0.15, 0.012, 0.065]} castShadow />
         </group>
 

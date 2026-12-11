@@ -33,8 +33,8 @@ const S = (
   h1: number,
   compare: string,
   captions: Segment["captions"],
-  climbStart = 0,
-  climbEnd = 110,
+  climbStart = 8,
+  climbEnd = 112,
 ): Segment => ({ world, from, to, h0, h1, climbStart, climbEnd, compare, captions });
 
 export const SEGMENTS: Segment[] = [

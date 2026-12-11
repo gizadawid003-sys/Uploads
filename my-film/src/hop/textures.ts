@@ -110,8 +110,8 @@ export const grassTex = () =>
     fromPixels(512, 512, (u, v) => {
       const n = tile2(u, v, 8, 5, 1);
       const fine = tile2(u, v, 64, 2, 9);
-      const c = mix([78, 128, 52], [124, 168, 70], n * 1.4 + 0.5 + fine * 0.5);
-      const dry = mix(c, [160, 160, 90], Math.max(0, tile2(u, v, 3, 3, 4)) * 0.8);
+      const c = mix([62, 140, 40], [128, 196, 64], n * 1.4 + 0.5 + fine * 0.5);
+      const dry = mix(c, [170, 186, 80], Math.max(0, tile2(u, v, 3, 3, 4)) * 0.6);
       return dry as [number, number, number];
     }),
   );
@@ -194,12 +194,12 @@ export const fieldsTex = () =>
       const id = cx * 7 + cy * 13;
       const t = ((Math.sin(id * 78.233) * 43758.5453) % 1 + 1) % 1;
       const palette = [
-        [110, 150, 70],
-        [138, 168, 80],
-        [190, 176, 104],
-        [96, 134, 62],
-        [160, 160, 90],
-        [124, 140, 76],
+        [96, 170, 60],
+        [150, 196, 70],
+        [226, 196, 84],
+        [70, 150, 56],
+        [196, 206, 92],
+        [120, 182, 66],
       ];
       const c = palette[Math.floor(t * palette.length)];
       const hedge = x % cell < 2 || y % cell < 2;

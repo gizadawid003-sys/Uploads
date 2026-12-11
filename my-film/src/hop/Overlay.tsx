@@ -1,5 +1,6 @@
 import { loadFont } from "@remotion/fonts";
-import { AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, staticFile, useVideoConfig } from "remotion";
+import { BASE_FPS, useT } from "./time";
 import { rng } from "./materials";
 import { END_CARD, MOON_LAND_CUT, MOON_START, SEGMENTS, TOTAL_FRAMES, altitudeAt, formatAltitude, formatImperial, segmentAt } from "./timeline";
 import { getCallouts } from "./worlds";
@@ -21,19 +22,18 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /* ---------- Altitude readout: small and calm, the 3D does the talking ---------- */
 const Counter: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = useT();
   const seg = segmentAt(frame);
   const h = altitudeAt(frame);
   const { value, unit } = formatAltitude(h);
   const hud = interpolate(frame, [HOOK_END - 8, HOOK_END + 6, END_CARD - 10, END_CARD + 8], [0, 1, 1, 0], clamp);
   const last = [...BOUNDARIES].reverse().find((b) => frame >= b) ?? -100;
-  const bump = 1 + 0.06 * Math.max(0, 1 - spring({ frame: frame - last, fps, config: { damping: 12 } }));
+  const bump = 1 + 0.06 * Math.max(0, 1 - spring({ frame: frame - last, fps: BASE_FPS, config: { damping: 12 } }));
   const progress = Math.log10(1 + h) / Math.log10(1 + 384400000);
 
   return (
     <div style={{ position: "absolute", left: 80, top: 150, opacity: hud, color: "white", textShadow: SOFT }}>
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 22, letterSpacing: "0.24em", opacity: 0.85 }}>ALTITUDE</div>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: "0.24em", opacity: 0.9 }}>ALTITUDE</div>
       <div
         style={{
           fontFamily: SERIF,
@@ -49,11 +49,11 @@ const Counter: React.FC = () => {
         {value}
         <span style={{ fontSize: 58, marginLeft: 10 }}>{unit}</span>
       </div>
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 24, opacity: 0.8 }}>{formatImperial(h)}</div>
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 21, letterSpacing: "0.16em", opacity: 0.75, marginTop: 10 }}>{seg.compare.toUpperCase()}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30, opacity: 0.85 }}>{formatImperial(h)}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 27, letterSpacing: "0.12em", opacity: 0.9, marginTop: 10 }}>{seg.compare.toUpperCase()}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 18 }}>
         <span style={{ width: 10, height: 10, borderRadius: 5, background: ACCENT, boxShadow: `0 0 12px ${ACCENT}` }} />
-        <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 19, letterSpacing: "0.18em", color: ACCENT }}>×10 EVERY 5 S</span>
+        <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24, letterSpacing: "0.16em", color: "#ffc27a", textShadow: "0 1px 3px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.4)" }}>×10 EVERY 5 S</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 16 }}>
         <svg width="26" height="26" viewBox="0 0 40 40">
@@ -114,7 +114,7 @@ const Caption: React.FC<{ text: string; hl?: string; local: number; len: number;
 };
 
 const Captions: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useT();
   const seg = segmentAt(frame);
   const local = frame - seg.from;
   const c = seg.captions.find((c) => local >= c.from && local < c.to);
@@ -125,7 +125,7 @@ const Captions: React.FC = () => {
 
 /* ---------- Object labels: ring, thin leader line, small caps ---------- */
 const Callouts: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useT();
   const { width, height } = useVideoConfig();
   const items = getCallouts(frame, width, height);
   return (
@@ -154,8 +154,8 @@ const Callouts: React.FC = () => {
                 whiteSpace: "nowrap",
               }}
             >
-              <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 22, letterSpacing: "0.16em" }}>{c.label}</div>
-              <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 26, opacity: 0.9 }}>{c.sub}</div>
+              <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28, letterSpacing: "0.14em" }}>{c.label}</div>
+              <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 34, opacity: 0.95 }}>{c.sub}</div>
             </div>
           </div>
         );
@@ -166,24 +166,23 @@ const Callouts: React.FC = () => {
 
 /* ---------- x10 stamp at each world change ---------- */
 const TimesTen: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = useT();
   const b = BOUNDARIES.find((x) => frame >= x && frame < x + 26);
   if (b === undefined) return null;
   const l = frame - b;
-  const s = spring({ frame: l, fps, config: { damping: 9, stiffness: 220 } });
+  const s = spring({ frame: l, fps: BASE_FPS, config: { damping: 9, stiffness: 220 } });
   const o = interpolate(l, [16, 26], [1, 0], clamp);
   return (
     <div
       style={{
         position: "absolute",
-        left: 0,
-        right: 0,
-        top: 700,
-        textAlign: "center",
+        right: 70,
+        top: 110,
+        textAlign: "right",
+        transformOrigin: "100% 50%",
         fontFamily: SERIF,
         fontStyle: "italic",
-        fontSize: 170,
+        fontSize: 150,
         color: "white",
         opacity: o,
         transform: `scale(${0.6 + s * 0.4})`,
@@ -210,7 +209,7 @@ const speedAmount = (frame: number) => {
 };
 
 const SpeedLines: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useT();
   const { width, height } = useVideoConfig();
   const amt = speedAmount(frame);
   if (amt <= 0.01 || frame >= TOTAL_FRAMES - 1) return null;
@@ -242,16 +241,17 @@ const SpeedLines: React.FC = () => {
 };
 
 const Flash: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useT();
   let o = 0;
-  for (const b of [...BOUNDARIES, MOON_LAND]) o = Math.max(o, interpolate(frame, [b - 3, b, b + 10], [0, 1, 0], clamp));
+  for (const b of BOUNDARIES) o = Math.max(o, interpolate(frame, [b - 2, b, b + 7], [0, 0.5, 0], clamp));
+  o = Math.max(o, interpolate(frame, [MOON_LAND - 2, MOON_LAND, MOON_LAND + 9], [0, 0.6, 0], clamp));
   if (o <= 0) return null;
-  return <AbsoluteFill style={{ background: "white", opacity: o * 0.9 }} />;
+  return <AbsoluteFill style={{ background: "white", opacity: o }} />;
 };
 
 /* ---------- End card ---------- */
 const EndCard: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useT();
   const l = frame - END_CARD;
   if (l < 0) return null;
   const a = interpolate(l, [0, 14], [0, 1], clamp);
@@ -272,7 +272,7 @@ const EndCard: React.FC = () => {
 };
 
 export const Overlay: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useT();
   const fadeOut = interpolate(frame, [TOTAL_FRAMES - 12, TOTAL_FRAMES - 1], [0, 1], clamp);
   return (
     <AbsoluteFill>

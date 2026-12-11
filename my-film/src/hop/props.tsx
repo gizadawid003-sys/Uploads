@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Flat, rng } from "./materials";
 import { brickTex, cloudSprite, earthTextures, fbm3, moonTex, renderTex, roofTex } from "./textures";
 
@@ -35,9 +36,9 @@ const makeSky = (sun: V3, turbidity: number, rayleigh: number) => {
 
 export const PhysicalSky: React.FC<{ sun: V3; turbidity?: number; rayleigh?: number; envIntensity?: number }> = ({
   sun,
-  turbidity = 3,
-  rayleigh = 1.2,
-  envIntensity = 0.55,
+  turbidity = 2,
+  rayleigh = 2.4,
+  envIntensity = 0.32,
 }) => {
   const { gl, scene } = useThree();
   const [sx, sy, sz] = sun;
@@ -185,7 +186,12 @@ export const cylGeo = (() => {
   return g;
 })();
 const displaced = (detail: number, amp: number, freq: number, seed: number) => {
-  const g = new THREE.IcosahedronGeometry(1, detail);
+  // Icosahedron is non-indexed: weld it first so normals come out smooth, not faceted.
+  const raw = new THREE.IcosahedronGeometry(1, detail);
+  raw.deleteAttribute("normal");
+  raw.deleteAttribute("uv");
+  const g = mergeVertices(raw);
+  raw.dispose();
   const pos = g.getAttribute("position");
   const v = new THREE.Vector3();
   for (let i = 0; i < pos.count; i++) {
@@ -199,7 +205,7 @@ const displaced = (detail: number, amp: number, freq: number, seed: number) => {
 };
 // Lumpy foliage blob and rocks: displaced spheres with smooth normals.
 export const foliageGeo = displaced(4, 0.35, 1.6, 0);
-export const rockGeo = displaced(3, 0.45, 2, 4);
+export const rockGeo = displaced(5, 0.28, 1.6, 4);
 
 const glass = new THREE.MeshPhysicalMaterial({ color: "#2c3a48", roughness: 0.05, metalness: 0.1, envMapIntensity: 1.6, clearcoat: 1 });
 const frameMat = new THREE.MeshStandardMaterial({ color: "#f3f1ea", roughness: 0.5 });
@@ -367,6 +373,19 @@ export const Moon: React.FC<{ position: V3; radius: number; rotation?: number }>
 };
 
 /* ---------- Airliner ---------- */
+// Swept tail fin: a tapered, back-raked profile extruded thin and centred on the fuselage.
+const finGeo = (() => {
+  const sh = new THREE.Shape();
+  sh.moveTo(-3.7, 0.5);
+  sh.lineTo(-5.5, 0.5);
+  sh.lineTo(-6.1, 2.9);
+  sh.lineTo(-5.3, 2.9);
+  sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 });
+  g.translate(0, 0, -0.07);
+  g.computeVertexNormals();
+  return g;
+})();
 const paint = new THREE.MeshPhysicalMaterial({ color: "#f4f6fa", roughness: 0.25, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 });
 const livery = new THREE.MeshPhysicalMaterial({ color: "#f07a1a", roughness: 0.3, clearcoat: 1 });
 const metal = new THREE.MeshStandardMaterial({ color: "#b8bec8", roughness: 0.3, metalness: 0.9 });
@@ -397,9 +416,7 @@ export const Airliner: React.FC<{ position: V3; s?: number; rotation?: number }>
         </mesh>
       </group>
     ))}
-    <mesh position={[-4.9, 1.4, 0]} scale={[1.6, 2.4, 0.14]} rotation={[0, 0, 0.5]} material={livery}>
-      <boxGeometry />
-    </mesh>
+    <mesh geometry={finGeo} material={livery} />
     <mesh position={[-4.9, 0.3, 0]} scale={[1.2, 0.1, 4]} material={paint}>
       <boxGeometry />
     </mesh>
@@ -537,5 +554,78 @@ export const Flag: React.FC<{ position: V3; raise: number; wave: number }> = ({ 
         </group>
       )}
     </group>
+  );
+};
+
+/* ---------- Nebula: a soft, colourful deep-space backdrop ---------- */
+export const Nebula: React.FC<{ radius?: number; intensity?: number }> = ({ radius = 2900, intensity = 1 }) => {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+        uniforms: { intensity: { value: 1 } },
+        vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform float intensity; varying vec3 vDir;
+          float h(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+          float n(vec3 p){ vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f);
+            return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+                       mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+          float fbm(vec3 p){ float s=0.0; float a=0.5; for(int i=0;i<5;i++){ s+=a*n(p); p*=2.03; a*=0.5; } return s; }
+          void main(){
+            vec3 d = vDir * 2.2;
+            float a = fbm(d + 1.7);
+            float b = fbm(d * 1.6 + 9.0);
+            float band = exp(-pow(vDir.y * 2.2 - 0.3 + (a - 0.5) * 1.4, 2.0));
+            vec3 col = vec3(0.012, 0.01, 0.03);
+            col += vec3(0.45, 0.12, 0.55) * pow(a, 3.0) * band * 1.6;
+            col += vec3(0.08, 0.35, 0.6) * pow(b, 3.5) * (0.4 + band) * 1.4;
+            col += vec3(0.9, 0.35, 0.2) * pow(a * b, 4.0) * band * 2.0;
+            gl_FragColor = vec4(col * intensity, 1.0);
+            #include <colorspace_fragment>
+          }`,
+      }),
+    [],
+  );
+  useLayoutEffect(() => {
+    mat.uniforms.intensity.value = intensity;
+  }, [mat, intensity]);
+  useEffect(() => () => mat.dispose(), [mat]);
+  return (
+    <mesh material={mat} renderOrder={-11} frustumCulled={false}>
+      <sphereGeometry args={[radius, 48, 24]} />
+    </mesh>
+  );
+};
+
+/* ---------- Dust puff: soft sprites that billow out and fade ---------- */
+export const DustPuff: React.FC<{ k: number; count?: number; spread?: number; size?: number; lift?: number; color?: string; opacity?: number; seed?: number }> = ({
+  k, count = 14, spread = 1.6, size = 0.5, lift = 0.5, color = "#cfc8bd", opacity = 0.7, seed = 3,
+}) => {
+  const parts = useMemo(() => {
+    const r = rng(seed);
+    return Array.from({ length: count }).map((_, i) => ({
+      a: (i / count) * Math.PI * 2 + r() * 0.4,
+      d: 0.6 + r() * 0.6,
+      up: 0.3 + r() * 0.7,
+      s: 0.7 + r() * 0.6,
+      tex: cloudSprite((seed + i) % 8),
+    }));
+  }, [count, seed]);
+  if (k <= 0 || k >= 1) return null;
+  const e = 1 - Math.pow(1 - k, 3);
+  return (
+    <>
+      {parts.map((p, i) => (
+        <sprite
+          key={i}
+          position={[Math.cos(p.a) * (0.15 + e * spread * p.d), size * 0.3 + e * lift * p.up, Math.sin(p.a) * (0.15 + e * spread * p.d) * 0.7]}
+          scale={[size * p.s * (0.5 + e * 1.4), size * p.s * (0.4 + e), 1]}
+        >
+          <spriteMaterial map={p.tex} color={color} transparent opacity={opacity * (1 - k) * Math.min(1, k * 8)} depthWrite={false} />
+        </sprite>
+      ))}
+    </>
   );
 };
