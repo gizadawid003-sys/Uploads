@@ -118,7 +118,7 @@ export const compareAt = (t: number): string => {
   if (h >= BUS_M) return "TALLER THAN A DOUBLE-DECKER";
   if (h >= WADLOW_M) return "TALLER THAN ANY HUMAN, EVER";
   if (h >= DOOR_M) return "TALLER THAN A DOORWAY";
-  return "AVERAGE UK MAN";
+  return "AVERAGE UK MAN’S HEIGHT";
 };
 
 /* ---------- captions (the voiceover script) ---------- */

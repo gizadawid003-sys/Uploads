@@ -93,11 +93,10 @@ const glass = new THREE.MeshPhysicalMaterial({ color: "#26384d", roughness: 0.06
 const white = new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: 0.5 });
 
 /* ---------- House front with a UK-height door right beside the figure ---------- */
-export const DoorHouse: React.FC<{ position: V3 }> = ({ position }) => {
+export const DoorHouse: React.FC<{ position: V3; doorX?: number }> = ({ position, doorX = 0.95 }) => {
   const W = 6.4;
   const H = 5.3;
   const D = 6;
-  const doorX = 0.95; // door centre, relative to group origin (figure stands at x=0)
   const cx = doorX - 0.75 + W / 2; // house centre so the door sits near its left end
   return (
     <group position={position}>
@@ -439,7 +438,7 @@ export const Outdoors: React.FC<{ sun?: V3 }> = ({ sun = [10, 12, 9] }) => {
       const d = 22 + r() * 50;
       const x = Math.cos(a) * d;
       const z = Math.sin(a) * d - 10;
-      if (z > -6 && Math.abs(x) < 26) continue; // keep the view clear
+      if ((z > -6 && Math.abs(x) < 26) || Math.abs(x) < 14) continue; // keep the view (and the space behind Pip) clear
       out.push({ p: [x, 0, z], s: 1.2 + r() * 1.1, c: ["#3f9a3a", "#58b043", "#2f8a45"][i % 3] });
     }
     return out;

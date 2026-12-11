@@ -75,20 +75,67 @@ const M = {
   blush: new THREE.MeshStandardMaterial({ color: "#ff5a52", roughness: 0.6, transparent: true, opacity: 0.35, depthWrite: false }),
 };
 
-const Limb: React.FC<{ from: THREE.Vector3; mid: THREE.Vector3; to: THREE.Vector3; radius: number }> = ({ from, mid, to, radius }) => {
+const Limb: React.FC<{ from: THREE.Vector3; mid: THREE.Vector3; to: THREE.Vector3; radius: number; material?: THREE.Material; order?: number }> = ({ from, mid, to, radius, material, order }) => {
   const geo = useMemo(() => {
     const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
     return new THREE.TubeGeometry(curve, 24, radius, 12, false);
   }, [from, mid, to, radius]);
   useEffect(() => () => geo.dispose(), [geo]);
-  return <mesh geometry={geo} material={M.limb} castShadow />;
+  return <mesh geometry={geo} material={material ?? M.limb} castShadow renderOrder={order} />;
 };
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number }> = ({ pose, position = [0, 0, 0], scale = 1 }) => {
+/** Optional effects (used by the "grow" video): x-ray body, bone stress colour, shin fracture. */
+export type PipFx = { xray: number; stress: number; crack: number };
+
+const FADE_KEYS = ["body", "limb", "glove", "shoe", "sole", "lace", "stem", "leaf", "blush"] as const;
+
+export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number; fx?: PipFx }> = ({ pose, position = [0, 0, 0], scale = 1, fx }) => {
   const p = pose;
+  const hasFx = !!fx;
+  // Per-instance materials only when effects are in use, so the shared ones stay untouched.
+  const mats = useMemo(() => {
+    if (!hasFx) return M;
+    const out = { ...M } as typeof M;
+    FADE_KEYS.forEach((k) => {
+      const m = M[k].clone();
+      m.transparent = true;
+      (out as Record<string, THREE.Material>)[k] = m;
+    });
+    return out;
+  }, [hasFx]);
+  const fxMats = useMemo(
+    () =>
+      hasFx
+        ? {
+            bone: new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false, transparent: true, depthTest: false }),
+            crack: new THREE.MeshBasicMaterial({ color: "#ff2a12", toneMapped: false, depthTest: false }),
+          }
+        : null,
+    [hasFx],
+  );
+  useEffect(
+    () => () => {
+      if (mats !== M) FADE_KEYS.forEach((k) => mats[k].dispose());
+      fxMats?.bone.dispose();
+      fxMats?.crack.dispose();
+    },
+    [mats, fxMats],
+  );
+  if (fx && mats !== M) {
+    const o = 1 - 0.55 * fx.xray;
+    FADE_KEYS.forEach((k) => {
+      const m = mats[k];
+      m.opacity = k === "blush" ? 0.35 * o : o;
+      m.depthWrite = o > 0.95;
+    });
+  }
+  if (fx && fxMats) {
+    fxMats.bone.opacity = fx.xray;
+    fxMats.bone.color.setRGB(1, 1 - 0.55 * fx.stress, 1 - 0.85 * fx.stress);
+  }
   const sx = 1 / Math.sqrt(p.squash);
   const sy = p.squash;
 
@@ -126,14 +173,14 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
     <group position={position} scale={scale} rotation={[p.pitch ?? 0, p.spin, p.tilt]}>
       <group scale={[sx, sy, sx]}>
         {/* Body */}
-        <mesh geometry={sphere} material={M.body} scale={[0.5, 0.46, 0.48]} castShadow receiveShadow />
+        <mesh geometry={sphere} material={mats.body} scale={[0.5, 0.46, 0.48]} castShadow receiveShadow />
         {/* navel-like flower end at the bottom, stem on top */}
-        <mesh geometry={midSphere} material={M.stem} position={[0, 0.455, 0]} scale={[0.05, 0.03, 0.05]} />
-        <mesh position={[0, 0.49, 0]} scale={[0.022, 0.06, 0.022]} material={M.stem}>
+        <mesh geometry={midSphere} material={mats.stem} position={[0, 0.455, 0]} scale={[0.05, 0.03, 0.05]} />
+        <mesh position={[0, 0.49, 0]} scale={[0.022, 0.06, 0.022]} material={mats.stem}>
           <cylinderGeometry args={[1, 1.3, 1, 12]} />
         </mesh>
         <group position={[0.1, 0.53, 0]} rotation={[0.25 + Math.sin(ph * 1.3) * 0.35 * (p.flutter ?? 0), 0.2, -0.55 + Math.sin(ph * 1.7 + 1) * 0.3 * (p.flutter ?? 0)]}>
-          <mesh geometry={midSphere} material={M.leaf} scale={[0.15, 0.012, 0.065]} castShadow />
+          <mesh geometry={midSphere} material={mats.leaf} scale={[0.15, 0.012, 0.065]} castShadow />
         </group>
 
         {/* Eyes */}
@@ -148,7 +195,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
             </group>
             {/* eyelid: a peel-coloured shell that slides down to blink */}
             <group rotation={[lerp(-1.2, 1.55, lid), 0, 0]}>
-              <mesh material={M.lid} scale={[0.148, 0.178, 0.128]}>
+              <mesh material={mats.lid} scale={[0.148, 0.178, 0.128]}>
                 <sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
               </mesh>
             </group>
@@ -157,7 +204,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
 
         {/* Cheeks */}
         {[-1, 1].map((side) => (
-          <mesh key={side} geometry={midSphere} material={M.blush} position={[side * 0.29, -0.05, 0.375]} rotation={[0, side * 0.62, 0]} scale={[0.075, 0.045, 0.012]} />
+          <mesh key={side} geometry={midSphere} material={mats.blush} position={[side * 0.29, -0.05, 0.375]} rotation={[0, side * 0.62, 0]} scale={[0.075, 0.045, 0.012]} />
         ))}
 
         {/* Mouth */}
@@ -176,11 +223,11 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
         {/* Arms + gloves */}
         {arms.map((a) => (
           <group key={a.side}>
-            <Limb from={a.shoulder} mid={a.mid} to={a.hand} radius={0.033} />
+            <Limb from={a.shoulder} mid={a.mid} to={a.hand} radius={0.033} material={mats.limb} />
             <group position={[a.hand.x, a.hand.y, a.hand.z]}>
-              <mesh geometry={midSphere} material={M.glove} scale={[0.095, 0.105, 0.085]} castShadow />
-              <mesh geometry={midSphere} material={M.glove} position={[a.side * -0.06, 0.03, 0.04]} scale={[0.035, 0.05, 0.035]} castShadow />
-              <mesh material={M.glove} position={[0, -0.09, 0]} scale={[0.07, 0.03, 0.07]}>
+              <mesh geometry={midSphere} material={mats.glove} scale={[0.095, 0.105, 0.085]} castShadow />
+              <mesh geometry={midSphere} material={mats.glove} position={[a.side * -0.06, 0.03, 0.04]} scale={[0.035, 0.05, 0.035]} castShadow />
+              <mesh material={mats.glove} position={[0, -0.09, 0]} scale={[0.07, 0.03, 0.07]}>
                 <cylinderGeometry args={[1, 0.9, 1, 16]} />
               </mesh>
             </group>
@@ -190,13 +237,37 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
         {/* Legs + sneakers */}
         {legs.map((l) => (
           <group key={l.side}>
-            <Limb from={l.hip} mid={l.mid} to={l.foot} radius={0.038} />
+            <Limb from={l.hip} mid={l.mid} to={l.foot} radius={0.038} material={mats.limb} />
+            {fx && fxMats && fx.xray > 0.01 && (
+              <>
+                <Limb from={l.hip.clone().add(v(0, -0.02, 0))} mid={l.mid} to={l.foot.clone().add(v(0, 0.03, 0))} radius={0.014} material={fxMats.bone} order={10} />
+                <mesh geometry={midSphere} material={fxMats.bone} position={l.mid} scale={0.026} renderOrder={10} />
+                <mesh geometry={midSphere} material={fxMats.bone} position={l.hip} scale={0.03} renderOrder={10} />
+              </>
+            )}
+            {fx && fxMats && fx.crack > 0 &&
+              Array.from({ length: Math.max(1, Math.floor(fx.crack * 8)) }).map((_, i) => {
+                // jagged fracture climbing the lower leg (mid -> foot), on the front of the tube
+                const at = (k: number) => {
+                  const q = l.foot.clone().lerp(l.mid, 0.1 + k * 0.8);
+                  return q.add(v((Math.round(k * 8) % 2 ? 1 : -1) * 0.022 * l.side, 0, 0.045));
+                };
+                const a = at(i / 8);
+                const b = at((i + 1) / 8);
+                const len = a.distanceTo(b);
+                const q = new THREE.Quaternion().setFromUnitVectors(v(0, 1, 0), b.clone().sub(a).normalize());
+                return (
+                  <mesh key={`c${i}`} material={fxMats.crack} position={a.clone().add(b).multiplyScalar(0.5)} quaternion={q} renderOrder={11}>
+                    <cylinderGeometry args={[0.008, 0.008, len, 6]} />
+                  </mesh>
+                );
+              })}
             <group position={[l.foot.x, l.foot.y - 0.04, l.foot.z + 0.07]}>
-              <mesh geometry={midSphere} material={M.shoe} scale={[0.115, 0.08, 0.18]} castShadow />
-              <mesh geometry={midSphere} material={M.sole} position={[0, -0.045, 0]} scale={[0.122, 0.035, 0.188]} castShadow />
-              <mesh geometry={midSphere} material={M.sole} position={[0, 0.0, 0.14]} scale={[0.07, 0.04, 0.05]} />
+              <mesh geometry={midSphere} material={mats.shoe} scale={[0.115, 0.08, 0.18]} castShadow />
+              <mesh geometry={midSphere} material={mats.sole} position={[0, -0.045, 0]} scale={[0.122, 0.035, 0.188]} castShadow />
+              <mesh geometry={midSphere} material={mats.sole} position={[0, 0.0, 0.14]} scale={[0.07, 0.04, 0.05]} />
               {[0, 1, 2].map((k) => (
-                <mesh key={k} material={M.lace} position={[0, 0.07 - k * 0.005, 0.02 + k * 0.04]} rotation={[0.5, 0, 0]} scale={[0.07, 0.008, 0.01]}>
+                <mesh key={k} material={mats.lace} position={[0, 0.07 - k * 0.005, 0.02 + k * 0.04]} rotation={[0.5, 0, 0]} scale={[0.07, 0.008, 0.01]}>
                   <boxGeometry />
                 </mesh>
               ))}
