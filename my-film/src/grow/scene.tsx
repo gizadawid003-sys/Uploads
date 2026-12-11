@@ -308,8 +308,8 @@ export const calloutsAt = (t: number, w: number, h: number): Callout[] => {
   }
   if (sec.id === "twist") {
     const H = figureHeight(t);
-    add("wadlow2", [ghostX(H) + 0.25, 0.55, -0.1], "Wadlow at 8′11″", "needed leg braces", fade(49.8, 52.6));
-    add("you", [0.3 * scaleOf(H), 0.3 * scaleOf(H), FIG_Z], `You, day 70 · ${feetInches(heightAt(70))}`, "shins take 2× the stress", fade(51.9, 53.6), -1);
+    add("wadlow2", [ghostX(H) + 0.25, 0.55, -0.1], "Wadlow at 8′11″", "needed leg braces", fade(49.8, 51.95));
+    add("you", [0.3 * scaleOf(H), 0.3 * scaleOf(H), FIG_Z], `You, day 70 · ${feetInches(heightAt(70))}`, "shins take 2× the stress", fade(52.0, 53.6), -1);
   }
   return out;
 };
