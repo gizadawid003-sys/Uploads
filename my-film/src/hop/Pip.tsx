@@ -23,6 +23,9 @@ export type PipPose = {
   phase?: number; // drives pedal / flail / flutter (time in frames)
   spread?: number; // 0..1 arms out to the sides ("whoa")
   flutter?: number; // 0..1 leaf flapping in the wind
+  clasp?: number; // 0..1 both hands together in front (cuffed / holding a sign)
+  cover?: number; // 0..1 both hands pressed over the mouth
+  liftR?: number; // 0..1 lift the +x leg only (hopping on one foot)
 };
 
 export const defaultPose: PipPose = {
@@ -88,13 +91,25 @@ const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Optional effects (used by the "grow" video): x-ray body, bone stress colour, shin fracture. */
-export type PipFx = { xray: number; stress: number; crack: number; cold?: number };
+export type PipFx = { xray: number; stress: number; crack: number; cold?: number; bodyColor?: string };
 
 const FADE_KEYS = ["body", "limb", "glove", "shoe", "sole", "lace", "stem", "leaf", "blush"] as const;
 const CLONE_KEYS = [...FADE_KEYS, "lid"] as const;
 const ICE = new THREE.Color("#a9dcff");
 
-export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number; fx?: PipFx }> = ({ pose, position = [0, 0, 0], scale = 1, fx }) => {
+/** Props for the "silence" video: tape over the mouth, glowing cuffs, things held in the gloves. */
+export type PipExtras = { gag?: number; cuffs?: number; held?: React.ReactNode; heldBoth?: React.ReactNode };
+
+export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number; fx?: PipFx } & PipExtras> = ({
+  pose,
+  position = [0, 0, 0],
+  scale = 1,
+  fx,
+  gag = 0,
+  cuffs = 0,
+  held,
+  heldBoth,
+}) => {
   const p = pose;
   const hasFx = !!fx;
   // Per-instance materials only when effects are in use, so the shared ones stay untouched.
@@ -146,6 +161,11 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
     body.roughness = 0.48 - 0.3 * c;
     body.sheen = 0.4 * (1 - c);
     (mats.leaf as THREE.MeshPhysicalMaterial).color.copy((M.leaf as THREE.MeshPhysicalMaterial).color).lerp(ICE, c * 0.7);
+    if (fx.bodyColor) {
+      // other fruit citizens: same build, different peel
+      body.color.set(fx.bodyColor);
+      lid.color.set(fx.bodyColor).multiplyScalar(0.88);
+    }
   }
   if (fx && fxMats) {
     fxMats.bone.opacity = fx.xray;
@@ -167,13 +187,21 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
     const waveSwing = Math.sin(p.wavePhase) * 0.18 * waveAmt;
     const handBase = v(side * lerp(0.78, 0.62, up) + side * waveSwing, lerp(-0.42, 0.78, Math.max(up, waveAmt * 0.95)), lerp(0.12, 0.05, up));
     const handSpread = v(side * 0.98, 0.28 + 0.06 * Math.sin(ph * 0.5 + side), 0.1);
-    const hand = handBase.clone().lerp(handSpread, spread);
-    const mid = v(side * lerp(0.74, 0.62, up), lerp(-0.08, 0.32, Math.max(up, waveAmt)), 0.08);
+    const clasp = p.clasp ?? 0;
+    const cover = p.cover ?? 0;
+    const hand = handBase
+      .clone()
+      .lerp(handSpread, spread)
+      .lerp(v(side * 0.13, -0.22, 0.52), clasp)
+      .lerp(v(side * 0.1, -0.1, 0.57), cover);
+    const mid = v(side * lerp(0.74, 0.62, up), lerp(-0.08, 0.32, Math.max(up, waveAmt)), 0.08)
+      .lerp(v(side * 0.56, -0.24, 0.26), clasp)
+      .lerp(v(side * 0.55, -0.28, 0.32), cover);
     return { side, shoulder: v(side * 0.44, -0.02, 0), mid, hand };
   });
 
   const legs = [-1, 1].map((side) => {
-    const t = clamp01(p.tuck + pedal * 0.45 * Math.sin(ph * 0.55 + (side > 0 ? 0 : Math.PI)));
+    const t = clamp01(p.tuck + (side > 0 ? p.liftR ?? 0 : 0) + pedal * 0.45 * Math.sin(ph * 0.55 + (side > 0 ? 0 : Math.PI)));
     return {
       side,
       hip: v(side * 0.2, -0.4, 0),
@@ -235,6 +263,18 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
           </mesh>
         </group>
 
+        {/* Tape over the mouth: two strips in an X, curved to sit on the peel */}
+        {gag > 0.01 && (
+          <group position={[0, -0.12, 0]} scale={[1.04 * Math.min(1, gag * 1.2), 1, 1]}>
+            {[-0.36, 0.36].map((rz, i) => (
+              <mesh key={i} rotation={[0, 0, rz]} scale={[1.04, 1, 1]}>
+                <cylinderGeometry args={[0.47 + i * 0.004, 0.47 + i * 0.004, 0.075, 24, 1, true, -0.4, 0.8]} />
+                <meshStandardMaterial color="#c9c3b6" roughness={0.75} side={THREE.DoubleSide} />
+              </mesh>
+            ))}
+          </group>
+        )}
+
         {/* Arms + gloves */}
         {arms.map((a) => (
           <group key={a.side}>
@@ -245,9 +285,24 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
               <mesh material={mats.glove} position={[0, -0.09, 0]} scale={[0.07, 0.03, 0.07]}>
                 <cylinderGeometry args={[1, 0.9, 1, 16]} />
               </mesh>
+              {cuffs > 0.01 && (
+                <mesh position={[0, -0.1, 0]} rotation={[Math.PI / 2, 0, 0]} scale={0.6 + 0.4 * cuffs}>
+                  <torusGeometry args={[0.08, 0.016, 10, 28]} />
+                  <meshBasicMaterial color="#5fd0ff" toneMapped={false} transparent opacity={cuffs} />
+                </mesh>
+              )}
+              {held && a.side === -1 && held}
             </group>
           </group>
         ))}
+
+        {cuffs > 0.01 && (
+          <mesh position={arms[0].hand.clone().add(arms[1].hand).multiplyScalar(0.5).add(v(0, -0.1, 0))} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.008, 0.008, arms[0].hand.distanceTo(arms[1].hand), 8]} />
+            <meshBasicMaterial color="#5fd0ff" toneMapped={false} transparent opacity={cuffs} />
+          </mesh>
+        )}
+        {heldBoth && <group position={arms[0].hand.clone().add(arms[1].hand).multiplyScalar(0.5).add(v(0, 0, 0.06))}>{heldBoth}</group>}
 
         {/* Legs + sneakers */}
         {legs.map((l) => (

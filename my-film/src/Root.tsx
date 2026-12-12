@@ -4,6 +4,7 @@ import { HopVideo } from "./hop/HopVideo";
 import { PipAvatar } from "./hop/Avatar";
 import { GrowVideo, growSchema } from "./grow/GrowVideo";
 import { ShrinkVideo } from "./shrink/ShrinkVideo";
+import { SilenceVideo } from "./silence/SilenceVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PipHop" component={HopVideo} durationInFrames={3180} fps={60} width={1080} height={1920} />
       <Composition id="GrowInch" component={GrowVideo} schema={growSchema} defaultProps={{ voiceover: "" }} durationInFrames={58 * 60} fps={60} width={1080} height={1920} />
       <Composition id="ShrinkInch" component={ShrinkVideo} durationInFrames={58 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="SilenceLaw" component={SilenceVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );
