@@ -91,11 +91,12 @@ const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Optional effects (used by the "grow" video): x-ray body, bone stress colour, shin fracture. */
-export type PipFx = { xray: number; stress: number; crack: number; cold?: number; bodyColor?: string };
+export type PipFx = { xray: number; stress: number; crack: number; cold?: number; bodyColor?: string; shrivel?: number };
 
 const FADE_KEYS = ["body", "limb", "glove", "shoe", "sole", "lace", "stem", "leaf", "blush"] as const;
 const CLONE_KEYS = [...FADE_KEYS, "lid"] as const;
 const ICE = new THREE.Color("#a9dcff");
+const SHRIVEL = new THREE.Color("#9a4e16");
 
 /** Props for the "silence" video: tape over the mouth, glowing cuffs, things held in the gloves. */
 export type PipExtras = { gag?: number; cuffs?: number; held?: React.ReactNode; heldBoth?: React.ReactNode };
@@ -161,6 +162,19 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
     body.roughness = 0.48 - 0.3 * c;
     body.sheen = 0.4 * (1 - c);
     (mats.leaf as THREE.MeshPhysicalMaterial).color.copy((M.leaf as THREE.MeshPhysicalMaterial).color).lerp(ICE, c * 0.7);
+    // shrivel: dried-out peel, darker, matte, deeply wrinkled
+    const sh = fx.shrivel ?? 0;
+    if (sh > 0) {
+      body.color.lerp(SHRIVEL, sh * 0.75);
+      lid.color.lerp(SHRIVEL, sh * 0.75);
+      body.bumpScale = 1.6 + 9 * sh;
+      body.roughness = lerp(body.roughness, 0.85, sh);
+      body.clearcoat *= 1 - sh;
+      body.sheen *= 1 - sh;
+      (mats.leaf as THREE.MeshPhysicalMaterial).color.lerp(new THREE.Color("#7a5a2a"), sh * 0.9);
+    } else {
+      body.bumpScale = (M.body as THREE.MeshPhysicalMaterial).bumpScale;
+    }
     if (fx.bodyColor) {
       // other fruit citizens: same build, different peel
       body.color.set(fx.bodyColor);
