@@ -109,8 +109,8 @@ const Blob: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; r: number; mat: THREE
   );
 };
 
-type Keys = [number, number][];
-const keyAt = (keys: Keys, u: number) => {
+export type Keys = [number, number][];
+export const keyAt = (keys: Keys, u: number) => {
   if (u <= keys[0][0]) return keys[0][1];
   for (let i = 0; i < keys.length - 1; i++) {
     if (u <= keys[i + 1][0]) {
@@ -122,7 +122,7 @@ const keyAt = (keys: Keys, u: number) => {
 };
 
 /** A smooth body: rings swept along the spine curve, coloured back -> belly. */
-const buildTube = (curve: THREE.Curve<THREE.Vector3>, radius: Keys, hS: number, wS: number, back: THREE.Color, belly: THREE.Color, stripe: THREE.Color | null, NS = 90, NR = 28) => {
+export const buildTube = (curve: THREE.Curve<THREE.Vector3>, radius: Keys, hS: number, wS: number, back: THREE.Color, belly: THREE.Color, stripe: THREE.Color | null, NS = 90, NR = 28) => {
   const pos: number[] = [];
   const col: number[] = [];
   const uv: number[] = [];
@@ -166,7 +166,7 @@ const buildTube = (curve: THREE.Curve<THREE.Vector3>, radius: Keys, hS: number, 
   g.computeVertexNormals();
   return g;
 };
-const useDisposable = (g: THREE.BufferGeometry) => {
+export const useDisposable = (g: THREE.BufferGeometry) => {
   useEffect(() => () => g.dispose(), [g]);
   return g;
 };
