@@ -88,9 +88,11 @@ const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Optional effects (used by the "grow" video): x-ray body, bone stress colour, shin fracture. */
-export type PipFx = { xray: number; stress: number; crack: number };
+export type PipFx = { xray: number; stress: number; crack: number; cold?: number };
 
 const FADE_KEYS = ["body", "limb", "glove", "shoe", "sole", "lace", "stem", "leaf", "blush"] as const;
+const CLONE_KEYS = [...FADE_KEYS, "lid"] as const;
+const ICE = new THREE.Color("#a9dcff");
 
 export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number; fx?: PipFx }> = ({ pose, position = [0, 0, 0], scale = 1, fx }) => {
   const p = pose;
@@ -99,9 +101,9 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   const mats = useMemo(() => {
     if (!hasFx) return M;
     const out = { ...M } as typeof M;
-    FADE_KEYS.forEach((k) => {
+    CLONE_KEYS.forEach((k) => {
       const m = M[k].clone();
-      m.transparent = true;
+      m.transparent = k !== "lid";
       (out as Record<string, THREE.Material>)[k] = m;
     });
     return out;
@@ -118,7 +120,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   );
   useEffect(
     () => () => {
-      if (mats !== M) FADE_KEYS.forEach((k) => mats[k].dispose());
+      if (mats !== M) CLONE_KEYS.forEach((k) => mats[k].dispose());
       fxMats?.bone.dispose();
       fxMats?.crack.dispose();
     },
@@ -131,6 +133,19 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
       m.opacity = k === "blush" ? 0.35 * o : o;
       m.depthWrite = o > 0.95;
     });
+  }
+  if (fx && mats !== M) {
+    // cold: peel and eyelids drain to icy blue and turn glassy
+    const c = fx.cold ?? 0;
+    const body = mats.body as THREE.MeshPhysicalMaterial;
+    const lid = mats.lid as THREE.MeshPhysicalMaterial;
+    body.color.copy((M.body as THREE.MeshPhysicalMaterial).color).lerp(ICE, c * 0.85);
+    lid.color.copy((M.lid as THREE.MeshPhysicalMaterial).color).lerp(ICE, c * 0.85);
+    body.clearcoat = 0.35 + 0.65 * c;
+    body.clearcoatRoughness = 0.4 - 0.35 * c;
+    body.roughness = 0.48 - 0.3 * c;
+    body.sheen = 0.4 * (1 - c);
+    (mats.leaf as THREE.MeshPhysicalMaterial).color.copy((M.leaf as THREE.MeshPhysicalMaterial).color).lerp(ICE, c * 0.7);
   }
   if (fx && fxMats) {
     fxMats.bone.opacity = fx.xray;

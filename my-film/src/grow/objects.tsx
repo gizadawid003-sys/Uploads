@@ -25,38 +25,51 @@ const canvasTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingC
 
 /* ---------- Measuring staff: yellow, inch ticks, numbered every foot up to 40 ft ---------- */
 export const RULER_FT = 40;
-const rulerTex = () =>
-  canvasTex("ruler", 256, 8192, (g) => {
+const rulerTex = (feet: number) =>
+  canvasTex(`ruler-${feet}`, 256, 8192, (g) => {
     g.fillStyle = "#ffd43b";
     g.fillRect(0, 0, 256, 8192);
-    const pxIn = 8192 / (RULER_FT * 12);
+    const pxIn = 8192 / (feet * 12);
+    const fine = pxIn > 60; // short rulers get quarter-inch ticks and inch numbers in the first foot
+    // alternating foot bands for readability at a distance
+    for (let f = 0; f < feet; f += 2) {
+      g.fillStyle = "rgba(0,0,0,0.07)";
+      g.fillRect(0, 8192 - (f + 1) * 12 * pxIn, 256, 12 * pxIn);
+    }
     g.fillStyle = "#1a1a1a";
-    for (let i = 0; i <= RULER_FT * 12; i++) {
+    const steps = feet * 12 * (fine ? 4 : 1);
+    for (let j = 0; j <= steps; j++) {
+      const i = fine ? j / 4 : j;
       const y = 8192 - i * pxIn;
-      const foot = i % 12 === 0;
-      const half = i % 6 === 0;
-      const len = foot ? 150 : half ? 90 : 50;
-      g.fillRect(0, y - (foot ? 3 : 1.5), len, foot ? 6 : 3);
+      const foot = Math.abs(i % 12) < 1e-6;
+      const inch = Math.abs(i % 1) < 1e-6;
+      const half = Math.abs(i % 6) < 1e-6;
+      const len = foot ? 150 : half ? 100 : inch ? 64 : 30;
+      const th = foot ? 6 : inch ? 3 : 2;
+      g.fillRect(0, y - th / 2, len, th);
       if (foot && i > 0) {
         g.font = "bold 64px Inter, Arial, sans-serif";
         g.textAlign = "right";
         g.fillText(`${i / 12}`, 248, y + 24);
+      } else if (fine && inch && i > 0 && i < 12) {
+        g.font = "bold 38px Inter, Arial, sans-serif";
+        g.textAlign = "right";
+        g.fillText(`${i}″`, 248, y + 14);
       }
-    }
-    // alternating foot bands for readability at a distance
-    for (let f = 0; f < RULER_FT; f += 2) {
-      g.fillStyle = "rgba(0,0,0,0.07)";
-      g.fillRect(0, 8192 - (f + 1) * 12 * pxIn, 256, 12 * pxIn);
     }
   });
 
-export const Ruler: React.FC<{ position: V3; marker: number; markerOpacity?: number; width?: number }> = ({ position, marker, markerOpacity = 1, width = 0.2 }) => {
-  const H = RULER_FT * 12 * 0.0254;
-  const tex = rulerTex();
+export const Ruler: React.FC<{ position: V3; marker: number; markerOpacity?: number; width?: number; feet?: number; depth?: number }> = ({ position, marker, markerOpacity = 1, width = 0.2, feet = RULER_FT, depth = 0.04 }) => {
+  // small rulers (part 2 macro shots) scale every detail with their width
+  const small = width < 0.13;
+  const markH = small ? width * 0.09 : Math.max(0.012, width * 0.09);
+  const plateH = small ? width * 0.2 : 0.04;
+  const H = feet * 12 * 0.0254;
+  const tex = rulerTex(feet);
   return (
     <group position={position}>
       <mesh position={[0, H / 2, 0]} castShadow receiveShadow>
-        <boxGeometry args={[width, H, 0.04]} />
+        <boxGeometry args={[width, H, depth]} />
         <meshStandardMaterial attach="material-0" color="#e8b923" />
         <meshStandardMaterial attach="material-1" color="#e8b923" />
         <meshStandardMaterial attach="material-2" color="#e8b923" />
@@ -65,15 +78,15 @@ export const Ruler: React.FC<{ position: V3; marker: number; markerOpacity?: num
         <meshStandardMaterial attach="material-5" map={tex} roughness={0.55} />
       </mesh>
       {/* sliding head-height marker */}
-      <group position={[0, marker, 0.03]}>
+      <group position={[0, marker, small ? depth * 0.75 : 0.03]}>
         <mesh>
-          <boxGeometry args={[width * 1.9, Math.max(0.012, width * 0.09), 0.02]} />
+          <boxGeometry args={[width * 1.9, markH, small ? depth * 0.5 : 0.02]} />
           <meshBasicMaterial color="#ff5a1f" toneMapped={false} transparent opacity={markerOpacity} />
         </mesh>
       </group>
       {/* foot plate */}
-      <mesh position={[0, 0.02, 0]} receiveShadow>
-        <boxGeometry args={[width * 2.2, 0.04, width * 1.6]} />
+      <mesh position={[0, plateH / 2, 0]} receiveShadow>
+        <boxGeometry args={[width * 2.2, plateH, width * 1.6]} />
         <meshStandardMaterial color="#555b66" metalness={0.6} roughness={0.4} />
       </mesh>
     </group>
