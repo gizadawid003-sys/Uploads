@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { V3 } from "./world";
 
-export type Cam = { pos: V3; look: V3; fov: number; near?: number };
+export type Cam = { pos: V3; look: V3; fov: number; near?: number; far?: number };
 /* ---------------- R3F helpers ---------------- */
 export const CameraRig: React.FC<{ c: Cam; shake?: V3 }> = ({ c, shake = [0, 0, 0] }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -14,7 +14,7 @@ export const CameraRig: React.FC<{ c: Cam; shake?: V3 }> = ({ c, shake = [0, 0, 
     camera.lookAt(c.look[0] + shake[0], c.look[1] + shake[1], c.look[2]);
     camera.fov = c.fov;
     camera.near = c.near ?? 0.05;
-    camera.far = 90000;
+    camera.far = c.far ?? 90000;
     camera.updateProjectionMatrix();
   });
   return null;

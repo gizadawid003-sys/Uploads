@@ -43,6 +43,7 @@ export const defaultPose: PipPose = {
 };
 
 const sphere = new THREE.SphereGeometry(1, 64, 48);
+const ZIP_MAT = new THREE.MeshStandardMaterial({ color: "#c9ccd2", metalness: 0.9, roughness: 0.3 });
 const midSphere = new THREE.SphereGeometry(1, 32, 24);
 
 // Shared materials (created once).
@@ -99,7 +100,7 @@ const ICE = new THREE.Color("#a9dcff");
 const SHRIVEL = new THREE.Color("#9a4e16");
 
 /** Props for the "silence" video: tape over the mouth, glowing cuffs, things held in the gloves. */
-export type PipExtras = { gag?: number; cuffs?: number; held?: React.ReactNode; heldBoth?: React.ReactNode };
+export type PipExtras = { gag?: number; cuffs?: number; held?: React.ReactNode; heldBoth?: React.ReactNode; zip?: number };
 
 export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number; fx?: PipFx } & PipExtras> = ({
   pose,
@@ -110,6 +111,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   cuffs = 0,
   held,
   heldBoth,
+  zip = 0,
 }) => {
   const p = pose;
   const hasFx = !!fx;
@@ -276,6 +278,29 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
             <circleGeometry args={[1, 24]} />
           </mesh>
         </group>
+
+        {/* A zipper across the mouth (the "can't lie" video) */}
+        {zip > 0.001 && (
+          <group position={[0, -0.12, 0.466]} rotation={[-0.28, 0, 0]}>
+            {Array.from({ length: 16 }).map((_, i) => {
+              const x = -0.15 + (i / 15) * 0.3;
+              if ((i + 0.5) / 16 > zip) return null;
+              return (
+                <mesh key={i} position={[x, i % 2 ? 0.006 : -0.006, -0.03 * (x / 0.15) ** 2]} material={ZIP_MAT}>
+                  <boxGeometry args={[0.014, 0.018, 0.012]} />
+                </mesh>
+              );
+            })}
+            <group position={[-0.15 + 0.3 * Math.min(1, zip), 0, 0.006 - 0.03 * ((-0.15 + 0.3 * Math.min(1, zip)) / 0.15) ** 2]}>
+              <mesh material={ZIP_MAT}>
+                <boxGeometry args={[0.034, 0.03, 0.016]} />
+              </mesh>
+              <mesh material={ZIP_MAT} position={[0, -0.03, 0.006]}>
+                <boxGeometry args={[0.018, 0.04, 0.006]} />
+              </mesh>
+            </group>
+          </group>
+        )}
 
         {/* Tape over the mouth: two strips in an X, curved to sit on the peel */}
         {gag > 0.01 && (
