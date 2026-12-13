@@ -12,6 +12,7 @@ import { CoreVideo } from "./core/CoreVideo";
 import { FlatVideo } from "./flat/FlatVideo";
 import { HonestVideo } from "./honest/HonestVideo";
 import { AloneVideo } from "./alone/AloneVideo";
+import { InvisibleVideo } from "./invisible/InvisibleVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FlatEarth" component={FlatVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="NoLies" component={HonestVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="AllGone" component={AloneVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="Invisible" component={InvisibleVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );

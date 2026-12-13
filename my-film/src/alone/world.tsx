@@ -121,7 +121,7 @@ const StreetLamp: React.FC<{ x: number; lit: number; glow: boolean }> = ({ x, li
 
 export const CURB_Z = -2.2;
 export const ROAD_Z = -5.7;
-export const Street: React.FC<{ sky: SkyMode; lights: LightFn; glow: boolean; skyOpacity?: number; phones?: number }> = ({ sky, lights, glow, skyOpacity = 1, phones = 0 }) => {
+export const Street: React.FC<{ sky: SkyMode; lights: LightFn; glow: boolean; skyOpacity?: number; phones?: number; cars?: boolean }> = ({ sky, lights, glow, skyOpacity = 1, phones = 0, cars = true }) => {
   const trees = useMemo(() => {
     const r = rng(12);
     return Array.from({ length: 16 }).map((_, i) => ({ p: [-20 + i * 9 + r() * 2, 0, -24 - r() * 10] as V3, s: 1.1 + r() * 0.8 }));
@@ -193,7 +193,7 @@ export const Street: React.FC<{ sky: SkyMode; lights: LightFn; glow: boolean; sk
           <Cloud position={[150, 60, -280]} s={14} seed={3} />
         </>
       )}
-      <Cars />
+      {cars && <Cars />}
     </>
   );
 };
