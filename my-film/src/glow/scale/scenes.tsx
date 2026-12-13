@@ -251,8 +251,8 @@ export const SHookScene: React.FC = () => {
       <Pill text="PAIN #1" x={710} y={575} appear={prog(frame, qAt, 6)} size={26} />
       <Pill text="PAIN #2" x={1210} y={575} appear={prog(frame, qAt + 5, 6)} size={26} />
       <Voice data={DATA} scene="hook" />
-      <Sfx at={8} src="slam.wav" volume={0.7} />
-      <Sfx at={l1.s} src="heartbeat.wav" volume={0.8} />
+      <Sfx at={8} src="slam.wav" volume={0.5} />
+      <Sfx at={l1.s} src="heartbeat.wav" volume={0.55} />
       <Sfx at={qAt} src="pop.wav" volume={0.45} />
       <Sfx at={qAt + 5} src="pop.wav" volume={0.45} />
     </SceneFrame>
@@ -292,7 +292,7 @@ export const STwoScene: React.FC = () => {
       </Stage>
       <Voice data={DATA} scene="two" />
       <Sfx at={discAt} src="pop.wav" volume={0.5} />
-      <Sfx at={regretAt} src="heartbeat.wav" volume={0.8} />
+      <Sfx at={regretAt} src="heartbeat.wav" volume={0.55} />
     </SceneFrame>
   );
 };
@@ -358,11 +358,11 @@ export const SRegretScene: React.FC = () => {
       </Stage>
       <div style={{ position: "absolute", inset: -200, background: "#000", opacity: dark, pointerEvents: "none" }} />
       <Voice data={DATA} scene="regret" />
-      <Sfx at={2} src="heartbeat.wav" volume={0.8} />
+      <Sfx at={2} src="heartbeat.wav" volume={0.55} />
       {land.map((at, i) => (
-        <Sfx key={at} at={at} src="slam.wav" volume={0.45 + i * 0.15} />
+        <Sfx key={at} at={at} src="slam.wav" volume={0.28 + i * 0.07} />
       ))}
-      <Sfx at={land[1] + 22} src="heartbeat.wav" volume={0.9} />
+      <Sfx at={land[1] + 22} src="heartbeat.wav" volume={0.55} />
     </SceneFrame>
   );
 };
@@ -399,9 +399,9 @@ export const SWeighScene: React.FC = () => {
       <div style={{ position: "absolute", inset: -200, background: "#fff", opacity: flash, pointerEvents: "none" }} />
       <Voice data={DATA} scene="weigh" />
       <Sfx at={ouncesAt} src="tick.wav" volume={0.6} />
-      <Sfx at={tonsAt - 42} src="riser.wav" volume={0.5} />
-      <Sfx at={tonsAt} src="slam.wav" volume={0.9} />
-      <Sfx at={tonsAt} src="impact.wav" volume={0.5} />
+      <Sfx at={tonsAt - 42} src="riser.wav" volume={0.35} />
+      <Sfx at={tonsAt} src="slam.wav" volume={0.5} />
+      <Sfx at={tonsAt} src="impact.wav" volume={0.25} />
     </SceneFrame>
   );
 };
@@ -438,7 +438,7 @@ export const SChooseScene: React.FC = () => {
       </Stage>
       <Pill text="YOUR CHOICE" x={730} y={500} appear={prog(frame, chooseAt + 8, 6)} variant="solid" size={26} />
       <Voice data={DATA} scene="choose" />
-      <Sfx at={l0.s} src="heartbeat.wav" volume={0.7} />
+      <Sfx at={l0.s} src="heartbeat.wav" volume={0.55} />
       <Sfx at={chooseAt - 4} src="whoosh.wav" volume={0.5} />
       <Sfx at={chooseAt + 8} src="pop.wav" volume={0.5} />
     </SceneFrame>
