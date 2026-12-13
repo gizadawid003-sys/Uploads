@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GCSE tutor hub</title>
-<meta name="claude:search" content="A one-page GCSE study hub listing seven subjects with exam boards, specification codes, tiers, set texts and history options, plus links to each official specification. It explains a six-step tutoring method (try first, mark, teach the gap, practise, rate 0 to 3) and shows exam time per subject as bars. Styled like a marked exam script with red-pen annotations.">
+<meta name="claude:search" content="A one-page GCSE study hub listing seven subjects with exam boards, specification codes, tiers, set texts and history options, plus links to each official specification. It has a question box where you pick a subject, paste an exam question or add a photo, and an AI tutor makes you attempt it first, marks it, teaches the gap step by step and rates you 0 to 3. Also shows exam time per subject as bars, in a white and red-pen style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -27,8 +27,28 @@ nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--red);outline-offset:-2px}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.script{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);width:100%;height:auto;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.tutor{background:var(--panel);border-radius:12px;padding:clamp(16px,2.4vw,24px);display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px}.th h2{margin:0;font-size:26px}
+.tutor label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grow{flex:1 1 200px}.mk{flex:0 1 110px}
+.act{justify-content:flex-end;align-items:center}
+select,input,textarea{font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,.file:focus-within{outline:3px solid var(--red);outline-offset:1px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.file{flex-direction:row!important;align-items:center;min-height:44px;padding:0 14px;border:1.5px dashed var(--line);border-radius:8px;cursor:pointer;font-weight:600}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.note{color:var(--mute);font-size:14px;margin:0;flex:1 1 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#thread{display:flex;flex-direction:column;gap:12px;max-height:62vh;overflow-y:auto}#thread:empty{display:none}
+.msg{padding:12px 14px;border-radius:10px;overflow-wrap:anywhere}
+.msg.me{background:var(--bg);border:1.5px solid var(--line);margin-left:clamp(0px,6%,40px)}
+.msg.tu{background:var(--bg);margin-right:clamp(0px,6%,40px)}
+.msg .who{font-family:Caveat,cursive;font-size:22px;line-height:1;color:var(--red);display:block;margin-bottom:4px}
+.msg.me .who{color:var(--mute)}
 .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
 .steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-family:Archivo,sans-serif;font-size:18px}
@@ -74,7 +94,7 @@ footer{color:var(--mute);font-size:14px}
  <div class="wrap hero">
   <div>
    <h1>GCSE tutor hub</h1>
-   <p class="lede">Seven subjects, all on the exact specs and options you sit. Send a question with the subject and board, and the tutoring runs in this order.</p>
+   <p class="lede">Seven subjects, all on the exact specs and options you sit. Put a question in the box and the tutoring runs in this order.</p>
    <ol class="steps">
     <li><b>1</b><span><strong>You try first</strong>I won't give you the answer.</span></li>
     <li><b>2</b><span><strong>I mark it</strong>Against the mark scheme, naming every mark you dropped.</span></li>
@@ -83,30 +103,17 @@ footer{color:var(--mute);font-size:14px}
     <li><b>5</b><span><strong>I rate you 0–3</strong>On the topic, with the reason.</span></li>
    </ol>
   </div>
-  <svg class="script" viewBox="0 0 520 440" role="img" aria-label="A marked exam answer with red ticks, a cross, a margin comment and a score of 3 out of 4">
-   <g stroke="var(--rule)" stroke-width="1">
-    <line x1="0" y1="96" x2="520" y2="96"/><line x1="0" y1="140" x2="520" y2="140"/><line x1="0" y1="184" x2="520" y2="184"/><line x1="0" y1="228" x2="520" y2="228"/><line x1="0" y1="272" x2="520" y2="272"/><line x1="0" y1="316" x2="520" y2="316"/><line x1="0" y1="360" x2="520" y2="360"/><line x1="0" y1="404" x2="520" y2="404"/>
-   </g>
-   <line x1="430" y1="0" x2="430" y2="440" stroke="var(--red)" stroke-opacity=".45" stroke-width="1.5"/>
-   <text x="28" y="44" font-family="Archivo,sans-serif" font-weight="800" font-size="20" fill="var(--ink)">Question 4</text>
-   <text x="28" y="72" font-family="Inter,sans-serif" font-size="14" fill="var(--mute)">Solve 3x² − 5x − 2 = 0</text>
-   <g font-family="Caveat,cursive" font-size="27" fill="var(--ink)">
-    <text x="32" y="130">(3x + 1)(x − 2) = 0</text>
-    <text x="32" y="174">3x + 1 = 0   or   x − 2 = 0</text>
-    <text x="32" y="218">x = 1/3</text>
-    <text x="32" y="262">x = 2</text>
-   </g>
-   <g stroke="var(--red)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M300 116 l10 12 l22 -28"/>
-    <path d="M330 160 l10 12 l22 -28"/>
-    <path d="M140 196 l22 22 M162 196 l-22 22"/>
-    <path d="M140 244 l10 12 l22 -28"/>   </g>
-   <text x="186" y="216" class="pen" font-size="25" fill="var(--red)">sign! x = −1/3</text>
-   <circle cx="474" cy="62" r="34" fill="none" stroke="var(--red)" stroke-width="3.5"/>
-   <text x="474" y="74" text-anchor="middle" class="pen" font-size="36" fill="var(--red)">3/4</text>
-   <text x="40" y="340" class="pen" font-size="25" fill="var(--red)">Method spot on. Check the sign when</text>
-   <text x="40" y="384" class="pen" font-size="25" fill="var(--red)">you rearrange. Try Q5 alone →</text>
-  </svg>
+  <section class="tutor" id="ask" aria-label="Ask the tutor">
+   <div class="th"><h2>Ask a question</h2><button type="button" id="new" class="ghost" hidden>New question</button></div>
+   <div id="setup">
+    <div class="row"><label class="grow">Subject<select id="subj"></select></label><label class="mk">Marks<input id="marks" type="number" min="1" max="60" inputmode="numeric" placeholder="e.g. 4"></label></div>
+    <label>Question<textarea id="q" rows="5" placeholder="Paste or type the exam question exactly as it's written"></textarea></label>
+    <div class="row act"><label class="file" id="photoL" hidden><input id="photo" type="file" accept="image/png,image/jpeg,image/webp,image/gif">Add a photo of it</label><span id="pname" class="note"></span><button type="button" id="go">Start</button></div>
+   </div>
+   <div id="thread" aria-live="polite"></div>
+   <form id="replyF" hidden><label for="reply" class="sr">Your answer</label><textarea id="reply" rows="4" placeholder="Write your attempt here. Ctrl+Enter sends."></textarea><div class="row act"><button type="button" id="stop" class="ghost" hidden>Stop</button><button id="send">Send</button></div></form>
+   <p id="note" class="note" role="status"></p>
+  </section>
  </div>
 </header>
 
@@ -170,6 +177,55 @@ document.getElementById('subs').innerHTML=S.map(s=>`<article class="card"><h3>${
 const T=[['Combined Science',450],['OCR Maths',270],['English Literature',240],['History',240],['English Language',210],['Further Maths',210],['Psychology',180]];
 const f=m=>{const h=Math.floor(m/60),r=m%60;return h+'h'+(r?' '+r+'m':'')};
 document.getElementById('bars').innerHTML=T.map(([n,m])=>`<div class="bar"><span>${n}</span><i style="width:${m/450*100}%"></i><em>${f(m)}</em></div>`).join('');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4} +(.*)$/gm,'<b>$1</b>').replace(/\n/g,'<br>');
+const ctx=s=>`${s.n}: ${s.b} ${s.c}, ${s.t.join(', ')}. ${s.o.join('; ')}. ${s.p}.`;
+const SYS=`You are a strict, expert GCSE tutor for one Year 11 student in England. Their exact specifications:
+${S.map(s=>'- '+ctx(s)).join('\n')}
+
+Follow this method exactly, one stage per reply:
+1. NEW QUESTION: Do not answer it and give no hint that solves it. In one or two lines say what the examiner is looking for (command word, marks, which AO or skill) and tell the student to have a go. Then stop.
+2. MARKING: When they attempt it, mark it the way the exam board's mark scheme would. Give a score out of the total marks. List each mark gained and each mark dropped, naming exactly what was wrong or missing. For extended writing, give the level or band and the AOs hit or missed.
+3. TEACHING: Teach only what they were missing, one small step per reply. End every teaching reply with one short check question and wait for the answer. Don't move on until they get it right. If they get it wrong, re-explain differently.
+4. PRACTICE: When the gap is fixed, give one similar exam-style question (same topic, same board style, with marks) for them to do alone. Don't solve it.
+5. RATING: After you mark their practice answer, rate them 0-3 on the topic: 0 = can't start without help, 1 = knows the idea but loses most marks, 2 = gets standard questions but drops marks on harder ones, 3 = full marks alone. Write it as "Rating: N/3" and give the reason in one or two sentences, plus the one thing to fix next.
+
+Rules: If they ask for the answer before a real attempt, refuse once and push them to try. If the question is outside their spec or options (for example a different set text or history option), say so. Use the board's own terms. British English. Be direct and critical: no "Great question", no filler, no praise that isn't earned. Keep replies under 180 words unless marking a long answer. Plain text; **bold** is allowed for key terms; no tables or headings.`;
+const sel=$('subj');sel.innerHTML=S.map((s,i)=>`<option value="${i}">${s.n} (${s.b})</option>`).join('');
+const KEY='gcse-tutor-v1';let st={s:0,msgs:[]},samp,img=null,busy=false,ctl=null;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.msgs))st=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const note=t=>{$('note').textContent=t};
+function bubble(m){const d=document.createElement('div');d.className='msg '+(m.role==='user'?'me':'tu');d.innerHTML=`<span class="who">${m.role==='user'?'You':'Tutor'}</span><div></div>`;d.lastChild.innerHTML=fmt(m.show||m.content);$('thread').append(d);return d.lastChild}
+function render(){const on=st.msgs.length>0;$('setup').hidden=on;$('replyF').hidden=!on;$('new').hidden=!on;$('thread').innerHTML='';st.msgs.forEach(bubble);const t=$('thread');t.scrollTop=t.scrollHeight}
+async function ask(){
+ if(busy)return;
+ if(samp===undefined){note('Still connecting to Claude, try again in a second.');return}
+ if(!samp){note('The tutor box only works when this page is open on claude.ai. Paste the question into the chat instead.');return}
+ busy=true;ctl=new AbortController();$('go').disabled=$('send').disabled=true;$('stop').hidden=false;note('');
+ const out=bubble({role:'assistant',content:'Thinking…'});const t=$('thread');t.scrollTop=t.scrollHeight;
+ const input=st.msgs.map((m,i)=>({role:m.role,content:i===0?SYS+'\n\n---\n\n'+m.content:m.content}));
+ const opts={signal:ctl.signal,modelTier:'complex',cache:false,onText:({text})=>{out.innerHTML=fmt(text)}};
+ if(img)opts.images=[img];
+ try{const r=await samp(input,opts);st.msgs.push({role:'assistant',content:r.text||'(no reply)'});save();render()}
+ catch(e){const last=st.msgs.pop();if(e&&e.text){st.msgs.push(last,{role:'assistant',content:e.text+' …(cut off)'});save();render()}else{render();if(st.msgs.length)$('reply').value=last.content;else{$('q').value=last.qt||'';}}
+  note(e?.code==='rate_limited'?'Too many requests. Wait a minute, then send again.':e?.code==='not_granted'?'Claude access was refused for this page, so the tutor box is off. Use the chat instead.':e?.name==='AbortError'?'Stopped.':'Something went wrong: '+(e?.message||'unknown error'))}
+ finally{busy=false;$('go').disabled=$('send').disabled=false;$('stop').hidden=true}
+}
+$('go').onclick=()=>{const q=$('q').value.trim();if(!q&&!img){note('Type the question first.');$('q').focus();return}
+ const s=S[+sel.value],mk=$('marks').value.trim();st={s:+sel.value,msgs:[]};
+ const content=`Subject: ${ctx(s)}\nMarks: ${mk||'not given'}\nQuestion:\n${q||'(see the attached photo)'}${img?'\n(A photo of the question is attached.)':''}`;
+ st.msgs.push({role:'user',content,qt:q,show:`${s.n} (${s.b} ${s.c})${mk?' · '+mk+' marks':''}\n\n${q||'Question in the attached photo.'}`});render();ask()};
+$('replyF').onsubmit=e=>{e.preventDefault();const v=$('reply').value.trim();if(busy)return;if(!v){if(st.msgs.length&&st.msgs[st.msgs.length-1].role==='user')ask();return}st.msgs.push({role:'user',content:v});$('reply').value='';render();ask()};
+$('reply').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('replyF').requestSubmit()};
+$('stop').onclick=()=>ctl&&ctl.abort();
+$('new').onclick=()=>{if(busy)ctl.abort();st={s:+sel.value,msgs:[]};img=null;$('photo').value='';$('pname').textContent='';$('q').value='';$('marks').value='';save();render();note('');$('q').focus()};
+$('photo').onchange=e=>{img=e.target.files[0]||null;$('pname').textContent=img?img.name:''};
+sel.value=String(st.s||0);render();
+if(st.msgs.length&&st.msgs[st.msgs.length-1].role==='user')note('Your last message didn’t get a reply. Press Send again.');
+(async()=>{for(let i=0;i<40&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,150));return window.claude?.use?window.claude.use('sample'):null})().then(async s=>{samp=s;if(!s){note('The tutor box only works when this page is open on claude.ai.');return}try{const l=await s.limits();if(l&&l.images)$('photoL').hidden=false}catch(e){}}).catch(()=>{samp=null});
+
 }
 </script>
 </body>
