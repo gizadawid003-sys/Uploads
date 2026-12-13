@@ -1,0 +1,116 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "spike",
+    "discipline",
+    "gap",
+    "action",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 114,
+    "spike": 124,
+    "discipline": 110,
+    "gap": 100,
+    "action": 130,
+    "outro": 125
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "spike": 110,
+    "discipline": 230,
+    "gap": 336,
+    "action": 432,
+    "outro": 558
+  },
+  "totalFrames": 683,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/motivation/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 58,
+      "text": "Stop waiting to feel motivated."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/motivation/vo_01.wav",
+      "from": 63,
+      "durationInFrames": 33,
+      "text": "It's not coming."
+    },
+    {
+      "scene": "spike",
+      "file": "vo/motivation/vo_02.wav",
+      "from": 3,
+      "durationInFrames": 54,
+      "text": "Motivation spikes on Monday."
+    },
+    {
+      "scene": "spike",
+      "file": "vo/motivation/vo_03.wav",
+      "from": 61,
+      "durationInFrames": 45,
+      "text": "By Thursday, it's gone."
+    },
+    {
+      "scene": "discipline",
+      "file": "vo/motivation/vo_04.wav",
+      "from": 3,
+      "durationInFrames": 43,
+      "text": "Discipline doesn't spike."
+    },
+    {
+      "scene": "discipline",
+      "file": "vo/motivation/vo_05.wav",
+      "from": 50,
+      "durationInFrames": 40,
+      "text": "It just keeps climbing."
+    },
+    {
+      "scene": "gap",
+      "file": "vo/motivation/vo_06.wav",
+      "from": 3,
+      "durationInFrames": 37,
+      "text": "Give it three months."
+    },
+    {
+      "scene": "gap",
+      "file": "vo/motivation/vo_07.wav",
+      "from": 44,
+      "durationInFrames": 30,
+      "text": "Look at the gap."
+    },
+    {
+      "scene": "action",
+      "file": "vo/motivation/vo_08.wav",
+      "from": 3,
+      "durationInFrames": 42,
+      "text": "You don't need to feel like it."
+    },
+    {
+      "scene": "action",
+      "file": "vo/motivation/vo_09.wav",
+      "from": 49,
+      "durationInFrames": 63,
+      "text": "Start, and the motivation follows."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/motivation/vo_10.wav",
+      "from": 3,
+      "durationInFrames": 37,
+      "text": "So stop waiting."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/motivation/vo_11.wav",
+      "from": 44,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

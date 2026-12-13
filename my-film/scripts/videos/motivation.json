@@ -1,0 +1,21 @@
+{
+  "title": "Stop waiting to feel motivated",
+  "speed": 1.1,
+  "sync": false,
+  "scenes": ["hook", "spike", "discipline", "gap", "action", "outro"],
+  "tail": {"hook": 14, "spike": 14, "discipline": 16, "gap": 22, "action": 14, "outro": 45},
+  "lines": [
+    ["hook", 1, "Stop waiting to feel motivated."],
+    ["hook", 0, "It's not coming."],
+    ["spike", 3, "Motivation spikes on Monday."],
+    ["spike", 0, "By Thursday, it's gone."],
+    ["discipline", 3, "Discipline doesn't spike."],
+    ["discipline", 0, "It just keeps climbing."],
+    ["gap", 3, "Give it three months."],
+    ["gap", 0, "Look at the gap."],
+    ["action", 3, "You don't need to feel like it."],
+    ["action", 0, "Start, and the motivation follows."],
+    ["outro", 3, "So stop waiting."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

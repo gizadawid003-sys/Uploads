@@ -2,6 +2,7 @@
 
 Reads scripts/videos/<video>.json and writes public/vo/<video>/*.wav plus
 src/glow/timelines/<video>.json (line timings, beat-snapped scene lengths, beats).
+A script with "sync": false gets no beat grid: scenes end on voice + tail.
 
 Usage: python make_voiceover.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <project dir> <female|male> <video>
 Requires: pip install kokoro-onnx soundfile ; ffmpeg with rubberband.
@@ -88,7 +89,12 @@ SCENES = spec["scenes"]
 TAIL = spec["tail"]
 TRANSITION = 4
 
+# "sync": false in the script = voice only, no background sound: cuts follow the narration.
+SYNC = spec.get("sync", True)
+
 def next_beat_frame(f):
+    if not SYNC:
+        return int(f)
     t = f / FPS
     n = max(0, int(np.ceil((t - FIRST_BEAT) / BPM_PERIOD)))
     return int(round((FIRST_BEAT + n * BPM_PERIOD) * FPS))
@@ -102,7 +108,7 @@ for sc in SCENES:
 total = t + TRANSITION
 beats = []
 bt = FIRST_BEAT
-while bt * FPS < total:
+while SYNC and bt * FPS < total:
     beats.append(int(round(bt * FPS))); bt += BPM_PERIOD
 os.makedirs(os.path.join(PROJECT, "src", "glow", "timelines"), exist_ok=True)
 with open(os.path.join(PROJECT, "src", "glow", "timelines", f"{VIDEO}.json"), "w") as f:

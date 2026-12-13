@@ -27,8 +27,12 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    → `public/bed/<video>.wav`.
 3. Render the vertical composition, e.g. `npx remotion render Part2Vertical out/part2.mp4`
    (`…NoMusic` = voice + SFX only, for adding the sound in the TikTok app).
-   Part 1: `GlowFitnessVertical`; part 2: `Part2Vertical`.
+   Part 1: `GlowFitnessVertical`; part 2: `Part2Vertical`; "Stop waiting to feel motivated": `MotivationVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 Design new videos vertical-first: keep each scene's graphic in a compact ~700px-wide `focus`
 region of the 1920x1080 stage so it fills the phone screen.
+
+Voice-only videos (owner asked for no sound/beat sync): set `"sync": false` in the video script.
+Scenes then end on voice + tail (no beat grid), skip `make_bed.py`, and pass `withMusic={false}` to
+`VideoShell` (e.g. `src/glow/motivation/`).
