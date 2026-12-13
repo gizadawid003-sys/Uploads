@@ -1,7 +1,7 @@
 """Generates the narrator voiceover with Kokoro TTS (local, open-source) and writes
 public/vo/*.wav plus src/glow/voiceover.json with each line's start frame and length.
 
-Usage: python make_voiceover.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <project dir>
+Usage: python make_voiceover.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <project dir> [female|male]
 Requires: pip install kokoro-onnx soundfile ; ffmpeg with rubberband.
 """
 import json, os, subprocess, sys, tempfile
@@ -10,6 +10,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 MODEL, VOICES, PROJECT = sys.argv[1:4]
+NARRATOR = sys.argv[4] if len(sys.argv) > 4 else "female"
 FPS = 30
 SPEED = 0.95
 
@@ -35,20 +36,37 @@ SCRIPT = [
 GAP = 8  # minimum frames of silence between lines in a scene
 
 k = Kokoro(MODEL, VOICES)
-style = 0.65 * k.get_voice_style("am_michael") + 0.35 * k.get_voice_style("am_onyx")
-
-CHAIN = ",".join([
-    "highpass=f=70",
-    "rubberband=pitch=0.944:formant=preserved",
-    "bass=g=4:f=140",
-    "equalizer=f=3200:t=q:w=1.2:g=2",
-    "treble=g=-2:f=9000",
-    "acompressor=threshold=-22dB:ratio=3.5:attack=4:release=90:makeup=5",
-    "aecho=0.85:0.5:38|74:0.10|0.06",
-    "apad=pad_dur=0.25",
-    "loudnorm=I=-15:TP=-1.5:LRA=7",
-    "aresample=48000",
-])
+PROFILES = {
+    # Calm female narrator, matched to the pitch of the reference videos (~200-230 Hz median)
+    "female": {
+        "mix": {"af_heart": 0.6, "af_bella": 0.4},
+        "chain": [
+            "highpass=f=90",
+            "rubberband=pitch=1.03:formant=preserved",
+            "equalizer=f=220:t=q:w=1:g=1.5",
+            "equalizer=f=4200:t=q:w=1.2:g=1.5",
+            "treble=g=-3:f=8500",
+            "acompressor=threshold=-22dB:ratio=3:attack=4:release=100:makeup=4",
+            "aecho=0.85:0.45:32|64:0.08|0.05",
+        ],
+    },
+    # Deep male narrator
+    "male": {
+        "mix": {"am_michael": 0.65, "am_onyx": 0.35},
+        "chain": [
+            "highpass=f=70",
+            "rubberband=pitch=0.944:formant=preserved",
+            "bass=g=4:f=140",
+            "equalizer=f=3200:t=q:w=1.2:g=2",
+            "treble=g=-2:f=9000",
+            "acompressor=threshold=-22dB:ratio=3.5:attack=4:release=90:makeup=5",
+            "aecho=0.85:0.5:38|74:0.10|0.06",
+        ],
+    },
+}
+profile = PROFILES[NARRATOR]
+style = sum(w * k.get_voice_style(v) for v, w in profile["mix"].items())
+CHAIN = ",".join(profile["chain"] + ["apad=pad_dur=0.25", "loudnorm=I=-15:TP=-1.5:LRA=7", "aresample=48000"])
 
 out_dir = os.path.join(PROJECT, "public", "vo")
 os.makedirs(out_dir, exist_ok=True)
