@@ -1,0 +1,158 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "skip",
+    "months",
+    "outside",
+    "grow",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 107,
+    "skip": 98,
+    "months": 154,
+    "outside": 155,
+    "grow": 117,
+    "outro": 154
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "skip": 103,
+    "months": 197,
+    "outside": 347,
+    "grow": 498,
+    "outro": 611
+  },
+  "totalFrames": 765,
+  "beats": [
+    9,
+    28,
+    46,
+    65,
+    84,
+    103,
+    122,
+    140,
+    159,
+    178,
+    197,
+    216,
+    234,
+    253,
+    272,
+    291,
+    310,
+    328,
+    347,
+    366,
+    385,
+    404,
+    423,
+    441,
+    460,
+    479,
+    498,
+    517,
+    535,
+    554,
+    573,
+    592,
+    611,
+    629,
+    648,
+    667,
+    686,
+    705,
+    723,
+    742,
+    761
+  ],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/cage/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 50,
+      "text": "Your comfort zone is a cage."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/cage/vo_01.wav",
+      "from": 55,
+      "durationInFrames": 38,
+      "text": "And it's getting smaller."
+    },
+    {
+      "scene": "skip",
+      "file": "vo/cage/vo_02.wav",
+      "from": 3,
+      "durationInFrames": 42,
+      "text": "Skip one hard thing."
+    },
+    {
+      "scene": "skip",
+      "file": "vo/cage/vo_03.wav",
+      "from": 49,
+      "durationInFrames": 38,
+      "text": "The walls close in."
+    },
+    {
+      "scene": "months",
+      "file": "vo/cage/vo_04.wav",
+      "from": 3,
+      "durationInFrames": 59,
+      "text": "Month after month, it gets tighter."
+    },
+    {
+      "scene": "months",
+      "file": "vo/cage/vo_05.wav",
+      "from": 66,
+      "durationInFrames": 63,
+      "text": "Until even easy things feel hard."
+    },
+    {
+      "scene": "outside",
+      "file": "vo/cage/vo_06.wav",
+      "from": 3,
+      "durationInFrames": 58,
+      "text": "Everything you want is outside it."
+    },
+    {
+      "scene": "outside",
+      "file": "vo/cage/vo_07.wav",
+      "from": 65,
+      "durationInFrames": 62,
+      "text": "Strength. Confidence. Results."
+    },
+    {
+      "scene": "grow",
+      "file": "vo/cage/vo_08.wav",
+      "from": 3,
+      "durationInFrames": 44,
+      "text": "Do one hard thing a day."
+    },
+    {
+      "scene": "grow",
+      "file": "vo/cage/vo_09.wav",
+      "from": 51,
+      "durationInFrames": 43,
+      "text": "Watch the walls move out."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/cage/vo_10.wav",
+      "from": 3,
+      "durationInFrames": 53,
+      "text": "Your zone grows when you leave it."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/cage/vo_11.wav",
+      "from": 60,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

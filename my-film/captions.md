@@ -19,3 +19,9 @@ Stuck on the same bench for weeks? Save this for your next session 💾 Which fi
 Be honest: how long does your Monday motivation last? 👇 Save this for the day you don't feel like it 💾
 
 #motivation #discipline #mindset #gymtok #gymmotivation
+
+## Your comfort zone is a cage (`CageVertical`)
+
+Every hard thing you skip makes the box smaller. What's the one hard thing you're doing today? 👇
+
+#comfortzone #discipline #selfimprovement #gymtok #mindset

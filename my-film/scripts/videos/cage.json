@@ -1,0 +1,20 @@
+{
+  "title": "Your comfort zone is a cage",
+  "speed": 1.1,
+  "scenes": ["hook", "skip", "months", "outside", "grow", "outro"],
+  "tail": {"hook": 6, "skip": 6, "months": 8, "outside": 8, "grow": 8, "outro": 40},
+  "lines": [
+    ["hook", 1, "Your comfort zone is a cage."],
+    ["hook", 0, "And it's getting smaller."],
+    ["skip", 3, "Skip one hard thing."],
+    ["skip", 0, "The walls close in."],
+    ["months", 3, "Month after month, it gets tighter."],
+    ["months", 0, "Until even easy things feel hard."],
+    ["outside", 3, "Everything you want is outside it."],
+    ["outside", 0, "Strength. Confidence. Results."],
+    ["grow", 3, "Do one hard thing a day."],
+    ["grow", 0, "Watch the walls move out."],
+    ["outro", 3, "Your zone grows when you leave it."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}
