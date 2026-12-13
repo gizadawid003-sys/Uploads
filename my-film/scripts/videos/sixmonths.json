@@ -1,0 +1,20 @@
+{
+  "title": "You in 6 months",
+  "speed": 1.1,
+  "scenes": ["hook", "m1", "m3", "m6", "answer", "outro"],
+  "tail": {"hook": 4, "m1": 4, "m3": 8, "m6": 14, "answer": 12, "outro": 40},
+  "lines": [
+    ["hook", 1, "This is you in six months."],
+    ["hook", 0, "Two versions. You pick one."],
+    ["m1", 2, "Month one. You both look the same."],
+    ["m1", 0, "One of you is just sore."],
+    ["m3", 2, "Month three. One of you is stronger, and sleeping better."],
+    ["m3", 0, "The other is still waiting for Monday."],
+    ["m6", 2, "Month six."],
+    ["m6", 0, "Same person. Completely different life."],
+    ["answer", 3, "The only difference?"],
+    ["answer", 0, "One of you started today."],
+    ["outro", 3, "So start today. Not Monday."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

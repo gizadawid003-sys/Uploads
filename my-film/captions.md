@@ -43,3 +43,33 @@ You're going to feel one of these pains either way. Which one are you choosing t
 Nobody claps at 6am. That's where it's built. Who's training in the dark right now? 👇
 
 #discipline #gymmotivation #mindset #gymtok #nevergiveup
+
+## 1% better every day (`CompoundVertical`)
+
+1% a day doesn't look like much. Until day 365. What's your 1% today? 👇 Save this for when progress feels slow 💾
+
+#selfimprovement #discipline #gymtok #mindset #1percentbetter
+
+## You in 6 months (`SixMonthsVertical`)
+
+Same person. Two completely different lives. Which version are you choosing? 👇
+
+#gymmotivation #transformation #discipline #gymtok #startnow
+
+## Nobody is coming to save you (`NobodyVertical`)
+
+The door was never locked. Tag someone who needs to hear this 👇
+
+#mindset #discipline #motivation #selfimprovement #gymtok
+
+## Check your screen time (`ScreenVertical`)
+
+Check your screen time. Then tell me you don't have 45 minutes. Drop yours below 👇 (be honest)
+
+#screentime #discipline #gymtok #studentlife #gymmotivation
+
+## Consistency beats intensity (`ConsistencyVertical`)
+
+21 sessions vs 156. Be honest, which one were you last year? 👇 Save this for January 💾
+
+#consistency #gymtok #fitnesstips #discipline #gymmotivation

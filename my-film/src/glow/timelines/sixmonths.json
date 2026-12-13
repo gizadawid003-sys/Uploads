@@ -1,0 +1,116 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "m1",
+    "m3",
+    "m6",
+    "answer",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 113,
+    "m1": 115,
+    "m3": 165,
+    "m6": 132,
+    "answer": 101,
+    "outro": 143
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "m1": 109,
+    "m3": 220,
+    "m6": 381,
+    "answer": 509,
+    "outro": 606
+  },
+  "totalFrames": 749,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/sixmonths/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 47,
+      "text": "This is you in six months."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/sixmonths/vo_01.wav",
+      "from": 52,
+      "durationInFrames": 53,
+      "text": "Two versions. You pick one."
+    },
+    {
+      "scene": "m1",
+      "file": "vo/sixmonths/vo_02.wav",
+      "from": 2,
+      "durationInFrames": 63,
+      "text": "Month one. You both look the same."
+    },
+    {
+      "scene": "m1",
+      "file": "vo/sixmonths/vo_03.wav",
+      "from": 69,
+      "durationInFrames": 38,
+      "text": "One of you is just sore."
+    },
+    {
+      "scene": "m3",
+      "file": "vo/sixmonths/vo_04.wav",
+      "from": 2,
+      "durationInFrames": 89,
+      "text": "Month three. One of you is stronger, and sleeping better."
+    },
+    {
+      "scene": "m3",
+      "file": "vo/sixmonths/vo_05.wav",
+      "from": 95,
+      "durationInFrames": 58,
+      "text": "The other is still waiting for Monday."
+    },
+    {
+      "scene": "m6",
+      "file": "vo/sixmonths/vo_06.wav",
+      "from": 2,
+      "durationInFrames": 31,
+      "text": "Month six."
+    },
+    {
+      "scene": "m6",
+      "file": "vo/sixmonths/vo_07.wav",
+      "from": 37,
+      "durationInFrames": 77,
+      "text": "Same person. Completely different life."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/sixmonths/vo_08.wav",
+      "from": 3,
+      "durationInFrames": 37,
+      "text": "The only difference?"
+    },
+    {
+      "scene": "answer",
+      "file": "vo/sixmonths/vo_09.wav",
+      "from": 44,
+      "durationInFrames": 41,
+      "text": "One of you started today."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/sixmonths/vo_10.wav",
+      "from": 3,
+      "durationInFrames": 60,
+      "text": "So start today. Not Monday."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/sixmonths/vo_11.wav",
+      "from": 67,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

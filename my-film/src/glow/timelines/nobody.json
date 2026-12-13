@@ -1,0 +1,123 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "wait",
+    "time",
+    "door",
+    "answer",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 113,
+    "wait": 149,
+    "time": 146,
+    "door": 100,
+    "answer": 136,
+    "outro": 128
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "wait": 109,
+    "time": 254,
+    "door": 396,
+    "answer": 492,
+    "outro": 624
+  },
+  "totalFrames": 752,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/nobody/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 54,
+      "text": "Nobody is coming to save you."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/nobody/vo_01.wav",
+      "from": 59,
+      "durationInFrames": 46,
+      "text": "Not today. Not ever."
+    },
+    {
+      "scene": "wait",
+      "file": "vo/nobody/vo_02.wav",
+      "from": 2,
+      "durationInFrames": 73,
+      "text": "You're waiting for the right plan. The right mood."
+    },
+    {
+      "scene": "wait",
+      "file": "vo/nobody/vo_03.wav",
+      "from": 79,
+      "durationInFrames": 62,
+      "text": "Someone to push you. The right Monday."
+    },
+    {
+      "scene": "time",
+      "file": "vo/nobody/vo_04.wav",
+      "from": 2,
+      "durationInFrames": 40,
+      "text": "Days turn into months."
+    },
+    {
+      "scene": "time",
+      "file": "vo/nobody/vo_05.wav",
+      "from": 46,
+      "durationInFrames": 44,
+      "text": "Months turn into years."
+    },
+    {
+      "scene": "time",
+      "file": "vo/nobody/vo_06.wav",
+      "from": 94,
+      "durationInFrames": 40,
+      "text": "And you're still sitting there."
+    },
+    {
+      "scene": "door",
+      "file": "vo/nobody/vo_07.wav",
+      "from": 2,
+      "durationInFrames": 30,
+      "text": "Then it hits you."
+    },
+    {
+      "scene": "door",
+      "file": "vo/nobody/vo_08.wav",
+      "from": 36,
+      "durationInFrames": 46,
+      "text": "The door was never locked."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/nobody/vo_09.wav",
+      "from": 3,
+      "durationInFrames": 73,
+      "text": "Nobody's coming. And that's good news."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/nobody/vo_10.wav",
+      "from": 80,
+      "durationInFrames": 40,
+      "text": "It means it's all on you."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/nobody/vo_11.wav",
+      "from": 3,
+      "durationInFrames": 45,
+      "text": "So get up and walk through it."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/nobody/vo_12.wav",
+      "from": 52,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

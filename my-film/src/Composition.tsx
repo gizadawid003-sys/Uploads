@@ -6,6 +6,11 @@ import { CAGE_DURATION, CageVideo } from "./glow/cage/CageVideo";
 import { PATHS_DURATION, PathsVideo } from "./glow/paths/PathsVideo";
 import { SCALE_DURATION, ScaleVideo } from "./glow/scale/ScaleVideo";
 import { PRIVATE_DURATION, PrivateVideo } from "./glow/private/PrivateVideo";
+import { SIXMONTHS_DURATION, SixMonthsVideo } from "./glow/sixmonths/SixMonthsVideo";
+import { NOBODY_DURATION, NobodyVideo } from "./glow/nobody/NobodyVideo";
+import { SCREEN_DURATION, ScreenVideo } from "./glow/screen/ScreenVideo";
+import { CONSISTENCY_DURATION, ConsistencyVideo } from "./glow/consistency/ConsistencyVideo";
+import { COMPOUND_DURATION, CompoundVideo } from "./glow/compound/CompoundVideo";
 import {
   MOTIVATION_DURATION,
   MotivationVideo,
@@ -124,6 +129,46 @@ export const MyComposition = () => {
         id="PrivateVertical"
         component={PrivateVideo}
         durationInFrames={PRIVATE_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CompoundVertical"
+        component={CompoundVideo}
+        durationInFrames={COMPOUND_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SixMonthsVertical"
+        component={SixMonthsVideo}
+        durationInFrames={SIXMONTHS_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NobodyVertical"
+        component={NobodyVideo}
+        durationInFrames={NOBODY_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ScreenVertical"
+        component={ScreenVideo}
+        durationInFrames={SCREEN_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConsistencyVertical"
+        component={ConsistencyVideo}
+        durationInFrames={CONSISTENCY_DURATION}
         fps={30}
         width={1080}
         height={1920}

@@ -30,8 +30,13 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    (`…NoMusic` = voice + SFX only, for adding the sound in the TikTok app).
    Part 1: `GlowFitnessVertical`; part 2: `Part2Vertical`; "Stop waiting to feel motivated": `MotivationVertical`;
    comfort zone: `CageVertical`; hard now/easy later: `PathsVertical`; discipline vs regret: `ScaleVertical`;
-   private shows in public: `PrivateVertical`.
+   private shows in public: `PrivateVertical`; 1% better: `CompoundVertical`;
+   you in 6 months: `SixMonthsVertical`; nobody is coming: `NobodyVertical`; screen time: `ScreenVertical`;
+   consistency vs intensity: `ConsistencyVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
+
+New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
+to skip the boilerplate: a scenes file exporting `DATA` + `SCENES` is a whole video.
 
 Design new videos vertical-first: keep each scene's graphic in a compact ~700px-wide `focus`
 region of the 1920x1080 stage so it fills the phone screen.

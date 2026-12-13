@@ -1,0 +1,87 @@
+{
+  "title": "1% better every day",
+  "speed": 1.1,
+  "scenes": [
+    "hook",
+    "daily",
+    "worse",
+    "year",
+    "answer",
+    "outro"
+  ],
+  "tail": {
+    "hook": 4,
+    "daily": 4,
+    "worse": 6,
+    "year": 14,
+    "answer": 12,
+    "outro": 40
+  },
+  "lines": [
+    [
+      "hook",
+      1,
+      "One percent better every day."
+    ],
+    [
+      "hook",
+      0,
+      "Sounds like nothing, right?"
+    ],
+    [
+      "daily",
+      2,
+      "One extra rep. One more glass of water."
+    ],
+    [
+      "daily",
+      0,
+      "Ten minutes earlier to bed."
+    ],
+    [
+      "worse",
+      2,
+      "Now flip it. One percent worse."
+    ],
+    [
+      "worse",
+      0,
+      "One missed workout. One more scroll."
+    ],
+    [
+      "year",
+      2,
+      "Now give it a year."
+    ],
+    [
+      "year",
+      0,
+      "Better becomes thirty-seven times better."
+    ],
+    [
+      "year",
+      0,
+      "Worse? Almost nothing left."
+    ],
+    [
+      "answer",
+      3,
+      "Nobody sees day one."
+    ],
+    [
+      "answer",
+      0,
+      "Everyone sees day three hundred and sixty-five."
+    ],
+    [
+      "outro",
+      3,
+      "So get one percent better today."
+    ],
+    [
+      "outro",
+      0,
+      "Show up anyway."
+    ]
+  ]
+}

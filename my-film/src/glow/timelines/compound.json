@@ -1,0 +1,123 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "daily",
+    "worse",
+    "year",
+    "answer",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 109,
+    "daily": 134,
+    "worse": 142,
+    "year": 182,
+    "answer": 154,
+    "outro": 138
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "daily": 105,
+    "worse": 235,
+    "year": 373,
+    "answer": 551,
+    "outro": 701
+  },
+  "totalFrames": 839,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/compound/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 52,
+      "text": "One percent better every day."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/compound/vo_01.wav",
+      "from": 57,
+      "durationInFrames": 44,
+      "text": "Sounds like nothing, right?"
+    },
+    {
+      "scene": "daily",
+      "file": "vo/compound/vo_02.wav",
+      "from": 2,
+      "durationInFrames": 76,
+      "text": "One extra rep. One more glass of water."
+    },
+    {
+      "scene": "daily",
+      "file": "vo/compound/vo_03.wav",
+      "from": 82,
+      "durationInFrames": 44,
+      "text": "Ten minutes earlier to bed."
+    },
+    {
+      "scene": "worse",
+      "file": "vo/compound/vo_04.wav",
+      "from": 2,
+      "durationInFrames": 61,
+      "text": "Now flip it. One percent worse."
+    },
+    {
+      "scene": "worse",
+      "file": "vo/compound/vo_05.wav",
+      "from": 67,
+      "durationInFrames": 65,
+      "text": "One missed workout. One more scroll."
+    },
+    {
+      "scene": "year",
+      "file": "vo/compound/vo_06.wav",
+      "from": 2,
+      "durationInFrames": 34,
+      "text": "Now give it a year."
+    },
+    {
+      "scene": "year",
+      "file": "vo/compound/vo_07.wav",
+      "from": 40,
+      "durationInFrames": 67,
+      "text": "Better becomes thirty-seven times better."
+    },
+    {
+      "scene": "year",
+      "file": "vo/compound/vo_08.wav",
+      "from": 111,
+      "durationInFrames": 53,
+      "text": "Worse? Almost nothing left."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/compound/vo_09.wav",
+      "from": 3,
+      "durationInFrames": 45,
+      "text": "Nobody sees day one."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/compound/vo_10.wav",
+      "from": 52,
+      "durationInFrames": 86,
+      "text": "Everyone sees day three hundred and sixty-five."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/compound/vo_11.wav",
+      "from": 3,
+      "durationInFrames": 55,
+      "text": "So get one percent better today."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/compound/vo_12.wav",
+      "from": 62,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

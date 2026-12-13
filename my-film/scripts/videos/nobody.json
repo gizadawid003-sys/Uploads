@@ -1,0 +1,87 @@
+{
+  "title": "Nobody is coming to save you",
+  "speed": 1.1,
+  "scenes": [
+    "hook",
+    "wait",
+    "time",
+    "door",
+    "answer",
+    "outro"
+  ],
+  "tail": {
+    "hook": 4,
+    "wait": 4,
+    "time": 8,
+    "door": 14,
+    "answer": 12,
+    "outro": 40
+  },
+  "lines": [
+    [
+      "hook",
+      1,
+      "Nobody is coming to save you."
+    ],
+    [
+      "hook",
+      0,
+      "Not today. Not ever."
+    ],
+    [
+      "wait",
+      2,
+      "You're waiting for the right plan. The right mood."
+    ],
+    [
+      "wait",
+      0,
+      "Someone to push you. The right Monday."
+    ],
+    [
+      "time",
+      2,
+      "Days turn into months."
+    ],
+    [
+      "time",
+      0,
+      "Months turn into years."
+    ],
+    [
+      "time",
+      0,
+      "And you're still sitting there."
+    ],
+    [
+      "door",
+      2,
+      "Then it hits you."
+    ],
+    [
+      "door",
+      0,
+      "The door was never locked."
+    ],
+    [
+      "answer",
+      3,
+      "Nobody's coming. And that's good news."
+    ],
+    [
+      "answer",
+      0,
+      "It means it's all on you."
+    ],
+    [
+      "outro",
+      3,
+      "So get up and walk through it."
+    ],
+    [
+      "outro",
+      0,
+      "Show up anyway."
+    ]
+  ]
+}

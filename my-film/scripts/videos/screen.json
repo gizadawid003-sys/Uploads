@@ -1,0 +1,82 @@
+{
+  "title": "Check your screen time",
+  "speed": 1.1,
+  "scenes": [
+    "hook",
+    "count",
+    "excuse",
+    "cut",
+    "answer",
+    "outro"
+  ],
+  "tail": {
+    "hook": 6,
+    "count": 4,
+    "excuse": 6,
+    "cut": 14,
+    "answer": 12,
+    "outro": 40
+  },
+  "lines": [
+    [
+      "hook",
+      1,
+      "Check your screen time."
+    ],
+    [
+      "hook",
+      0,
+      "Go on. I'll wait."
+    ],
+    [
+      "count",
+      2,
+      "Two hours? Three? Maybe more."
+    ],
+    [
+      "count",
+      0,
+      "Watching videos of people who train."
+    ],
+    [
+      "excuse",
+      2,
+      "And you say you don't have time to train."
+    ],
+    [
+      "excuse",
+      0,
+      "Too busy. Too tired."
+    ],
+    [
+      "cut",
+      2,
+      "A workout is forty-five minutes."
+    ],
+    [
+      "cut",
+      0,
+      "That's not a time problem."
+    ],
+    [
+      "answer",
+      3,
+      "That's a priorities problem."
+    ],
+    [
+      "answer",
+      0,
+      "Your phone is stealing your gains."
+    ],
+    [
+      "outro",
+      3,
+      "So put the phone down, and pick up the bar."
+    ],
+    [
+      "outro",
+      0,
+      "Show up anyway."
+    ]
+  ]
+}

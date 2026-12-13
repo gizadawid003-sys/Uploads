@@ -1,0 +1,116 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "count",
+    "excuse",
+    "cut",
+    "answer",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 95,
+    "count": 138,
+    "excuse": 123,
+    "cut": 127,
+    "answer": 124,
+    "outro": 154
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "count": 91,
+    "excuse": 225,
+    "cut": 344,
+    "answer": 467,
+    "outro": 587
+  },
+  "totalFrames": 741,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/screen/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 39,
+      "text": "Check your screen time."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/screen/vo_01.wav",
+      "from": 44,
+      "durationInFrames": 41,
+      "text": "Go on. I'll wait."
+    },
+    {
+      "scene": "count",
+      "file": "vo/screen/vo_02.wav",
+      "from": 2,
+      "durationInFrames": 61,
+      "text": "Two hours? Three? Maybe more."
+    },
+    {
+      "scene": "count",
+      "file": "vo/screen/vo_03.wav",
+      "from": 67,
+      "durationInFrames": 63,
+      "text": "Watching videos of people who train."
+    },
+    {
+      "scene": "excuse",
+      "file": "vo/screen/vo_04.wav",
+      "from": 2,
+      "durationInFrames": 59,
+      "text": "And you say you don't have time to train."
+    },
+    {
+      "scene": "excuse",
+      "file": "vo/screen/vo_05.wav",
+      "from": 65,
+      "durationInFrames": 48,
+      "text": "Too busy. Too tired."
+    },
+    {
+      "scene": "cut",
+      "file": "vo/screen/vo_06.wav",
+      "from": 2,
+      "durationInFrames": 57,
+      "text": "A workout is forty-five minutes."
+    },
+    {
+      "scene": "cut",
+      "file": "vo/screen/vo_07.wav",
+      "from": 63,
+      "durationInFrames": 46,
+      "text": "That's not a time problem."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/screen/vo_08.wav",
+      "from": 3,
+      "durationInFrames": 49,
+      "text": "That's a priorities problem."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/screen/vo_09.wav",
+      "from": 56,
+      "durationInFrames": 52,
+      "text": "Your phone is stealing your gains."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/screen/vo_10.wav",
+      "from": 3,
+      "durationInFrames": 71,
+      "text": "So put the phone down, and pick up the bar."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/screen/vo_11.wav",
+      "from": 78,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Consistency beats intensity",
+  "speed": 1.1,
+  "scenes": [
+    "hook",
+    "a",
+    "crash",
+    "b",
+    "year",
+    "outro"
+  ],
+  "tail": {
+    "hook": 4,
+    "a": 4,
+    "crash": 6,
+    "b": 4,
+    "year": 14,
+    "outro": 40
+  },
+  "lines": [
+    [
+      "hook",
+      1,
+      "Two people start the gym on the same day."
+    ],
+    [
+      "hook",
+      0,
+      "Only one of them makes it."
+    ],
+    [
+      "a",
+      2,
+      "One goes all in. Seven days a week."
+    ],
+    [
+      "a",
+      0,
+      "Two hour sessions. No rest."
+    ],
+    [
+      "crash",
+      2,
+      "Week three. Burnt out."
+    ],
+    [
+      "crash",
+      0,
+      "And quits."
+    ],
+    [
+      "b",
+      2,
+      "The other goes steady. Three days a week."
+    ],
+    [
+      "b",
+      0,
+      "Nothing crazy. Every single week."
+    ],
+    [
+      "year",
+      2,
+      "A year later."
+    ],
+    [
+      "year",
+      0,
+      "All in: twenty-one sessions."
+    ],
+    [
+      "year",
+      0,
+      "Steady: a hundred and fifty-six."
+    ],
+    [
+      "outro",
+      3,
+      "Consistency beats intensity. Every time."
+    ],
+    [
+      "outro",
+      0,
+      "Show up anyway."
+    ]
+  ]
+}
