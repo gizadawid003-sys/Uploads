@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCSE tutor hub</title>
+<meta name="claude:search" content="A one-page GCSE study hub listing seven subjects with exam boards, specification codes, tiers, set texts and history options, plus links to each official specification. It explains a six-step tutoring method (try first, mark, teach the gap, practise, rate 0 to 3) and shows exam time per subject as bars. Styled like a marked exam script with red-pen annotations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111418,#eceae4);--mute:light-dark(#5a6069,#a3a7ad);--line:light-dark(#d9dce1,#2e3238);--panel:light-dark(#f4f5f7,#1b1e22);--red:light-dark(#d7261e,#ff5a4f);--paper:light-dark(#ffffff,#1e2125);--rule:light-dark(#c9d6ea,#34404f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px)}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+h3{font-weight:800;font-size:20px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--red);outline-offset:-2px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.script{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);width:100%;height:auto;display:block}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-family:Archivo,sans-serif;font-size:18px}
+.steps span{padding-top:8px}
+.steps strong{display:block}
+
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.tag.hot{border-color:var(--red);color:var(--red)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.card .papers{font-size:14px;color:var(--mute)}
+.card a.spec{margin-top:auto;font-weight:600;text-decoration:none;color:var(--red);padding:8px 0}
+.card a.spec:hover{text-decoration:underline}
+
+.time{background:var(--ink);color:var(--bg)}
+.time .lede{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.big{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,64px);margin:20px 0 26px}
+.big div{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1}
+.big small{display:block;font:600 15px Inter,sans-serif;margin-top:6px;opacity:.75}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--red);border-radius:3px}
+.bar em{font-style:normal;text-align:end;font-weight:600}
+
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
+.warn div{border:2px solid var(--red);border-radius:10px;padding:20px}
+.warn p{margin:8px 0 0}
+
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.scale div{background:var(--panel);border-radius:10px;padding:16px}
+.scale b{font-family:Caveat,cursive;font-size:44px;line-height:1;color:var(--red);display:block}
+.scale p{margin:6px 0 0;font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.scale{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4em}}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>GCSE tutor hub</h1>
+   <p class="lede">Seven subjects, all on the exact specs and options you sit. Send a question with the subject and board, and the tutoring runs in this order.</p>
+   <ol class="steps">
+    <li><b>1</b><span><strong>You try first</strong>I won't give you the answer.</span></li>
+    <li><b>2</b><span><strong>I mark it</strong>Against the mark scheme, naming every mark you dropped.</span></li>
+    <li><b>3</b><span><strong>I teach the gap</strong>Only what you're missing, one step at a time. You confirm each step before the next.</span></li>
+    <li><b>4</b><span><strong>You do one alone</strong>A similar question, with no help.</span></li>
+    <li><b>5</b><span><strong>I rate you 0–3</strong>On the topic, with the reason.</span></li>
+   </ol>
+  </div>
+  <svg class="script" viewBox="0 0 520 440" role="img" aria-label="A marked exam answer with red ticks, a cross, a margin comment and a score of 3 out of 4">
+   <g stroke="var(--rule)" stroke-width="1">
+    <line x1="0" y1="96" x2="520" y2="96"/><line x1="0" y1="140" x2="520" y2="140"/><line x1="0" y1="184" x2="520" y2="184"/><line x1="0" y1="228" x2="520" y2="228"/><line x1="0" y1="272" x2="520" y2="272"/><line x1="0" y1="316" x2="520" y2="316"/><line x1="0" y1="360" x2="520" y2="360"/><line x1="0" y1="404" x2="520" y2="404"/>
+   </g>
+   <line x1="430" y1="0" x2="430" y2="440" stroke="var(--red)" stroke-opacity=".45" stroke-width="1.5"/>
+   <text x="28" y="44" font-family="Archivo,sans-serif" font-weight="800" font-size="20" fill="var(--ink)">Question 4</text>
+   <text x="28" y="72" font-family="Inter,sans-serif" font-size="14" fill="var(--mute)">Solve 3x² − 5x − 2 = 0</text>
+   <g font-family="Caveat,cursive" font-size="27" fill="var(--ink)">
+    <text x="32" y="130">(3x + 1)(x − 2) = 0</text>
+    <text x="32" y="174">3x + 1 = 0   or   x − 2 = 0</text>
+    <text x="32" y="218">x = 1/3</text>
+    <text x="32" y="262">x = 2</text>
+   </g>
+   <g stroke="var(--red)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 116 l10 12 l22 -28"/>
+    <path d="M330 160 l10 12 l22 -28"/>
+    <path d="M140 196 l22 22 M162 196 l-22 22"/>
+    <path d="M140 244 l10 12 l22 -28"/>   </g>
+   <text x="186" y="216" class="pen" font-size="25" fill="var(--red)">sign! x = −1/3</text>
+   <circle cx="474" cy="62" r="34" fill="none" stroke="var(--red)" stroke-width="3.5"/>
+   <text x="474" y="74" text-anchor="middle" class="pen" font-size="36" fill="var(--red)">3/4</text>
+   <text x="40" y="340" class="pen" font-size="25" fill="var(--red)">Method spot on. Check the sign when</text>
+   <text x="40" y="384" class="pen" font-size="25" fill="var(--red)">you rearrange. Try Q5 alone →</text>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap scroll">
+ <a href="#subjects">Subjects</a><a href="#exams">Exam time</a><a href="#watch">Watch out</a><a href="#rating">Rating scale</a>
+</div></nav>
+
+<section class="band" id="subjects">
+ <div class="wrap">
+  <h2>Your subjects and options</h2>
+  <p class="lede">Taken from the official specifications. Spec links open the board's own PDF.</p>
+  <div class="subs" id="subs"></div>
+ </div>
+</section>
+
+<section class="band time" id="exams">
+ <div class="wrap">
+  <h2>Science is a quarter of your exam time</h2>
+  <p class="lede">Total sitting time per subject, from the paper lengths in each spec.</p>
+  <div class="big"><div>19<small>written papers</small></div><div>30 h<small>in the exam hall</small></div><div>7.5 h<small>Combined Science alone</small></div></div>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>Two things to sort out now</h2>
+  <div class="warn">
+   <div><h3>Worlds and Lives has almost no past papers</h3><p>It was first examined in 2025, so only a couple of real papers exist. Grinding past papers won't cover it. You need to know all 15 poems well enough to compare any two, so I'll set comparison questions I write myself.</p></div>
+   <div><h3>Find out your historic environment site</h3><p>Elizabethan England includes a question on a specific site that AQA changes every year. Ask your history teacher which site is set for your exam year. Until you know it, you can't prep for that question.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rating" style="padding-top:0">
+ <div class="wrap">
+  <h2>What the 0–3 rating means</h2>
+  <div class="scale">
+   <div><b>0</b><p>Can't start the question without help. Relearn the topic from the spec.</p></div>
+   <div><b>1</b><p>Knows the idea but loses most marks on method, accuracy or structure.</p></div>
+   <div><b>2</b><p>Gets the standard questions. Drops marks on harder or unfamiliar ones.</p></div>
+   <div><b>3</b><p>Full marks on exam-style questions alone, including the top-band ones.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Specs checked December 2026: AQA 8700, 8702, 8464, 8145, 8365 and OCR J560 (v2.1), J203 (v2.0). Check your teacher hasn't changed your entries or tiers.</div></footer>
+
+<script>
+{
+const S=[
+ {n:'English Language',b:'AQA',c:'8700',t:['Untiered'],o:['No options. Paper 1: fiction reading + descriptive/narrative writing','Paper 2: non-fiction reading + viewpoint writing'],p:'2 papers · 1h 45m each · 80 marks each',u:'https://filestore.aqa.org.uk/resources/english/specifications/AQA-8700-SP-2015.PDF'},
+ {n:'English Literature',b:'AQA',c:'8702',t:['Untiered'],o:['Shakespeare: Romeo and Juliet','19th-century novel: A Christmas Carol','Modern text: Blood Brothers','Poetry: Worlds and Lives cluster (15 poems)','Unseen poetry'],p:'Paper 1: 1h 45m, 64 marks · Paper 2: 2h 15m, 96 marks',u:'https://filestore.aqa.org.uk/resources/english/specifications/AQA-8702-SP-2015.PDF',h:1},
+ {n:'Combined Science: Trilogy',b:'AQA',c:'8464',t:['Higher'],o:['Biology papers 1 and 2','Chemistry papers 1 and 2','Physics papers 1 and 2','Higher-only content is marked HT in the spec'],p:'6 papers · 1h 15m each · 70 marks each',u:'https://filestore.aqa.org.uk/resources/science/specifications/AQA-8464-SP-2016.PDF'},
+ {n:'History',b:'AQA',c:'8145',t:['Untiered'],o:['Period study: Germany, 1890–1945: Democracy and dictatorship','Wider world: Conflict and tension, the inter-war years 1918–1939','Thematic: Britain: Health and the people, c1000 to present','British depth: Elizabethan England, c1568–1603'],p:'2 papers · 2h each · 84 marks each',u:'https://filestore.aqa.org.uk/resources/history/specifications/AQA-8145-SP-2016.PDF'},
+ {n:'Further Maths',b:'AQA',c:'8365',t:['Level 2 Certificate'],o:['No options. Algebra, coordinate geometry, calculus, matrices, geometry, trigonometry'],p:'Paper 1 non-calculator · Paper 2 calculator · 1h 45m, 80 marks each',u:'https://filestore.aqa.org.uk/resources/mathematics/specifications/AQA-8365-SP-2018.PDF'},
+ {n:'Maths',b:'OCR',c:'J560',t:['Higher'],o:['Paper 4: calculator','Paper 5: non-calculator','Paper 6: calculator'],p:'3 papers · 1h 30m each · 100 marks each',u:'https://www.ocr.org.uk/Images/168982-specification-gcse-mathematics.pdf'},
+ {n:'Psychology',b:'OCR',c:'J203',t:['Untiered'],o:['Paper 1: Criminal Psychology, Development, Psychological Problems','Paper 2: Social Influence, Memory, Sleep and Dreaming','Research methods in both papers'],p:'2 papers · 1h 30m each · 90 marks each',u:'https://www.ocr.org.uk/Images/309306-specification-accredited-gcse-psychology-j203.pdf'}
+];
+document.getElementById('subs').innerHTML=S.map(s=>`<article class="card"><h3>${s.n}</h3><div class="meta"><span class="tag">${s.b} ${s.c}</span>${s.t.map(t=>`<span class="tag${t==='Higher'?' hot':''}">${t}</span>`).join('')}</div><ul>${s.o.map(o=>`<li>${o}</li>`).join('')}</ul><div class="papers">${s.p}</div><a class="spec" href="${s.u}">Open the ${s.b} spec →</a></article>`).join('');
+const T=[['Combined Science',450],['OCR Maths',270],['English Literature',240],['History',240],['English Language',210],['Further Maths',210],['Psychology',180]];
+const f=m=>{const h=Math.floor(m/60),r=m%60;return h+'h'+(r?' '+r+'m':'')};
+document.getElementById('bars').innerHTML=T.map(([n,m])=>`<div class="bar"><span>${n}</span><i style="width:${m/450*100}%"></i><em>${f(m)}</em></div>`).join('');
+}
+</script>
+</body>
+</html>
