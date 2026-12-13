@@ -11,3 +11,11 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// Use the preinstalled Chromium when Remotion can't download its own (restricted network).
+import { existsSync } from "node:fs";
+const LOCAL_CHROME =
+  "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+if (existsSync(LOCAL_CHROME)) {
+  Config.setBrowserExecutable(LOCAL_CHROME);
+}
