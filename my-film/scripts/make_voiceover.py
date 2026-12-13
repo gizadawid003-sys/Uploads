@@ -12,28 +12,30 @@ from kokoro_onnx import Kokoro
 MODEL, VOICES, PROJECT = sys.argv[1:4]
 NARRATOR = sys.argv[4] if len(sys.argv) > 4 else "female"
 FPS = 30
-SPEED = 0.95
+SPEED = 1.1
 
-# (scene, earliest start frame matching the visual beat, text)
+# Fast, hook-first script. (scene, earliest start frame within the scene, text)
 SCRIPT = [
-    ("hook", 6, "Most people quit the gym before week three."),
-    ("hook", 150, "So the real question is... will you still be here?"),
-    ("graph", 6, "You expect progress to be a straight line."),
-    ("graph", 108, "But real progress looks like this. Long, flat plateaus."),
-    ("graph", 0, "And that's exactly where most people quit."),
-    ("maths", 6, "Here's the maths. Two and a half kilos a month."),
-    ("maths", 0, "In under three years... a sixty kilo bench becomes one forty."),
-    ("maths", 0, "Boring. Slow. But it works."),
-    ("priority", 6, "So what actually builds strength?"),
-    ("priority", 0, "Consistency. Sleep. Protein. A real program."),
-    ("priority", 0, "Motivation? It comes and goes. Don't rely on it."),
-    ("calendar", 6, "You don't need to be perfect."),
-    ("calendar", 100, "You need to show up most days. Miss one... get back in the next."),
-    ("outro", 12, "The bar doesn't care how you feel."),
+    ("hook", 1, "You're going to quit the gym."),
+    ("hook", 0, "Most people do, in the first month."),
+    ("hook", 0, "Here's how you won't."),
+    ("graph", 3, "You expect a straight line."),
+    ("graph", 0, "You get plateaus."),
+    ("graph", 0, "That's where everyone quits."),
+    ("maths", 3, "Two and a half kilos a month."),
+    ("maths", 0, "Sixty kilos becomes one forty."),
+    ("priority", 3, "Consistency. Sleep. Protein."),
+    ("priority", 0, "Not motivation. Motivation lies."),
+    ("calendar", 3, "You don't need perfect."),
+    ("calendar", 0, "You need most days."),
+    ("outro", 3, "The bar doesn't care how you feel."),
     ("outro", 0, "Show up anyway."),
-    ("outro", 0, "Follow for part two."),
 ]
-GAP = 8  # minimum frames of silence between lines in a scene
+GAP = 4  # frames of silence between lines in a scene
+
+# Beat grid of the background sound (public/sound/default-sound.wav): scene cuts land on beats.
+BPM_PERIOD = 0.627
+FIRST_BEAT = 0.29
 
 k = Kokoro(MODEL, VOICES)
 PROFILES = {
@@ -66,7 +68,9 @@ PROFILES = {
 }
 profile = PROFILES[NARRATOR]
 style = sum(w * k.get_voice_style(v) for v, w in profile["mix"].items())
-CHAIN = ",".join(profile["chain"] + ["apad=pad_dur=0.25", "loudnorm=I=-15:TP=-1.5:LRA=7", "aresample=48000"])
+TRIM = ["silenceremove=start_periods=1:start_threshold=-45dB", "areverse",
+        "silenceremove=start_periods=1:start_threshold=-45dB", "areverse"]
+CHAIN = ",".join(TRIM + profile["chain"] + ["apad=pad_dur=0.25", "loudnorm=I=-15:TP=-1.5:LRA=7", "aresample=48000"])
 
 out_dir = os.path.join(PROJECT, "public", "vo")
 os.makedirs(out_dir, exist_ok=True)
@@ -89,19 +93,30 @@ for i, (scene, earliest, text) in enumerate(SCRIPT):
 scene_end = {}
 for l in lines:
     scene_end[l["scene"]] = max(scene_end.get(l["scene"], 0), l["from"] + l["durationInFrames"])
-# Scene length = voice end + tail, never shorter than the animation needs.
+# Each scene ends on the first beat after its narration + a short tail,
+# so every cut lands on the music.
 SCENES = ["hook", "graph", "maths", "priority", "calendar", "outro"]
-MIN_FRAMES = {"hook": 195, "graph": 225, "maths": 225, "priority": 210, "calendar": 210, "outro": 225}
-TAIL = {"hook": 30, "graph": 30, "maths": 30, "priority": 30, "calendar": 34, "outro": 75}
-TRANSITION = 12
-durations = {sc: max(MIN_FRAMES[sc], scene_end[sc] + TAIL[sc]) for sc in SCENES}
-starts, t = {}, 0
+TAIL = {"hook": 6, "graph": 6, "maths": 10, "priority": 8, "calendar": 6, "outro": 40}
+TRANSITION = 4
+
+def next_beat_frame(f):
+    t = f / FPS
+    n = max(0, int(np.ceil((t - FIRST_BEAT) / BPM_PERIOD)))
+    return int(round((FIRST_BEAT + n * BPM_PERIOD) * FPS))
+
+starts, durations, t = {}, {}, 0
 for sc in SCENES:
     starts[sc] = t
-    t += durations[sc] - TRANSITION
+    cut = next_beat_frame(t + scene_end[sc] + TAIL[sc])
+    durations[sc] = cut - t + TRANSITION
+    t = cut
 total = t + TRANSITION
+beats = []
+bt = FIRST_BEAT
+while bt * FPS < total:
+    beats.append(int(round(bt * FPS))); bt += BPM_PERIOD
 with open(os.path.join(PROJECT, "src", "glow", "voiceover.json"), "w") as f:
     json.dump({"fps": FPS, "transition": TRANSITION, "sceneOrder": SCENES,
                "sceneDurations": durations, "sceneStarts": starts,
-               "totalFrames": total, "lines": lines}, f, indent=2)
+               "totalFrames": total, "beats": beats, "lines": lines}, f, indent=2)
 print(json.dumps(durations), "total", total, "frames =", round(total / FPS, 1), "s")

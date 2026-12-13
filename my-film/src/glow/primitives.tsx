@@ -276,7 +276,7 @@ export const Headline: React.FC<{
 }> = ({ text, start, y, size = 92, highlight = [], out, stagger = 4, maxWidth = 1600 }) => {
   const frame = useCurrentFrame();
   const words = text.split(" ");
-  const fadeOut = out === undefined ? 1 : 1 - prog(frame, out, 10, Easing.in(Easing.quad));
+  const fadeOut = out === undefined ? 1 : 1 - prog(frame, out, 6, Easing.in(Easing.quad));
   return (
     <div
       style={{
@@ -295,10 +295,11 @@ export const Headline: React.FC<{
       }}
     >
       {words.map((w, i) => {
-        const p = prog(frame, start + i * stagger, 14);
+        // fast "slam" entrance: scale down from big, quick blur clear
+        const p = prog(frame, start + i * stagger, 7, Easing.out(Easing.cubic));
         const clean = w.replace(/[^A-Z0-9+.']/gi, "");
         const hl = highlight.includes(clean);
-        const u = prog(frame, start + words.length * stagger + 6, 14);
+        const u = prog(frame, start + words.length * stagger + 2, 8);
         return (
           <span
             key={i}
@@ -309,9 +310,10 @@ export const Headline: React.FC<{
               fontSize: size,
               lineHeight: 1.12,
               color: "#fff",
-              opacity: p,
-              translate: `0 ${(1 - p) * 26}px`,
-              filter: `blur(${(1 - p) * 10}px)`,
+              opacity: Math.min(1, p * 1.6),
+              scale: interpolate(p, [0, 1], [1.45, 1]),
+              filter: `blur(${(1 - p) * 6}px)`,
+              display: "inline-block",
               textShadow: GLOW_TEXT,
               letterSpacing: "0.01em",
             }}

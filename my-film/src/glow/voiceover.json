@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "transition": 12,
+  "transition": 4,
   "sceneOrder": [
     "hook",
     "graph",
@@ -10,134 +10,168 @@
     "outro"
   ],
   "sceneDurations": {
-    "hook": 273,
-    "graph": 343,
-    "maths": 330,
-    "priority": 336,
-    "calendar": 255,
-    "outro": 256
+    "hook": 163,
+    "graph": 155,
+    "maths": 135,
+    "priority": 174,
+    "calendar": 98,
+    "outro": 154
   },
   "sceneStarts": {
     "hook": 0,
-    "graph": 261,
-    "maths": 592,
-    "priority": 910,
-    "calendar": 1234,
-    "outro": 1477
+    "graph": 159,
+    "maths": 310,
+    "priority": 441,
+    "calendar": 611,
+    "outro": 705
   },
-  "totalFrames": 1733,
+  "totalFrames": 859,
+  "beats": [
+    9,
+    28,
+    46,
+    65,
+    84,
+    103,
+    122,
+    140,
+    159,
+    178,
+    197,
+    216,
+    234,
+    253,
+    272,
+    291,
+    310,
+    328,
+    347,
+    366,
+    385,
+    404,
+    423,
+    441,
+    460,
+    479,
+    498,
+    517,
+    535,
+    554,
+    573,
+    592,
+    611,
+    629,
+    648,
+    667,
+    686,
+    705,
+    723,
+    742,
+    761,
+    780,
+    799,
+    818,
+    836,
+    855
+  ],
   "lines": [
     {
       "scene": "hook",
       "file": "vo/vo_00.wav",
-      "from": 6,
-      "durationInFrames": 80,
-      "text": "Most people quit the gym before week three."
+      "from": 1,
+      "durationInFrames": 43,
+      "text": "You're going to quit the gym."
     },
     {
       "scene": "hook",
       "file": "vo/vo_01.wav",
-      "from": 150,
-      "durationInFrames": 93,
-      "text": "So the real question is... will you still be here?"
+      "from": 48,
+      "durationInFrames": 57,
+      "text": "Most people do, in the first month."
     },
     {
-      "scene": "graph",
+      "scene": "hook",
       "file": "vo/vo_02.wav",
-      "from": 6,
-      "durationInFrames": 73,
-      "text": "You expect progress to be a straight line."
+      "from": 109,
+      "durationInFrames": 38,
+      "text": "Here's how you won't."
     },
     {
       "scene": "graph",
       "file": "vo/vo_03.wav",
-      "from": 108,
-      "durationInFrames": 121,
-      "text": "But real progress looks like this. Long, flat plateaus."
+      "from": 3,
+      "durationInFrames": 46,
+      "text": "You expect a straight line."
     },
     {
       "scene": "graph",
       "file": "vo/vo_04.wav",
-      "from": 237,
-      "durationInFrames": 76,
-      "text": "And that's exactly where most people quit."
+      "from": 53,
+      "durationInFrames": 36,
+      "text": "You get plateaus."
     },
     {
-      "scene": "maths",
+      "scene": "graph",
       "file": "vo/vo_05.wav",
-      "from": 6,
-      "durationInFrames": 91,
-      "text": "Here's the maths. Two and a half kilos a month."
+      "from": 93,
+      "durationInFrames": 45,
+      "text": "That's where everyone quits."
     },
     {
       "scene": "maths",
       "file": "vo/vo_06.wav",
-      "from": 105,
-      "durationInFrames": 123,
-      "text": "In under three years... a sixty kilo bench becomes one forty."
+      "from": 3,
+      "durationInFrames": 47,
+      "text": "Two and a half kilos a month."
     },
     {
       "scene": "maths",
       "file": "vo/vo_07.wav",
-      "from": 236,
-      "durationInFrames": 64,
-      "text": "Boring. Slow. But it works."
+      "from": 54,
+      "durationInFrames": 61,
+      "text": "Sixty kilos becomes one forty."
     },
     {
       "scene": "priority",
       "file": "vo/vo_08.wav",
-      "from": 6,
-      "durationInFrames": 60,
-      "text": "So what actually builds strength?"
+      "from": 3,
+      "durationInFrames": 67,
+      "text": "Consistency. Sleep. Protein."
     },
     {
       "scene": "priority",
       "file": "vo/vo_09.wav",
       "from": 74,
-      "durationInFrames": 113,
-      "text": "Consistency. Sleep. Protein. A real program."
+      "durationInFrames": 73,
+      "text": "Not motivation. Motivation lies."
     },
     {
-      "scene": "priority",
+      "scene": "calendar",
       "file": "vo/vo_10.wav",
-      "from": 195,
-      "durationInFrames": 111,
-      "text": "Motivation? It comes and goes. Don't rely on it."
+      "from": 3,
+      "durationInFrames": 39,
+      "text": "You don't need perfect."
     },
     {
       "scene": "calendar",
       "file": "vo/vo_11.wav",
-      "from": 6,
-      "durationInFrames": 52,
-      "text": "You don't need to be perfect."
-    },
-    {
-      "scene": "calendar",
-      "file": "vo/vo_12.wav",
-      "from": 100,
-      "durationInFrames": 121,
-      "text": "You need to show up most days. Miss one... get back in the next."
+      "from": 46,
+      "durationInFrames": 37,
+      "text": "You need most days."
     },
     {
       "scene": "outro",
-      "file": "vo/vo_13.wav",
-      "from": 12,
-      "durationInFrames": 60,
+      "file": "vo/vo_12.wav",
+      "from": 3,
+      "durationInFrames": 54,
       "text": "The bar doesn't care how you feel."
     },
     {
       "scene": "outro",
-      "file": "vo/vo_14.wav",
-      "from": 80,
-      "durationInFrames": 41,
+      "file": "vo/vo_13.wav",
+      "from": 61,
+      "durationInFrames": 32,
       "text": "Show up anyway."
-    },
-    {
-      "scene": "outro",
-      "file": "vo/vo_15.wav",
-      "from": 129,
-      "durationInFrames": 52,
-      "text": "Follow for part two."
     }
   ]
 }
