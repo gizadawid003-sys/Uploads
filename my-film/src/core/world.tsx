@@ -62,7 +62,8 @@ const fresnel = (color: string, power: number, intensity: number, side: THREE.Si
     fragmentShader: `#include <logdepthbuf_pars_fragment>
       uniform vec3 glow; uniform float power; uniform float intensity; varying vec3 vN; varying vec3 vV;
       void main(){
-        #include <logdepthbuf_fragment> float f = pow(1.0 - abs(dot(vN, vV)), power); gl_FragColor = vec4(glow * f * intensity, f); }`,
+        #include <logdepthbuf_fragment>
+        float f = pow(1.0 - abs(dot(vN, vV)), power); gl_FragColor = vec4(glow * f * intensity, f); }`,
   });
 const NOISE_GLSL = `
   float h3(vec3 p){ p = fract(p*0.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
