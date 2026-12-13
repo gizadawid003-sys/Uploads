@@ -1,0 +1,23 @@
+{
+  "title": "The pain of discipline or the pain of regret",
+  "speed": 1.1,
+  "scenes": ["hook", "two", "disc", "regret", "weigh", "choose", "outro"],
+  "tail": {"hook": 4, "two": 4, "disc": 4, "regret": 6, "weigh": 8, "choose": 6, "outro": 40},
+  "lines": [
+    ["hook", 1, "Either way, you're going to suffer."],
+    ["hook", 0, "The only question is which pain."],
+    ["two", 2, "Jim Rohn said there are only two."],
+    ["two", 0, "The pain of discipline. Or the pain of regret."],
+    ["disc", 2, "Discipline is the early alarm."],
+    ["disc", 0, "Sore legs. Saying no."],
+    ["regret", 2, "Regret is the body you never built."],
+    ["regret", 0, "The years you wasted."],
+    ["regret", 0, "The what if that never leaves."],
+    ["weigh", 3, "Discipline weighs ounces."],
+    ["weigh", 0, "Regret weighs tons."],
+    ["choose", 3, "You can't skip the pain."],
+    ["choose", 0, "But you get to choose it."],
+    ["outro", 3, "Choose discipline."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

@@ -89,8 +89,8 @@ SCENES = spec["scenes"]
 TAIL = spec["tail"]
 TRANSITION = 4
 
-# "sync": false in the script = voice only, no background sound: cuts follow the narration.
-SYNC = spec.get("sync", True)
+# Default: voice only, no background sound, cuts follow the narration. "sync": true = cut on the old sound's beats.
+SYNC = spec.get("sync", False)
 
 def next_beat_frame(f):
     if not SYNC:

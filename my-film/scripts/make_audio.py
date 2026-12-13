@@ -62,4 +62,34 @@ d = 0.35; tt = t_(d)
 f = 520 * np.exp(-tt * 4)
 drop = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 10)
 save("drop.wav", drop)
+
+# ---------- Heartbeat: low lub-dub for tension ----------
+d = 0.8; tt = t_(d)
+def thump(t0, amp):
+    u = np.clip(tt - t0, 0, None)
+    on = (tt >= t0).astype(float)
+    return on * amp * np.sin(2 * np.pi * (52 + 30 * np.exp(-u * 30)) * u) * np.exp(-u * 16)
+hb = thump(0.0, 1.0) + thump(0.2, 0.75)
+save("heartbeat.wav", lowpass(hb, 0.2))
+
+# ---------- Riser: tension sweep that cuts off at the peak ----------
+d = 1.4; tt = t_(d)
+f = 180 * (8 ** (tt / d))
+tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+nz = rng.standard_normal(len(tt))
+alpha = 0.03 + 0.5 * (tt / d) ** 2
+air = np.empty_like(nz); acc = 0.0
+for i, v in enumerate(nz):
+    acc += alpha[i] * (v - acc); air[i] = acc
+env = (tt / d) ** 2.2
+save("riser.wav", (0.55 * tone + air) * env, stereo_width=0.7)
+
+# ---------- Slam: heavy weight landing (metal clank + sub boom) ----------
+d = 2.0; tt = t_(d)
+clank = sum(a * np.sin(2 * np.pi * fr * tt) * np.exp(-tt * k) for fr, a, k in
+            [(310, 0.5, 9), (870, 0.35, 14), (1460, 0.25, 20), (2330, 0.15, 28)])
+f = 55 * np.exp(-tt * 2.5) + 28
+sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.8)
+crack = lowpass(rng.standard_normal(len(tt)), 0.35) * np.exp(-tt * 40)
+save("slam.wav", 1.2 * sub + 0.6 * clank + 0.7 * crack, stereo_width=0.8)
 print("ok")

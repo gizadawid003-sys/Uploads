@@ -1,6 +1,7 @@
 {
   "title": "Hard now, easy later",
   "speed": 1.1,
+  "sync": true,
   "scenes": ["hook", "fork", "easy", "hard", "end", "outro"],
   "tail": {"hook": 6, "fork": 6, "easy": 8, "hard": 8, "end": 8, "outro": 40},
   "lines": [

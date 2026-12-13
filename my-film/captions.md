@@ -31,3 +31,9 @@ Every hard thing you skip makes the box smaller. What's the one hard thing you'r
 Both paths are hard. You just pick when. Which one are you on right now? 👇
 
 #discipline #selfimprovement #mindset #gymtok #gymmotivation
+
+## The pain of discipline or the pain of regret (`ScaleVertical`)
+
+You're going to feel one of these pains either way. Which one are you choosing today? 👇 Save this for the morning you want to skip 💾
+
+#discipline #motivation #mindset #gymtok #selfimprovement

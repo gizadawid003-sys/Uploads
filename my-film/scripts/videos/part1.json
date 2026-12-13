@@ -1,6 +1,7 @@
 {
   "title": "Part 1: You're going to quit",
   "speed": 1.1,
+  "sync": true,
   "scenes": ["hook", "graph", "maths", "priority", "calendar", "outro"],
   "tail": {"hook": 6, "graph": 6, "maths": 10, "priority": 8, "calendar": 6, "outro": 40},
   "lines": [

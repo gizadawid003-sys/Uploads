@@ -1,6 +1,7 @@
 {
   "title": "Your comfort zone is a cage",
   "speed": 1.1,
+  "sync": true,
   "scenes": ["hook", "skip", "months", "outside", "grow", "outro"],
   "tail": {"hook": 6, "skip": 6, "months": 8, "outside": 8, "grow": 8, "outro": 40},
   "lines": [

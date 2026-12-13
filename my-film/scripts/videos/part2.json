@@ -1,6 +1,7 @@
 {
   "title": "Part 2: How to break a plateau",
   "speed": 1.1,
+  "sync": true,
   "scenes": ["hook", "track", "reps", "fuel", "deload", "outro"],
   "tail": {"hook": 6, "track": 6, "reps": 8, "fuel": 6, "deload": 8, "outro": 40},
   "lines": [
