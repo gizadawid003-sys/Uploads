@@ -1,4 +1,5 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { ProfilePic } from "./glow/ProfilePic";
 import { GLOW_DURATION, GlowVideo } from "./glow/GlowVideo";
 
 export const MyComposition = () => {
@@ -22,6 +23,8 @@ export const MyComposition = () => {
         height={1080}
         defaultProps={{ withMusic: false }}
       />
+      <Still id="ProfilePic" component={ProfilePic} width={1080} height={1080} defaultProps={{ ring: false }} />
+      <Still id="ProfilePicRing" component={ProfilePic} width={1080} height={1080} defaultProps={{ ring: true }} />
     </>
   );
 };
