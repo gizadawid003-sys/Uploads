@@ -1,4 +1,5 @@
 import type React from "react";
+import { createContext, useContext } from "react";
 import { loadFont } from "@remotion/fonts";
 import {
   AbsoluteFill,
@@ -18,6 +19,26 @@ for (const weight of ["500", "700", "800"]) {
     weight,
   });
 }
+
+/**
+ * Layout modes. Scenes are authored on a 1920x1080 stage.
+ * "h": horizontal, everything at native coords.
+ * "vh": vertical header layer (1080 wide): headlines/top pills re-centred.
+ * "vs": vertical stage: the 1920x1080 graphic is scaled into the phone frame,
+ *       so labels get `boost` to stay readable.
+ */
+type Layout = { mode: "h" | "vh" | "vs"; boost: number };
+const LayoutContext = createContext<Layout>({ mode: "h", boost: 1 });
+const useLayout = () => useContext(LayoutContext);
+
+/** Vertical frame regions (1080x1920), clear of TikTok's UI. */
+const V = {
+  w: 1080,
+  h: 1920,
+  stageLeft: 60,
+  stageRight: 1000,
+  stageCenterY: 1235,
+};
 
 export const W = 1920;
 export const H = 1080;
@@ -64,7 +85,9 @@ export const GlowDefs: React.FC = () => (
 );
 
 /** Full-frame SVG canvas in 1920x1080 coordinates. */
-export const Stage: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Stage: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
   <svg
     viewBox={`0 0 ${W} ${H}`}
     style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -77,12 +100,13 @@ export const Stage: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 /** Near-black backdrop with vignette, faint dot grid and drifting dust. */
 export const Backdrop: React.FC = () => {
   const frame = useCurrentFrame();
+  const { width: BW, height: BH } = useVideoConfig();
   const dust = new Array(46).fill(0).map((_, i) => {
-    const x0 = random(`dx${i}`) * W;
-    const y0 = random(`dy${i}`) * H;
+    const x0 = random(`dx${i}`) * BW;
+    const y0 = random(`dy${i}`) * BH;
     const sp = 0.15 + random(`ds${i}`) * 0.35;
     const r = 0.8 + random(`dr${i}`) * 1.8;
-    const y = (((y0 - frame * sp) % H) + H) % H;
+    const y = (((y0 - frame * sp) % BH) + BH) % BH;
     const x = x0 + Math.sin(frame / 60 + i) * 12;
     const tw = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(frame / 20 + i * 1.7));
     return { x, y, r, tw };
@@ -94,15 +118,30 @@ export const Backdrop: React.FC = () => {
           "radial-gradient(ellipse at 50% 45%, #141414 0%, #070707 55%, #000 100%)",
       }}
     >
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "100%" }}>
+      <svg
+        viewBox={`0 0 ${BW} ${BH}`}
+        style={{ width: "100%", height: "100%" }}
+      >
         <defs>
-          <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+          <pattern
+            id="dots"
+            width="48"
+            height="48"
+            patternUnits="userSpaceOnUse"
+          >
             <circle cx="24" cy="24" r="1.3" fill="#fff" fillOpacity="0.045" />
           </pattern>
         </defs>
-        <rect width={W} height={H} fill="url(#dots)" />
+        <rect width={BW} height={BH} fill="url(#dots)" />
         {dust.map((d, i) => (
-          <circle key={i} cx={d.x} cy={d.y} r={d.r} fill="#fff" opacity={d.tw * 0.5} />
+          <circle
+            key={i}
+            cx={d.x}
+            cy={d.y}
+            r={d.r}
+            fill="#fff"
+            opacity={d.tw * 0.5}
+          />
         ))}
       </svg>
     </AbsoluteFill>
@@ -135,7 +174,19 @@ export const Figure: React.FC<{
   opacity?: number;
   glow?: boolean;
   pointing?: number; // 0..1 arm raise
-}> = ({ x, y = GROUND, size = 1, color = "#fff", opacity = 1, glow = true, pointing = 0 }) => {
+  hideInVertical?: boolean; // decorative figure dropped in 9:16 so the graphic can be bigger
+}> = ({
+  x,
+  y = GROUND,
+  size = 1,
+  color = "#fff",
+  opacity = 1,
+  glow = true,
+  pointing = 0,
+  hideInVertical = false,
+}) => {
+  const { mode } = useLayout();
+  if (hideInVertical && mode === "vs") return null;
   const bw = 64 * size;
   const bh = 92 * size;
   const hr = 23 * size;
@@ -167,12 +218,12 @@ export const Figure: React.FC<{
 };
 
 /** Overhead light cone with a pool on the ground. */
-export const Spotlight: React.FC<{ x: number; y?: number; intensity: number; width?: number }> = ({
-  x,
-  y = GROUND,
-  intensity,
-  width = 170,
-}) => (
+export const Spotlight: React.FC<{
+  x: number;
+  y?: number;
+  intensity: number;
+  width?: number;
+}> = ({ x, y = GROUND, intensity, width = 170 }) => (
   <g opacity={intensity}>
     <polygon
       points={`${x - 34},0 ${x + 34},0 ${x + width},${y} ${x - width},${y}`}
@@ -201,35 +252,44 @@ export const Pill: React.FC<{
   appear: number; // 0..1
   variant?: "solid" | "outline";
   size?: number;
-}> = ({ text, x, y, appear, variant = "outline", size = 22 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: x,
-      top: y,
-      translate: "-50% -50%",
-      scale: interpolate(appear, [0, 1], [0.6, 1]),
-      opacity: appear,
-      fontFamily,
-      fontWeight: 800,
-      fontSize: size,
-      letterSpacing: "0.14em",
-      padding: `${size * 0.45}px ${size * 1.1}px`,
-      borderRadius: 999,
-      whiteSpace: "nowrap",
-      color: variant === "solid" ? "#000" : "#fff",
-      background: variant === "solid" ? "#fff" : "rgba(0,0,0,0.55)",
-      border: "2.5px solid #fff",
-      boxShadow:
-        variant === "solid"
-          ? "0 0 18px rgba(255,255,255,0.55)"
-          : "0 0 14px rgba(255,255,255,0.35), inset 0 0 10px rgba(255,255,255,0.12)",
-      textShadow: variant === "solid" ? "none" : GLOW_TEXT,
-    }}
-  >
-    {text}
-  </div>
-);
+}> = ({ text, x, y, appear, variant = "outline", size: baseSize = 22 }) => {
+  const { mode, boost } = useLayout();
+  const size =
+    mode === "vs"
+      ? baseSize * boost
+      : mode === "vh"
+        ? baseSize * 1.25
+        : baseSize;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: mode === "vh" ? V.w / 2 : x,
+        top: mode === "vh" ? y + 210 : y,
+        translate: "-50% -50%",
+        scale: interpolate(appear, [0, 1], [0.6, 1]),
+        opacity: appear,
+        fontFamily,
+        fontWeight: 800,
+        fontSize: size,
+        letterSpacing: "0.14em",
+        padding: `${size * 0.45}px ${size * 1.1}px`,
+        borderRadius: 999,
+        whiteSpace: "nowrap",
+        color: variant === "solid" ? "#000" : "#fff",
+        background: variant === "solid" ? "#fff" : "rgba(0,0,0,0.55)",
+        border: "2.5px solid #fff",
+        boxShadow:
+          variant === "solid"
+            ? "0 0 18px rgba(255,255,255,0.55)"
+            : "0 0 14px rgba(255,255,255,0.35), inset 0 0 10px rgba(255,255,255,0.12)",
+        textShadow: variant === "solid" ? "none" : GLOW_TEXT,
+      }}
+    >
+      {text}
+    </div>
+  );
+};
 
 /** Small letter-spaced caption. */
 export const Caption: React.FC<{
@@ -240,25 +300,42 @@ export const Caption: React.FC<{
   size?: number;
   align?: "center" | "left" | "right";
   color?: string;
-}> = ({ text, x, y, opacity, size = 22, align = "center", color = "rgba(255,255,255,0.7)" }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: x,
-      top: y,
-      translate: align === "center" ? "-50% -50%" : align === "right" ? "-100% -50%" : "0 -50%",
-      opacity,
-      fontFamily,
-      fontWeight: 700,
-      fontSize: size,
-      letterSpacing: "0.22em",
-      color,
-      whiteSpace: "nowrap",
-    }}
-  >
-    {text}
-  </div>
-);
+}> = ({
+  text,
+  x,
+  y,
+  opacity,
+  size: baseSize = 22,
+  align = "center",
+  color = "rgba(255,255,255,0.7)",
+}) => {
+  const { mode, boost } = useLayout();
+  const size = mode === "vs" ? baseSize * boost : baseSize;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: mode === "vh" ? V.w / 2 : x,
+        top: mode === "vh" ? y + 480 : y,
+        translate:
+          mode === "vh" || align === "center"
+            ? "-50% -50%"
+            : align === "right"
+              ? "-100% -50%"
+              : "0 -50%",
+        opacity,
+        fontFamily,
+        fontWeight: 700,
+        fontSize: size,
+        letterSpacing: "0.22em",
+        color,
+        whiteSpace: "nowrap",
+      }}
+    >
+      {text}
+    </div>
+  );
+};
 
 /**
  * Big glowing headline, revealed word by word with a blur-in.
@@ -273,16 +350,29 @@ export const Headline: React.FC<{
   out?: number; // frame to fade out at
   stagger?: number;
   maxWidth?: number;
-}> = ({ text, start, y, size = 92, highlight = [], out, stagger = 4, maxWidth = 1600 }) => {
+}> = ({
+  text,
+  start,
+  y,
+  size = 92,
+  highlight = [],
+  out,
+  stagger = 4,
+  maxWidth: baseMaxWidth = 1600,
+}) => {
   const frame = useCurrentFrame();
+  const { mode } = useLayout();
+  const vertical = mode === "vh";
+  const maxWidth = vertical ? Math.min(baseMaxWidth, 980) : baseMaxWidth;
   const words = text.split(" ");
-  const fadeOut = out === undefined ? 1 : 1 - prog(frame, out, 6, Easing.in(Easing.quad));
+  const fadeOut =
+    out === undefined ? 1 : 1 - prog(frame, out, 6, Easing.in(Easing.quad));
   return (
     <div
       style={{
         position: "absolute",
-        left: W / 2,
-        top: y,
+        left: vertical ? V.w / 2 : W / 2,
+        top: vertical ? y + 370 : y,
         width: maxWidth,
         translate: "-50% -50%",
         display: "flex",
@@ -307,7 +397,7 @@ export const Headline: React.FC<{
               position: "relative",
               fontFamily,
               fontWeight: 800,
-              fontSize: size,
+              fontSize: vertical ? size * 1.12 : size,
               lineHeight: 1.12,
               color: "#fff",
               opacity: Math.min(1, p * 1.6),
@@ -340,19 +430,62 @@ export const Headline: React.FC<{
   );
 };
 
-/** Scene wrapper: backdrop plus a slow push-in so nothing sits dead still. */
-export const SceneFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+/** Region of the 1920x1080 stage that matters for a scene (used to reframe for 9:16). */
+export type Focus = { x0: number; x1: number; y0: number; y1: number };
+
+/**
+ * Scene wrapper: backdrop plus a slow push-in so nothing sits dead still.
+ * Horizontal: header and stage render together at native coords.
+ * Vertical: header goes in the top third; the stage is scaled so `focus`
+ * fills the safe width, and labels are boosted to stay readable.
+ */
+export const SceneFrame: React.FC<{
+  children: React.ReactNode;
+  header?: React.ReactNode;
+  focus?: Focus;
+}> = ({
+  children,
+  header,
+  focus = { x0: 260, x1: 1660, y0: 340, y1: 1000 },
+}) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, width, height } = useVideoConfig();
+  const push = interpolate(frame, [0, durationInFrames], [1, 1.035], clamp);
+  if (width >= height) {
+    return (
+      <AbsoluteFill>
+        <Backdrop />
+        <AbsoluteFill style={{ scale: push }}>
+          {children}
+          {header}
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
+  const s = (V.stageRight - V.stageLeft) / (focus.x1 - focus.x0);
+  const boost = Math.max(1, 0.95 / s);
   return (
     <AbsoluteFill>
       <Backdrop />
-      <AbsoluteFill
-        style={{
-          scale: interpolate(frame, [0, durationInFrames], [1, 1.035], clamp),
-        }}
-      >
-        {children}
+      <AbsoluteFill style={{ scale: push, overflow: "hidden" }}>
+        <div
+          style={{
+            position: "absolute",
+            left: V.stageLeft - focus.x0 * s,
+            top: V.stageCenterY - ((focus.y0 + focus.y1) / 2) * s,
+            width: W,
+            height: H,
+            transformOrigin: "0 0",
+            scale: String(s),
+          }}
+        >
+          <LayoutContext.Provider value={{ mode: "vs", boost }}>
+            {children}
+          </LayoutContext.Provider>
+        </div>
+        <LayoutContext.Provider value={{ mode: "vh", boost: 1 }}>
+          {header}
+        </LayoutContext.Provider>
       </AbsoluteFill>
     </AbsoluteFill>
   );

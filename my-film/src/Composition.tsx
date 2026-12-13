@@ -23,8 +23,38 @@ export const MyComposition = () => {
         height={1080}
         defaultProps={{ withMusic: false }}
       />
-      <Still id="ProfilePic" component={ProfilePic} width={1080} height={1080} defaultProps={{ ring: false }} />
-      <Still id="ProfilePicRing" component={ProfilePic} width={1080} height={1080} defaultProps={{ ring: true }} />
+      <Composition
+        id="GlowFitnessVertical"
+        component={GlowVideo}
+        durationInFrames={GLOW_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: true }}
+      />
+      <Composition
+        id="GlowFitnessVerticalNoMusic"
+        component={GlowVideo}
+        durationInFrames={GLOW_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: false }}
+      />
+      <Still
+        id="ProfilePic"
+        component={ProfilePic}
+        width={1080}
+        height={1080}
+        defaultProps={{ ring: false }}
+      />
+      <Still
+        id="ProfilePicRing"
+        component={ProfilePic}
+        width={1080}
+        height={1080}
+        defaultProps={{ ring: true }}
+      />
     </>
   );
 };
