@@ -25,3 +25,9 @@ Be honest: how long does your Monday motivation last? 👇 Save this for the day
 Every hard thing you skip makes the box smaller. What's the one hard thing you're doing today? 👇
 
 #comfortzone #discipline #selfimprovement #gymtok #mindset
+
+## Hard now, easy later (`PathsVertical`)
+
+Both paths are hard. You just pick when. Which one are you on right now? 👇
+
+#discipline #selfimprovement #mindset #gymtok #gymmotivation

@@ -1,0 +1,20 @@
+{
+  "title": "Hard now, easy later",
+  "speed": 1.1,
+  "scenes": ["hook", "fork", "easy", "hard", "end", "outro"],
+  "tail": {"hook": 6, "fork": 6, "easy": 8, "hard": 8, "end": 8, "outro": 40},
+  "lines": [
+    ["hook", 1, "Hard now, easy later."],
+    ["hook", 0, "Easy now, hard later."],
+    ["fork", 3, "Every day, you pick a path."],
+    ["fork", 0, "Most people pick easy."],
+    ["easy", 3, "Easy feels good today."],
+    ["easy", 0, "But every year, it gets harder."],
+    ["hard", 3, "Hard hurts at the start."],
+    ["hard", 0, "But every year, it gets easier."],
+    ["end", 3, "Same five years."],
+    ["end", 0, "Two different people."],
+    ["outro", 3, "Pick your hard."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

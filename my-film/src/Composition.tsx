@@ -3,6 +3,7 @@ import { ProfilePic } from "./glow/ProfilePic";
 import { PART2_DURATION, Part2Video } from "./glow/part2/Part2Video";
 import { GLOW_DURATION, GlowVideo } from "./glow/GlowVideo";
 import { CAGE_DURATION, CageVideo } from "./glow/cage/CageVideo";
+import { PATHS_DURATION, PathsVideo } from "./glow/paths/PathsVideo";
 import {
   MOTIVATION_DURATION,
   MotivationVideo,
@@ -86,6 +87,24 @@ export const MyComposition = () => {
         id="CageVerticalNoMusic"
         component={CageVideo}
         durationInFrames={CAGE_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: false }}
+      />
+      <Composition
+        id="PathsVertical"
+        component={PathsVideo}
+        durationInFrames={PATHS_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: true }}
+      />
+      <Composition
+        id="PathsVerticalNoMusic"
+        component={PathsVideo}
+        durationInFrames={PATHS_DURATION}
         fps={30}
         width={1080}
         height={1920}
