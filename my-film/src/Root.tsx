@@ -8,6 +8,7 @@ import { SilenceVideo } from "./silence/SilenceVideo";
 import { OceanVideo } from "./ocean/OceanVideo";
 import { DinoVideo } from "./dino/DinoVideo";
 import { CanyonVideo } from "./canyon/CanyonVideo";
+import { CoreVideo } from "./core/CoreVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -20,6 +21,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="OceanDrain" component={OceanVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="DinoCity" component={DinoVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="CanyonFill" component={CanyonVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="CoreCold" component={CoreVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );
