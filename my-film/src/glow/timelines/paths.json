@@ -15,7 +15,7 @@
     "easy": 117,
     "hard": 136,
     "end": 98,
-    "outro": 117
+    "outro": 136
   },
   "sceneStarts": {
     "hook": 0,
@@ -25,7 +25,7 @@
     "end": 479,
     "outro": 573
   },
-  "totalFrames": 690,
+  "totalFrames": 709,
   "beats": [
     9,
     28,
@@ -63,7 +63,8 @@
     629,
     648,
     667,
-    686
+    686,
+    705
   ],
   "lines": [
     {
@@ -140,13 +141,13 @@
       "scene": "outro",
       "file": "vo/paths/vo_10.wav",
       "from": 3,
-      "durationInFrames": 31,
-      "text": "Pick your hard."
+      "durationInFrames": 42,
+      "text": "So pick the hard path."
     },
     {
       "scene": "outro",
       "file": "vo/paths/vo_11.wav",
-      "from": 38,
+      "from": 49,
       "durationInFrames": 32,
       "text": "Show up anyway."
     }

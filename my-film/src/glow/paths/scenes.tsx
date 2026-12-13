@@ -332,7 +332,7 @@ export const POutroScene: React.FC = () => {
       focus={{ x0: 560, x1: 1360, y0: 470, y1: 1080 }}
       header={
         <div style={{ position: "absolute", inset: 0, opacity: endFade }}>
-          <Headline text="PICK YOUR HARD." start={l0.s} y={250} size={120} highlight={["HARD."]} out={l1.s - 4} stagger={5} />
+          <Headline text="PICK THE HARD PATH." start={l0.s} y={250} size={112} highlight={["HARD"]} out={l1.s - 4} stagger={5} />
           <Headline text="SHOW UP ANYWAY." start={l1.s} y={250} size={140} highlight={["ANYWAY."]} stagger={6} />
         </div>
       }
