@@ -11,6 +11,8 @@
   `my-film/scripts/make_voiceover.py`.
 - **Style:** fast-paced, hook in the first second, punchy direct lines to the viewer;
   glowing white-on-black stick-figure explainer look (`my-film/src/glow/`).
+- **Caption:** every finished video comes with a TikTok post caption (hook line + a question or "save this"
+  + 3–5 hashtags), given in the reply and added to `my-film/captions.md`.
 - Keep videos around 30 s so they fit the sound (31.4 s usable).
 - **Format:** 9:16 vertical (1080x1920) is the default for TikTok. Scenes are authored on a
   1920x1080 stage; `SceneFrame`'s `header`/`focus` props reframe them for vertical.

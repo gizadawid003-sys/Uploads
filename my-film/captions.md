@@ -1,0 +1,21 @@
+# TikTok captions
+
+One per video. Post the caption as written; keep 3–5 hashtags.
+
+## Part 1: You're going to quit the gym (`GlowFitnessVertical`)
+
+Most people don't fail in the gym. They just stop showing up. Which one are you? 👇
+
+#gymmotivation #discipline #consistency #gymtok #fitness
+
+## Part 2: 4 fixes for a bench plateau (`Part2Vertical`)
+
+Stuck on the same bench for weeks? Save this for your next session 💾 Which fix are you trying first?
+
+#benchpress #gymtips #strengthtraining #gymtok #plateau
+
+## Stop waiting to feel motivated (`MotivationVertical`)
+
+Be honest: how long does your Monday motivation last? 👇 Save this for the day you don't feel like it 💾
+
+#motivation #discipline #mindset #gymtok #gymmotivation
