@@ -77,98 +77,98 @@
   "lines": [
     {
       "scene": "hook",
-      "file": "vo/vo_00.wav",
+      "file": "vo/part1/vo_00.wav",
       "from": 1,
       "durationInFrames": 43,
       "text": "You're going to quit the gym."
     },
     {
       "scene": "hook",
-      "file": "vo/vo_01.wav",
+      "file": "vo/part1/vo_01.wav",
       "from": 48,
       "durationInFrames": 57,
       "text": "Most people do, in the first month."
     },
     {
       "scene": "hook",
-      "file": "vo/vo_02.wav",
+      "file": "vo/part1/vo_02.wav",
       "from": 109,
       "durationInFrames": 38,
       "text": "Here's how you won't."
     },
     {
       "scene": "graph",
-      "file": "vo/vo_03.wav",
+      "file": "vo/part1/vo_03.wav",
       "from": 3,
       "durationInFrames": 46,
       "text": "You expect a straight line."
     },
     {
       "scene": "graph",
-      "file": "vo/vo_04.wav",
+      "file": "vo/part1/vo_04.wav",
       "from": 53,
       "durationInFrames": 36,
       "text": "You get plateaus."
     },
     {
       "scene": "graph",
-      "file": "vo/vo_05.wav",
+      "file": "vo/part1/vo_05.wav",
       "from": 93,
       "durationInFrames": 45,
       "text": "That's where everyone quits."
     },
     {
       "scene": "maths",
-      "file": "vo/vo_06.wav",
+      "file": "vo/part1/vo_06.wav",
       "from": 3,
       "durationInFrames": 47,
       "text": "Two and a half kilos a month."
     },
     {
       "scene": "maths",
-      "file": "vo/vo_07.wav",
+      "file": "vo/part1/vo_07.wav",
       "from": 54,
       "durationInFrames": 61,
       "text": "Sixty kilos becomes one forty."
     },
     {
       "scene": "priority",
-      "file": "vo/vo_08.wav",
+      "file": "vo/part1/vo_08.wav",
       "from": 3,
       "durationInFrames": 67,
       "text": "Consistency. Sleep. Protein."
     },
     {
       "scene": "priority",
-      "file": "vo/vo_09.wav",
+      "file": "vo/part1/vo_09.wav",
       "from": 74,
       "durationInFrames": 73,
       "text": "Not motivation. Motivation lies."
     },
     {
       "scene": "calendar",
-      "file": "vo/vo_10.wav",
+      "file": "vo/part1/vo_10.wav",
       "from": 3,
       "durationInFrames": 39,
       "text": "You don't need perfect."
     },
     {
       "scene": "calendar",
-      "file": "vo/vo_11.wav",
+      "file": "vo/part1/vo_11.wav",
       "from": 46,
       "durationInFrames": 37,
       "text": "You need most days."
     },
     {
       "scene": "outro",
-      "file": "vo/vo_12.wav",
+      "file": "vo/part1/vo_12.wav",
       "from": 3,
       "durationInFrames": 54,
       "text": "The bar doesn't care how you feel."
     },
     {
       "scene": "outro",
-      "file": "vo/vo_13.wav",
+      "file": "vo/part1/vo_13.wav",
       "from": 61,
       "durationInFrames": 32,
       "text": "Show up anyway."

@@ -1,0 +1,161 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "track",
+    "reps",
+    "fuel",
+    "deload",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 126,
+    "track": 135,
+    "reps": 155,
+    "fuel": 154,
+    "deload": 117,
+    "outro": 155
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "track": 122,
+    "reps": 253,
+    "fuel": 404,
+    "deload": 554,
+    "outro": 667
+  },
+  "totalFrames": 822,
+  "beats": [
+    9,
+    28,
+    46,
+    65,
+    84,
+    103,
+    122,
+    140,
+    159,
+    178,
+    197,
+    216,
+    234,
+    253,
+    272,
+    291,
+    310,
+    328,
+    347,
+    366,
+    385,
+    404,
+    423,
+    441,
+    460,
+    479,
+    498,
+    517,
+    535,
+    554,
+    573,
+    592,
+    611,
+    629,
+    648,
+    667,
+    686,
+    705,
+    723,
+    742,
+    761,
+    780,
+    799,
+    818
+  ],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/part2/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 52,
+      "text": "Your bench hasn't moved in a month."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/part2/vo_01.wav",
+      "from": 57,
+      "durationInFrames": 40,
+      "text": "Here are four fixes."
+    },
+    {
+      "scene": "track",
+      "file": "vo/part2/vo_02.wav",
+      "from": 3,
+      "durationInFrames": 50,
+      "text": "One. Write every set down."
+    },
+    {
+      "scene": "track",
+      "file": "vo/part2/vo_03.wav",
+      "from": 57,
+      "durationInFrames": 55,
+      "text": "If you're not tracking, you're guessing."
+    },
+    {
+      "scene": "reps",
+      "file": "vo/part2/vo_04.wav",
+      "from": 3,
+      "durationInFrames": 62,
+      "text": "Two. Can't add weight? Add a rep."
+    },
+    {
+      "scene": "reps",
+      "file": "vo/part2/vo_05.wav",
+      "from": 69,
+      "durationInFrames": 59,
+      "text": "Get to twelve, then go heavier."
+    },
+    {
+      "scene": "fuel",
+      "file": "vo/part2/vo_06.wav",
+      "from": 3,
+      "durationInFrames": 48,
+      "text": "Three. Eat enough protein."
+    },
+    {
+      "scene": "fuel",
+      "file": "vo/part2/vo_07.wav",
+      "from": 55,
+      "durationInFrames": 75,
+      "text": "And sleep. Strength is built in recovery."
+    },
+    {
+      "scene": "deload",
+      "file": "vo/part2/vo_08.wav",
+      "from": 3,
+      "durationInFrames": 48,
+      "text": "Four. Take a lighter week."
+    },
+    {
+      "scene": "deload",
+      "file": "vo/part2/vo_09.wav",
+      "from": 55,
+      "durationInFrames": 42,
+      "text": "Then come back stronger."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/part2/vo_10.wav",
+      "from": 3,
+      "durationInFrames": 57,
+      "text": "Plateaus end when you don't quit."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/part2/vo_11.wav",
+      "from": 64,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}

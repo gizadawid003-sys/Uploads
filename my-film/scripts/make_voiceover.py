@@ -1,7 +1,9 @@
-"""Generates the narrator voiceover with Kokoro TTS (local, open-source) and writes
-public/vo/*.wav plus src/glow/voiceover.json with each line's start frame and length.
+"""Generates a video's narrator voiceover with Kokoro TTS (local, open-source).
 
-Usage: python make_voiceover.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <project dir> [female|male]
+Reads scripts/videos/<video>.json and writes public/vo/<video>/*.wav plus
+src/glow/timelines/<video>.json (line timings, beat-snapped scene lengths, beats).
+
+Usage: python make_voiceover.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <project dir> <female|male> <video>
 Requires: pip install kokoro-onnx soundfile ; ffmpeg with rubberband.
 """
 import json, os, subprocess, sys, tempfile
@@ -11,26 +13,13 @@ from kokoro_onnx import Kokoro
 
 MODEL, VOICES, PROJECT = sys.argv[1:4]
 NARRATOR = sys.argv[4] if len(sys.argv) > 4 else "female"
+VIDEO = sys.argv[5] if len(sys.argv) > 5 else "part1"
 FPS = 30
-SPEED = 1.1
 
-# Fast, hook-first script. (scene, earliest start frame within the scene, text)
-SCRIPT = [
-    ("hook", 1, "You're going to quit the gym."),
-    ("hook", 0, "Most people do, in the first month."),
-    ("hook", 0, "Here's how you won't."),
-    ("graph", 3, "You expect a straight line."),
-    ("graph", 0, "You get plateaus."),
-    ("graph", 0, "That's where everyone quits."),
-    ("maths", 3, "Two and a half kilos a month."),
-    ("maths", 0, "Sixty kilos becomes one forty."),
-    ("priority", 3, "Consistency. Sleep. Protein."),
-    ("priority", 0, "Not motivation. Motivation lies."),
-    ("calendar", 3, "You don't need perfect."),
-    ("calendar", 0, "You need most days."),
-    ("outro", 3, "The bar doesn't care how you feel."),
-    ("outro", 0, "Show up anyway."),
-]
+spec = json.load(open(os.path.join(PROJECT, "scripts", "videos", f"{VIDEO}.json")))
+SPEED = spec.get("speed", 1.1)
+# (scene, earliest start frame within the scene, text)
+SCRIPT = [tuple(l) for l in spec["lines"]]
 GAP = 4  # frames of silence between lines in a scene
 
 # Beat grid of the background sound (public/sound/default-sound.wav): scene cuts land on beats.
@@ -72,7 +61,7 @@ TRIM = ["silenceremove=start_periods=1:start_threshold=-45dB", "areverse",
         "silenceremove=start_periods=1:start_threshold=-45dB", "areverse"]
 CHAIN = ",".join(TRIM + profile["chain"] + ["apad=pad_dur=0.25", "loudnorm=I=-15:TP=-1.5:LRA=7", "aresample=48000"])
 
-out_dir = os.path.join(PROJECT, "public", "vo")
+out_dir = os.path.join(PROJECT, "public", "vo", VIDEO)
 os.makedirs(out_dir, exist_ok=True)
 lines, cursor, scene_prev = [], {}, None
 for i, (scene, earliest, text) in enumerate(SCRIPT):
@@ -87,7 +76,7 @@ for i, (scene, earliest, text) in enumerate(SCRIPT):
     frames = int(np.ceil(dur * FPS))
     start = max(earliest, cursor.get(scene, 0))
     cursor[scene] = start + frames + GAP
-    lines.append({"scene": scene, "file": f"vo/{name}", "from": start, "durationInFrames": frames, "text": text})
+    lines.append({"scene": scene, "file": f"vo/{VIDEO}/{name}", "from": start, "durationInFrames": frames, "text": text})
     print(f"{scene:9s} f{start:4d} +{frames:3d}  {text}")
 
 scene_end = {}
@@ -95,8 +84,8 @@ for l in lines:
     scene_end[l["scene"]] = max(scene_end.get(l["scene"], 0), l["from"] + l["durationInFrames"])
 # Each scene ends on the first beat after its narration + a short tail,
 # so every cut lands on the music.
-SCENES = ["hook", "graph", "maths", "priority", "calendar", "outro"]
-TAIL = {"hook": 6, "graph": 6, "maths": 10, "priority": 8, "calendar": 6, "outro": 40}
+SCENES = spec["scenes"]
+TAIL = spec["tail"]
 TRANSITION = 4
 
 def next_beat_frame(f):
@@ -115,7 +104,8 @@ beats = []
 bt = FIRST_BEAT
 while bt * FPS < total:
     beats.append(int(round(bt * FPS))); bt += BPM_PERIOD
-with open(os.path.join(PROJECT, "src", "glow", "voiceover.json"), "w") as f:
+os.makedirs(os.path.join(PROJECT, "src", "glow", "timelines"), exist_ok=True)
+with open(os.path.join(PROJECT, "src", "glow", "timelines", f"{VIDEO}.json"), "w") as f:
     json.dump({"fps": FPS, "transition": TRANSITION, "sceneOrder": SCENES,
                "sceneDurations": durations, "sceneStarts": starts,
                "totalFrames": total, "beats": beats, "lines": lines}, f, indent=2)

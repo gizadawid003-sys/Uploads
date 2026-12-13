@@ -1,0 +1,22 @@
+{
+  "title": "Part 1: You're going to quit",
+  "speed": 1.1,
+  "scenes": ["hook", "graph", "maths", "priority", "calendar", "outro"],
+  "tail": {"hook": 6, "graph": 6, "maths": 10, "priority": 8, "calendar": 6, "outro": 40},
+  "lines": [
+    ["hook", 1, "You're going to quit the gym."],
+    ["hook", 0, "Most people do, in the first month."],
+    ["hook", 0, "Here's how you won't."],
+    ["graph", 3, "You expect a straight line."],
+    ["graph", 0, "You get plateaus."],
+    ["graph", 0, "That's where everyone quits."],
+    ["maths", 3, "Two and a half kilos a month."],
+    ["maths", 0, "Sixty kilos becomes one forty."],
+    ["priority", 3, "Consistency. Sleep. Protein."],
+    ["priority", 0, "Not motivation. Motivation lies."],
+    ["calendar", 3, "You don't need perfect."],
+    ["calendar", 0, "You need most days."],
+    ["outro", 3, "The bar doesn't care how you feel."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

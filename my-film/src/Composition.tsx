@@ -1,5 +1,6 @@
 import { Composition, Still } from "remotion";
 import { ProfilePic } from "./glow/ProfilePic";
+import { PART2_DURATION, Part2Video } from "./glow/part2/Part2Video";
 import { GLOW_DURATION, GlowVideo } from "./glow/GlowVideo";
 
 export const MyComposition = () => {
@@ -36,6 +37,24 @@ export const MyComposition = () => {
         id="GlowFitnessVerticalNoMusic"
         component={GlowVideo}
         durationInFrames={GLOW_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: false }}
+      />
+      <Composition
+        id="Part2Vertical"
+        component={Part2Video}
+        durationInFrames={PART2_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: true }}
+      />
+      <Composition
+        id="Part2VerticalNoMusic"
+        component={Part2Video}
+        durationInFrames={PART2_DURATION}
         fps={30}
         width={1080}
         height={1920}

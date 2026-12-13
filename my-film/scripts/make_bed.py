@@ -1,17 +1,18 @@
 """Fits the default background sound to the video timeline and ducks it under the narrator.
 
-Usage: python make_bed.py <project dir> [sound.wav]   ->  public/bed.wav
+Usage: python make_bed.py <project dir> <video> [sound.wav]   ->  public/bed/<video>.wav
 Default sound: public/sound/default-sound.wav (see CLAUDE.md).
 """
 import json, os, sys, wave
 import numpy as np
 
 PROJECT = sys.argv[1]
-SRC = sys.argv[2] if len(sys.argv) > 2 else os.path.join(PROJECT, "public", "sound", "default-sound.wav")
+VIDEO = sys.argv[2] if len(sys.argv) > 2 else "part1"
+SRC = sys.argv[3] if len(sys.argv) > 3 else os.path.join(PROJECT, "public", "sound", "default-sound.wav")
 DUCK = 0.32          # music level while the narrator speaks (~ -10 dB)
 ATTACK, RELEASE = 0.04, 0.25
 
-tl = json.load(open(os.path.join(PROJECT, "src", "glow", "voiceover.json")))
+tl = json.load(open(os.path.join(PROJECT, "src", "glow", "timelines", f"{VIDEO}.json")))
 fps = tl["fps"]
 total = tl["totalFrames"] / fps
 
@@ -36,7 +37,8 @@ for i in range(n):
 t = np.arange(n) / sr
 fade = np.clip((total - t) / 0.6, 0, 1)
 y = x * (env * fade)[:, None]
-with wave.open(os.path.join(PROJECT, "public", "bed.wav"), "wb") as o:
+os.makedirs(os.path.join(PROJECT, "public", "bed"), exist_ok=True)
+with wave.open(os.path.join(PROJECT, "public", "bed", f"{VIDEO}.wav"), "wb") as o:
     o.setnchannels(2); o.setsampwidth(2); o.setframerate(sr)
     o.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
-print(f"bed.wav {total:.1f}s from {os.path.basename(SRC)}")
+print(f"bed/{VIDEO}.wav {total:.1f}s from {os.path.basename(SRC)}")

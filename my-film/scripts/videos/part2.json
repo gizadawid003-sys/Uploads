@@ -1,0 +1,20 @@
+{
+  "title": "Part 2: How to break a plateau",
+  "speed": 1.1,
+  "scenes": ["hook", "track", "reps", "fuel", "deload", "outro"],
+  "tail": {"hook": 6, "track": 6, "reps": 8, "fuel": 6, "deload": 8, "outro": 40},
+  "lines": [
+    ["hook", 1, "Your bench hasn't moved in a month."],
+    ["hook", 0, "Here are four fixes."],
+    ["track", 3, "One. Write every set down."],
+    ["track", 0, "If you're not tracking, you're guessing."],
+    ["reps", 3, "Two. Can't add weight? Add a rep."],
+    ["reps", 0, "Get to twelve, then go heavier."],
+    ["fuel", 3, "Three. Eat enough protein."],
+    ["fuel", 0, "And sleep. Strength is built in recovery."],
+    ["deload", 3, "Four. Take a lighter week."],
+    ["deload", 0, "Then come back stronger."],
+    ["outro", 3, "Plateaus end when you don't quit."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

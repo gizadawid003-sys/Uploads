@@ -1,15 +1,16 @@
 """Builds the cinematic theme (piano + strings pad + heartbeat pulse) to fit the
 timeline in src/glow/voiceover.json, with the music ducked under the narrator.
 
-Usage: python make_theme.py <project dir>   ->  public/theme.wav
+Usage: python make_theme.py <project dir> [video]   ->  public/theme.wav
 """
 import json, os, sys, wave
 import numpy as np
 
 PROJECT = sys.argv[1]
+VIDEO = sys.argv[2] if len(sys.argv) > 2 else "part1"
 SR = 44100
 rng = np.random.default_rng(11)
-tl = json.load(open(os.path.join(PROJECT, "src", "glow", "voiceover.json")))
+tl = json.load(open(os.path.join(PROJECT, "src", "glow", "timelines", f"{VIDEO}.json")))
 FPS = tl["fps"]
 TOTAL = tl["totalFrames"] / FPS
 starts = {k: v / FPS for k, v in tl["sceneStarts"].items()}

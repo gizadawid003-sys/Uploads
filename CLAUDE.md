@@ -17,9 +17,18 @@
 
 ## Pipeline (run from `my-film/`)
 
-1. `python scripts/make_voiceover.py <kokoro.onnx> <voices.bin> . female`
-   — writes `public/vo/*.wav` and `src/glow/voiceover.json` (beat-snapped scene timing).
-2. `python scripts/make_bed.py .` — fits the default sound to the timeline, ducked → `public/bed.wav`.
-3. `npx remotion render GlowFitnessVertical out/<name>.mp4`
-   (`GlowFitnessVerticalNoMusic` = voice + SFX only, for adding the sound in the TikTok app;
-   `GlowFitness` / `GlowFitnessNoMusic` are the 16:9 versions).
+Each video has a script `scripts/videos/<video>.json` (scenes, tails, lines) and its own scene
+components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) wrapped in
+`VideoShell` (`src/glow/shell.tsx`: beat punches, cut flashes, whooshes, sound bed, watermark).
+
+1. `python scripts/make_voiceover.py <kokoro.onnx> <voices.bin> . female <video>`
+   — writes `public/vo/<video>/*.wav` and `src/glow/timelines/<video>.json` (beat-snapped timing).
+2. `python scripts/make_bed.py . <video>` — fits the default sound to the timeline, ducked
+   → `public/bed/<video>.wav`.
+3. Render the vertical composition, e.g. `npx remotion render Part2Vertical out/part2.mp4`
+   (`…NoMusic` = voice + SFX only, for adding the sound in the TikTok app).
+   Part 1: `GlowFitnessVertical`; part 2: `Part2Vertical`.
+4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
+
+Design new videos vertical-first: keep each scene's graphic in a compact ~700px-wide `focus`
+region of the 1920x1080 stage so it fills the phone screen.

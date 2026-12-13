@@ -490,3 +490,64 @@ export const SceneFrame: React.FC<{
     </AbsoluteFill>
   );
 };
+
+/**
+ * The brand lifter (same figure as the profile picture): pawn figure pressing a barbell.
+ * `press` 0 = bar at chin, 1 = arms locked out overhead.
+ */
+export const Lifter: React.FC<{
+  x: number;
+  y?: number;
+  size?: number;
+  press?: number;
+  opacity?: number;
+}> = ({ x, y = GROUND, size = 1, press = 1, opacity = 1 }) => {
+  const bw = 64 * size;
+  const bh = 92 * size;
+  const hr = 23 * size;
+  const top = y - bh;
+  const headY = top - hr - 10 * size;
+  const shoulderY = top + bw * 0.42;
+  const barHigh = headY - hr - 28 * size;
+  const barLow = headY + hr * 0.2;
+  const barY = interpolate(press, [0, 1], [barLow, barHigh]);
+  const gripX = 60 * size;
+  const half = 120 * size;
+  const body = `M ${x - bw / 2} ${y} L ${x - bw / 2} ${top + bw / 2} A ${bw / 2} ${bw / 2} 0 0 1 ${x + bw / 2} ${top + bw / 2} L ${x + bw / 2} ${y} Z`;
+  return (
+    <g opacity={opacity} filter="url(#glow)">
+      <path d={body} fill="#fff" />
+      <circle cx={x} cy={headY} r={hr} fill="#fff" />
+      {[-1, 1].map((side) => (
+        <g key={side}>
+          <line
+            x1={x + side * bw * 0.36}
+            y1={shoulderY}
+            x2={x + side * gripX}
+            y2={barY}
+            stroke="#fff"
+            strokeWidth={15 * size}
+            strokeLinecap="round"
+          />
+          <rect
+            x={x + side * 92.8 * size - 8 * size}
+            y={barY - 34 * size}
+            width={16 * size}
+            height={68 * size}
+            rx={5.6 * size}
+            fill="#fff"
+          />
+          <rect
+            x={x + side * 111 * size - 5.2 * size}
+            y={barY - 23.2 * size}
+            width={10.4 * size}
+            height={46.4 * size}
+            rx={4 * size}
+            fill="#fff"
+          />
+        </g>
+      ))}
+      <line x1={x - half} y1={barY} x2={x + half} y2={barY} stroke="#fff" strokeWidth={6.4 * size} strokeLinecap="round" />
+    </g>
+  );
+};
