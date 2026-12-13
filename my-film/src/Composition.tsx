@@ -5,6 +5,7 @@ import { GLOW_DURATION, GlowVideo } from "./glow/GlowVideo";
 import { CAGE_DURATION, CageVideo } from "./glow/cage/CageVideo";
 import { PATHS_DURATION, PathsVideo } from "./glow/paths/PathsVideo";
 import { SCALE_DURATION, ScaleVideo } from "./glow/scale/ScaleVideo";
+import { PRIVATE_DURATION, PrivateVideo } from "./glow/private/PrivateVideo";
 import {
   MOTIVATION_DURATION,
   MotivationVideo,
@@ -115,6 +116,14 @@ export const MyComposition = () => {
         id="ScaleVertical"
         component={ScaleVideo}
         durationInFrames={SCALE_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PrivateVertical"
+        component={PrivateVideo}
+        durationInFrames={PRIVATE_DURATION}
         fps={30}
         width={1080}
         height={1920}

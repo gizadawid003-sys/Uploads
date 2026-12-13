@@ -1,0 +1,20 @@
+{
+  "title": "What you do in private shows in public",
+  "speed": 1.1,
+  "scenes": ["hook", "grind", "stack", "reveal", "answer", "outro"],
+  "tail": {"hook": 4, "grind": 4, "stack": 10, "reveal": 14, "answer": 14, "outro": 40},
+  "lines": [
+    ["hook", 1, "Nobody sees you at six in the morning."],
+    ["hook", 0, "And that's the point."],
+    ["grind", 2, "The empty gym. The cold mornings."],
+    ["grind", 0, "The reps nobody counts."],
+    ["stack", 2, "Day after day, in the dark."],
+    ["stack", 0, "It all stacks up."],
+    ["reveal", 2, "Then one day, the lights come on."],
+    ["reveal", 0, "And everyone asks for your secret."],
+    ["answer", 3, "There is no secret."],
+    ["answer", 0, "What you do in private shows in public."],
+    ["outro", 3, "So train in the dark."],
+    ["outro", 0, "Show up anyway."]
+  ]
+}

@@ -37,3 +37,9 @@ Both paths are hard. You just pick when. Which one are you on right now? 👇
 You're going to feel one of these pains either way. Which one are you choosing today? 👇 Save this for the morning you want to skip 💾
 
 #discipline #motivation #mindset #gymtok #selfimprovement
+
+## What you do in private shows in public (`PrivateVertical`)
+
+Nobody claps at 6am. That's where it's built. Who's training in the dark right now? 👇
+
+#discipline #gymmotivation #mindset #gymtok #nevergiveup

@@ -28,7 +28,9 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
 2. (Only for the old beat-synced videos, `"sync": true`: `python scripts/make_bed.py . <video>`.)
 3. Render the vertical composition, e.g. `npx remotion render Part2Vertical out/part2.mp4`
    (`…NoMusic` = voice + SFX only, for adding the sound in the TikTok app).
-   Part 1: `GlowFitnessVertical`; part 2: `Part2Vertical`; "Stop waiting to feel motivated": `MotivationVertical`.
+   Part 1: `GlowFitnessVertical`; part 2: `Part2Vertical`; "Stop waiting to feel motivated": `MotivationVertical`;
+   comfort zone: `CageVertical`; hard now/easy later: `PathsVertical`; discipline vs regret: `ScaleVertical`;
+   private shows in public: `PrivateVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 Design new videos vertical-first: keep each scene's graphic in a compact ~700px-wide `focus`

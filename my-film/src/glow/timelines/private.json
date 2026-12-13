@@ -1,0 +1,116 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "hook",
+    "grind",
+    "stack",
+    "reveal",
+    "answer",
+    "outro"
+  ],
+  "sceneDurations": {
+    "hook": 112,
+    "grind": 127,
+    "stack": 105,
+    "reveal": 135,
+    "answer": 123,
+    "outro": 124
+  },
+  "sceneStarts": {
+    "hook": 0,
+    "grind": 108,
+    "stack": 231,
+    "reveal": 332,
+    "answer": 463,
+    "outro": 582
+  },
+  "totalFrames": 706,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "hook",
+      "file": "vo/private/vo_00.wav",
+      "from": 1,
+      "durationInFrames": 64,
+      "text": "Nobody sees you at six in the morning."
+    },
+    {
+      "scene": "hook",
+      "file": "vo/private/vo_01.wav",
+      "from": 69,
+      "durationInFrames": 35,
+      "text": "And that's the point."
+    },
+    {
+      "scene": "grind",
+      "file": "vo/private/vo_02.wav",
+      "from": 2,
+      "durationInFrames": 68,
+      "text": "The empty gym. The cold mornings."
+    },
+    {
+      "scene": "grind",
+      "file": "vo/private/vo_03.wav",
+      "from": 74,
+      "durationInFrames": 45,
+      "text": "The reps nobody counts."
+    },
+    {
+      "scene": "stack",
+      "file": "vo/private/vo_04.wav",
+      "from": 2,
+      "durationInFrames": 50,
+      "text": "Day after day, in the dark."
+    },
+    {
+      "scene": "stack",
+      "file": "vo/private/vo_05.wav",
+      "from": 56,
+      "durationInFrames": 35,
+      "text": "It all stacks up."
+    },
+    {
+      "scene": "reveal",
+      "file": "vo/private/vo_06.wav",
+      "from": 2,
+      "durationInFrames": 58,
+      "text": "Then one day, the lights come on."
+    },
+    {
+      "scene": "reveal",
+      "file": "vo/private/vo_07.wav",
+      "from": 64,
+      "durationInFrames": 53,
+      "text": "And everyone asks for your secret."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/private/vo_08.wav",
+      "from": 3,
+      "durationInFrames": 38,
+      "text": "There is no secret."
+    },
+    {
+      "scene": "answer",
+      "file": "vo/private/vo_09.wav",
+      "from": 45,
+      "durationInFrames": 60,
+      "text": "What you do in private shows in public."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/private/vo_10.wav",
+      "from": 3,
+      "durationInFrames": 41,
+      "text": "So train in the dark."
+    },
+    {
+      "scene": "outro",
+      "file": "vo/private/vo_11.wav",
+      "from": 48,
+      "durationInFrames": 32,
+      "text": "Show up anyway."
+    }
+  ]
+}
