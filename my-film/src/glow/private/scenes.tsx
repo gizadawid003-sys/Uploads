@@ -145,9 +145,9 @@ export const VGrindScene: React.FC = () => {
   const press = 0.5 - 0.5 * Math.cos(frame / 5.5);
   const rep = Math.round(interpolate(frame, [0, l1.e], [1, 50], { ...clamp, easing: Easing.in(Easing.quad) }));
   const tags = [
-    { text: "EMPTY GYM", x: 770, y: 545, at: l0.s + l0.d * 0.2 },
-    { text: "COLD MORNINGS", x: 1145, y: 545, at: l0.s + l0.d * 0.65 },
-    { text: "0 LIKES", x: 960, y: 588, at: l1.s + l1.d * 0.5 },
+    { text: "EMPTY GYM", x: 770, y: 522, at: l0.s + l0.d * 0.2 },
+    { text: "COLD MORNINGS", x: 1145, y: 522, at: l0.s + l0.d * 0.65 },
+    { text: "0 LIKES", x: 960, y: 592, at: l1.s + l1.d * 0.5 },
   ];
   return (
     <SceneFrame
