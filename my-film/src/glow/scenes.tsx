@@ -916,7 +916,7 @@ export const OutroScene: React.FC = () => {
           size={26}
         />
         <Caption
-          text="@YOURHANDLE"
+          text="@SHOWUPANYWAY"
           x={W / 2}
           y={990}
           opacity={prog(frame, followAt + 4, 6)}

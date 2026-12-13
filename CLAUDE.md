@@ -2,6 +2,8 @@
 
 ## Video defaults (owner's standing instructions)
 
+- **Brand / handle:** TikTok `@showupanyway` (shown as `@SHOWUPANYWAY` in the watermark and outro).
+  "Show up anyway." is the sign-off line of every video.
 - **Background sound:** every video uses `my-film/public/sound/default-sound.wav`
   (the TikTok "Original Sound" by oskr., ~96 BPM, beat every 0.627 s, first beat at 0.29 s)
   unless the owner says otherwise. Duck it under the narrator; cut scenes on its beats.
