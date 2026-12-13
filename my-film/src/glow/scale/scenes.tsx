@@ -337,7 +337,7 @@ export const SDiscScene: React.FC = () => {
 export const SRegretScene: React.FC = () => {
   const frame = useCurrentFrame();
   const [l0, l1, l2] = SCALE.beats("regret");
-  const land = [l0.e - 4, l1.e - 6, l2.s + l2.d * 0.4];
+  const land = [l0.e - 4, l1.e + 1, l2.s + l2.d * 0.4];
   const targets = [7, 14, 20];
   const angle = swing(frame, -7.5, land.map((at, i) => ({ at, to: targets[i] })));
   const sh = shake(frame, land.map((at, i) => ({ at, amp: 8 + i * 7 })));
