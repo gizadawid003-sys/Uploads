@@ -22,12 +22,28 @@ import {
   Stage,
   W,
 } from "./primitives";
+import { linesFor, SCENE_DURATIONS, type SceneId } from "./timeline";
 
 const Sfx: React.FC<{ at: number; src: string; volume?: number }> = ({ at, src, volume = 0.6 }) => (
-  <Sequence from={at} layout="none">
+  <Sequence from={Math.round(at)} layout="none">
     <Audio src={staticFile(src)} volume={volume} />
   </Sequence>
 );
+
+/** Narrator lines for a scene, placed at their timeline frames. */
+const Voice: React.FC<{ scene: SceneId }> = ({ scene }) => (
+  <>
+    {linesFor(scene).map((l) => (
+      <Sequence key={l.file} name={l.text} from={l.from} durationInFrames={l.durationInFrames} layout="none">
+        <Audio src={staticFile(l.file)} volume={1} />
+      </Sequence>
+    ))}
+  </>
+);
+
+/** Start frame and length of each voice line: beats[i] = {s, d, e}. */
+const beats = (scene: SceneId) =>
+  linesFor(scene).map((l) => ({ s: l.from, d: l.durationInFrames, e: l.from + l.durationInFrames }));
 
 /* ------------------------------------------------------------------ */
 /* 1. HOOK: most people quit                                           */
@@ -35,14 +51,16 @@ const Sfx: React.FC<{ at: number; src: string; volume?: number }> = ({ at, src, 
 const S1_XS = [360, 510, 660, 810, 960, 1110, 1260, 1410, 1560];
 const S1_SURVIVOR = 4;
 const S1_ORDER = [0, 8, 2, 6, 1, 7, 3, 5];
-const S1_FIRST = 62;
 const S1_GAP = 11;
 
 export const HookScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const removedAt = (i: number) => S1_FIRST + S1_ORDER.indexOf(i) * S1_GAP;
+  const [l0, l1] = beats("hook");
+  const first = l0.s + 40; // start dropping figures as "quit" lands
+  const removedAt = (i: number) => first + S1_ORDER.indexOf(i) * S1_GAP;
   const removed = S1_ORDER.filter((i) => frame >= removedAt(i) + 4).length;
-  const light = prog(frame, 158, 22);
+  const light = prog(frame, l1.s + 6, 22);
+  const youAt = l1.s + l1.d * 0.55;
   return (
     <SceneFrame>
       <Stage>
@@ -55,7 +73,7 @@ export const HookScene: React.FC = () => {
                 key={i}
                 x={x}
                 color={light > 0.5 ? "#fff" : "#a8a8a8"}
-                opacity={prog(frame, 20 + i * 2, 14)}
+                opacity={prog(frame, 14 + i * 2, 14)}
                 glow={light > 0.5}
               />
             );
@@ -63,20 +81,15 @@ export const HookScene: React.FC = () => {
           const r = prog(frame, removedAt(i), 12, Easing.in(Easing.quad));
           return (
             <g key={i} transform={`translate(0 ${r * 30})`}>
-              <Figure
-                x={x}
-                color="#8c8c8c"
-                glow={false}
-                opacity={prog(frame, 20 + i * 2, 14) * (1 - r)}
-              />
+              <Figure x={x} color="#8c8c8c" glow={false} opacity={prog(frame, 14 + i * 2, 14) * (1 - r)} />
             </g>
           );
         })}
       </Stage>
       <Pill text="REAL TALK" x={W / 2} y={120} appear={prog(frame, 0, 12)} variant="solid" />
-      <Headline text="MOST PEOPLE QUIT" start={8} y={250} highlight={["QUIT"]} size={104} />
-      <Caption text="BEFORE WEEK 3" x={W / 2} y={340} opacity={prog(frame, 40, 14)} size={26} />
-      <Caption text="STILL TRAINING" x={W / 2} y={880} opacity={prog(frame, 50, 12)} />
+      <Headline text="MOST PEOPLE QUIT" start={l0.s + 2} y={250} highlight={["QUIT"]} size={104} stagger={7} />
+      <Caption text="BEFORE WEEK 3" x={W / 2} y={340} opacity={prog(frame, l0.e - 34, 14)} size={26} />
+      <Caption text="STILL TRAINING" x={W / 2} y={880} opacity={prog(frame, first - 12, 12)} />
       <div
         style={{
           position: "absolute",
@@ -88,18 +101,19 @@ export const HookScene: React.FC = () => {
           fontSize: 76,
           color: "#fff",
           textShadow: GLOW_TEXT,
-          opacity: prog(frame, 50, 12),
+          opacity: prog(frame, first - 12, 12),
         }}
       >
         {9 - removed}
       </div>
-      <Pill text="YOU?" x={960} y={590} appear={prog(frame, 172, 10)} />
-      <Sfx at={2} src="whoosh.wav" volume={0.5} />
+      <Pill text="YOU?" x={960} y={590} appear={prog(frame, youAt, 10)} />
+      <Voice scene="hook" />
+      <Sfx at={2} src="whoosh.wav" volume={0.4} />
       {S1_ORDER.map((i) => (
-        <Sfx key={i} at={removedAt(i)} src="drop.wav" volume={0.35} />
+        <Sfx key={i} at={removedAt(i)} src="drop.wav" volume={0.3} />
       ))}
-      <Sfx at={158} src="whoosh.wav" volume={0.35} />
-      <Sfx at={172} src="pop.wav" volume={0.5} />
+      <Sfx at={l1.s + 6} src="whoosh.wav" volume={0.3} />
+      <Sfx at={youAt} src="pop.wav" volume={0.45} />
     </SceneFrame>
   );
 };
@@ -114,12 +128,10 @@ const REALITY: [number, number][] = [
   [1150, 728], [1230, 722], [1290, 640], [1370, 650], [1420, 560], [1500, 572],
   [1560, 500], [1640, 470],
 ];
-const segLens = REALITY.slice(1).map((p, i) =>
-  Math.hypot(p[0] - REALITY[i][0], p[1] - REALITY[i][1]),
-);
-const TOTAL = segLens.reduce((a, b) => a + b, 0);
+const segLens = REALITY.slice(1).map((p, i) => Math.hypot(p[0] - REALITY[i][0], p[1] - REALITY[i][1]));
+const TOTAL_LEN = segLens.reduce((a, b) => a + b, 0);
 const pointAt = (t: number): [number, number] => {
-  let d = t * TOTAL;
+  let d = t * TOTAL_LEN;
   for (let i = 0; i < segLens.length; i++) {
     if (d <= segLens[i]) {
       const k = d / segLens[i];
@@ -135,8 +147,11 @@ const pointAt = (t: number): [number, number] => {
 
 export const GraphScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const exp = prog(frame, 32, 40, Easing.inOut(Easing.cubic));
-  const real = prog(frame, 120, 72, Easing.inOut(Easing.sin));
+  const [l0, l1, l2] = beats("graph");
+  const exp = prog(frame, l0.s + 30, 40, Easing.inOut(Easing.cubic));
+  const real = prog(frame, l1.s + 8, l1.d * 0.62, Easing.inOut(Easing.sin));
+  const plateauAt = l1.s + l1.d * 0.62;
+  const quitAt = l2.s + l2.d * 0.5;
   const [hx, hy] = pointAt(real);
   const expEnd = [OX + (1640 - OX) * exp, OY + (440 - OY) * exp];
   return (
@@ -169,34 +184,33 @@ export const GraphScene: React.FC = () => {
           strokeDashoffset={1 - real}
           filter="url(#glow)"
         />
-        {real > 0.001 && real < 0.999 ? (
-          <circle cx={hx} cy={hy} r={11} fill="#fff" filter="url(#glow)" />
-        ) : null}
+        {real > 0.001 && real < 0.999 ? <circle cx={hx} cy={hy} r={11} fill="#fff" filter="url(#glow)" /> : null}
         <line
           x1={890}
           y1={790}
           x2={890}
           y2={690}
           stroke="#fff"
-          strokeOpacity={0.6 * prog(frame, 186, 12)}
+          strokeOpacity={0.6 * prog(frame, quitAt - 6, 12)}
           strokeWidth={2}
           strokeDasharray="5 7"
         />
         <Figure x={470} y={OY} opacity={prog(frame, 6, 14)} />
       </Stage>
       <Pill text="EXPECTATION VS REALITY" x={W / 2} y={120} appear={prog(frame, 0, 12)} variant="solid" />
-      <Headline text="YOU EXPECT A STRAIGHT LINE" start={6} y={250} size={84} out={100} highlight={["STRAIGHT"]} />
-      <Headline text="BUT PROGRESS LOOKS LIKE THIS" start={110} y={250} size={84} highlight={["THIS"]} />
+      <Headline text="YOU EXPECT A STRAIGHT LINE" start={l0.s} y={250} size={84} out={l1.s - 10} highlight={["STRAIGHT"]} stagger={6} />
+      <Headline text="BUT PROGRESS LOOKS LIKE THIS" start={l1.s + 2} y={250} size={84} highlight={["THIS"]} stagger={6} />
       <Caption text="STRENGTH" x={OX} y={380} opacity={prog(frame, 14, 14)} size={18} />
       <Caption text="WEEKS" x={1680} y={900} opacity={prog(frame, 14, 14)} size={18} align="right" />
-      <Pill text="EXPECTATION" x={1640} y={410} appear={prog(frame, 72, 10)} size={18} />
-      <Pill text="PLATEAU" x={890} y={760} appear={prog(frame, 156, 10)} size={16} />
-      <Pill text="MOST QUIT HERE" x={890} y={660} appear={prog(frame, 192, 10)} variant="solid" size={20} />
-      <Sfx at={2} src="whoosh.wav" volume={0.5} />
-      <Sfx at={72} src="pop.wav" volume={0.45} />
-      <Sfx at={108} src="whoosh.wav" volume={0.35} />
-      <Sfx at={156} src="pop.wav" volume={0.45} />
-      <Sfx at={192} src="pop.wav" volume={0.55} />
+      <Pill text="EXPECTATION" x={1640} y={410} appear={prog(frame, l0.s + 70, 10)} size={18} />
+      <Pill text="PLATEAU" x={890} y={760} appear={prog(frame, plateauAt, 10)} size={16} />
+      <Pill text="MOST QUIT HERE" x={890} y={660} appear={prog(frame, quitAt, 10)} variant="solid" size={20} />
+      <Voice scene="graph" />
+      <Sfx at={2} src="whoosh.wav" volume={0.4} />
+      <Sfx at={l0.s + 70} src="pop.wav" volume={0.4} />
+      <Sfx at={l1.s - 2} src="whoosh.wav" volume={0.3} />
+      <Sfx at={plateauAt} src="pop.wav" volume={0.4} />
+      <Sfx at={quitAt} src="pop.wav" volume={0.5} />
     </SceneFrame>
   );
 };
@@ -204,30 +218,27 @@ export const GraphScene: React.FC = () => {
 /* ------------------------------------------------------------------ */
 /* 3. THE MATHS: +2.5kg a month                                        */
 /* ------------------------------------------------------------------ */
-const COUNT_START = 40;
-const COUNT_DUR = 130;
-const monthAt = (f: number) =>
-  Math.floor(
-    interpolate(f, [COUNT_START, COUNT_START + COUNT_DUR], [0, 32], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.quad),
-    }),
-  );
-const TICK_FRAMES = (() => {
-  const out: number[] = [];
-  for (let f = COUNT_START; f <= COUNT_START + COUNT_DUR; f++) {
-    if (monthAt(f) !== monthAt(f - 1)) out.push(f);
-  }
-  return out;
-})();
-
 export const MathsScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const [l0, l1, l2] = beats("maths");
+  const countStart = l1.s + 8;
+  const countDur = l1.d - 16; // lands on "one forty"
+  const monthAt = (f: number) =>
+    Math.floor(
+      interpolate(f, [countStart, countStart + countDur], [0, 32], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.inOut(Easing.quad),
+      }),
+    );
+  const ticks: number[] = [];
+  for (let f = countStart; f <= countStart + countDur; f++) {
+    if (monthAt(f) !== monthAt(f - 1)) ticks.push(f);
+  }
   const month = monthAt(frame);
   const bench = 60 + month * 2.5;
-  const done = prog(frame, COUNT_START + COUNT_DUR, 12);
-  const board = prog(frame, 10, 18);
+  const done = prog(frame, countStart + countDur, 12);
+  const board = prog(frame, l0.s + 6, 18);
   const fill = (bench - 60) / 80;
   const num: React.CSSProperties = {
     fontFamily,
@@ -250,27 +261,26 @@ export const MathsScene: React.FC = () => {
           <rect x={520} y={700} width={880} height={16} rx={8} fill="none" stroke="#fff" strokeOpacity={0.5} strokeWidth={2} />
           <rect x={522} y={702} width={876 * fill} height={12} rx={6} fill="#fff" filter="url(#glow)" />
         </g>
-        <Figure x={350} pointing={prog(frame, 30, 14)} opacity={prog(frame, 4, 14)} />
+        <Figure x={350} pointing={prog(frame, l0.s + 30, 14)} opacity={prog(frame, 4, 14)} />
       </Stage>
       <Pill text="THE MATHS" x={W / 2} y={120} appear={prog(frame, 0, 12)} variant="solid" />
-      <Headline text="+2.5KG A MONTH" start={6} y={240} size={100} highlight={["+2.5KG"]} />
+      <Headline text="+2.5KG A MONTH" start={l0.s + 30} y={240} size={100} highlight={["+2.5KG"]} stagger={8} />
       <Caption text="MONTH" x={660} y={400} opacity={board} size={20} />
       <Caption text="BENCH" x={1100} y={400} opacity={board} size={20} />
-      <div style={{ position: "absolute", left: 660, top: 525, translate: "-50% -50%", opacity: board, ...num }}>
-        {month}
-      </div>
+      <div style={{ position: "absolute", left: 660, top: 525, translate: "-50% -50%", opacity: board, ...num }}>{month}</div>
       <div style={{ position: "absolute", left: 1100, top: 525, translate: "-50% -50%", opacity: board, ...num }}>
         {bench % 1 === 0 ? bench : bench.toFixed(1)}
         <span style={{ fontSize: 44, marginLeft: 8 }}>KG</span>
       </div>
       <Caption text="GOAL: 140KG" x={1400} y={750} opacity={board} size={18} align="right" />
       <Pill text="GOAL HIT" x={1570} y={708} appear={done} variant="solid" size={20} />
-      <Headline text="BORING. SLOW. IT WORKS." start={182} y={940} size={56} stagger={6} />
-      <Sfx at={2} src="whoosh.wav" volume={0.5} />
-      {TICK_FRAMES.map((f) => (
-        <Sfx key={f} at={f} src="tick.wav" volume={0.5} />
+      <Headline text="BORING. SLOW. IT WORKS." start={l2.s} y={940} size={56} stagger={Math.round(l2.d / 5)} />
+      <Voice scene="maths" />
+      <Sfx at={2} src="whoosh.wav" volume={0.4} />
+      {ticks.map((f) => (
+        <Sfx key={f} at={f} src="tick.wav" volume={0.35} />
       ))}
-      <Sfx at={COUNT_START + COUNT_DUR} src="pop.wav" volume={0.6} />
+      <Sfx at={countStart + countDur} src="pop.wav" volume={0.5} />
     </SceneFrame>
   );
 };
@@ -290,19 +300,24 @@ const BAR_W = 460;
 
 export const PriorityScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const strike = prog(frame, 150, 14);
+  const [l0, l1, l2] = beats("priority");
+  // Each bar fills as its word is spoken; motivation on the last line.
+  const rowAt = (i: number) => (i < 4 ? l1.s + (l1.d / 4.2) * i : l2.s);
+  const strikeAt = l2.s + l2.d * 0.45;
+  const unreliableAt = l2.s + l2.d * 0.72;
+  const strike = prog(frame, strikeAt, 14);
   return (
     <SceneFrame>
       <Stage>
         <Ground />
-        <Figure x={480} pointing={prog(frame, 36, 14)} opacity={prog(frame, 4, 14)} />
+        <Figure x={480} pointing={prog(frame, l1.s - 10, 14)} opacity={prog(frame, 4, 14)} />
         {ROWS.map((r, i) => {
           const y = 430 + i * 80;
           const isMot = i === ROWS.length - 1;
-          const p = prog(frame, 40 + i * 14, 30);
+          const p = prog(frame, rowAt(i), 26);
           const flicker = isMot ? 0.45 + 0.4 * Math.abs(Math.sin(frame * 0.9) * Math.sin(frame * 0.37)) : 1;
           return (
-            <g key={r.label} opacity={prog(frame, 30 + i * 8, 12)}>
+            <g key={r.label} opacity={prog(frame, l0.s + 30 + i * 6, 12)}>
               <rect x={BAR_X} y={y - 9} width={BAR_W} height={18} rx={9} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={2} />
               <rect
                 x={BAR_X + 2}
@@ -317,20 +332,11 @@ export const PriorityScene: React.FC = () => {
             </g>
           );
         })}
-        <line
-          x1={850}
-          y1={750}
-          x2={850 + 250 * strike}
-          y2={750}
-          stroke="#fff"
-          strokeWidth={5}
-          strokeLinecap="round"
-          filter="url(#glow)"
-        />
+        <line x1={850} y1={750} x2={850 + 250 * strike} y2={750} stroke="#fff" strokeWidth={5} strokeLinecap="round" filter="url(#glow)" />
       </Stage>
       <Pill text="PRIORITY LIST" x={W / 2} y={120} appear={prog(frame, 0, 12)} variant="solid" />
-      <Headline text="WHAT ACTUALLY BUILDS STRENGTH" start={6} y={240} size={74} highlight={["STRENGTH"]} />
-      <Caption text="WHAT MATTERS" x={1180} y={360} opacity={prog(frame, 26, 12)} size={18} align="left" />
+      <Headline text="WHAT ACTUALLY BUILDS STRENGTH" start={l0.s} y={240} size={74} highlight={["STRENGTH"]} stagger={7} />
+      <Caption text="WHAT MATTERS" x={1180} y={360} opacity={prog(frame, l0.s + 26, 12)} size={18} align="left" />
       {ROWS.map((r, i) => (
         <Caption
           key={r.label}
@@ -340,16 +346,17 @@ export const PriorityScene: React.FC = () => {
           size={24}
           align="right"
           color={i === ROWS.length - 1 ? "rgba(255,255,255,0.45)" : "#fff"}
-          opacity={prog(frame, 30 + i * 8, 12)}
+          opacity={prog(frame, l0.s + 30 + i * 6, 12)}
         />
       ))}
-      <Pill text="UNRELIABLE" x={1500} y={808} appear={prog(frame, 164, 10)} size={18} />
-      <Sfx at={2} src="whoosh.wav" volume={0.5} />
+      <Pill text="UNRELIABLE" x={1500} y={808} appear={prog(frame, unreliableAt, 10)} size={18} />
+      <Voice scene="priority" />
+      <Sfx at={2} src="whoosh.wav" volume={0.4} />
       {ROWS.map((r, i) => (
-        <Sfx key={r.label} at={40 + i * 14} src="tick.wav" volume={0.45} />
+        <Sfx key={r.label} at={rowAt(i)} src="tick.wav" volume={0.4} />
       ))}
-      <Sfx at={150} src="whoosh.wav" volume={0.3} />
-      <Sfx at={164} src="pop.wav" volume={0.5} />
+      <Sfx at={strikeAt} src="whoosh.wav" volume={0.25} />
+      <Sfx at={unreliableAt} src="pop.wav" volume={0.45} />
     </SceneFrame>
   );
 };
@@ -364,16 +371,18 @@ const GAP = 14;
 const GX = 560;
 const GY = 430;
 const MISSED = new Set([5, 14, 23, 31, 42]);
-const CELL_START = 30;
-const CELL_STEP = 2.4;
 
 export const CalendarScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const [l0, l1] = beats("calendar");
   const total = COLS * ROWS_N;
+  const cellStart = l0.s + 24;
+  const cellStep = (l1.s + l1.d * 0.8 - cellStart) / total;
+  const progressingAt = l1.s + l1.d * 0.62;
   let filled = 0;
   let hit = 0;
   for (let i = 0; i < total; i++) {
-    if (frame >= CELL_START + i * CELL_STEP + 3) {
+    if (frame >= cellStart + i * cellStep + 3) {
       filled++;
       if (!MISSED.has(i)) hit++;
     }
@@ -389,7 +398,7 @@ export const CalendarScene: React.FC = () => {
           const r = i % ROWS_N;
           const x = GX + c * (CELL + GAP);
           const y = GY + r * (CELL + GAP);
-          const p = prog(frame, CELL_START + i * CELL_STEP, 10);
+          const p = prog(frame, cellStart + i * cellStep, 10);
           const miss = MISSED.has(i);
           const cx = x + CELL / 2;
           const cy = y + CELL / 2;
@@ -422,8 +431,8 @@ export const CalendarScene: React.FC = () => {
         })}
       </Stage>
       <Pill text="EVERY WEEK" x={W / 2} y={120} appear={prog(frame, 0, 12)} variant="solid" />
-      <Headline text="YOU DON'T NEED PERFECT" start={6} y={250} size={88} out={100} highlight={["PERFECT"]} />
-      <Headline text="YOU NEED MOST DAYS" start={110} y={250} size={88} highlight={["MOST"]} />
+      <Headline text="YOU DON'T NEED PERFECT" start={l0.s} y={250} size={88} out={l1.s - 10} highlight={["PERFECT"]} stagger={6} />
+      <Headline text="YOU NEED MOST DAYS" start={l1.s + 2} y={250} size={88} highlight={["MOST"]} stagger={7} />
       <Caption text="12 WEEKS × 4 SESSIONS" x={GX} y={395} opacity={prog(frame, 14, 12)} size={18} align="left" />
       <Caption text="SHOWED UP" x={1700} y={520} opacity={prog(frame, 24, 12)} size={20} />
       <div
@@ -443,13 +452,14 @@ export const CalendarScene: React.FC = () => {
       >
         {pct}%
       </div>
-      <Pill text="STILL PROGRESSING" x={1700} y={690} appear={prog(frame, 160, 10)} size={16} />
-      <Sfx at={2} src="whoosh.wav" volume={0.5} />
+      <Pill text="STILL PROGRESSING" x={1700} y={690} appear={prog(frame, progressingAt, 10)} size={16} />
+      <Voice scene="calendar" />
+      <Sfx at={2} src="whoosh.wav" volume={0.4} />
       {new Array(total).fill(0).map((_, i) =>
-        i % 2 === 0 ? <Sfx key={i} at={Math.round(CELL_START + i * CELL_STEP)} src="tick.wav" volume={0.3} /> : null,
+        i % 2 === 0 ? <Sfx key={i} at={cellStart + i * cellStep} src="tick.wav" volume={0.22} /> : null,
       )}
-      <Sfx at={108} src="whoosh.wav" volume={0.35} />
-      <Sfx at={160} src="pop.wav" volume={0.5} />
+      <Sfx at={l1.s - 2} src="whoosh.wav" volume={0.3} />
+      <Sfx at={progressingAt} src="pop.wav" volume={0.45} />
     </SceneFrame>
   );
 };
@@ -459,9 +469,11 @@ export const CalendarScene: React.FC = () => {
 /* ------------------------------------------------------------------ */
 export const OutroScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const [l0, l1, l2] = beats("outro");
+  const dur = SCENE_DURATIONS.outro;
   const light = prog(frame, 0, 24);
-  const pulse = frame >= 112 ? 1 + 0.12 * Math.exp(-(frame - 112) / 8) : 1;
-  const endFade = 1 - prog(frame, 205, 20, Easing.in(Easing.quad));
+  const pulse = frame >= l1.s ? 1 + 0.12 * Math.exp(-(frame - l1.s) / 8) : 1;
+  const endFade = 1 - prog(frame, dur - 28, 24, Easing.in(Easing.quad));
   return (
     <SceneFrame>
       <div style={{ position: "absolute", inset: 0, opacity: endFade }}>
@@ -472,14 +484,15 @@ export const OutroScene: React.FC = () => {
             <Figure x={960} size={1.15} />
           </g>
         </Stage>
-        <Headline text="THE BAR DOESN'T CARE HOW YOU FEEL." start={12} y={260} size={80} out={100} maxWidth={1300} />
-        <Headline text="SHOW UP ANYWAY." start={112} y={250} size={130} highlight={["ANYWAY."]} stagger={6} />
-        <Pill text="FOLLOW FOR PART 2" x={W / 2} y={920} appear={prog(frame, 160, 12)} variant="solid" size={26} />
-        <Caption text="@YOURHANDLE" x={W / 2} y={990} opacity={prog(frame, 170, 12)} size={20} />
+        <Headline text="THE BAR DOESN'T CARE HOW YOU FEEL." start={l0.s} y={260} size={80} out={l1.s - 10} maxWidth={1300} stagger={7} />
+        <Headline text="SHOW UP ANYWAY." start={l1.s} y={250} size={130} highlight={["ANYWAY."]} stagger={9} />
+        <Pill text="FOLLOW FOR PART 2" x={W / 2} y={920} appear={prog(frame, l2.s, 12)} variant="solid" size={26} />
+        <Caption text="@YOURHANDLE" x={W / 2} y={990} opacity={prog(frame, l2.s + 10, 12)} size={20} />
       </div>
-      <Sfx at={4} src="whoosh.wav" volume={0.4} />
-      <Sfx at={112} src="impact.wav" volume={0.8} />
-      <Sfx at={160} src="pop.wav" volume={0.5} />
+      <Voice scene="outro" />
+      <Sfx at={4} src="whoosh.wav" volume={0.35} />
+      <Sfx at={l1.s} src="impact.wav" volume={0.75} />
+      <Sfx at={l2.s} src="pop.wav" volume={0.45} />
     </SceneFrame>
   );
 };

@@ -11,42 +11,42 @@ import {
   OutroScene,
   PriorityScene,
 } from "./scenes";
+import { SCENE_DURATIONS, TOTAL_FRAMES, TRANSITION } from "./timeline";
 
-export const TRANSITION = 12;
-// Scene lengths in frames at 30fps; total = sum - 5 * TRANSITION
-export const SCENE_FRAMES = [195, 225, 225, 210, 210, 225];
-export const GLOW_DURATION =
-  SCENE_FRAMES.reduce((a, b) => a + b, 0) - (SCENE_FRAMES.length - 1) * TRANSITION;
+// Scene lengths come from voiceover.json (written by scripts/make_voiceover.py),
+// so each scene is as long as its narration plus a short tail.
+export const GLOW_DURATION = TOTAL_FRAMES;
 
 export const GlowVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TransitionSeries name="Scenes">
-        <TransitionSeries.Sequence name="Hook" durationInFrames={195}>
+        <TransitionSeries.Sequence name="Hook" durationInFrames={SCENE_DURATIONS.hook}>
           <HookScene />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TRANSITION })} />
-        <TransitionSeries.Sequence name="Expectation vs reality" durationInFrames={225}>
+        <TransitionSeries.Sequence name="Expectation vs reality" durationInFrames={SCENE_DURATIONS.graph}>
           <GraphScene />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TRANSITION })} />
-        <TransitionSeries.Sequence name="The maths" durationInFrames={225}>
+        <TransitionSeries.Sequence name="The maths" durationInFrames={SCENE_DURATIONS.maths}>
           <MathsScene />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TRANSITION })} />
-        <TransitionSeries.Sequence name="Priority list" durationInFrames={210}>
+        <TransitionSeries.Sequence name="Priority list" durationInFrames={SCENE_DURATIONS.priority}>
           <PriorityScene />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TRANSITION })} />
-        <TransitionSeries.Sequence name="Calendar" durationInFrames={210}>
+        <TransitionSeries.Sequence name="Calendar" durationInFrames={SCENE_DURATIONS.calendar}>
           <CalendarScene />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TRANSITION })} />
-        <TransitionSeries.Sequence name="Outro" durationInFrames={225}>
+        <TransitionSeries.Sequence name="Outro" durationInFrames={SCENE_DURATIONS.outro}>
           <OutroScene />
         </TransitionSeries.Sequence>
       </TransitionSeries>
-      <Audio name="Music bed" src={staticFile("music.wav")} volume={0.55} durationInFrames={GLOW_DURATION} />
+      {/* Theme is pre-ducked under the narrator by scripts/make_theme.py */}
+      <Audio name="Theme" src={staticFile("theme.wav")} volume={0.6} durationInFrames={GLOW_DURATION} />
       <div
         style={{
           position: "absolute",
