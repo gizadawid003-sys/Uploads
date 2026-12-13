@@ -164,7 +164,7 @@ const M3: React.FC = () => {
       <Sfx at={strongAt} src="pop.wav" volume={0.45} />
       <Sfx at={sleepAt} src="pop.wav" volume={0.45} />
       <Sfx at={l1.s + l1.d * 0.5} src="drop.wav" volume={0.35} />
-      <Sfx at={dur - 40} src="riser.wav" volume={0.4} />
+      <Sfx at={dur - 46} src="riser.wav" volume={0.22} />
     </SceneFrame>
   );
 };
@@ -209,8 +209,8 @@ const M6: React.FC = () => {
         <Pill text="STILL WAITING" x={RX} y={880} appear={1} size={22} />
       </div>
       <Voice data={DATA} scene="m6" />
-      <Sfx at={slamAt} src="slam.wav" volume={0.55} />
-      <Sfx at={slamAt} src="impact.wav" volume={0.3} />
+      <Sfx at={slamAt} src="slam.wav" volume={0.3} />
+      <Sfx at={slamAt} src="impact.wav" volume={0.12} />
       <Sfx at={diffAt} src="pop.wav" volume={0.45} />
     </SceneFrame>
   );
