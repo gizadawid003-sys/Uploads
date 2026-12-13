@@ -8,7 +8,7 @@ export type V3 = [number, number, number];
 
 /* ---------------- texture helpers ---------------- */
 const cache = new Map<string, THREE.Texture>();
-const pixTex = (key: string, w: number, h: number, px: (u: number, v: number) => [number, number, number, number?], srgb = true) => {
+export const pixTex = (key: string, w: number, h: number, px: (u: number, v: number) => [number, number, number, number?], srgb = true) => {
   if (!cache.has(key)) {
     const c = document.createElement("canvas");
     c.width = w;
@@ -33,7 +33,7 @@ const pixTex = (key: string, w: number, h: number, px: (u: number, v: number) =>
   }
   return cache.get(key)!;
 };
-const drawTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
+export const drawTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
   if (!cache.has(key)) {
     const c = document.createElement("canvas");
     c.width = w;
@@ -46,7 +46,7 @@ const drawTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingCon
   }
   return cache.get(key)!;
 };
-const fresnel = (color: string, power: number, intensity: number, side: THREE.Side) =>
+export const fresnel = (color: string, power: number, intensity: number, side: THREE.Side) =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
