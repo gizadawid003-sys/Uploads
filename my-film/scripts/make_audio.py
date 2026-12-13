@@ -89,7 +89,7 @@ d = 2.0; tt = t_(d)
 clank = sum(a * np.sin(2 * np.pi * fr * tt) * np.exp(-tt * k) for fr, a, k in
             [(310, 0.5, 9), (870, 0.35, 14), (1460, 0.25, 20), (2330, 0.15, 28)])
 f = 55 * np.exp(-tt * 2.5) + 28
-sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.8)
+sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4.5)
 crack = lowpass(rng.standard_normal(len(tt)), 0.35) * np.exp(-tt * 40)
 save("slam.wav", 1.2 * sub + 0.6 * clank + 0.7 * crack, stereo_width=0.8)
 print("ok")

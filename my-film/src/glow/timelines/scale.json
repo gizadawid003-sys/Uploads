@@ -14,7 +14,7 @@
     "hook": 125,
     "two": 149,
     "disc": 120,
-    "regret": 172,
+    "regret": 181,
     "weigh": 102,
     "choose": 99,
     "outro": 119
@@ -24,11 +24,11 @@
     "two": 121,
     "disc": 266,
     "regret": 382,
-    "weigh": 550,
-    "choose": 648,
-    "outro": 743
+    "weigh": 559,
+    "choose": 657,
+    "outro": 752
   },
-  "totalFrames": 862,
+  "totalFrames": 871,
   "beats": [],
   "lines": [
     {
@@ -90,7 +90,7 @@
     {
       "scene": "regret",
       "file": "vo/scale/vo_08.wav",
-      "from": 113,
+      "from": 122,
       "durationInFrames": 49,
       "text": "And the what if that never leaves."
     },

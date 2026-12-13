@@ -12,7 +12,7 @@
     ["disc", 0, "Sore legs. Saying no."],
     ["regret", 2, "Regret is the body you never built."],
     ["regret", 0, "The years you wasted."],
-    ["regret", 0, "And the what if that never leaves."],
+    ["regret", 122, "And the what if that never leaves."],
     ["weigh", 3, "Discipline weighs ounces."],
     ["weigh", 0, "Regret weighs tons."],
     ["choose", 3, "You can't skip the pain."],
