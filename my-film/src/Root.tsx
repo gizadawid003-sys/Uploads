@@ -13,6 +13,10 @@ import { FlatVideo } from "./flat/FlatVideo";
 import { HonestVideo } from "./honest/HonestVideo";
 import { AloneVideo } from "./alone/AloneVideo";
 import { InvisibleVideo } from "./invisible/InvisibleVideo";
+import { RewindVideo } from "./rewind/RewindVideo";
+import { MirrorVideo } from "./mirror/MirrorVideo";
+import { GiantVideo } from "./giant/GiantVideo";
+import { SpinVideo } from "./spin/SpinVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -30,6 +34,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NoLies" component={HonestVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="AllGone" component={AloneVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="Invisible" component={InvisibleVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="Rewind" component={RewindVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="MirrorAhead" component={MirrorVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="Giant" component={GiantVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="EarthStops" component={SpinVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );
