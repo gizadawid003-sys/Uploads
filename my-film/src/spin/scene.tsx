@@ -42,7 +42,7 @@ export const envAt = (t: number): Env => {
   return mixEnv(NIGHT, GOLD, smooth(win(t, DAWN_AT, DAWN_AT + 1.6)));
 };
 const envCache = new Map<string, THREE.WebGLRenderTarget>();
-const EnvSky: React.FC<{ sun: V3; intensity: number }> = ({ sun, intensity }) => {
+export const EnvSky: React.FC<{ sun: V3; intensity: number }> = ({ sun, intensity }) => {
   const { gl, scene } = useThree();
   const key = sun.map((x) => x.toFixed(1)).join(",");
   const rt = useMemo(() => {
