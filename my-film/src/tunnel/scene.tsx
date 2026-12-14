@@ -1,3 +1,5 @@
+import { useLayoutEffect } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { CameraRig, Cam, Exposure, Fog, Sun } from "../core/rig";
 import { CutawayEarth, GradientSky, HillTree } from "../core/world";
@@ -35,6 +37,16 @@ export const TunnelScene: React.FC<{ t: number }> = ({ t }) => {
   if (id === "fall" || id === "speed" || id === "hot" || id === "centre") return <InShaft t={t} id={id} k={k} local={local} />;
   if (id === "pop" || id === "wide" || id === "hang" || id === "back") return <Ocean t={t} id={id} k={k} local={local} />;
   return <ParkView t={t} id={id} k={k} local={local} />;
+};
+
+/** the sky light set by the outdoor shots must not leak into the shaft / space shots
+ *  (frames render in one long-lived scene) */
+const NoEnv: React.FC = () => {
+  const scene = useThree((x) => x.scene);
+  useLayoutEffect(() => {
+    scene.environment = null;
+  });
+  return null;
 };
 
 /* ============================ park ============================ */
@@ -108,6 +120,7 @@ const InShaft: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
   }
   return (
     <>
+      <NoEnv />
       <CameraRig c={c} shake={shakeV(t, shake)} />
       <Exposure value={id === "fall" || id === "speed" ? 0.8 : 0.55} />
       <color attach="background" args={[f.fog]} />
@@ -143,6 +156,7 @@ const Cutaway: React.FC<{ t: number; id: Shot; k: number }> = ({ t, id, k }) => 
   const trail = id === "slow" ? Math.min(0.5, u - 0.5) : 0;
   return (
     <>
+      <NoEnv />
       <CameraRig c={{ ...c, near: 0.01, far: 5000 }} />
       <Exposure value={0.8} />
       <color attach="background" args={["#020309"]} />
