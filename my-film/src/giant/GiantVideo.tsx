@@ -62,7 +62,7 @@ export const GiantVideo: React.FC = () => {
       )}
       <FilmLook vignette={0.45 + 0.25 * n} />
       <GiantOverlay t={t} />
-      <Sounds music="giant/music.wav" sfx={SFX} />
+      <Sounds music="giant/music.wav" musicVol={0.42} sfx={SFX.map((s) => ({ ...s, vol: s.vol * 0.7 }))} />
     </AbsoluteFill>
   );
 };

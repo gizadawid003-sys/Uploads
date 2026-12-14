@@ -1,3 +1,4 @@
+import { HoleVideo } from "./hole/HoleVideo";
 import { Composition, Still } from "remotion";
 import { MyComposition } from "./Composition";
 import { HopVideo } from "./hop/HopVideo";
@@ -37,6 +38,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Rewind" component={RewindVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="MirrorAhead" component={MirrorVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="Giant" component={GiantVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="BlackHole" component={HoleVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="EarthStops" component={SpinVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>

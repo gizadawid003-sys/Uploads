@@ -45,7 +45,7 @@ export const SpinVideo: React.FC = () => {
       </Stage>
       <FilmLook vignette={0.45} />
       <SpinOverlay t={t} />
-      <Sounds music="spin/music.wav" sfx={SFX} />
+      <Sounds music="spin/music.wav" musicVol={0.42} sfx={SFX.map((s) => ({ ...s, vol: s.vol * 0.7 }))} />
     </AbsoluteFill>
   );
 };

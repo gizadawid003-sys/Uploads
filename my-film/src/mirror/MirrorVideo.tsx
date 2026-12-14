@@ -64,7 +64,7 @@ export const MirrorVideo: React.FC = () => {
       )}
       <FilmLook vignette={0.5} />
       <MirrorOverlay t={t} />
-      <Sounds music="mirror/music.wav" sfx={SFX} />
+      <Sounds music="mirror/music.wav" musicVol={0.42} sfx={SFX.map((s) => ({ ...s, vol: s.vol * 0.7 }))} />
     </AbsoluteFill>
   );
 };
