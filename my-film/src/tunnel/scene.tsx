@@ -90,10 +90,12 @@ const InShaft: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
     f = { ...CRUST, base: mixC("#7a5a3e", "#a8482a", k), glow: 0.08 * k, fog: mixC("#020101", "#1a0603", k), blur: 0.15 + 0.35 * k, speed: v, scroll: 30 + 14 * local + 7 * local * local, light: "#ffd0a0" };
     c = camLerp(cam([1.75, 0.9, 1.25], [0, -0.3, 0], 64), cam([1.6, 0.7, 1.2], [0, -0.35, 0], 64), ease(k));
     shake = 0.01 + 0.02 * k;
+    spin = 0.95 + 0.4 * Math.sin(t * 1.3);
   } else if (id === "hot") {
     f = { base: "#ff7a1c", glow: 0.55, fog: "#ff6a10", fogLen: 18, blur: 0.6, speed: 40, scroll: 400 + 40 * local, light: "#ff9a40" };
-    c = camLerp(cam([0.2, 0.4, 1.9], [0, 0.1, 0], 50), cam([0.15, 0.3, 1.55], [0, 0.1, 0], 50), ease(k));
+    c = camLerp(cam([0.25, 0.45, 2.25], [0, 0.0, 0], 54), cam([0.2, 0.35, 2.0], [0, 0.0, 0], 54), ease(k));
     pose = pipShaft(t, 0.6, 0.2, 0, { cover: 0.0, mouth: 1, armsUp: 0.9 });
+    spin = 0.1 + 0.25 * Math.sin(t * 1.5);
     shake = 0.02;
   } else {
     // centre: fastest, weightless, slow somersault
@@ -101,13 +103,13 @@ const InShaft: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
     const g0 = t > GRAV0 ? smooth(win(t, GRAV0, GRAV0 + 0.6)) : 0;
     c = camLerp(cam([1.9, -0.3, 1.0], [0, 0, 0], 52), cam([1.4, 0.2, 1.2], [0, 0, 0], 50), ease(k));
     pose = pipShaft(t, 0.3 * (1 - g0), 0.9, local * 1.3, { mouth: 0.4 + 0.5 * g0, armsUp: 0.2 });
-    spin = 0.25 * local;
+    spin = 1.0 + 0.35 * Math.sin(local * 1.2);
     shake = 0.015 * (1 - g0);
   }
   return (
     <>
       <CameraRig c={c} shake={shakeV(t, shake)} />
-      <Exposure value={id === "fall" || id === "speed" ? 0.9 : 0.62} />
+      <Exposure value={id === "fall" || id === "speed" ? 0.8 : 0.55} />
       <color attach="background" args={[f.fog]} />
       <Fog color={f.fog} density={1.3 / f.fogLen} />
       <Shaft scroll={f.scroll} blur={f.blur} base={f.base} glow={f.glow} fog={f.fog} fogLen={f.fogLen} />
@@ -118,9 +120,9 @@ const InShaft: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
           <meshBasicMaterial color="#cfe6ff" toneMapped={false} />
         </mesh>
       )}
-      <ambientLight intensity={0.35} color={f.light} />
-      <pointLight position={[0, 3, 0]} intensity={id === "fall" ? 14 : 8} distance={12} color={id === "fall" ? "#e8f2ff" : f.light} />
-      <pointLight position={[1.4, -1, 1.2]} intensity={6 + f.glow * 14} distance={8} color={f.light} />
+      <ambientLight intensity={0.3} color={f.light} />
+      <pointLight position={[0, 3, 0]} intensity={id === "fall" ? 4 : 2.5} distance={12} color={id === "fall" ? "#e8f2ff" : f.light} />
+      <pointLight position={[1.4, -1, 1.2]} intensity={1.5 + f.glow * 2.5} distance={8} color={f.light} />
       <directionalLight position={[2, 1, 3]} intensity={0.7} color="#ffffff" />
       <group rotation={[pose.pitch ?? 0, spin, 0.15 * Math.sin(t * 2)]}>
         <group position={[0, -0.75, 0]}>
