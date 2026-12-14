@@ -73,3 +73,15 @@ Check your screen time. Then tell me you don't have 45 minutes. Drop yours below
 21 sessions vs 156. Be honest, which one were you last year? 👇 Save this for January 💾
 
 #consistency #gymtok #fitnesstips #discipline #gymmotivation
+
+## v2: You don't have time to train? (`Screen2Vertical`)
+
+You don't have time to train? Check this first 👀 Drop your real screen time below, no lying 👇
+
+#screentime #gymtok #discipline #studentlife #gymmotivation
+
+## v2: Too tired to train? (`TiredVertical`)
+
+You're not tired. You're bored. Save this for the next time your battery says 5% 💾 Who needed this today? 👇
+
+#gymtok #discipline #gymmotivation #studentlife #mindset

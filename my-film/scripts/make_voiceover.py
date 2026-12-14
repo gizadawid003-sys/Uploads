@@ -19,9 +19,12 @@ FPS = 30
 
 spec = json.load(open(os.path.join(PROJECT, "scripts", "videos", f"{VIDEO}.json")))
 SPEED = spec.get("speed", 1.1)
-# (scene, earliest start frame within the scene, text)
+# (scene, earliest start frame within the scene, text[, opts])
+# opts (optional): {"speed": 1.2, "mix": {"af_bella": 1.0}, "pause": 8}
+#   speed/mix override the narrator for that line (tone shifts); pause = extra silent frames before it.
 SCRIPT = [tuple(l) for l in spec["lines"]]
-GAP = 4  # frames of silence between lines in a scene
+GAP = spec.get("gap", 4)  # frames of silence between lines in a scene
+WORDS = spec.get("words", False)  # also time every word (for word-synced captions)
 
 # Beat grid of the background sound (public/sound/default-sound.wav): scene cuts land on beats.
 BPM_PERIOD = 0.627
@@ -64,9 +67,35 @@ CHAIN = ",".join(TRIM + profile["chain"] + ["apad=pad_dur=0.25", "loudnorm=I=-15
 
 out_dir = os.path.join(PROJECT, "public", "vo", VIDEO)
 os.makedirs(out_dir, exist_ok=True)
+THRESH = 10 ** (-45 / 20)
+
+
+def voiced_len(samples, sr):
+    """Seconds between the first and last sample above -45 dB (what the ffmpeg trim keeps)."""
+    idx = np.where(np.abs(samples) > THRESH)[0]
+    return 0.0 if len(idx) == 0 else (idx[-1] - idx[0]) / sr
+
+
+def word_times(text, style_, speed, total):
+    """Start offset (s) of each word in the take: word j starts where the prefix of words < j ends.
+    Prefixes are spoken with a slightly drawn-out last word, so times run ~0.05 s late: fine for captions."""
+    words = text.split()
+    starts = [0.0]
+    for j in range(1, len(words)):
+        smp, sr_ = k.create(" ".join(words[:j]), voice=style_, speed=speed, lang="en-us")
+        starts.append(min(voiced_len(smp, sr_), total))
+    for j in range(1, len(starts)):  # keep them increasing
+        starts[j] = max(starts[j], starts[j - 1] + 0.05)
+    return [{"w": w, "t": round(st, 3)} for w, st in zip(words, starts)]
+
+
 lines, cursor, scene_prev = [], {}, None
-for i, (scene, earliest, text) in enumerate(SCRIPT):
-    samples, sr = k.create(text, voice=style, speed=SPEED, lang="en-us")
+for i, entry in enumerate(SCRIPT):
+    scene, earliest, text = entry[:3]
+    opts = entry[3] if len(entry) > 3 else {}
+    speed = opts.get("speed", SPEED)
+    style_ = sum(w * k.get_voice_style(v) for v, w in opts["mix"].items()) if "mix" in opts else style
+    samples, sr = k.create(text, voice=style_, speed=speed, lang="en-us")
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         sf.write(tmp.name, samples, sr)
         name = f"vo_{i:02d}.wav"
@@ -75,9 +104,12 @@ for i, (scene, earliest, text) in enumerate(SCRIPT):
     os.unlink(tmp.name)
     dur = sf.info(dst).duration
     frames = int(np.ceil(dur * FPS))
-    start = max(earliest, cursor.get(scene, 0))
+    start = max(earliest, cursor.get(scene, 0) + opts.get("pause", 0))
     cursor[scene] = start + frames + GAP
-    lines.append({"scene": scene, "file": f"vo/{VIDEO}/{name}", "from": start, "durationInFrames": frames, "text": text})
+    line = {"scene": scene, "file": f"vo/{VIDEO}/{name}", "from": start, "durationInFrames": frames, "text": text}
+    if WORDS:
+        line["words"] = word_times(text, style_, speed, voiced_len(samples, sr))
+    lines.append(line)
     print(f"{scene:9s} f{start:4d} +{frames:3d}  {text}")
 
 scene_end = {}

@@ -1,0 +1,324 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 576
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 576,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_00.wav",
+      "from": 0,
+      "durationInFrames": 55,
+      "text": "You don't have time to train, right?",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "don't",
+          "t": 0.376
+        },
+        {
+          "w": "have",
+          "t": 0.564
+        },
+        {
+          "w": "time",
+          "t": 0.729
+        },
+        {
+          "w": "to",
+          "t": 0.953
+        },
+        {
+          "w": "train,",
+          "t": 1.119
+        },
+        {
+          "w": "right?",
+          "t": 1.294
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_01.wav",
+      "from": 58,
+      "durationInFrames": 66,
+      "text": "School all day. Homework all night.",
+      "words": [
+        {
+          "w": "School",
+          "t": 0.0
+        },
+        {
+          "w": "all",
+          "t": 0.534
+        },
+        {
+          "w": "day.",
+          "t": 0.664
+        },
+        {
+          "w": "Homework",
+          "t": 0.94
+        },
+        {
+          "w": "all",
+          "t": 1.58
+        },
+        {
+          "w": "night.",
+          "t": 1.706
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_02.wav",
+      "from": 127,
+      "durationInFrames": 60,
+      "text": "You're exhausted. Totally fair.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "exhausted.",
+          "t": 0.398
+        },
+        {
+          "w": "Totally",
+          "t": 0.908
+        },
+        {
+          "w": "fair.",
+          "t": 1.507
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_03.wav",
+      "from": 200,
+      "durationInFrames": 45,
+      "text": "Now open your screen time.",
+      "words": [
+        {
+          "w": "Now",
+          "t": 0.0
+        },
+        {
+          "w": "open",
+          "t": 0.282
+        },
+        {
+          "w": "your",
+          "t": 0.621
+        },
+        {
+          "w": "screen",
+          "t": 0.671
+        },
+        {
+          "w": "time.",
+          "t": 0.958
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_04.wav",
+      "from": 248,
+      "durationInFrames": 51,
+      "text": "Four hours. Twelve minutes.",
+      "words": [
+        {
+          "w": "Four",
+          "t": 0.0
+        },
+        {
+          "w": "hours.",
+          "t": 0.372
+        },
+        {
+          "w": "Twelve",
+          "t": 0.639
+        },
+        {
+          "w": "minutes.",
+          "t": 1.201
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_05.wav",
+      "from": 302,
+      "durationInFrames": 49,
+      "text": "Watching other people train.",
+      "words": [
+        {
+          "w": "Watching",
+          "t": 0.0
+        },
+        {
+          "w": "other",
+          "t": 0.479
+        },
+        {
+          "w": "people",
+          "t": 0.612
+        },
+        {
+          "w": "train.",
+          "t": 0.889
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_06.wav",
+      "from": 354,
+      "durationInFrames": 52,
+      "text": "A workout is forty-five minutes.",
+      "words": [
+        {
+          "w": "A",
+          "t": 0.0
+        },
+        {
+          "w": "workout",
+          "t": 0.257
+        },
+        {
+          "w": "is",
+          "t": 0.536
+        },
+        {
+          "w": "forty-five",
+          "t": 0.686
+        },
+        {
+          "w": "minutes.",
+          "t": 1.19
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_07.wav",
+      "from": 413,
+      "durationInFrames": 32,
+      "text": "You had the time.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "had",
+          "t": 0.286
+        },
+        {
+          "w": "the",
+          "t": 0.422
+        },
+        {
+          "w": "time.",
+          "t": 0.576
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_08.wav",
+      "from": 448,
+      "durationInFrames": 44,
+      "text": "You just gave it to your phone.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "just",
+          "t": 0.272
+        },
+        {
+          "w": "gave",
+          "t": 0.47
+        },
+        {
+          "w": "it",
+          "t": 0.685
+        },
+        {
+          "w": "to",
+          "t": 0.735
+        },
+        {
+          "w": "your",
+          "t": 0.785
+        },
+        {
+          "w": "phone.",
+          "t": 0.876
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_09.wav",
+      "from": 499,
+      "durationInFrames": 28,
+      "text": "Put it down.",
+      "words": [
+        {
+          "w": "Put",
+          "t": 0.0
+        },
+        {
+          "w": "it",
+          "t": 0.333
+        },
+        {
+          "w": "down.",
+          "t": 0.394
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/screen2/vo_10.wav",
+      "from": 530,
+      "durationInFrames": 32,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.355
+        },
+        {
+          "w": "anyway.",
+          "t": 0.498
+        }
+      ]
+    }
+  ]
+}

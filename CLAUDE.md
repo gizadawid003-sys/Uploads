@@ -32,7 +32,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    comfort zone: `CageVertical`; hard now/easy later: `PathsVertical`; discipline vs regret: `ScaleVertical`;
    private shows in public: `PrivateVertical`; 1% better: `CompoundVertical`;
    you in 6 months: `SixMonthsVertical`; nobody is coming: `NobodyVertical`; screen time: `ScreenVertical`;
-   consistency vs intensity: `ConsistencyVertical`.
+   consistency vs intensity: `ConsistencyVertical`; v2 no time to train: `Screen2Vertical`;
+   v2 too tired: `TiredVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -57,3 +58,22 @@ High quality = the viewer is hooked for the whole video and leaves feeling motiv
   "Show up anyway."
 - **Concrete and relatable:** specific everyday examples (5am alarm, sore legs), not abstractions.
 - Check clarity with Whisper and fix any misheard line before delivering.
+
+## v2 standard (14 Dec 2026 review: use for every new video)
+
+Built from studying outlier faceless shorts (white-on-black pawn-figure videos at 500K-1.4M views).
+`src/glow/kit2.tsx` + `"words": true` in the script; see `src/glow/screen2/` and `src/glow/tired/`.
+
+- **Frame 0 is a finished frame** (caption + character visible): it is the thumbnail and the scroll decision.
+- **Word-synced captions** (`WordCaptions`): 1-3 word chunks, active word in yellow. No headline that
+  repeats the voice, no pills that repeat it again.
+- **Bait-then-twist script:** open with fake sympathy for the viewer's excuse in a calm voice
+  (`af_heart`, speed ~1.0), then a twist line in a sharper voice (`af_bella`-heavy, speed ~1.2) with
+  the `Invert` flip + slam. Per-line `{"speed", "mix", "pause"}` opts in the script JSON.
+- **A character with a face and posture** (`Guy`: tired/yawn/shock/smug/determined) and an inner voice
+  in lowercase speech bubbles (`Bubble`). Concrete props (couch, phone, desk, battery, calendar).
+- **One continuous shot** (single scene), something new every ~1 s, a SFX on every event, tick on every
+  caption chunk. Dead air under 1 s total.
+- **End fast:** last command + "Show up anyway." then cut within ~0.5 s. No "follow for more" hold.
+- Aim for 18-24 s: completion rate beats length.
+

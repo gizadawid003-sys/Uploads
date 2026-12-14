@@ -1,0 +1,22 @@
+{
+  "title": "Too tired to train?",
+  "speed": 1.05,
+  "gap": 3,
+  "words": true,
+  "scenes": ["main"],
+  "tail": {"main": 10},
+  "lines": [
+    ["main", 0, "You're too tired to train today.", {"speed": 1.0, "mix": {"af_heart": 1.0}}],
+    ["main", 0, "Stuck at a desk all day.", {"speed": 1.0, "mix": {"af_heart": 1.0}}],
+    ["main", 0, "Your battery says five percent.", {"speed": 1.0, "mix": {"af_heart": 1.0}}],
+    ["main", 0, "So you skip. Again.", {"speed": 0.95, "mix": {"af_heart": 1.0}}],
+    ["main", 0, "But think about it.", {"speed": 1.2, "mix": {"af_bella": 0.8, "af_heart": 0.2}, "pause": 10}],
+    ["main", 0, "You didn't run. You didn't lift. You sat.", {"speed": 1.2, "mix": {"af_bella": 0.8, "af_heart": 0.2}}],
+    ["main", 0, "Your body isn't tired.", {"speed": 1.15, "mix": {"af_bella": 0.8, "af_heart": 0.2}}],
+    ["main", 0, "You're bored.", {"speed": 1.1, "mix": {"af_bella": 0.8, "af_heart": 0.2}, "pause": 4}],
+    ["main", 0, "Ten minutes into your warm up,", {"speed": 1.2, "mix": {"af_bella": 0.8, "af_heart": 0.2}}],
+    ["main", 0, "that five percent is gone.", {"speed": 1.2, "mix": {"af_bella": 0.8, "af_heart": 0.2}}],
+    ["main", 0, "So stop trusting the battery.", {"speed": 1.15, "mix": {"af_bella": 0.8, "af_heart": 0.2}, "pause": 4}],
+    ["main", 0, "Show up anyway.", {"speed": 1.1, "mix": {"af_bella": 0.8, "af_heart": 0.2}}]
+  ]
+}

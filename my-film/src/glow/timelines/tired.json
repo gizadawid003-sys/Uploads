@@ -1,0 +1,357 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 617
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 617,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_00.wav",
+      "from": 0,
+      "durationInFrames": 56,
+      "text": "You're too tired to train today.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "too",
+          "t": 0.376
+        },
+        {
+          "w": "tired",
+          "t": 0.636
+        },
+        {
+          "w": "to",
+          "t": 0.823
+        },
+        {
+          "w": "train",
+          "t": 1.077
+        },
+        {
+          "w": "today.",
+          "t": 1.24
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_01.wav",
+      "from": 59,
+      "durationInFrames": 46,
+      "text": "Stuck at a desk all day.",
+      "words": [
+        {
+          "w": "Stuck",
+          "t": 0.0
+        },
+        {
+          "w": "at",
+          "t": 0.454
+        },
+        {
+          "w": "a",
+          "t": 0.577
+        },
+        {
+          "w": "desk",
+          "t": 0.651
+        },
+        {
+          "w": "all",
+          "t": 0.895
+        },
+        {
+          "w": "day.",
+          "t": 1.014
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_02.wav",
+      "from": 108,
+      "durationInFrames": 56,
+      "text": "Your battery says five percent.",
+      "words": [
+        {
+          "w": "Your",
+          "t": 0.0
+        },
+        {
+          "w": "battery",
+          "t": 0.376
+        },
+        {
+          "w": "says",
+          "t": 0.66
+        },
+        {
+          "w": "five",
+          "t": 0.9
+        },
+        {
+          "w": "percent.",
+          "t": 1.173
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_03.wav",
+      "from": 167,
+      "durationInFrames": 50,
+      "text": "So you skip. Again.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "you",
+          "t": 0.451
+        },
+        {
+          "w": "skip.",
+          "t": 0.606
+        },
+        {
+          "w": "Again.",
+          "t": 0.811
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_04.wav",
+      "from": 230,
+      "durationInFrames": 32,
+      "text": "But think about it.",
+      "words": [
+        {
+          "w": "But",
+          "t": 0.0
+        },
+        {
+          "w": "think",
+          "t": 0.277
+        },
+        {
+          "w": "about",
+          "t": 0.44
+        },
+        {
+          "w": "it.",
+          "t": 0.635
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_05.wav",
+      "from": 265,
+      "durationInFrames": 70,
+      "text": "You didn't run. You didn't lift. You sat.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "didn't",
+          "t": 0.272
+        },
+        {
+          "w": "run.",
+          "t": 0.499
+        },
+        {
+          "w": "You",
+          "t": 0.595
+        },
+        {
+          "w": "didn't",
+          "t": 1.075
+        },
+        {
+          "w": "lift.",
+          "t": 1.205
+        },
+        {
+          "w": "You",
+          "t": 1.426
+        },
+        {
+          "w": "sat.",
+          "t": 1.754
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_06.wav",
+      "from": 338,
+      "durationInFrames": 40,
+      "text": "Your body isn't tired.",
+      "words": [
+        {
+          "w": "Your",
+          "t": 0.0
+        },
+        {
+          "w": "body",
+          "t": 0.283
+        },
+        {
+          "w": "isn't",
+          "t": 0.523
+        },
+        {
+          "w": "tired.",
+          "t": 0.777
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_07.wav",
+      "from": 385,
+      "durationInFrames": 27,
+      "text": "You're bored.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "bored.",
+          "t": 0.291
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_08.wav",
+      "from": 415,
+      "durationInFrames": 47,
+      "text": "Ten minutes into your warm up,",
+      "words": [
+        {
+          "w": "Ten",
+          "t": 0.0
+        },
+        {
+          "w": "minutes",
+          "t": 0.316
+        },
+        {
+          "w": "into",
+          "t": 0.549
+        },
+        {
+          "w": "your",
+          "t": 0.783
+        },
+        {
+          "w": "warm",
+          "t": 0.842
+        },
+        {
+          "w": "up,",
+          "t": 1.051
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_09.wav",
+      "from": 465,
+      "durationInFrames": 45,
+      "text": "that five percent is gone.",
+      "words": [
+        {
+          "w": "that",
+          "t": 0.0
+        },
+        {
+          "w": "five",
+          "t": 0.265
+        },
+        {
+          "w": "percent",
+          "t": 0.556
+        },
+        {
+          "w": "is",
+          "t": 0.874
+        },
+        {
+          "w": "gone.",
+          "t": 0.958
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_10.wav",
+      "from": 517,
+      "durationInFrames": 51,
+      "text": "So stop trusting the battery.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "stop",
+          "t": 0.353
+        },
+        {
+          "w": "trusting",
+          "t": 0.601
+        },
+        {
+          "w": "the",
+          "t": 0.939
+        },
+        {
+          "w": "battery.",
+          "t": 1.05
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/tired/vo_11.wav",
+      "from": 571,
+      "durationInFrames": 32,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.355
+        },
+        {
+          "w": "anyway.",
+          "t": 0.498
+        }
+      ]
+    }
+  ]
+}

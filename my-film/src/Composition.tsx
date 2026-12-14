@@ -10,6 +10,8 @@ import { SIXMONTHS_DURATION, SixMonthsVideo } from "./glow/sixmonths/SixMonthsVi
 import { NOBODY_DURATION, NobodyVideo } from "./glow/nobody/NobodyVideo";
 import { SCREEN_DURATION, ScreenVideo } from "./glow/screen/ScreenVideo";
 import { CONSISTENCY_DURATION, ConsistencyVideo } from "./glow/consistency/ConsistencyVideo";
+import { SCREEN2_DURATION, Screen2Video } from "./glow/screen2/Screen2Video";
+import { TIRED_DURATION, TiredVideo } from "./glow/tired/TiredVideo";
 import { COMPOUND_DURATION, CompoundVideo } from "./glow/compound/CompoundVideo";
 import {
   MOTIVATION_DURATION,
@@ -169,6 +171,22 @@ export const MyComposition = () => {
         id="ConsistencyVertical"
         component={ConsistencyVideo}
         durationInFrames={CONSISTENCY_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Screen2Vertical"
+        component={Screen2Video}
+        durationInFrames={SCREEN2_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="TiredVertical"
+        component={TiredVideo}
+        durationInFrames={TIRED_DURATION}
         fps={30}
         width={1080}
         height={1920}
