@@ -1,3 +1,5 @@
+import { TunnelVideo, TUNNEL_FRAMES } from "./tunnel/TunnelVideo";
+import { MoonVideo, MOON_FRAMES } from "./moon/MoonVideo";
 import { HoleVideo } from "./hole/HoleVideo";
 import { Composition, Still } from "remotion";
 import { MyComposition } from "./Composition";
@@ -39,6 +41,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MirrorAhead" component={MirrorVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="Giant" component={GiantVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Composition id="BlackHole" component={HoleVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="MoonClose" component={MoonVideo} durationInFrames={MOON_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="TunnelThrough" component={TunnelVideo} durationInFrames={TUNNEL_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EarthStops" component={SpinVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
