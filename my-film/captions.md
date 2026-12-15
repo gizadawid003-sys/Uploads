@@ -85,3 +85,15 @@ You don't have time to train? Check this first 👀 Drop your real screen time b
 You're not tired. You're bored. Save this for the next time your battery says 5% 💾 Who needed this today? 👇
 
 #gymtok #discipline #gymmotivation #studentlife #mindset
+
+## v3: Same 24 hours (`Same24Vertical`)
+
+Same age. Same 24 hours. One year later 👀 Be honest: which one are you right now? 👇
+
+#gymtok #glowup #discipline #studentlife #gymmotivation
+
+## v3: Everyone at the gym will stare (`StareVertical`)
+
+Scared to go to the gym because everyone will stare? Watch what actually happens 👀 Send this to someone who needs to hear it 💾
+
+#gymanxiety #gymtok #beginnergym #gymmotivation #discipline

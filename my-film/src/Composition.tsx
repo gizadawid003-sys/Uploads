@@ -12,6 +12,8 @@ import { SCREEN_DURATION, ScreenVideo } from "./glow/screen/ScreenVideo";
 import { CONSISTENCY_DURATION, ConsistencyVideo } from "./glow/consistency/ConsistencyVideo";
 import { SCREEN2_DURATION, Screen2Video } from "./glow/screen2/Screen2Video";
 import { TIRED_DURATION, TiredVideo } from "./glow/tired/TiredVideo";
+import { SAME24_DURATION, Same24Video } from "./glow/same24/scenes";
+import { STARE_DURATION, StareVideo } from "./glow/stare/scenes";
 import { COMPOUND_DURATION, CompoundVideo } from "./glow/compound/CompoundVideo";
 import {
   MOTIVATION_DURATION,
@@ -187,6 +189,22 @@ export const MyComposition = () => {
         id="TiredVertical"
         component={TiredVideo}
         durationInFrames={TIRED_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Same24Vertical"
+        component={Same24Video}
+        durationInFrames={SAME24_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="StareVertical"
+        component={StareVideo}
+        durationInFrames={STARE_DURATION}
         fps={30}
         width={1080}
         height={1920}

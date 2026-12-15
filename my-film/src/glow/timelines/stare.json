@@ -1,0 +1,373 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 656
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 656,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_00.wav",
+      "from": 0,
+      "durationInFrames": 55,
+      "text": "You're scared to walk into the gym.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "scared",
+          "t": 0.376
+        },
+        {
+          "w": "to",
+          "t": 0.654
+        },
+        {
+          "w": "walk",
+          "t": 0.865
+        },
+        {
+          "w": "into",
+          "t": 0.98
+        },
+        {
+          "w": "the",
+          "t": 1.242
+        },
+        {
+          "w": "gym.",
+          "t": 1.312
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_01.wav",
+      "from": 58,
+      "durationInFrames": 54,
+      "text": "Everyone's going to stare at you.",
+      "words": [
+        {
+          "w": "Everyone's",
+          "t": 0.0
+        },
+        {
+          "w": "going",
+          "t": 0.696
+        },
+        {
+          "w": "to",
+          "t": 0.893
+        },
+        {
+          "w": "stare",
+          "t": 1.121
+        },
+        {
+          "w": "at",
+          "t": 1.228
+        },
+        {
+          "w": "you.",
+          "t": 1.342
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_02.wav",
+      "from": 115,
+      "durationInFrames": 36,
+      "text": "Judge your form.",
+      "words": [
+        {
+          "w": "Judge",
+          "t": 0.0
+        },
+        {
+          "w": "your",
+          "t": 0.51
+        },
+        {
+          "w": "form.",
+          "t": 0.601
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_03.wav",
+      "from": 154,
+      "durationInFrames": 49,
+      "text": "Laugh at how light you lift.",
+      "words": [
+        {
+          "w": "Laugh",
+          "t": 0.0
+        },
+        {
+          "w": "at",
+          "t": 0.428
+        },
+        {
+          "w": "how",
+          "t": 0.584
+        },
+        {
+          "w": "light",
+          "t": 0.732
+        },
+        {
+          "w": "you",
+          "t": 0.922
+        },
+        {
+          "w": "lift.",
+          "t": 1.056
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_04.wav",
+      "from": 206,
+      "durationInFrames": 55,
+      "text": "So you go home. Again.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "you",
+          "t": 0.451
+        },
+        {
+          "w": "go",
+          "t": 0.606
+        },
+        {
+          "w": "home.",
+          "t": 0.693
+        },
+        {
+          "w": "Again.",
+          "t": 0.958
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_05.wav",
+      "from": 274,
+      "durationInFrames": 45,
+      "text": "Here's what actually happens.",
+      "words": [
+        {
+          "w": "Here's",
+          "t": 0.0
+        },
+        {
+          "w": "what",
+          "t": 0.383
+        },
+        {
+          "w": "actually",
+          "t": 0.541
+        },
+        {
+          "w": "happens.",
+          "t": 0.806
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_06.wav",
+      "from": 322,
+      "durationInFrames": 27,
+      "text": "You walk in.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "walk",
+          "t": 0.286
+        },
+        {
+          "w": "in.",
+          "t": 0.479
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_07.wav",
+      "from": 356,
+      "durationInFrames": 36,
+      "text": "Nobody looks up.",
+      "words": [
+        {
+          "w": "Nobody",
+          "t": 0.0
+        },
+        {
+          "w": "looks",
+          "t": 0.488
+        },
+        {
+          "w": "up.",
+          "t": 0.714
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_08.wav",
+      "from": 395,
+      "durationInFrames": 73,
+      "text": "Everyone's too busy worrying about themselves.",
+      "words": [
+        {
+          "w": "Everyone's",
+          "t": 0.0
+        },
+        {
+          "w": "too",
+          "t": 0.545
+        },
+        {
+          "w": "busy",
+          "t": 0.701
+        },
+        {
+          "w": "worrying",
+          "t": 0.875
+        },
+        {
+          "w": "about",
+          "t": 1.173
+        },
+        {
+          "w": "themselves.",
+          "t": 1.542
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_09.wav",
+      "from": 479,
+      "durationInFrames": 86,
+      "text": "Even the biggest guy in there started with the empty bar.",
+      "words": [
+        {
+          "w": "Even",
+          "t": 0.0
+        },
+        {
+          "w": "the",
+          "t": 0.361
+        },
+        {
+          "w": "biggest",
+          "t": 0.462
+        },
+        {
+          "w": "guy",
+          "t": 0.689
+        },
+        {
+          "w": "in",
+          "t": 0.774
+        },
+        {
+          "w": "there",
+          "t": 1.015
+        },
+        {
+          "w": "started",
+          "t": 1.12
+        },
+        {
+          "w": "with",
+          "t": 1.397
+        },
+        {
+          "w": "the",
+          "t": 1.604
+        },
+        {
+          "w": "empty",
+          "t": 1.78
+        },
+        {
+          "w": "bar.",
+          "t": 2.276
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_10.wav",
+      "from": 572,
+      "durationInFrames": 37,
+      "text": "So go be the beginner.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "go",
+          "t": 0.358
+        },
+        {
+          "w": "be",
+          "t": 0.498
+        },
+        {
+          "w": "the",
+          "t": 0.659
+        },
+        {
+          "w": "beginner.",
+          "t": 0.717
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/stare/vo_11.wav",
+      "from": 612,
+      "durationInFrames": 32,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.355
+        },
+        {
+          "w": "anyway.",
+          "t": 0.498
+        }
+      ]
+    }
+  ]
+}

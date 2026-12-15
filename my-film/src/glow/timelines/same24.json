@@ -1,0 +1,342 @@
+{
+  "fps": 30,
+  "transition": 4,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 675
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 675,
+  "beats": [],
+  "lines": [
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_00.wav",
+      "from": 0,
+      "durationInFrames": 72,
+      "text": "Same age. Same twenty-four hours.",
+      "words": [
+        {
+          "w": "Same",
+          "t": 0.0
+        },
+        {
+          "w": "age.",
+          "t": 0.47
+        },
+        {
+          "w": "Same",
+          "t": 0.726
+        },
+        {
+          "w": "twenty-four",
+          "t": 1.32
+        },
+        {
+          "w": "hours.",
+          "t": 1.78
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_01.wav",
+      "from": 79,
+      "durationInFrames": 47,
+      "text": "Watch what one year does.",
+      "words": [
+        {
+          "w": "Watch",
+          "t": 0.0
+        },
+        {
+          "w": "what",
+          "t": 0.496
+        },
+        {
+          "w": "one",
+          "t": 0.697
+        },
+        {
+          "w": "year",
+          "t": 0.822
+        },
+        {
+          "w": "does.",
+          "t": 1.009
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_02.wav",
+      "from": 129,
+      "durationInFrames": 42,
+      "text": "One grabs his phone.",
+      "words": [
+        {
+          "w": "One",
+          "t": 0.0
+        },
+        {
+          "w": "grabs",
+          "t": 0.395
+        },
+        {
+          "w": "his",
+          "t": 0.748
+        },
+        {
+          "w": "phone.",
+          "t": 0.92
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_03.wav",
+      "from": 174,
+      "durationInFrames": 41,
+      "text": "One grabs the bar.",
+      "words": [
+        {
+          "w": "One",
+          "t": 0.0
+        },
+        {
+          "w": "grabs",
+          "t": 0.395
+        },
+        {
+          "w": "the",
+          "t": 0.748
+        },
+        {
+          "w": "bar.",
+          "t": 0.847
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_04.wav",
+      "from": 218,
+      "durationInFrames": 58,
+      "text": "Day one. Nothing changes.",
+      "words": [
+        {
+          "w": "Day",
+          "t": 0.0
+        },
+        {
+          "w": "one.",
+          "t": 0.404
+        },
+        {
+          "w": "Nothing",
+          "t": 0.545
+        },
+        {
+          "w": "changes.",
+          "t": 1.152
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_05.wav",
+      "from": 279,
+      "durationInFrames": 52,
+      "text": "Day thirty. Still nothing.",
+      "words": [
+        {
+          "w": "Day",
+          "t": 0.0
+        },
+        {
+          "w": "thirty.",
+          "t": 0.404
+        },
+        {
+          "w": "Still",
+          "t": 0.676
+        },
+        {
+          "w": "nothing.",
+          "t": 1.139
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_06.wav",
+      "from": 340,
+      "durationInFrames": 57,
+      "text": "This is where most people quit.",
+      "words": [
+        {
+          "w": "This",
+          "t": 0.0
+        },
+        {
+          "w": "is",
+          "t": 0.408
+        },
+        {
+          "w": "where",
+          "t": 0.633
+        },
+        {
+          "w": "most",
+          "t": 0.683
+        },
+        {
+          "w": "people",
+          "t": 0.943
+        },
+        {
+          "w": "quit.",
+          "t": 1.262
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_07.wav",
+      "from": 404,
+      "durationInFrames": 24,
+      "text": "He doesn't.",
+      "words": [
+        {
+          "w": "He",
+          "t": 0.0
+        },
+        {
+          "w": "doesn't.",
+          "t": 0.319
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_08.wav",
+      "from": 441,
+      "durationInFrames": 58,
+      "text": "Day three hundred and sixty-five.",
+      "words": [
+        {
+          "w": "Day",
+          "t": 0.0
+        },
+        {
+          "w": "three",
+          "t": 0.291
+        },
+        {
+          "w": "hundred",
+          "t": 0.511
+        },
+        {
+          "w": "and",
+          "t": 0.708
+        },
+        {
+          "w": "sixty-five.",
+          "t": 1.003
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_09.wav",
+      "from": 502,
+      "durationInFrames": 45,
+      "text": "Same twenty-four hours.",
+      "words": [
+        {
+          "w": "Same",
+          "t": 0.0
+        },
+        {
+          "w": "twenty-four",
+          "t": 0.392
+        },
+        {
+          "w": "hours.",
+          "t": 0.854
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_10.wav",
+      "from": 554,
+      "durationInFrames": 32,
+      "text": "Different person.",
+      "words": [
+        {
+          "w": "Different",
+          "t": 0.0
+        },
+        {
+          "w": "person.",
+          "t": 0.508
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_11.wav",
+      "from": 593,
+      "durationInFrames": 35,
+      "text": "So which one are you?",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "which",
+          "t": 0.358
+        },
+        {
+          "w": "one",
+          "t": 0.544
+        },
+        {
+          "w": "are",
+          "t": 0.662
+        },
+        {
+          "w": "you?",
+          "t": 0.732
+        }
+      ]
+    },
+    {
+      "scene": "main",
+      "file": "vo/same24/vo_12.wav",
+      "from": 631,
+      "durationInFrames": 32,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.355
+        },
+        {
+          "w": "anyway.",
+          "t": 0.498
+        }
+      ]
+    }
+  ]
+}

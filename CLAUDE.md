@@ -33,7 +33,7 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    private shows in public: `PrivateVertical`; 1% better: `CompoundVertical`;
    you in 6 months: `SixMonthsVertical`; nobody is coming: `NobodyVertical`; screen time: `ScreenVertical`;
    consistency vs intensity: `ConsistencyVertical`; v2 no time to train: `Screen2Vertical`;
-   v2 too tired: `TiredVertical`.
+   v2 too tired: `TiredVertical`; v3 same 24 hours: `Same24Vertical`; v3 gym stare: `StareVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -77,3 +77,20 @@ Built from studying outlier faceless shorts (white-on-black pawn-figure videos a
 - **End fast:** last command + "Show up anyway." then cut within ~0.5 s. No "follow for more" hold.
 - Aim for 18-24 s: completion rate beats length.
 
+
+## v3 standard (15 Dec 2026 review: supersedes v2 where they differ)
+
+Problems found in v2: the character was a limbless pawn ~12% of screen height, the bottom third was
+empty, one static wide shot, flat black background, dimmed "upcoming" caption words looked blurry.
+`src/glow/kit3.tsx` fixes these; see `src/glow/same24/` and `src/glow/stare/`. Author directly in
+1080x1920 world coords (no 16:9 stage).
+
+- **Characters that act:** `Stick` = articulated stick figure (poses in `POSE`, `mixPose`, `poseAt`, `walk`,
+  `rig()` for hand positions to attach props), face moods, `bulk`/`belly` builds. Figures ~25-30% of screen height.
+- **Camera:** `camAt` keyframes (snap cuts with d=0, push-ins), `punch` zoom hits, `shake`. Framing changes every 1.5-2.5 s.
+- **Depth:** `Backdrop3` (HUD rings, dust), `BgWord` (giant outline keyword per beat), `Floor` + `Reflect`
+  (glossy floor), `Spot`, `Finish` (vignette + film grain from `public/grain.png`).
+- **Captions3:** words appear as spoken, active word black on a yellow pill (red for pain words), heavy stroke.
+- **Sound:** `sub.wav` on every cut, `click.wav` on labels, `swish.wav` on camera moves (`scripts/make_audio_v3.py`).
+  Fill every pause > 0.35 s with a lead-in SFX (heartbeat, whoosh).
+- **Formats that work:** split-screen "same X, two choices" (5M-view reference) and imagined-vs-reality.
