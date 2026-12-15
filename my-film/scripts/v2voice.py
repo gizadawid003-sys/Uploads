@@ -71,8 +71,9 @@ def voice(name, lines, speed=1.12, v="af_heart", lead=0.08, src_dir=None):
     for ln in lines:
         lid, text, pause = ln[0], ln[1], ln[2]
         spd = ln[3] if len(ln) > 3 else speed
-        say = ln[4] if len(ln) > 4 else text  # what the voice reads (numbers spelt out)
-        x, sr = k.create(say, voice=v, speed=spd, lang="en-us")
+        say = (ln[4] if len(ln) > 4 else None) or text  # what the voice reads (numbers spelt out)
+        who = ln[5] if len(ln) > 5 else v  # a different voice for a character's line
+        x, sr = k.create(say, voice=who, speed=spd, lang="en-gb" if who.startswith("b") else "en-us")
         x = resample_poly(np.asarray(x, dtype=np.float64), SR, sr)
         e = np.abs(x)
         thr = e.max() * 0.02
@@ -89,7 +90,7 @@ def voice(name, lines, speed=1.12, v="af_heart", lead=0.08, src_dir=None):
             e_ = _map(acc / tot - 1e-6, segs)
             ws.append({"w": w, "s": round(at + s, 3), "e": round(at + e_, 3)})
         dur = len(x) / SR
-        meta.append({"id": lid, "text": text, "start": round(at, 3), "end": round(at + dur, 3), "words": ws})
+        meta.append({"id": lid, "who": who, "text": text, "start": round(at, 3), "end": round(at + dur, 3), "words": ws})
         out.append((at, x))
         at += dur + pause
     total = at

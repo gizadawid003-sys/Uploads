@@ -6,7 +6,7 @@ import type { V3 } from "../kit";
 
 /* ============================ the park ============================ */
 export const HOLE_R = 1.5;
-const grassTex = () => {
+export const grassTex = () => {
   const t = drawTex("tunnelGrass", 512, 512, (g) => {
     const r = rng(3);
     g.fillStyle = "#5c9c3c";
