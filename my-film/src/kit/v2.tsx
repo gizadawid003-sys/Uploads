@@ -54,7 +54,7 @@ export const VoCaptions: React.FC<{ t: number; vo: VoTrack; accent?: string; top
   const sc = 0.78 + 0.22 * smooth(k) + 0.05 * Math.sin(Math.PI * k);
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top, left: 60, right: 60, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 26px", transform: `scale(${sc})`, transformOrigin: "50% 50%" }}>
+      <div style={{ position: "absolute", top, left: 60, right: 60, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 44px", transform: `scale(${sc})`, transformOrigin: "50% 50%" }}>
         {c.words.map((w, i) => {
           const on = t >= w.s - 0.03 && (t < w.e || i === c.words.length - 1);
           const num = /\d/.test(w.w);
