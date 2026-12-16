@@ -69,3 +69,26 @@ Rules learned from real numbers. Update the scoreboard after every post.
 - **Track TikTok average watch time and % watched in full** in TikTok Studio, and "viewed vs swiped away" in YouTube Studio.
   - If more than 35% swipe away in the first 2 s, the hook failed.
   - If most viewers leave around the 50% point, the middle failed.
+
+## v3: the like-rate problem (added 16 Dec 2026)
+
+**Data:** one video got about 4,000 views and 60 likes, a 1.5% like rate. Good Shorts and TikToks sit at 4–8%.
+
+**Diagnosis:** people watched but had no moment that made them feel something, so they had no reason to tap. A like is an emotional reflex (laugh, "aww", "no way") or a vote. Our videos gave information and then looped.
+
+**Rules (non-negotiable from now on):**
+- [ ] **One emotional payoff beat at 65–90% of the runtime.** It must be a laugh or an "aww", not a fact. Examples:
+  - Lemon wakes up with a drawn-on moustache.
+  - Pip and Lemon hug to stay warm.
+- [ ] **A like prompt that's part of the story, shown during that beat.** Use `LikePrompt` in `kit/v2.tsx`: a big pulsing heart, a reason, and hearts floating up from the characters.
+  - The reason must tie into the story or be a vote. Good: "TAP ♥ TO KEEP THEM WARM", "♥ IF YOU'D STILL SNAP".
+  - Never use a bare "like and subscribe".
+- [ ] **A live counter on screen** (countdown, clock or depth) through the first half. A number that's moving is a reason to keep watching.
+- [ ] **The last line is a loop line** that makes the first line hit again. Example: "It could have vanished five minutes ago" loops into "The Sun just vanished".
+- [ ] **The hook shows a payoff image from later in the video.**
+  - Frozen world: Pip iced over.
+  - Frozen sneeze: hanging between Pip's terrified face and Lemon.
+- [ ] **Reuse Pip's `fear` face in the hook.** Fear now reads with the sound off.
+- [ ] **Shot changes about every 1.5–2.5 s.** In-shot camera moves count, but a static wide shot over 3 s is banned.
+
+**Track:** like rate = likes ÷ views, per video. The target is 4% or more. If the like prompt raises likes but cuts average watch time, move the prompt later.

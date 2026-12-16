@@ -117,3 +117,32 @@ export const CutFlash: React.FC<{ t: number; cuts: number[]; amt?: number }> = (
   if (d === undefined) return null;
   return <AbsoluteFill style={{ background: "#fff", opacity: amt * (1 - d / 0.12) }} />;
 };
+
+/** The like moment (PLAYBOOK v3): a big heart pops and pulses with a reason to tap it,
+ *  while little hearts float up from the story beat it belongs to (x0, y0 in px). */
+export const LikePrompt: React.FC<{ t: number; from: number; to: number; text: string; x0?: number; y0?: number; top?: number }> = ({ t, from, to, text, x0 = 540, y0 = 900, top = 330 }) => {
+  if (t < from || t >= to) return null;
+  const a = t - from;
+  const out = 1 - smooth(clamp01((t - (to - 0.2)) / 0.2));
+  const pop = a < 0.25 ? 0.4 + 0.9 * Math.sin((a / 0.25) * Math.PI * 0.75) : 1 + 0.08 * Math.sin(a * 9);
+  const hearts = Array.from({ length: 14 }).map((_, i) => {
+    const life = (a * 0.7 + i / 14) % 1;
+    const born = a * 0.7 + i / 14 >= 1 || i / 14 <= a * 0.7;
+    return { i, life, born, x: x0 + Math.sin(i * 2.4 + life * 5) * (40 + 60 * life), y: y0 - life * 520, s: 0.6 + 0.5 * ((i * 37) % 10) / 10 };
+  });
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: out }}>
+      {hearts.map((h) =>
+        h.born ? (
+          <div key={h.i} style={{ position: "absolute", left: h.x, top: h.y, transform: `translate(-50%,-50%) scale(${h.s})`, opacity: 1 - h.life, fontSize: 80, color: "#ff2d55", textShadow: "0 0 18px rgba(255,45,85,0.7)" }}>
+            ♥
+          </div>
+        ) : null,
+      )}
+      <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${pop})` }}>
+        <div style={{ fontSize: 210, lineHeight: 1, color: "#ff2d55", WebkitTextStroke: "8px #000", paintOrder: "stroke fill", filter: "drop-shadow(0 0 30px rgba(255,45,85,0.8))" }}>♥</div>
+        <div style={{ marginTop: 6, background: "#fff", color: "#111", fontFamily: SANS, fontWeight: 900, fontSize: 56, padding: "10px 28px", borderRadius: 16, border: "5px solid #000", textAlign: "center", whiteSpace: "pre" }}>{text}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};

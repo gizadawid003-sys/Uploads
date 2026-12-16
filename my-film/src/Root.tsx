@@ -1,4 +1,6 @@
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
+import { FreezeVideo, FREEZE_FRAMES } from "./freeze/FreezeVideo";
+import { SunoutVideo, SUNOUT_FRAMES } from "./sunout/SunoutVideo";
 import { SpoonVideo, SPOON_FRAMES } from "./spoon/SpoonVideo";
 import { TunnelVideo, TUNNEL_FRAMES } from "./tunnel/TunnelVideo";
 import { MoonVideo, MOON_FRAMES } from "./moon/MoonVideo";
@@ -47,6 +49,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="TunnelThrough" component={TunnelVideo} durationInFrames={TUNNEL_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="NeutronSpoon" component={SpoonVideo} durationInFrames={SPOON_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="AntsForYou" component={AntsVideo} durationInFrames={ANTS_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="SunVanished" component={SunoutVideo} durationInFrames={SUNOUT_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="StopTime" component={FreezeVideo} durationInFrames={FREEZE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EarthStops" component={SpinVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
