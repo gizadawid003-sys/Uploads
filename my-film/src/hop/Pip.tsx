@@ -26,6 +26,7 @@ export type PipPose = {
   clasp?: number; // 0..1 both hands together in front (cuffed / holding a sign)
   cover?: number; // 0..1 both hands pressed over the mouth
   liftR?: number; // 0..1 lift the +x leg only (hopping on one foot)
+  fear?: number; // 0..1 worried brows, shrunken pupils, open "O" scream mouth
 };
 
 export const defaultPose: PipPose = {
@@ -97,6 +98,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** Optional effects (used by the "grow" video): x-ray body, bone stress colour, shin fracture. */
 export type PipFx = { xray: number; stress: number; crack: number; cold?: number; bodyColor?: string; shrivel?: number };
 
+const BROW = new THREE.MeshStandardMaterial({ color: "#3a1d0e", roughness: 0.6 });
 const FADE_KEYS = ["body", "limb", "glove", "shoe", "sole", "lace", "stem", "leaf", "blush"] as const;
 const CLONE_KEYS = [...FADE_KEYS, "lid"] as const;
 const ICE = new THREE.Color("#a9dcff");
@@ -248,6 +250,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   });
 
   const lid = Math.min(1, p.blink);
+  const fear = p.fear ?? 0;
 
   return (
     <group position={position} scale={scale} rotation={[p.pitch ?? 0, p.spin, p.tilt]}>
@@ -268,7 +271,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
         {[-1, 1].map((side) => (
           <group key={side} position={[side * 0.15, 0.12, 0.37]} rotation={[0, side * 0.18, 0]}>
             <mesh geometry={sphere} material={Mx.sclera} scale={[0.14, 0.17, 0.12]} />
-            <group position={[p.lookX * 0.045, p.lookY * 0.05, 0.095]}>
+            <group position={[p.lookX * 0.045, p.lookY * 0.05, 0.095]} scale={[1 - 0.38 * fear, 1 - 0.38 * fear, 1]}>
               <mesh geometry={midSphere} material={Mx.iris} scale={[0.072, 0.082, 0.03]} />
               <mesh geometry={midSphere} material={Mx.pupil} position={[0, 0, 0.012]} scale={[0.04, 0.046, 0.025]} />
               <mesh geometry={midSphere} material={Mx.spec} position={[0.022, 0.03, 0.03]} scale={0.014} />
@@ -283,22 +286,47 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
           </group>
         ))}
 
+        {/* Brows: only when scared — inner ends lift, the classic worried look */}
+        {fear > 0.01 &&
+          [-1, 1].map((side) => (
+            <group key={side} position={[side * 0.15, 0.3 + 0.03 * fear, 0.395]} rotation={[-0.35, side * 0.22, -side * 0.45 * fear]}>
+              <mesh geometry={midSphere} material={BROW} scale={[0.085, 0.018 + 0.006 * fear, 0.02]} />
+            </group>
+          ))}
+
         {/* Cheeks */}
         {[-1, 1].map((side) => (
-          <mesh key={side} geometry={midSphere} material={mm.blush} position={[side * 0.29, -0.05, 0.375]} rotation={[0, side * 0.62, 0]} scale={[0.075, 0.045, 0.012]} />
+          <mesh key={side} geometry={midSphere} material={mm.blush} position={[side * 0.29, -0.05, 0.375]} rotation={[0, side * 0.62, 0]} scale={[0.075 * (1 - 0.6 * fear), 0.045 * (1 - 0.6 * fear), 0.012]} />
         ))}
 
         {/* Mouth */}
         <group position={[0, -0.12, 0.462]} rotation={[-0.28, 0, 0]}>
-          <mesh material={Mx.mouth} scale={[0.13, lerp(0.05, 0.14, p.mouth), 1]}>
-            <circleGeometry args={[1, 32, Math.PI, Math.PI]} />
-          </mesh>
-          <mesh material={Mx.teeth} position={[0, -0.012, 0.002]} scale={[0.1, lerp(0.006, 0.02, p.mouth), 1]}>
-            <planeGeometry args={[1, 1]} />
-          </mesh>
-          <mesh material={Mx.tongue} position={[0, lerp(-0.03, -0.09, p.mouth), 0.003]} scale={[0.07, lerp(0.015, 0.045, p.mouth), 1]}>
-            <circleGeometry args={[1, 24]} />
-          </mesh>
+          {fear < 0.5 ? (
+            <>
+              <mesh material={Mx.mouth} scale={[0.13, lerp(0.05, 0.14, p.mouth), 1]}>
+                <circleGeometry args={[1, 32, Math.PI, Math.PI]} />
+              </mesh>
+              <mesh material={Mx.teeth} position={[0, -0.012, 0.002]} scale={[0.1, lerp(0.006, 0.02, p.mouth), 1]}>
+                <planeGeometry args={[1, 1]} />
+              </mesh>
+              <mesh material={Mx.tongue} position={[0, lerp(-0.03, -0.09, p.mouth), 0.003]} scale={[0.07, lerp(0.015, 0.045, p.mouth), 1]}>
+                <circleGeometry args={[1, 24]} />
+              </mesh>
+            </>
+          ) : (
+            <group position={[0, -lerp(0.04, 0.08, p.mouth), 0]}>
+              {/* a tall wobbly "O": no smile left */}
+              <mesh material={Mx.mouth} scale={[0.075 + 0.006 * Math.sin(ph * 2.3), lerp(0.05, 0.11, p.mouth), 1]}>
+                <circleGeometry args={[1, 32]} />
+              </mesh>
+              <mesh material={Mx.teeth} position={[0, lerp(0.04, 0.09, p.mouth), 0.002]} scale={[0.07, 0.016, 1]}>
+                <circleGeometry args={[1, 20, 0, Math.PI]} />
+              </mesh>
+              <mesh material={Mx.tongue} position={[0, -lerp(0.025, 0.06, p.mouth), 0.003]} scale={[0.045, lerp(0.012, 0.03, p.mouth), 1]}>
+                <circleGeometry args={[1, 20]} />
+              </mesh>
+            </group>
+          )}
         </group>
 
         {/* A zipper across the mouth (the "can't lie" video) */}

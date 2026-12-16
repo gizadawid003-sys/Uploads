@@ -75,7 +75,7 @@ const Kitchen: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
       at: [-0.55, 0, 0.2],
       spin: 0.1,
       lift: a > 0 ? Math.max(0, 0.16 * Math.sin(Math.min(Math.PI, a * 6))) : 0,
-      pose: { mouth: 0.5 + 0.5 * scared, spread: scared, armsUp: 0.9 * scared, flail: 0.6 * scared, phase: t * 60, lookX: 0.05, lookY: a > 0 ? -0.35 : -0.1, tilt: 0.12 * scared },
+      pose: { fear: 1, mouth: 0.5 + 0.5 * scared, spread: scared, armsUp: 0.9 * scared, flail: 0.6 * scared, phase: t * 60, lookX: 0.05, lookY: a > 0 ? -0.35 : -0.1, tilt: 0.12 * scared },
     };
     lem = null;
     c = camLerp(cam([-0.25, 1.3, 2.15], [-0.45, 0.45, 0.5], 50), cam([-0.3, 1.15, 1.75], [-0.45, 0.5, 0.5], 50), ease(local / 1.5));
@@ -112,9 +112,9 @@ const Kitchen: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
       at: [SPOON_AT[0] - 0.15, 0, TABLE[2] - 0.5 - 0.4 * clamp01(a * 3)],
       spin: 0,
       lift: a > 0 ? Math.max(0, 0.2 * Math.sin(Math.min(Math.PI, a * 5))) : 0,
-      pose: { spread: 1, armsUp: 0.8, mouth: 1, flail: 1, phase: t * 60, lookY: -0.5 },
+      pose: { fear: 1, spread: 1, armsUp: 0.8, mouth: 1, flail: 1, phase: t * 60, lookY: -0.5 },
     };
-    lem = { at: [0.45, 0, 0.9], spin: -0.75, pose: { cover: 1, lookY: -0.3 } };
+    lem = { at: [0.45, 0, 0.9], spin: -0.75, pose: { fear: 1, cover: 0.6, mouth: 0.8, lookY: -0.3 } };
     shake = a > 0 && a < 0.5 ? 0.025 * (1 - a / 0.5) : 0;
     c = camLerp(cam([0.45, 1.0, 2.75], [-0.4, 0.45, 0.55], 48), cam([0.2, 1.45, 2.2], [-0.45, 0.05, 0.75], 50), ease((t - FLOOR + 0.2) / 0.8));
   } else {
@@ -122,16 +122,16 @@ const Kitchen: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ 
     const pre = id === "out";
     swell = pre ? clamp01(k) ** 2 : 1;
     glow = 1;
-    pip = { at: [TABLE[0] - 0.36 - 0.12 * swell, 0, TABLE[2] + 0.25], spin: 0.45, pose: { cover: 0.5 + 0.5 * swell, lookX: 0.3, lookY: -0.2, mouth: 0.6 } };
-    lem = { at: [TABLE[0] + 0.38 + 0.12 * swell, 0, TABLE[2] + 0.2], spin: -0.45, pose: { spread: swell, mouth: 0.9 * swell, lookX: -0.3, lookY: -0.2 } };
+    pip = { at: [TABLE[0] - 0.36 - 0.12 * swell, 0, TABLE[2] + 0.25], spin: 0.45, pose: { fear: 0.6 + 0.4 * swell, cover: 0.35 * swell, lookX: 0.3, lookY: -0.2, mouth: 0.5 + 0.5 * swell } };
+    lem = { at: [TABLE[0] + 0.38 + 0.12 * swell, 0, TABLE[2] + 0.2], spin: -0.45, pose: { fear: 0.55 + 0.45 * swell, spread: swell, mouth: 0.4 + 0.6 * swell, lookX: -0.3, lookY: -0.2 } };
     shake = 0.004 + 0.012 * swell;
     c = camLerp(cam([-0.45, 1.05, 3.2], [-0.45, 0.45, 0.75], 50), cam([-0.45, 0.95, 2.65], [-0.45, 0.48, 0.75], 50), ease(k));
     if (!pre) {
       fire = t - EXPL;
       const f = clamp01(fire / 0.6);
       shake = 0.06 * (1 - f * 0.5);
-      pip = { ...pip, at: lerpV(pip.at, [-0.9, 0.6, 2.6], f), rot: [f * 3, 0, f * 2], pose: { spread: 1, armsUp: 1, mouth: 1, flail: 1, phase: t * 60 } };
-      lem = lem && { ...lem, at: lerpV(lem.at, [0.9, 0.7, 2.4], f), rot: [-f * 2.5, 0, -f * 3], pose: { spread: 1, armsUp: 1, mouth: 1, flail: 1, phase: t * 60 } };
+      pip = { ...pip, at: lerpV(pip.at, [-0.9, 0.6, 2.6], f), rot: [f * 3, 0, f * 2], pose: { fear: 1, spread: 1, armsUp: 1, mouth: 1, flail: 1, phase: t * 60 } };
+      lem = lem && { ...lem, at: lerpV(lem.at, [0.9, 0.7, 2.4], f), rot: [-f * 2.5, 0, -f * 3], pose: { fear: 1, spread: 1, armsUp: 1, mouth: 1, flail: 1, phase: t * 60 } };
     }
   }
   const showSpoon = spoonY > -0.6 && fire < 0;
@@ -245,7 +245,7 @@ const Weigh: React.FC<{ t: number; local: number; k: number }> = ({ t, local, k 
           left={CROWD.map((m, i) => {
             const air = a > 0 ? Math.max(0, (m.v + 1.2) * a - 2.4 * a * a) : 0;
             return (
-              <Actor key={i} t={t} a={{ who: m.who, at: m.p, spin: m.spin - 0.25, lift: air, scale: 0.8, pose: { flail: a > 0 ? 1 : 0.2, spread: a > 0 ? 1 : 0.3, armsUp: a > 0 ? 1 : 0, mouth: a > 0 ? 1 : 0.3, phase: t * 60 + m.ph * 10 } }} />
+              <Actor key={i} t={t} a={{ who: m.who, at: m.p, spin: m.spin - 0.25, lift: air, scale: 0.8, pose: { fear: a > 0 ? 1 : 0, flail: a > 0 ? 1 : 0.2, spread: a > 0 ? 1 : 0.3, armsUp: a > 0 ? 1 : 0, mouth: a > 0 ? 1 : 0.3, phase: t * 60 + m.ph * 10 } }} />
             );
           })}
           right={

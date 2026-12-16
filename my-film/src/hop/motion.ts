@@ -26,7 +26,7 @@ const easeInOut = (x: number) => {
 };
 
 type Num = Required<PipPose>;
-const full = (p: PipPose): Num => ({ pitch: 0, pedal: 0, flail: 0, phase: 0, spread: 0, flutter: 0, clasp: 0, cover: 0, liftR: 0, ...p });
+const full = (p: PipPose): Num => ({ pitch: 0, pedal: 0, flail: 0, phase: 0, spread: 0, flutter: 0, clasp: 0, cover: 0, liftR: 0, fear: 0, ...p });
 const blend = (a: Num, b: Num, t: number): Num => {
   const out = { ...a };
   (Object.keys(a) as (keyof Num)[]).forEach((k) => {

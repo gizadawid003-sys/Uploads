@@ -115,7 +115,7 @@ const Picnic: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ t
       lift: mound,
       held: true,
       rot: [0, 0, 0.1 * Math.sin(t * 7)],
-      pose: { cover: 0.55, spread: 0.5, flail: 0.5, mouth: 1, phase: t * 60, lookY: 0.15, lookX: 0.15, pedal: 1, squash: 1.06 },
+      pose: { fear: 1, cover: 0.3, spread: 0.6, flail: 0.6, mouth: 1, phase: t * 60, lookY: 0.15, lookX: 0.15, pedal: 1, squash: 1.06 },
     };
     lem = null;
     c =
@@ -127,7 +127,7 @@ const Picnic: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ t
     // pull up: rivers of ants from every direction
     carpet = 2.4;
     mound = 0;
-    pip = { at: PIP_AT, spin: 0.3, lift: 0, held: true, pose: { armsUp: 0.7, mouth: 1, lookY: 0.5, spread: 0.6 } };
+    pip = { at: PIP_AT, spin: 0.3, lift: 0, held: true, pose: { fear: 1, armsUp: 0.7, mouth: 1, lookY: 0.5, spread: 0.6 } };
     const h = lerp(2.2, 30, ease(k * 1.1) ** 1.3);
     c = cam([0.4, h, 0.6 + h * 0.18], [0, 0, 0], 50);
   } else if (id === "mate") {
@@ -135,7 +135,7 @@ const Picnic: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ t
     carpet = 0;
     swarm3d = 300;
     lem = { at: LEM_AT, spin: -0.15, pose: { mouth: 0.3 + 0.3 * Math.abs(Math.sin(t * 10)), wave: 1, wavePhase: t * 5, tilt: -0.12, lookX: -0.2, blink: 0.35 } };
-    pip = { at: PIP_AT, spin: 0.5, lift: 0, held: true, pose: { mouth: 0.9, lookX: 0.4, spread: 0.6 } };
+    pip = { at: PIP_AT, spin: 0.5, lift: 0, held: true, pose: { fear: 1, mouth: 0.9, lookX: 0.4, spread: 0.6 } };
     c = camLerp(cam([0.95, 0.75, 2.2], [0.35, 0.4, -0.15], 42), cam([0.9, 0.72, 2.0], [0.35, 0.42, -0.15], 42), ease(k));
   } else if (id === "piano") {
     // a grand piano surfing across the lawn on ants
@@ -143,14 +143,14 @@ const Picnic: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ t
     piano = [px, 0.1 + 0.02 * Math.sin(t * 15), -0.2];
     rivers = 1;
     swarm3d = 600;
-    pip = { at: [1.6, 0, 0.8], spin: -0.6, lift: 0, held: true, pose: { mouth: 0.8, lookX: -0.5, spread: 0.5 } };
-    lem = { at: [2.2, 0, 0.3], spin: -0.7, pose: { mouth: 0.6, lookX: -0.4 } };
+    pip = { at: [1.6, 0, 0.8], spin: -0.6, lift: 0, held: true, pose: { fear: 1, mouth: 0.8, lookX: -0.5, spread: 0.5 } };
+    lem = { at: [2.2, 0, 0.3], spin: -0.7, pose: { fear: 0.8, mouth: 0.6, lookX: -0.4 } };
     c = camLerp(cam([0.1, 1.3, 5.6], [-0.3, 0.55, -0.2], 48), cam([0.5, 1.25, 5.1], [0.2, 0.55, -0.2], 48), ease(k));
   } else if (id === "not") {
     // Lemon reconsiders: ants are already up to his ankles
     carpet = 1.6;
     swarm3d = 500;
-    lem = { at: LEM_AT, spin: -0.1, pose: { mouth: 0.15, lookY: -0.5, lookX: 0.1, tuck: 0.15, blink: 0 } };
+    lem = { at: LEM_AT, spin: -0.1, pose: { fear: 0.75, mouth: 0.5, lookY: -0.5, lookX: 0.1, tuck: 0.15, blink: 0 } };
     pip = { at: [PIP_AT[0] + 3, 0, PIP_AT[2]], spin: 0, lift: 0, pose: {}, visible: false };
     c = camLerp(cam([0.75, 0.7, 1.75], [0.5, 0.45, -0.15], 44), cam([0.7, 0.66, 1.55], [0.52, 0.45, -0.15], 44), ease(k));
   } else if (id === "vanish") {
@@ -196,7 +196,7 @@ const Picnic: React.FC<{ t: number; id: Shot; k: number; local: number }> = ({ t
         <group position={[center[0], 0, center[2]]}>
           <mesh scale={[0.55, mound + 0.04, 0.55]}>
             <sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial map={moundTex} roughness={0.5} />
+            <meshStandardMaterial map={moundTex} roughness={0.95} envMapIntensity={0.2} />
           </mesh>
           <AntSwarm
             n={420}
