@@ -1,0 +1,29 @@
+{
+  "title": "They planned your life at five",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "They handed you the plan when you were five.", "tag": "THE PLAN", "em": ["plan"]}
+    ]},
+    {"speed": 1.03, "gap": 7, "lines": [
+      {"text": "Good grades.", "tag": "THE PLAN", "em": ["grades."]},
+      {"text": "Good uni.", "tag": "THE PLAN", "em": ["uni."]},
+      {"text": "Good job.", "tag": "THE PLAN", "em": ["job."]},
+      {"text": "Retire at sixty-seven.", "tag": "THE PLAN", "em": ["sixty-seven."]}
+    ]},
+    {"speed": 0.97, "gap": 10, "lines": [
+      {"text": "Sixty years of your life, planned by someone else.", "tag": "THE TRUTH", "em": ["else."]},
+      {"text": "And not once did anyone ask what you actually want.", "tag": "THE TRUTH", "em": ["want."]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "You don't have to burn the plan.", "tag": "YOUR MOVE", "em": ["burn"]},
+      {"text": "Just stop waiting for permission.", "tag": "YOUR MOVE", "em": ["permission."]},
+      {"text": "Build something of your own. Starting today.", "tag": "YOUR MOVE", "em": ["own."]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway."]}
+    ]}
+  ]
+}

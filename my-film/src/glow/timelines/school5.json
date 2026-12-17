@@ -1,0 +1,456 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 675
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 675,
+  "beats": [],
+  "file": "vo/school5/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 96,
+      "text": "Eleven years of school, and nobody taught you how money works.",
+      "words": [
+        {
+          "w": "Eleven",
+          "t": 0.0
+        },
+        {
+          "w": "years",
+          "t": 0.593
+        },
+        {
+          "w": "of",
+          "t": 0.916
+        },
+        {
+          "w": "school,",
+          "t": 0.995
+        },
+        {
+          "w": "and",
+          "t": 1.156
+        },
+        {
+          "w": "nobody",
+          "t": 1.521
+        },
+        {
+          "w": "taught",
+          "t": 1.987
+        },
+        {
+          "w": "you",
+          "t": 2.192
+        },
+        {
+          "w": "how",
+          "t": 2.343
+        },
+        {
+          "w": "money",
+          "t": 2.536
+        },
+        {
+          "w": "works.",
+          "t": 2.849
+        }
+      ],
+      "tag": "THE SYSTEM",
+      "em": [
+        "money"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 103,
+      "durationInFrames": 37,
+      "text": "You can solve for x.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "can",
+          "t": 0.367
+        },
+        {
+          "w": "solve",
+          "t": 0.563
+        },
+        {
+          "w": "for",
+          "t": 0.8
+        },
+        {
+          "w": "x.",
+          "t": 1.007
+        }
+      ],
+      "tag": "THE SYSTEM",
+      "em": [
+        "x."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 139,
+      "durationInFrames": 49,
+      "text": "You can name every Tudor king.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "can",
+          "t": 0.513
+        },
+        {
+          "w": "name",
+          "t": 0.642
+        },
+        {
+          "w": "every",
+          "t": 0.736
+        },
+        {
+          "w": "Tudor",
+          "t": 1.033
+        },
+        {
+          "w": "king.",
+          "t": 1.415
+        }
+      ],
+      "tag": "THE SYSTEM",
+      "em": [
+        "tudor"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 188,
+      "durationInFrames": 52,
+      "text": "But ask how a pension works?",
+      "words": [
+        {
+          "w": "But",
+          "t": 0.0
+        },
+        {
+          "w": "ask",
+          "t": 0.323
+        },
+        {
+          "w": "how",
+          "t": 0.588
+        },
+        {
+          "w": "a",
+          "t": 0.82
+        },
+        {
+          "w": "pension",
+          "t": 1.006
+        },
+        {
+          "w": "works?",
+          "t": 1.326
+        }
+      ],
+      "tag": "THE SYSTEM",
+      "em": [
+        "pension"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 240,
+      "durationInFrames": 16,
+      "text": "Silence.",
+      "words": [
+        {
+          "w": "Silence.",
+          "t": 0.0
+        }
+      ],
+      "tag": "THE SYSTEM",
+      "em": [
+        "silence."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 265,
+      "durationInFrames": 55,
+      "text": "School trains you to be a good employee.",
+      "words": [
+        {
+          "w": "School",
+          "t": 0.0
+        },
+        {
+          "w": "trains",
+          "t": 0.557
+        },
+        {
+          "w": "you",
+          "t": 0.892
+        },
+        {
+          "w": "to",
+          "t": 0.991
+        },
+        {
+          "w": "be",
+          "t": 1.117
+        },
+        {
+          "w": "a",
+          "t": 1.201
+        },
+        {
+          "w": "good",
+          "t": 1.343
+        },
+        {
+          "w": "employee.",
+          "t": 1.424
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "employee."
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 320,
+      "durationInFrames": 88,
+      "text": "Sit still. Follow the rules. Wait for the bell.",
+      "words": [
+        {
+          "w": "Sit",
+          "t": 0.0
+        },
+        {
+          "w": "still.",
+          "t": 0.539
+        },
+        {
+          "w": "Follow",
+          "t": 0.821
+        },
+        {
+          "w": "the",
+          "t": 1.414
+        },
+        {
+          "w": "rules.",
+          "t": 1.586
+        },
+        {
+          "w": "Wait",
+          "t": 1.932
+        },
+        {
+          "w": "for",
+          "t": 2.25
+        },
+        {
+          "w": "the",
+          "t": 2.614
+        },
+        {
+          "w": "bell.",
+          "t": 2.684
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "bell."
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 417,
+      "durationInFrames": 75,
+      "text": "But nobody ever got rich waiting for the bell.",
+      "words": [
+        {
+          "w": "But",
+          "t": 0.0
+        },
+        {
+          "w": "nobody",
+          "t": 0.426
+        },
+        {
+          "w": "ever",
+          "t": 0.841
+        },
+        {
+          "w": "got",
+          "t": 1.048
+        },
+        {
+          "w": "rich",
+          "t": 1.25
+        },
+        {
+          "w": "waiting",
+          "t": 1.508
+        },
+        {
+          "w": "for",
+          "t": 1.87
+        },
+        {
+          "w": "the",
+          "t": 2.106
+        },
+        {
+          "w": "bell.",
+          "t": 2.166
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "rich"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 501,
+      "durationInFrames": 77,
+      "text": "So get your grades. Then teach yourself the rest.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "get",
+          "t": 0.442
+        },
+        {
+          "w": "your",
+          "t": 0.601
+        },
+        {
+          "w": "grades.",
+          "t": 0.722
+        },
+        {
+          "w": "Then",
+          "t": 1.006
+        },
+        {
+          "w": "teach",
+          "t": 1.511
+        },
+        {
+          "w": "yourself",
+          "t": 1.639
+        },
+        {
+          "w": "the",
+          "t": 2.108
+        },
+        {
+          "w": "rest.",
+          "t": 2.333
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "yourself"
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 578,
+      "durationInFrames": 50,
+      "text": "Money. Skills. Your body.",
+      "words": [
+        {
+          "w": "Money.",
+          "t": 0.0
+        },
+        {
+          "w": "Skills.",
+          "t": 0.447
+        },
+        {
+          "w": "Your",
+          "t": 1.031
+        },
+        {
+          "w": "body.",
+          "t": 1.274
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "body."
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 635,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway."
+      ],
+      "para": 5
+    }
+  ]
+}

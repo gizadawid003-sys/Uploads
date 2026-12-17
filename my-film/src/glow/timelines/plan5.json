@@ -1,0 +1,408 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 584
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 584,
+  "beats": [],
+  "file": "vo/plan5/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 59,
+      "text": "They handed you the plan when you were five.",
+      "words": [
+        {
+          "w": "They",
+          "t": 0.0
+        },
+        {
+          "w": "handed",
+          "t": 0.404
+        },
+        {
+          "w": "you",
+          "t": 0.71
+        },
+        {
+          "w": "the",
+          "t": 0.909
+        },
+        {
+          "w": "plan",
+          "t": 1.045
+        },
+        {
+          "w": "when",
+          "t": 1.198
+        },
+        {
+          "w": "you",
+          "t": 1.374
+        },
+        {
+          "w": "were",
+          "t": 1.454
+        },
+        {
+          "w": "five.",
+          "t": 1.579
+        }
+      ],
+      "tag": "THE PLAN",
+      "em": [
+        "plan"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 66,
+      "durationInFrames": 24,
+      "text": "Good grades.",
+      "words": [
+        {
+          "w": "Good",
+          "t": 0.0
+        },
+        {
+          "w": "grades.",
+          "t": 0.395
+        }
+      ],
+      "tag": "THE PLAN",
+      "em": [
+        "grades."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 89,
+      "durationInFrames": 16,
+      "text": "Good uni.",
+      "words": [
+        {
+          "w": "Good",
+          "t": 0.0
+        },
+        {
+          "w": "uni.",
+          "t": 0.451
+        }
+      ],
+      "tag": "THE PLAN",
+      "em": [
+        "uni."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 104,
+      "durationInFrames": 23,
+      "text": "Good job.",
+      "words": [
+        {
+          "w": "Good",
+          "t": 0.0
+        },
+        {
+          "w": "job.",
+          "t": 0.481
+        }
+      ],
+      "tag": "THE PLAN",
+      "em": [
+        "job."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 127,
+      "durationInFrames": 46,
+      "text": "Retire at sixty-seven.",
+      "words": [
+        {
+          "w": "Retire",
+          "t": 0.0
+        },
+        {
+          "w": "at",
+          "t": 0.529
+        },
+        {
+          "w": "sixty-seven.",
+          "t": 0.749
+        }
+      ],
+      "tag": "THE PLAN",
+      "em": [
+        "sixty-seven."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 182,
+      "durationInFrames": 77,
+      "text": "Sixty years of your life, planned by someone else.",
+      "words": [
+        {
+          "w": "Sixty",
+          "t": 0.0
+        },
+        {
+          "w": "years",
+          "t": 0.659
+        },
+        {
+          "w": "of",
+          "t": 0.905
+        },
+        {
+          "w": "your",
+          "t": 0.965
+        },
+        {
+          "w": "life,",
+          "t": 1.071
+        },
+        {
+          "w": "planned",
+          "t": 1.308
+        },
+        {
+          "w": "by",
+          "t": 1.68
+        },
+        {
+          "w": "someone",
+          "t": 1.858
+        },
+        {
+          "w": "else.",
+          "t": 2.317
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "else."
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 259,
+      "durationInFrames": 102,
+      "text": "And not once did anyone ask what you actually want.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "not",
+          "t": 0.554
+        },
+        {
+          "w": "once",
+          "t": 0.83
+        },
+        {
+          "w": "did",
+          "t": 1.105
+        },
+        {
+          "w": "anyone",
+          "t": 1.267
+        },
+        {
+          "w": "ask",
+          "t": 1.705
+        },
+        {
+          "w": "what",
+          "t": 1.954
+        },
+        {
+          "w": "you",
+          "t": 2.244
+        },
+        {
+          "w": "actually",
+          "t": 2.391
+        },
+        {
+          "w": "want.",
+          "t": 2.977
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "want."
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 370,
+      "durationInFrames": 42,
+      "text": "You don't have to burn the plan.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "don't",
+          "t": 0.384
+        },
+        {
+          "w": "have",
+          "t": 0.594
+        },
+        {
+          "w": "to",
+          "t": 0.73
+        },
+        {
+          "w": "burn",
+          "t": 0.915
+        },
+        {
+          "w": "the",
+          "t": 1.053
+        },
+        {
+          "w": "plan.",
+          "t": 1.191
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "burn"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 412,
+      "durationInFrames": 54,
+      "text": "Just stop waiting for permission.",
+      "words": [
+        {
+          "w": "Just",
+          "t": 0.0
+        },
+        {
+          "w": "stop",
+          "t": 0.44
+        },
+        {
+          "w": "waiting",
+          "t": 0.768
+        },
+        {
+          "w": "for",
+          "t": 1.113
+        },
+        {
+          "w": "permission.",
+          "t": 1.226
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "permission."
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 466,
+      "durationInFrames": 71,
+      "text": "Build something of your own. Starting today.",
+      "words": [
+        {
+          "w": "Build",
+          "t": 0.0
+        },
+        {
+          "w": "something",
+          "t": 0.664
+        },
+        {
+          "w": "of",
+          "t": 0.867
+        },
+        {
+          "w": "your",
+          "t": 1.123
+        },
+        {
+          "w": "own.",
+          "t": 1.291
+        },
+        {
+          "w": "Starting",
+          "t": 1.446
+        },
+        {
+          "w": "today.",
+          "t": 2.02
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "own."
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 544,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway."
+      ],
+      "para": 4
+    }
+  ]
+}

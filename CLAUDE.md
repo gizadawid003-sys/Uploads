@@ -37,7 +37,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    consistency vs intensity: `ConsistencyVertical`; v2 no time to train: `Screen2Vertical`;
    v2 too tired: `TiredVertical`; v3 same 24 hours: `Same24Vertical`; v3 gym stare: `StareVertical`;
    v4 gym stare: `Stare4Vertical` / `Stare4MusicVertical`; v4 same 24 hours: `Same24v4Vertical` / `Same24v4MusicVertical`;
-   v5 never feel ready: `Ready5Vertical` / `Ready5MusicVertical`; v5 time passes anyway: `Time5Vertical` / `Time5MusicVertical`.
+   v5 never feel ready: `Ready5Vertical` / `Ready5MusicVertical`; v5 time passes anyway: `Time5Vertical` / `Time5MusicVertical`;
+   v5 school won't make you rich: `School5Vertical` / `School5MusicVertical`; v5 they planned your life: `Plan5Vertical` / `Plan5MusicVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)

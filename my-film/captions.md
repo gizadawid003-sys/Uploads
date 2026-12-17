@@ -121,3 +121,15 @@ The "ready" feeling you're waiting for isn't coming 🫠 Save this for the next 
 You'll be a year older either way. The only question is what you build with it ⏳ Which one are you right now? 👇
 
 #gymtok #discipline #glowup #gymmotivation #showupanyway
+
+## v5: School won't make you rich (`School5Vertical` / `School5MusicVertical`)
+
+11 years of school and not one lesson on money 🤔 Did your school teach you anything about it? 👇
+
+#school #moneytips #selfimprovement #studentlife #showupanyway
+
+## v5: They planned your life at five (`Plan5Vertical` / `Plan5MusicVertical`)
+
+Grades, uni, job, retire at 67. Did anyone ever ask what YOU want? 👇 Save this if you needed it 💾
+
+#school #studentlife #mindset #selfimprovement #showupanyway

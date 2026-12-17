@@ -1,0 +1,31 @@
+{
+  "title": "School won't make you rich",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "Eleven years of school, and nobody taught you how money works.", "tag": "THE SYSTEM", "em": ["money"]}
+    ]},
+    {"speed": 1.04, "gap": 7, "lines": [
+      {"text": "You can solve for x.", "tag": "THE SYSTEM", "em": ["x."]},
+      {"text": "You can name every Tudor king.", "tag": "THE SYSTEM", "em": ["tudor"]},
+      {"text": "But ask how a pension works?", "tag": "THE SYSTEM", "em": ["pension"]},
+      {"text": "Silence.", "tag": "THE SYSTEM", "em": ["silence."]}
+    ]},
+    {"speed": 1.0, "gap": 10, "lines": [
+      {"text": "School trains you to be a good employee.", "tag": "THE TRUTH", "em": ["employee."]},
+      {"text": "Sit still. Follow the rules. Wait for the bell.", "tag": "THE TRUTH", "em": ["bell."]}
+    ]},
+    {"speed": 0.97, "gap": 10, "lines": [
+      {"text": "But nobody ever got rich waiting for the bell.", "tag": "THE TRUTH", "em": ["rich"]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "So get your grades. Then teach yourself the rest.", "tag": "YOUR MOVE", "em": ["yourself"]},
+      {"text": "Money. Skills. Your body.", "tag": "YOUR MOVE", "em": ["body."]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway."]}
+    ]}
+  ]
+}
