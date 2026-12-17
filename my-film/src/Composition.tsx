@@ -14,7 +14,8 @@ import { SCREEN2_DURATION, Screen2Video } from "./glow/screen2/Screen2Video";
 import { TIRED_DURATION, TiredVideo } from "./glow/tired/TiredVideo";
 import { SAME24_DURATION, Same24Video } from "./glow/same24/scenes";
 import { STARE_DURATION, StareVideo } from "./glow/stare/scenes";
-import { STARE4_DURATION, Stare4Video } from "./glow/stare4/scenes";
+import { STARE4_DURATION, Stare4MusicVideo, Stare4Video } from "./glow/stare4/scenes";
+import { SAME24V4_DURATION, Same24v4MusicVideo, Same24v4Video } from "./glow/same24v4/scenes";
 import { COMPOUND_DURATION, CompoundVideo } from "./glow/compound/CompoundVideo";
 import {
   MOTIVATION_DURATION,
@@ -214,6 +215,30 @@ export const MyComposition = () => {
         id="Stare4Vertical"
         component={Stare4Video}
         durationInFrames={STARE4_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Stare4MusicVertical"
+        component={Stare4MusicVideo}
+        durationInFrames={STARE4_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Same24v4Vertical"
+        component={Same24v4Video}
+        durationInFrames={SAME24V4_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Same24v4MusicVertical"
+        component={Same24v4MusicVideo}
+        durationInFrames={SAME24V4_DURATION}
         fps={30}
         width={1080}
         height={1920}

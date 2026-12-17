@@ -1,0 +1,39 @@
+{
+  "title": "Same 24 hours (v4)",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "Same age. Same twenty-four hours.", "tag": "THE START", "em": ["same"]},
+      {"text": "Watch what one year does.", "tag": "THE START", "em": ["year"]}
+    ]},
+    {"speed": 1.04, "gap": 7, "lines": [
+      {"text": "One picks up his phone.", "tag": "THE START", "em": ["phone"]},
+      {"text": "The other picks up the bar.", "tag": "THE START", "em": ["bar"]}
+    ]},
+    {"speed": 1.02, "gap": 8, "lines": [
+      {"text": "Day one. Nothing changes.", "tag": "THE GRIND", "em": ["nothing"]},
+      {"text": "Day thirty. Still nothing.", "tag": "THE GRIND", "em": ["still"]}
+    ]},
+    {"speed": 0.93, "gap": 9, "lines": [
+      {"text": "And this is exactly where most people quit.", "tag": "THE GRIND", "em": ["quit"]}
+    ]},
+    {"speed": 1.06, "gap": 14, "lines": [
+      {"text": "He doesn't.", "tag": "THE TWIST", "em": ["doesn't"]}
+    ]},
+    {"speed": 1.04, "gap": 9, "lines": [
+      {"text": "Day three sixty-five.", "tag": "ONE YEAR LATER", "em": ["sixty-five"]}
+    ]},
+    {"speed": 1.03, "gap": 8, "lines": [
+      {"text": "Same twenty-four hours.", "tag": "ONE YEAR LATER", "em": ["same"]},
+      {"text": "Completely different person.", "tag": "ONE YEAR LATER", "em": ["different"]}
+    ]},
+    {"speed": 0.98, "gap": 10, "lines": [
+      {"text": "So which one are you?", "tag": "YOUR MOVE", "em": ["which"]}
+    ]},
+    {"speed": 1.04, "gap": 10, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway"]}
+    ]}
+  ]
+}

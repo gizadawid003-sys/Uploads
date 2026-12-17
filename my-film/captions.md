@@ -103,3 +103,9 @@ Scared to go to the gym because everyone will stare? Watch what actually happens
 Nobody at the gym is watching you. They're all too busy worrying about themselves 🫠 Send this to the friend who keeps "starting Monday" 💾
 
 #gymanxiety #gymtok #beginnergym #gymmotivation #showupanyway
+
+## v4: Same 24 hours, remake (`Same24v4Vertical` / `Same24v4MusicVertical`)
+
+Day 30 is where most people quit. Day 365 is where it pays off 📈 Be honest, which one are you right now? 👇
+
+#gymtok #glowup #discipline #gymmotivation #showupanyway

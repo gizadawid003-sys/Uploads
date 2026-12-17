@@ -4,9 +4,11 @@
 
 - **Brand / handle:** TikTok `@showupanyway` (shown as `@SHOWUPANYWAY` in the watermark and outro).
   "Show up anyway." is the sign-off line of every video.
-- **Background sound: none.** The owner withdrew the "use the oskr sound on every video" rule
-  (13 Dec 2026): do NOT use `public/sound/default-sound.wav` or any music bed unless asked.
-  Videos are voice + sound effects only, and cuts follow the narration (`"sync"` absent/false).
+- **Background sound:** never the oskr sound (`public/sound/default-sound.wav`; rule withdrawn 13 Dec 2026).
+  Since 17 Dec 2026 (owner: "whatever you want" to the proposal) v4 videos may carry the ORIGINAL generated bed
+  from `scripts/make_bed_v4.py`, and always ship in two versions: with that bed (`…MusicVertical`) and voice + SFX
+  only (`…Vertical`, for adding a trending sound in the TikTok app). No other music unless asked.
+  Cuts follow the narration (`"sync"` absent/false).
 - **Narrator:** female voice (Kokoro `af_heart` 60% + `af_bella` 40%), see
   `my-film/scripts/make_voiceover.py`.
 - **Style:** fast-paced, hook in the first second, punchy direct lines to the viewer;
@@ -33,7 +35,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    private shows in public: `PrivateVertical`; 1% better: `CompoundVertical`;
    you in 6 months: `SixMonthsVertical`; nobody is coming: `NobodyVertical`; screen time: `ScreenVertical`;
    consistency vs intensity: `ConsistencyVertical`; v2 no time to train: `Screen2Vertical`;
-   v2 too tired: `TiredVertical`; v3 same 24 hours: `Same24Vertical`; v3 gym stare: `StareVertical`.
+   v2 too tired: `TiredVertical`; v3 same 24 hours: `Same24Vertical`; v3 gym stare: `StareVertical`;
+   v4 gym stare: `Stare4Vertical` / `Stare4MusicVertical`; v4 same 24 hours: `Same24v4Vertical` / `Same24v4MusicVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -113,3 +116,11 @@ CapCut-style yellow karaoke pills and thick blob figures read as auto-generated.
 - **Camera:** slow push-ins and clean cuts per beat, no shakes, no punch zooms except ONE hit at the twist.
 - **Sound:** quieter SFX (0.15-0.3), no tick per caption chunk; heartbeat under the fear section, sub at the twist.
 - Bubbles/labels: `Bubble4` (outlined), `Label4` (small caps + hairline underline). No solid pills except the chapter pill.
+- **Framing:** keep the floor at screen y ≈1490-1500 (`K(..., fy)` camera helper) and labels just under the feet:
+  anything below ~1600 sits under TikTok's username/caption overlay.
+- **Music bed:** `python scripts/make_bed_v4.py . <video>` → `public/bed/<video>.wav` (A-minor pads, dark before the twist,
+  drops out 0.45 s before it, then pulse + plucks; ducked from the real voice; -25 LUFS ≈ 9 dB under the voice).
+  The twist is the first line tagged REALITY or THE TWIST. Play with `<Bed4 src=... />` behind a `music` prop.
+- **Encoding:** grain + line boil make Remotion's default render ~110 MB; re-encode samples with
+  `ffmpeg -c:v libx264 -crf 20 -preset slow -c:a copy -movflags +faststart` (GitHub's limit is 100 MB).
+- **Whisper:** base.en can loop/hallucinate on a long chunk; if a transcript looks garbled, transcribe 4-7 s segments.

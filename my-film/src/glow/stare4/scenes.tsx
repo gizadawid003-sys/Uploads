@@ -5,7 +5,7 @@ import { fontFamily } from "../primitives";
 import { Sfx, VideoShell } from "../shell";
 import type { TimelineData } from "../timeline";
 import { Barbell, camAt, clamp, Defs3, Dumbbell, Finish, mixPose, p01, Phone, POSE, rig, Spot, VH, VW, walk, wordAt, World, YELLOW, RED, type Mood, type Pose } from "../kit3";
-import { Anxiety, Bubble4, Captions4, DashFloor, Label4, Stake, Stick4, twos } from "../kit4";
+import { Anxiety, Bed4, Bubble4, Captions4, DashFloor, Label4, Stake, Stick4, twos } from "../kit4";
 import tl from "../timelines/stare4.json";
 
 /**
@@ -60,7 +60,7 @@ const CROSS: Pose = { ...POSE.stand, ls: 34, le: 104, rs: -34, re: -104, n: 6 };
 const SHRUG: Pose = { ...POSE.stand, ls: -40, le: -70, rs: 40, re: 70, n: 8 };
 
 /** Camera key that keeps the floor at screen y `fy` (so figures sit low, captions stay clear). */
-const K = (f: number, x: number, z: number, d?: number, fy = 1580) => ({ f, x, y: FLOOR - (fy - VH / 2) / z, z, d });
+const K = (f: number, x: number, z: number, d?: number, fy = 1500) => ({ f, x, y: FLOOR - (fy - VH / 2) / z, z, d });
 
 const Door: React.FC<{ x: number; open: number; light: number }> = ({ x, open, light }) => {
   const w = 230;
@@ -111,7 +111,7 @@ const GymSign: React.FC<{ x: number; on: number }> = ({ x, on }) => (
   </div>
 );
 
-const Main: React.FC = () => {
+const Main: React.FC<{ music?: boolean }> = ({ music = false }) => {
   const frame = useCurrentFrame();
   const f2 = twos(frame); // all character animation is on twos
   const imagined = frame >= T_STARE0 && frame < T_HOME;
@@ -261,19 +261,19 @@ const Main: React.FC = () => {
           <Bubble4 text="what is that form" x={G1 + 30} y={1030} at={T_FORM - 3} until={T_LAUGH} size={32} color="#ff9a9a" />
           <Bubble4 text="haha" x={G2 - 10} y={1030} at={T_LIGHT - 2} until={T_HOME} size={32} color="#ff9a9a" tail="right" />
           <Bubble4 text="empty bar lol" x={G3 - 60} y={940} at={T_LIFT - 2} until={T_HOME} size={32} color="#ff9a9a" tail="right" />
-          <Label4 text="AGAIN" x={heroX + 20} y={1580} at={T_AGAIN - 2} until={T_TWIST} color={RED} />
+          <Label4 text="AGAIN" x={heroX + 20} y={FLOOR + 50} at={T_AGAIN - 2} until={T_TWIST} color={RED} />
           {/* REALITY */}
-          <Label4 text="YOU" x={HERO_IN} y={1580} at={T_NOBODY - 2} until={T_PHONE} color={YELLOW} />
-          <Label4 text="SCROLLING" x={G1} y={1580} at={T_PHONE + 6} until={T_SELFIE - 2} size={30} />
-          <Label4 text="FILMING HIMSELF" x={G2} y={1580} at={T_SELFIE + 8} until={T_BIG - 2} size={28} />
-          <Label4 text="OWN WORLD" x={G3 - 40} y={1580} at={T_OWN} until={T_BUSY} size={30} />
+          <Label4 text="YOU" x={HERO_IN} y={FLOOR + 50} at={T_NOBODY - 2} until={T_PHONE} color={YELLOW} />
+          <Label4 text="SCROLLING" x={G1} y={FLOOR + 50} at={T_PHONE + 6} until={T_SELFIE - 2} size={30} />
+          <Label4 text="FILMING HIMSELF" x={G2} y={FLOOR + 50} at={T_SELFIE + 8} until={T_BIG - 2} size={28} />
+          <Label4 text="OWN WORLD" x={G3 - 40} y={FLOOR + 50} at={T_OWN} until={T_BUSY} size={30} />
           {/* THE TRUTH */}
           <Bubble4 text="do i look small?" x={G1 - 10} y={1010} at={T_BUSY + 10} until={T_EVERY} size={36} think />
           <Bubble4 text="is this working?" x={G2} y={880} at={T_WORRY - 4} until={T_EVERY} size={36} think />
           <Bubble4 text="is my form ok?" x={G3 - 110} y={1000} at={T_THEM - 6} until={T_EVERY} size={36} think tail="right" />
-          <Label4 text="DAY 1" x={G1} y={1580} at={T_STARTED} until={T_GO} color={YELLOW} />
-          <Label4 text="DAY 1" x={G2} y={1580} at={T_STARTED + 4} until={T_GO} color={YELLOW} />
-          <Label4 text="DAY 1" x={G3} y={1580} at={T_STARTED + 8} until={T_GO} color={YELLOW} />
+          <Label4 text="DAY 1" x={G1} y={FLOOR + 50} at={T_STARTED} until={T_GO} color={YELLOW} />
+          <Label4 text="DAY 1" x={G2} y={FLOOR + 50} at={T_STARTED + 4} until={T_GO} color={YELLOW} />
+          <Label4 text="DAY 1" x={G3} y={FLOOR + 50} at={T_STARTED + 8} until={T_GO} color={YELLOW} />
           {/* YOUR MOVE */}
           <Bubble4 text="respect" x={G3 - 60} y={990} at={T_BEGIN} until={T_SHOW + 4} size={32} color={YELLOW} tail="right" />
         </World>
@@ -297,6 +297,7 @@ const Main: React.FC = () => {
       </AbsoluteFill>
 
       <Audio src={staticFile(VOICE)} volume={0.85} />
+      {music ? <Bed4 src="bed/stare4.wav" /> : null}
       {/* fear: heartbeat under the first act */}
       {[0, 26, T_STARE0 + 4, T_STARE0 + 30, T_LAUGH - 4, T_LAUGH + 22].map((f) => (
         <Sfx key={`h${f}`} at={f} src="heartbeat.wav" volume={0.4} />
@@ -334,4 +335,5 @@ const Main: React.FC = () => {
 };
 
 export const Stare4Video: React.FC = () => <Main />;
+export const Stare4MusicVideo: React.FC = () => <Main music />;
 export const STARE4_DURATION = DATA.totalFrames;

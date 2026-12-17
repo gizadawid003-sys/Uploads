@@ -1,5 +1,6 @@
 import type React from "react";
 import { loadFont } from "@remotion/fonts";
+import { Audio } from "@remotion/media";
 import { AbsoluteFill, Easing, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { fontFamily } from "./primitives";
 import type { TimelineData, VoiceLine } from "./timeline";
@@ -317,3 +318,6 @@ export const Label4: React.FC<{ text: string; x: number; y: number; at: number; 
     </div>
   );
 };
+
+/** Original music bed (scripts/make_bed_v4.py: pads + pulse, already ducked under the voice). */
+export const Bed4: React.FC<{ src: string; volume?: number }> = ({ src, volume = 1 }) => <Audio src={staticFile(src)} volume={volume} />;

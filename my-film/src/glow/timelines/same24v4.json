@@ -1,0 +1,424 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 652
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 652,
+  "beats": [],
+  "file": "vo/same24v4/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 66,
+      "text": "Same age. Same twenty-four hours.",
+      "words": [
+        {
+          "w": "Same",
+          "t": 0.0
+        },
+        {
+          "w": "age.",
+          "t": 0.502
+        },
+        {
+          "w": "Same",
+          "t": 0.78
+        },
+        {
+          "w": "twenty-four",
+          "t": 1.379
+        },
+        {
+          "w": "hours.",
+          "t": 1.846
+        }
+      ],
+      "tag": "THE START",
+      "em": [
+        "same"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 66,
+      "durationInFrames": 50,
+      "text": "Watch what one year does.",
+      "words": [
+        {
+          "w": "Watch",
+          "t": 0.0
+        },
+        {
+          "w": "what",
+          "t": 0.529
+        },
+        {
+          "w": "one",
+          "t": 0.746
+        },
+        {
+          "w": "year",
+          "t": 1.04
+        },
+        {
+          "w": "does.",
+          "t": 1.224
+        }
+      ],
+      "tag": "THE START",
+      "em": [
+        "year"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 123,
+      "durationInFrames": 35,
+      "text": "One picks up his phone.",
+      "words": [
+        {
+          "w": "One",
+          "t": 0.0
+        },
+        {
+          "w": "picks",
+          "t": 0.399
+        },
+        {
+          "w": "up",
+          "t": 0.676
+        },
+        {
+          "w": "his",
+          "t": 0.792
+        },
+        {
+          "w": "phone.",
+          "t": 1.006
+        }
+      ],
+      "tag": "THE START",
+      "em": [
+        "phone"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 157,
+      "durationInFrames": 42,
+      "text": "The other picks up the bar.",
+      "words": [
+        {
+          "w": "The",
+          "t": 0.0
+        },
+        {
+          "w": "other",
+          "t": 0.528
+        },
+        {
+          "w": "picks",
+          "t": 0.7
+        },
+        {
+          "w": "up",
+          "t": 0.872
+        },
+        {
+          "w": "the",
+          "t": 1.013
+        },
+        {
+          "w": "bar.",
+          "t": 1.221
+        }
+      ],
+      "tag": "THE START",
+      "em": [
+        "bar"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 207,
+      "durationInFrames": 48,
+      "text": "Day one. Nothing changes.",
+      "words": [
+        {
+          "w": "Day",
+          "t": 0.0
+        },
+        {
+          "w": "one.",
+          "t": 0.424
+        },
+        {
+          "w": "Nothing",
+          "t": 0.624
+        },
+        {
+          "w": "changes.",
+          "t": 1.168
+        }
+      ],
+      "tag": "THE GRIND",
+      "em": [
+        "nothing"
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 255,
+      "durationInFrames": 44,
+      "text": "Day thirty. Still nothing.",
+      "words": [
+        {
+          "w": "Day",
+          "t": 0.0
+        },
+        {
+          "w": "thirty.",
+          "t": 0.523
+        },
+        {
+          "w": "Still",
+          "t": 0.727
+        },
+        {
+          "w": "nothing.",
+          "t": 1.06
+        }
+      ],
+      "tag": "THE GRIND",
+      "em": [
+        "still"
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 307,
+      "durationInFrames": 76,
+      "text": "And this is exactly where most people quit.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "this",
+          "t": 0.386
+        },
+        {
+          "w": "is",
+          "t": 0.634
+        },
+        {
+          "w": "exactly",
+          "t": 0.829
+        },
+        {
+          "w": "where",
+          "t": 1.276
+        },
+        {
+          "w": "most",
+          "t": 1.509
+        },
+        {
+          "w": "people",
+          "t": 1.712
+        },
+        {
+          "w": "quit.",
+          "t": 2.171
+        }
+      ],
+      "tag": "THE GRIND",
+      "em": [
+        "quit"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 397,
+      "durationInFrames": 20,
+      "text": "He doesn't.",
+      "words": [
+        {
+          "w": "He",
+          "t": 0.0
+        },
+        {
+          "w": "doesn't.",
+          "t": 0.381
+        }
+      ],
+      "tag": "THE TWIST",
+      "em": [
+        "doesn't"
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 425,
+      "durationInFrames": 39,
+      "text": "Day three sixty-five.",
+      "words": [
+        {
+          "w": "Day",
+          "t": 0.0
+        },
+        {
+          "w": "three",
+          "t": 0.404
+        },
+        {
+          "w": "sixty-five.",
+          "t": 0.656
+        }
+      ],
+      "tag": "ONE YEAR LATER",
+      "em": [
+        "sixty-five"
+      ],
+      "para": 5
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 472,
+      "durationInFrames": 40,
+      "text": "Same twenty-four hours.",
+      "words": [
+        {
+          "w": "Same",
+          "t": 0.0
+        },
+        {
+          "w": "twenty-four",
+          "t": 0.468
+        },
+        {
+          "w": "hours.",
+          "t": 1.003
+        }
+      ],
+      "tag": "ONE YEAR LATER",
+      "em": [
+        "same"
+      ],
+      "para": 6
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 511,
+      "durationInFrames": 50,
+      "text": "Completely different person.",
+      "words": [
+        {
+          "w": "Completely",
+          "t": 0.0
+        },
+        {
+          "w": "different",
+          "t": 0.837
+        },
+        {
+          "w": "person.",
+          "t": 1.19
+        }
+      ],
+      "tag": "ONE YEAR LATER",
+      "em": [
+        "different"
+      ],
+      "para": 6
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 571,
+      "durationInFrames": 32,
+      "text": "So which one are you?",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "which",
+          "t": 0.456
+        },
+        {
+          "w": "one",
+          "t": 0.66
+        },
+        {
+          "w": "are",
+          "t": 0.794
+        },
+        {
+          "w": "you?",
+          "t": 0.864
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "which"
+      ],
+      "para": 7
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 612,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway"
+      ],
+      "para": 8
+    }
+  ]
+}
