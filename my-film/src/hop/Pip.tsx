@@ -27,6 +27,7 @@ export type PipPose = {
   cover?: number; // 0..1 both hands pressed over the mouth
   liftR?: number; // 0..1 lift the +x leg only (hopping on one foot)
   fear?: number; // 0..1 worried brows, shrunken pupils, open "O" scream mouth
+  shoot?: number; // 0..1 both hands up above the head, close together (jump shot)
 };
 
 export const defaultPose: PipPose = {
@@ -232,10 +233,12 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
       .clone()
       .lerp(handSpread, spread)
       .lerp(v(side * 0.13, -0.22, 0.52), clasp)
-      .lerp(v(side * 0.1, -0.1, 0.57), cover);
+      .lerp(v(side * 0.1, -0.1, 0.57), cover)
+      .lerp(v(side * 0.17, 0.74, 0.2), p.shoot ?? 0);
     const mid = v(side * lerp(0.74, 0.62, up), lerp(-0.08, 0.32, Math.max(up, waveAmt)), 0.08)
       .lerp(v(side * 0.56, -0.24, 0.26), clasp)
-      .lerp(v(side * 0.55, -0.28, 0.32), cover);
+      .lerp(v(side * 0.55, -0.28, 0.32), cover)
+      .lerp(v(side * 0.56, 0.4, 0.16), p.shoot ?? 0);
     return { side, shoulder: v(side * 0.44, -0.02, 0), mid, hand };
   });
 

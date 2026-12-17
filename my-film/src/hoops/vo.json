@@ -1,0 +1,476 @@
+{
+ "dur": 27.195,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "af_heart",
+   "text": "Down by two. Point eight seconds. Full court.",
+   "start": 0.08,
+   "end": 2.624,
+   "words": [
+    {
+     "w": "Down",
+     "s": 0.1,
+     "e": 0.35
+    },
+    {
+     "w": "by",
+     "s": 0.35,
+     "e": 0.6
+    },
+    {
+     "w": "two.",
+     "s": 0.6,
+     "e": 0.85
+    },
+    {
+     "w": "Point",
+     "s": 0.96,
+     "e": 1.21
+    },
+    {
+     "w": "eight",
+     "s": 1.21,
+     "e": 1.46
+    },
+    {
+     "w": "seconds.",
+     "s": 1.46,
+     "e": 2.12
+    },
+    {
+     "w": "Full",
+     "s": 2.12,
+     "e": 2.37
+    },
+    {
+     "w": "court.",
+     "s": 2.37,
+     "e": 2.62
+    }
+   ]
+  },
+  {
+   "id": "iq",
+   "who": "af_heart",
+   "text": "But he has infinite IQ.",
+   "start": 2.824,
+   "end": 4.219,
+   "words": [
+    {
+     "w": "But",
+     "s": 2.844,
+     "e": 3.04
+    },
+    {
+     "w": "he",
+     "s": 3.04,
+     "e": 3.235
+    },
+    {
+     "w": "has",
+     "s": 3.235,
+     "e": 3.431
+    },
+    {
+     "w": "infinite",
+     "s": 3.431,
+     "e": 4.018
+    },
+    {
+     "w": "IQ.",
+     "s": 4.018,
+     "e": 4.214
+    }
+   ]
+  },
+  {
+   "id": "mate",
+   "who": "bm_george",
+   "text": "No chance, mate.",
+   "start": 4.369,
+   "end": 5.81,
+   "words": [
+    {
+     "w": "No",
+     "s": 4.389,
+     "e": 4.862
+    },
+    {
+     "w": "chance,",
+     "s": 4.862,
+     "e": 5.335
+    },
+    {
+     "w": "mate.",
+     "s": 5.335,
+     "e": 5.809
+    }
+   ]
+  },
+  {
+   "id": "slow",
+   "who": "af_heart",
+   "text": "His brain's so fast, time basically stops.",
+   "start": 6.11,
+   "end": 8.523,
+   "words": [
+    {
+     "w": "His",
+     "s": 6.13,
+     "e": 6.35
+    },
+    {
+     "w": "brain's",
+     "s": 6.35,
+     "e": 6.57
+    },
+    {
+     "w": "so",
+     "s": 6.57,
+     "e": 6.79
+    },
+    {
+     "w": "fast,",
+     "s": 6.79,
+     "e": 7.01
+    },
+    {
+     "w": "time",
+     "s": 7.01,
+     "e": 7.42
+    },
+    {
+     "w": "basically",
+     "s": 7.42,
+     "e": 8.3
+    },
+    {
+     "w": "stops.",
+     "s": 8.3,
+     "e": 8.52
+    }
+   ]
+  },
+  {
+   "id": "dist",
+   "who": "af_heart",
+   "text": "Twenty-five metres to the hoop.",
+   "start": 8.723,
+   "end": 10.154,
+   "words": [
+    {
+     "w": "Twenty-five",
+     "s": 8.743,
+     "e": 9.272
+    },
+    {
+     "w": "metres",
+     "s": 9.272,
+     "e": 9.625
+    },
+    {
+     "w": "to",
+     "s": 9.625,
+     "e": 9.801
+    },
+    {
+     "w": "the",
+     "s": 9.801,
+     "e": 9.977
+    },
+    {
+     "w": "hoop.",
+     "s": 9.977,
+     "e": 10.153
+    }
+   ]
+  },
+  {
+   "id": "angle",
+   "who": "af_heart",
+   "text": "Everyone says forty-five degrees. Wrong. With air drag, it's forty.",
+   "start": 10.304,
+   "end": 13.958,
+   "words": [
+    {
+     "w": "Everyone",
+     "s": 10.324,
+     "e": 10.919
+    },
+    {
+     "w": "says",
+     "s": 10.919,
+     "e": 11.117
+    },
+    {
+     "w": "forty-five",
+     "s": 11.117,
+     "e": 11.711
+    },
+    {
+     "w": "degrees.",
+     "s": 11.711,
+     "e": 12.418
+    },
+    {
+     "w": "Wrong.",
+     "s": 12.418,
+     "e": 12.766
+    },
+    {
+     "w": "With",
+     "s": 12.766,
+     "e": 12.964
+    },
+    {
+     "w": "air",
+     "s": 12.964,
+     "e": 13.162
+    },
+    {
+     "w": "drag,",
+     "s": 13.162,
+     "e": 13.36
+    },
+    {
+     "w": "it's",
+     "s": 13.36,
+     "e": 13.558
+    },
+    {
+     "w": "forty.",
+     "s": 13.558,
+     "e": 13.954
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "who": "af_heart",
+   "text": "Nineteen metres per second.",
+   "start": 14.158,
+   "end": 15.497,
+   "words": [
+    {
+     "w": "Nineteen",
+     "s": 14.178,
+     "e": 14.669
+    },
+    {
+     "w": "metres",
+     "s": 14.669,
+     "e": 14.996
+    },
+    {
+     "w": "per",
+     "s": 14.996,
+     "e": 15.16
+    },
+    {
+     "w": "second.",
+     "s": 15.16,
+     "e": 15.488
+    }
+   ]
+  },
+  {
+   "id": "spin",
+   "who": "af_heart",
+   "text": "Plus backspin, so if it clips the rim, it drops in.",
+   "start": 15.647,
+   "end": 18.258,
+   "words": [
+    {
+     "w": "Plus",
+     "s": 15.717,
+     "e": 15.917
+    },
+    {
+     "w": "backspin,",
+     "s": 15.917,
+     "e": 16.317
+    },
+    {
+     "w": "so",
+     "s": 16.317,
+     "e": 16.657
+    },
+    {
+     "w": "if",
+     "s": 16.657,
+     "e": 16.857
+    },
+    {
+     "w": "it",
+     "s": 16.857,
+     "e": 17.057
+    },
+    {
+     "w": "clips",
+     "s": 17.057,
+     "e": 17.257
+    },
+    {
+     "w": "the",
+     "s": 17.257,
+     "e": 17.457
+    },
+    {
+     "w": "rim,",
+     "s": 17.457,
+     "e": 17.657
+    },
+    {
+     "w": "it",
+     "s": 17.657,
+     "e": 17.857
+    },
+    {
+     "w": "drops",
+     "s": 17.857,
+     "e": 18.057
+    },
+    {
+     "w": "in.",
+     "s": 18.057,
+     "e": 18.257
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "who": "af_heart",
+   "text": "Release.",
+   "start": 18.558,
+   "end": 19.179,
+   "words": [
+    {
+     "w": "Release.",
+     "s": 18.578,
+     "e": 19.178
+    }
+   ]
+  },
+  {
+   "id": "buzzer",
+   "who": "af_heart",
+   "text": "Buzzer. Ball's still in the air. Still counts.",
+   "start": 19.529,
+   "end": 21.691,
+   "words": [
+    {
+     "w": "Buzzer.",
+     "s": 19.549,
+     "e": 19.976
+    },
+    {
+     "w": "Ball's",
+     "s": 19.976,
+     "e": 20.189
+    },
+    {
+     "w": "still",
+     "s": 20.189,
+     "e": 20.403
+    },
+    {
+     "w": "in",
+     "s": 20.403,
+     "e": 20.616
+    },
+    {
+     "w": "the",
+     "s": 20.616,
+     "e": 21.049
+    },
+    {
+     "w": "air.",
+     "s": 21.049,
+     "e": 21.263
+    },
+    {
+     "w": "Still",
+     "s": 21.263,
+     "e": 21.476
+    },
+    {
+     "w": "counts.",
+     "s": 21.476,
+     "e": 21.689
+    }
+   ]
+  },
+  {
+   "id": "notin",
+   "who": "bm_george",
+   "text": "That's not going in.",
+   "start": 21.841,
+   "end": 23.147,
+   "words": [
+    {
+     "w": "That's",
+     "s": 21.861,
+     "e": 22.181
+    },
+    {
+     "w": "not",
+     "s": 22.181,
+     "e": 22.501
+    },
+    {
+     "w": "going",
+     "s": 22.501,
+     "e": 22.821
+    },
+    {
+     "w": "in.",
+     "s": 22.821,
+     "e": 23.141
+    }
+   ]
+  },
+  {
+   "id": "swish",
+   "who": "af_heart",
+   "text": "Swish.",
+   "start": 23.647,
+   "end": 24.225,
+   "words": [
+    {
+     "w": "Swish.",
+     "s": 23.667,
+     "e": 24.217
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "who": "bm_george",
+   "text": "How?!",
+   "start": 25.025,
+   "end": 25.783,
+   "words": [
+    {
+     "w": "How?!",
+     "s": 25.045,
+     "e": 25.775
+    }
+   ]
+  },
+  {
+   "id": "rematch",
+   "who": "bm_george",
+   "text": "Rematch.",
+   "start": 26.283,
+   "end": 27.195,
+   "words": [
+    {
+     "w": "Rematch.",
+     "s": 26.303,
+     "e": 27.193
+    }
+   ]
+  }
+ ]
+}
