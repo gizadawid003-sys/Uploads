@@ -1,0 +1,30 @@
+{
+  "title": "The time will pass anyway (idea 61)",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "A year from now, you'll be a year older either way.", "tag": "THE CLOCK", "em": ["either"]}
+    ]},
+    {"speed": 1.02, "gap": 8, "lines": [
+      {"text": "Same clock. Two people.", "tag": "THE CHOICE", "em": ["two"]},
+      {"text": "One says he'll start when life calms down.", "tag": "THE CHOICE", "em": ["calms"]},
+      {"text": "The other starts today. Badly.", "tag": "THE CHOICE", "em": ["badly"]}
+    ]},
+    {"speed": 0.97, "gap": 10, "lines": [
+      {"text": "Twelve months pass for both of them.", "tag": "ONE YEAR LATER", "em": ["both"]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "One is still waiting for the right time.", "tag": "ONE YEAR LATER", "em": ["waiting"]},
+      {"text": "The other doesn't need it anymore.", "tag": "ONE YEAR LATER", "em": ["anymore"]}
+    ]},
+    {"speed": 0.98, "gap": 10, "lines": [
+      {"text": "The time passes either way.", "tag": "YOUR MOVE", "em": ["either"]},
+      {"text": "You just choose what it builds.", "tag": "YOUR MOVE", "em": ["builds"]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway"]}
+    ]}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "You'll never feel ready (idea 44)",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "You're waiting until you feel ready.", "tag": "THE WAIT", "em": ["ready"]}
+    ]},
+    {"speed": 1.03, "gap": 6, "lines": [
+      {"text": "Until you've got the perfect plan.", "tag": "THE WAIT", "em": ["plan"]},
+      {"text": "The right shoes.", "tag": "THE WAIT", "em": ["shoes"]},
+      {"text": "The right Monday.", "tag": "THE WAIT", "em": ["monday"]}
+    ]},
+    {"speed": 0.94, "gap": 10, "lines": [
+      {"text": "But that feeling never comes.", "tag": "THE TRUTH", "em": ["never"]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "Nobody walks into their first session ready.", "tag": "THE TRUTH", "em": ["nobody"]},
+      {"text": "They walk in nervous, and they start.", "tag": "THE TRUTH", "em": ["start"]}
+    ]},
+    {"speed": 1.0, "gap": 10, "lines": [
+      {"text": "Ready isn't something you wait for.", "tag": "THE TRUTH", "em": ["wait"]},
+      {"text": "It's what you become after you start.", "tag": "THE TRUTH", "em": ["after"]}
+    ]},
+    {"speed": 1.0, "gap": 10, "lines": [
+      {"text": "So start before you're ready.", "tag": "YOUR MOVE", "em": ["before"]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway"]}
+    ]}
+  ]
+}

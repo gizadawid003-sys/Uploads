@@ -14,6 +14,8 @@ import { SCREEN2_DURATION, Screen2Video } from "./glow/screen2/Screen2Video";
 import { TIRED_DURATION, TiredVideo } from "./glow/tired/TiredVideo";
 import { SAME24_DURATION, Same24Video } from "./glow/same24/scenes";
 import { STARE_DURATION, StareVideo } from "./glow/stare/scenes";
+import { READY5_DURATION, Ready5MusicVideo, Ready5Video } from "./glow/ready5/scenes";
+import { TIME5_DURATION, Time5MusicVideo, Time5Video } from "./glow/time5/scenes";
 import { STARE4_DURATION, Stare4MusicVideo, Stare4Video } from "./glow/stare4/scenes";
 import { SAME24V4_DURATION, Same24v4MusicVideo, Same24v4Video } from "./glow/same24v4/scenes";
 import { COMPOUND_DURATION, CompoundVideo } from "./glow/compound/CompoundVideo";
@@ -207,6 +209,38 @@ export const MyComposition = () => {
         id="StareVertical"
         component={StareVideo}
         durationInFrames={STARE_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Ready5Vertical"
+        component={Ready5Video}
+        durationInFrames={READY5_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Ready5MusicVertical"
+        component={Ready5MusicVideo}
+        durationInFrames={READY5_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Time5Vertical"
+        component={Time5Video}
+        durationInFrames={TIME5_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Time5MusicVertical"
+        component={Time5MusicVideo}
+        durationInFrames={TIME5_DURATION}
         fps={30}
         width={1080}
         height={1920}

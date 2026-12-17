@@ -36,7 +36,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    you in 6 months: `SixMonthsVertical`; nobody is coming: `NobodyVertical`; screen time: `ScreenVertical`;
    consistency vs intensity: `ConsistencyVertical`; v2 no time to train: `Screen2Vertical`;
    v2 too tired: `TiredVertical`; v3 same 24 hours: `Same24Vertical`; v3 gym stare: `StareVertical`;
-   v4 gym stare: `Stare4Vertical` / `Stare4MusicVertical`; v4 same 24 hours: `Same24v4Vertical` / `Same24v4MusicVertical`.
+   v4 gym stare: `Stare4Vertical` / `Stare4MusicVertical`; v4 same 24 hours: `Same24v4Vertical` / `Same24v4MusicVertical`;
+   v5 never feel ready: `Ready5Vertical` / `Ready5MusicVertical`; v5 time passes anyway: `Time5Vertical` / `Time5MusicVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -124,3 +125,21 @@ CapCut-style yellow karaoke pills and thick blob figures read as auto-generated.
 - **Encoding:** grain + line boil make Remotion's default render ~110 MB; re-encode samples with
   `ffmpeg -c:v libx264 -crf 20 -preset slow -c:a copy -movflags +faststart` (GitHub's limit is 100 MB).
 - **Whisper:** base.en can loop/hallucinate on a long chunk; if a transcript looks garbled, transcribe 4-7 s segments.
+
+## v5 standard (17 Dec 2026 review: v4 "looks horrible… artificial… make it more basic, the stick man looks bad"; supersedes v4 visuals)
+
+Looked at the reference figures at full resolution: sq.mindset / dlf.visuals figures have NO FACE. The cartoon faces
+(eyes, angry brows, mouths) were the main thing making ours look cheap; the on-twos line boil looked glitchy.
+Use `src/glow/kit5.tsx`; see `src/glow/ready5/` and `src/glow/time5/`. Voice and music bed stay as in v4.
+
+- **Figure `Fig`:** ring head (black fill, no face), thin glowing white lines, long legs (`rig5`), small on screen
+  (~20% of height, `s` ≈ 1.05-1.2), SMOOTH motion (no twos, no boil). Emotion through posture only (`P5`: stand, wait,
+  slump, think, sit, rack, press, point; `walk5`). Props drawn as line art (`Bar5`, a bench as 3 lines).
+- **Stage:** `Backdrop5` (black, soft grey glow behind the action, faint twinkling stars), `FloorLine`, `Vignette`.
+  No grain, no HUD rings, no giant background words, no spotlights.
+- **Captions `Cap5`:** the whole sentence in plain bold white caps; unspoken words dark grey (#474747); the key word
+  (`em`) gets a white underline as it is said. White chapter pill above. No serif, no yellow, no karaoke pills.
+- **Graphics:** small outlined `Pill` labels, `Dash` connectors that draw themselves, `Meter` (labelled progress bar
+  with %), `Clock` (tick ring + hand). One simple graphic per beat. Monochrome: no accent colour.
+- **Camera:** still; at most a slow push-in per section and clean cuts. No shakes, no zoom kicks.
+- New ideas come from the 500-idea list (`ideas.txt`, also the shared doc): pick ones not made yet.

@@ -1,0 +1,410 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 604
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 604,
+  "beats": [],
+  "file": "vo/time5/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 80,
+      "text": "A year from now, you'll be a year older either way.",
+      "words": [
+        {
+          "w": "A",
+          "t": 0.0
+        },
+        {
+          "w": "year",
+          "t": 0.38
+        },
+        {
+          "w": "from",
+          "t": 0.577
+        },
+        {
+          "w": "now,",
+          "t": 0.722
+        },
+        {
+          "w": "you'll",
+          "t": 0.918
+        },
+        {
+          "w": "be",
+          "t": 1.25
+        },
+        {
+          "w": "a",
+          "t": 1.368
+        },
+        {
+          "w": "year",
+          "t": 1.495
+        },
+        {
+          "w": "older",
+          "t": 1.708
+        },
+        {
+          "w": "either",
+          "t": 1.969
+        },
+        {
+          "w": "way.",
+          "t": 2.344
+        }
+      ],
+      "tag": "THE CLOCK",
+      "em": [
+        "either"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 88,
+      "durationInFrames": 44,
+      "text": "Same clock. Two people.",
+      "words": [
+        {
+          "w": "Same",
+          "t": 0.0
+        },
+        {
+          "w": "clock.",
+          "t": 0.468
+        },
+        {
+          "w": "Two",
+          "t": 0.777
+        },
+        {
+          "w": "people.",
+          "t": 1.225
+        }
+      ],
+      "tag": "THE CHOICE",
+      "em": [
+        "two"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 131,
+      "durationInFrames": 72,
+      "text": "One says he'll start when life calms down.",
+      "words": [
+        {
+          "w": "One",
+          "t": 0.0
+        },
+        {
+          "w": "says",
+          "t": 0.304
+        },
+        {
+          "w": "he'll",
+          "t": 0.564
+        },
+        {
+          "w": "start",
+          "t": 0.82
+        },
+        {
+          "w": "when",
+          "t": 1.13
+        },
+        {
+          "w": "life",
+          "t": 1.377
+        },
+        {
+          "w": "calms",
+          "t": 1.624
+        },
+        {
+          "w": "down.",
+          "t": 2.01
+        }
+      ],
+      "tag": "THE CHOICE",
+      "em": [
+        "calms"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 203,
+      "durationInFrames": 62,
+      "text": "The other starts today. Badly.",
+      "words": [
+        {
+          "w": "The",
+          "t": 0.0
+        },
+        {
+          "w": "other",
+          "t": 0.378
+        },
+        {
+          "w": "starts",
+          "t": 0.515
+        },
+        {
+          "w": "today.",
+          "t": 0.926
+        },
+        {
+          "w": "Badly.",
+          "t": 1.413
+        }
+      ],
+      "tag": "THE CHOICE",
+      "em": [
+        "badly"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 275,
+      "durationInFrames": 55,
+      "text": "Twelve months pass for both of them.",
+      "words": [
+        {
+          "w": "Twelve",
+          "t": 0.0
+        },
+        {
+          "w": "months",
+          "t": 0.537
+        },
+        {
+          "w": "pass",
+          "t": 0.8
+        },
+        {
+          "w": "for",
+          "t": 1.13
+        },
+        {
+          "w": "both",
+          "t": 1.298
+        },
+        {
+          "w": "of",
+          "t": 1.473
+        },
+        {
+          "w": "them.",
+          "t": 1.714
+        }
+      ],
+      "tag": "ONE YEAR LATER",
+      "em": [
+        "both"
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 339,
+      "durationInFrames": 55,
+      "text": "One is still waiting for the right time.",
+      "words": [
+        {
+          "w": "One",
+          "t": 0.0
+        },
+        {
+          "w": "is",
+          "t": 0.418
+        },
+        {
+          "w": "still",
+          "t": 0.592
+        },
+        {
+          "w": "waiting",
+          "t": 0.788
+        },
+        {
+          "w": "for",
+          "t": 1.036
+        },
+        {
+          "w": "the",
+          "t": 1.259
+        },
+        {
+          "w": "right",
+          "t": 1.319
+        },
+        {
+          "w": "time.",
+          "t": 1.489
+        }
+      ],
+      "tag": "ONE YEAR LATER",
+      "em": [
+        "waiting"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 393,
+      "durationInFrames": 62,
+      "text": "The other doesn't need it anymore.",
+      "words": [
+        {
+          "w": "The",
+          "t": 0.0
+        },
+        {
+          "w": "other",
+          "t": 0.66
+        },
+        {
+          "w": "doesn't",
+          "t": 0.856
+        },
+        {
+          "w": "need",
+          "t": 1.189
+        },
+        {
+          "w": "it",
+          "t": 1.389
+        },
+        {
+          "w": "anymore.",
+          "t": 1.523
+        }
+      ],
+      "tag": "ONE YEAR LATER",
+      "em": [
+        "anymore"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 465,
+      "durationInFrames": 44,
+      "text": "The time passes either way.",
+      "words": [
+        {
+          "w": "The",
+          "t": 0.0
+        },
+        {
+          "w": "time",
+          "t": 0.279
+        },
+        {
+          "w": "passes",
+          "t": 0.658
+        },
+        {
+          "w": "either",
+          "t": 0.994
+        },
+        {
+          "w": "way.",
+          "t": 1.225
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "either"
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 508,
+      "durationInFrames": 48,
+      "text": "You just choose what it builds.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "just",
+          "t": 0.526
+        },
+        {
+          "w": "choose",
+          "t": 0.586
+        },
+        {
+          "w": "what",
+          "t": 0.909
+        },
+        {
+          "w": "it",
+          "t": 1.106
+        },
+        {
+          "w": "builds.",
+          "t": 1.18
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "builds"
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 564,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway"
+      ],
+      "para": 5
+    }
+  ]
+}

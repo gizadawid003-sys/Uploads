@@ -22,7 +22,7 @@ from scipy.signal import butter, lfilter, sosfilt
 SR = 48000
 BPM = 84
 BEAT = 60 / BPM
-TWIST_TAGS = {"REALITY", "THE TWIST"}
+TWIST_TAGS = {"REALITY", "THE TWIST", "THE TRUTH", "ONE YEAR LATER"}
 
 # A minor: Am - F - C - G, one bar (4 beats) each
 CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
@@ -45,7 +45,7 @@ def lowpass(x, fc, order=2):
 
 def env_adsr(n, a, r):
     e = np.ones(n)
-    na, nr = int(a * SR), int(r * SR)
+    na, nr = min(int(a * SR), n // 2), min(int(r * SR), n // 2)
     e[:na] = np.linspace(0, 1, na)
     e[n - nr:] *= np.linspace(1, 0, nr)
     return e

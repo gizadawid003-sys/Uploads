@@ -109,3 +109,15 @@ Nobody at the gym is watching you. They're all too busy worrying about themselve
 Day 30 is where most people quit. Day 365 is where it pays off 📈 Be honest, which one are you right now? 👇
 
 #gymtok #glowup #discipline #gymmotivation #showupanyway
+
+## v5: You'll never feel ready (`Ready5Vertical` / `Ready5MusicVertical`, idea 44)
+
+The "ready" feeling you're waiting for isn't coming 🫠 Save this for the next time you say "Monday" 💾
+
+#gymtok #beginnergym #discipline #gymmotivation #showupanyway
+
+## v5: The time will pass anyway (`Time5Vertical` / `Time5MusicVertical`, idea 61)
+
+You'll be a year older either way. The only question is what you build with it ⏳ Which one are you right now? 👇
+
+#gymtok #discipline #glowup #gymmotivation #showupanyway
