@@ -471,9 +471,19 @@ export const rig = (x: number, y: number, s: number, p: Pose, bulk = 0) => {
 
 export type Mood = "neutral" | "tired" | "sad" | "shock" | "scared" | "determined" | "happy" | "smug" | "laugh" | "focus" | "stare";
 
-export const Face: React.FC<{ x: number; y: number; r: number; mood: Mood; look?: number; blinkSeed?: number }> = ({ x, y, r, mood, look = 0, blinkSeed = 0 }) => {
-  const frame = useCurrentFrame();
-  const k = "#050505";
+export const Face: React.FC<{ x: number; y: number; r: number; mood: Mood; look?: number; blinkSeed?: number; ink?: string; at?: number }> = ({
+  x,
+  y,
+  r,
+  mood,
+  look = 0,
+  blinkSeed = 0,
+  ink = "#050505",
+  at,
+}) => {
+  const now = useCurrentFrame();
+  const frame = at ?? now;
+  const k = ink;
   const s = r / 30;
   const blink = (frame + blinkSeed) % 76 < 3 && !["shock", "scared", "laugh", "happy", "focus"].includes(mood);
   const ex = 10 * s;
@@ -486,7 +496,7 @@ export const Face: React.FC<{ x: number; y: number; r: number; mood: Mood; look?
       return [-1, 1].map((d) => (
         <g key={d}>
           <circle cx={x + d * ex + lx} cy={ey} r={6.4 * s} fill={k} />
-          <circle cx={x + d * ex + lx + 1.6 * s} cy={ey - 1.8 * s} r={1.8 * s} fill="#fff" />
+          <circle cx={x + d * ex + lx + 1.6 * s} cy={ey - 1.8 * s} r={1.8 * s} fill={ink === "#050505" ? "#fff" : "#000"} />
         </g>
       ));
     if (mood === "happy" || mood === "laugh")

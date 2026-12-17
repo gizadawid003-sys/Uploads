@@ -1,0 +1,40 @@
+{
+  "title": "Everyone at the gym will stare (v4)",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "You're scared to walk into the gym, right?", "tag": "THE FEAR", "em": ["scared"]}
+    ]},
+    {"speed": 1.0, "gap": 6, "lines": [
+      {"text": "You think everyone's gonna stare at you.", "tag": "THE FEAR", "em": ["stare"]},
+      {"text": "Judge your form.", "tag": "THE FEAR", "em": ["judge"]},
+      {"text": "Laugh at how light you lift.", "tag": "THE FEAR", "em": ["laugh"]}
+    ]},
+    {"speed": 0.94, "gap": 9, "lines": [
+      {"text": "So you go home. Again.", "tag": "THE FEAR", "em": ["again"]}
+    ]},
+    {"speed": 1.05, "gap": 14, "lines": [
+      {"text": "But here's what actually happens.", "tag": "REALITY", "em": ["actually"]}
+    ]},
+    {"speed": 1.04, "gap": 6, "lines": [
+      {"text": "You walk in, and nobody even looks up.", "tag": "REALITY", "em": ["nobody"]}
+    ]},
+    {"speed": 1.07, "gap": 7, "lines": [
+      {"text": "That guy's on his phone.", "tag": "REALITY", "em": ["phone"]},
+      {"text": "He's filming himself.", "tag": "REALITY", "em": ["himself"]},
+      {"text": "And the big guy? He's in his own world.", "tag": "REALITY", "em": ["own"]}
+    ]},
+    {"speed": 1.03, "gap": 8, "lines": [
+      {"text": "Everyone in there is too busy worrying about themselves.", "tag": "THE TRUTH", "em": ["themselves"]}
+    ]},
+    {"speed": 0.97, "gap": 10, "lines": [
+      {"text": "And every single one of them started with the empty bar.", "tag": "THE TRUTH", "em": ["empty"]}
+    ]},
+    {"speed": 1.04, "gap": 10, "lines": [
+      {"text": "So go be the beginner.", "tag": "YOUR MOVE", "em": ["beginner"]},
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway"]}
+    ]}
+  ]
+}

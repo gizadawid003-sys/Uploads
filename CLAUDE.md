@@ -94,3 +94,22 @@ empty, one static wide shot, flat black background, dimmed "upcoming" caption wo
 - **Sound:** `sub.wav` on every cut, `click.wav` on labels, `swish.wav` on camera moves (`scripts/make_audio_v3.py`).
   Fill every pause > 0.35 s with a lead-in SFX (heartbeat, whoosh).
 - **Formats that work:** split-screen "same X, two choices" (5M-view reference) and imagined-vs-reality.
+
+## v4 standard (17 Dec 2026 review: "still looks artificial"; supersedes v3 where they differ)
+
+The owner's reference uploads (@cryothum, @sq.mindset, @dlf.visuals, @cluberich) were measured: they are RESTRAINED.
+Thin lines, calm camera, lots of black, one accent colour, one big moment. v3's constant punches/shakes/flashes,
+CapCut-style yellow karaoke pills and thick blob figures read as auto-generated. Use `src/glow/kit4.tsx`; see `src/glow/stare4/`.
+
+- **Voice (`scripts/make_voiceover_v4.py`, script format `scripts/videos/stare4.json`):** one Kokoro take per
+  paragraph (not per line), `af_heart` 0.5 + `af_sarah` 0.5 (≈30% more pitch movement than heart+bella),
+  +4 dB stress on each line's `em` word, varied paragraph gaps, small-room reverb, -58 dBFS room tone (never digital
+  silence), one mastering chain to -15 LUFS. Play the single `voice.wav` at volume 0.85 (SFX headroom).
+  Run: `python scripts/make_voiceover_v4.py <kokoro.onnx> <voices.bin> . <video>`.
+- **Figures:** `Stick4`: thin line, animated ON TWOS (`twos(frame)` for every pose input), slight line boil.
+- **Captions:** `Captions4`: whole sentence on screen, unspoken words grey, spoken white, the stressed word in
+  italic Instrument Serif yellow; chapter pill above (THE FEAR / REALITY / THE TRUTH / YOUR MOVE from each line's `tag`).
+- **Stake counter:** `Stake` top-left (label + number that counts, e.g. TIMES YOU WENT HOME 2→3, PEOPLE WATCHING YOU 3→0).
+- **Camera:** slow push-ins and clean cuts per beat, no shakes, no punch zooms except ONE hit at the twist.
+- **Sound:** quieter SFX (0.15-0.3), no tick per caption chunk; heartbeat under the fear section, sub at the twist.
+- Bubbles/labels: `Bubble4` (outlined), `Label4` (small caps + hairline underline). No solid pills except the chapter pill.

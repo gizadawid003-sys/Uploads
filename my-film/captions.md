@@ -97,3 +97,9 @@ Same age. Same 24 hours. One year later 👀 Be honest: which one are you right 
 Scared to go to the gym because everyone will stare? Watch what actually happens 👀 Send this to someone who needs to hear it 💾
 
 #gymanxiety #gymtok #beginnergym #gymmotivation #discipline
+
+## v4: Everyone at the gym will stare, remake (`Stare4Vertical`)
+
+Nobody at the gym is watching you. They're all too busy worrying about themselves 🫠 Send this to the friend who keeps "starting Monday" 💾
+
+#gymanxiety #gymtok #beginnergym #gymmotivation #showupanyway

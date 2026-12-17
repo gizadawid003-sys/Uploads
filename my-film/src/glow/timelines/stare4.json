@@ -1,0 +1,562 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 800
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 800,
+  "beats": [],
+  "file": "vo/stare4/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 58,
+      "text": "You're scared to walk into the gym, right?",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "scared",
+          "t": 0.389
+        },
+        {
+          "w": "to",
+          "t": 0.709
+        },
+        {
+          "w": "walk",
+          "t": 0.9
+        },
+        {
+          "w": "into",
+          "t": 1.031
+        },
+        {
+          "w": "the",
+          "t": 1.297
+        },
+        {
+          "w": "gym,",
+          "t": 1.394
+        },
+        {
+          "w": "right?",
+          "t": 1.562
+        }
+      ],
+      "tag": "THE FEAR",
+      "em": [
+        "scared"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 63,
+      "durationInFrames": 54,
+      "text": "You think everyone's gonna stare at you.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "think",
+          "t": 0.384
+        },
+        {
+          "w": "everyone's",
+          "t": 0.582
+        },
+        {
+          "w": "gonna",
+          "t": 1.138
+        },
+        {
+          "w": "stare",
+          "t": 1.352
+        },
+        {
+          "w": "at",
+          "t": 1.522
+        },
+        {
+          "w": "you.",
+          "t": 1.626
+        }
+      ],
+      "tag": "THE FEAR",
+      "em": [
+        "stare"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 117,
+      "durationInFrames": 32,
+      "text": "Judge your form.",
+      "words": [
+        {
+          "w": "Judge",
+          "t": 0.0
+        },
+        {
+          "w": "your",
+          "t": 0.606
+        },
+        {
+          "w": "form.",
+          "t": 0.724
+        }
+      ],
+      "tag": "THE FEAR",
+      "em": [
+        "judge"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 148,
+      "durationInFrames": 54,
+      "text": "Laugh at how light you lift.",
+      "words": [
+        {
+          "w": "Laugh",
+          "t": 0.0
+        },
+        {
+          "w": "at",
+          "t": 0.467
+        },
+        {
+          "w": "how",
+          "t": 0.732
+        },
+        {
+          "w": "light",
+          "t": 0.885
+        },
+        {
+          "w": "you",
+          "t": 1.161
+        },
+        {
+          "w": "lift.",
+          "t": 1.407
+        }
+      ],
+      "tag": "THE FEAR",
+      "em": [
+        "laugh"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 211,
+      "durationInFrames": 50,
+      "text": "So you go home. Again.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "you",
+          "t": 0.47
+        },
+        {
+          "w": "go",
+          "t": 0.627
+        },
+        {
+          "w": "home.",
+          "t": 0.767
+        },
+        {
+          "w": "Again.",
+          "t": 0.982
+        }
+      ],
+      "tag": "THE FEAR",
+      "em": [
+        "again"
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 274,
+      "durationInFrames": 48,
+      "text": "But here's what actually happens.",
+      "words": [
+        {
+          "w": "But",
+          "t": 0.0
+        },
+        {
+          "w": "here's",
+          "t": 0.403
+        },
+        {
+          "w": "what",
+          "t": 0.57
+        },
+        {
+          "w": "actually",
+          "t": 0.778
+        },
+        {
+          "w": "happens.",
+          "t": 1.122
+        }
+      ],
+      "tag": "REALITY",
+      "em": [
+        "actually"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 327,
+      "durationInFrames": 63,
+      "text": "You walk in, and nobody even looks up.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "walk",
+          "t": 0.367
+        },
+        {
+          "w": "in,",
+          "t": 0.559
+        },
+        {
+          "w": "and",
+          "t": 0.731
+        },
+        {
+          "w": "nobody",
+          "t": 0.933
+        },
+        {
+          "w": "even",
+          "t": 1.388
+        },
+        {
+          "w": "looks",
+          "t": 1.7
+        },
+        {
+          "w": "up.",
+          "t": 1.871
+        }
+      ],
+      "tag": "REALITY",
+      "em": [
+        "nobody"
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 397,
+      "durationInFrames": 36,
+      "text": "That guy's on his phone.",
+      "words": [
+        {
+          "w": "That",
+          "t": 0.0
+        },
+        {
+          "w": "guy's",
+          "t": 0.402
+        },
+        {
+          "w": "on",
+          "t": 0.676
+        },
+        {
+          "w": "his",
+          "t": 0.784
+        },
+        {
+          "w": "phone.",
+          "t": 0.973
+        }
+      ],
+      "tag": "REALITY",
+      "em": [
+        "phone"
+      ],
+      "para": 5
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 432,
+      "durationInFrames": 38,
+      "text": "He's filming himself.",
+      "words": [
+        {
+          "w": "He's",
+          "t": 0.0
+        },
+        {
+          "w": "filming",
+          "t": 0.547
+        },
+        {
+          "w": "himself.",
+          "t": 0.823
+        }
+      ],
+      "tag": "REALITY",
+      "em": [
+        "himself"
+      ],
+      "para": 5
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 469,
+      "durationInFrames": 62,
+      "text": "And the big guy? He's in his own world.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "the",
+          "t": 0.379
+        },
+        {
+          "w": "big",
+          "t": 0.537
+        },
+        {
+          "w": "guy?",
+          "t": 0.597
+        },
+        {
+          "w": "He's",
+          "t": 0.807
+        },
+        {
+          "w": "in",
+          "t": 1.213
+        },
+        {
+          "w": "his",
+          "t": 1.336
+        },
+        {
+          "w": "own",
+          "t": 1.623
+        },
+        {
+          "w": "world.",
+          "t": 1.709
+        }
+      ],
+      "tag": "REALITY",
+      "em": [
+        "own"
+      ],
+      "para": 5
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 539,
+      "durationInFrames": 84,
+      "text": "Everyone in there is too busy worrying about themselves.",
+      "words": [
+        {
+          "w": "Everyone",
+          "t": 0.0
+        },
+        {
+          "w": "in",
+          "t": 0.627
+        },
+        {
+          "w": "there",
+          "t": 0.743
+        },
+        {
+          "w": "is",
+          "t": 0.896
+        },
+        {
+          "w": "too",
+          "t": 0.956
+        },
+        {
+          "w": "busy",
+          "t": 1.099
+        },
+        {
+          "w": "worrying",
+          "t": 1.362
+        },
+        {
+          "w": "about",
+          "t": 1.81
+        },
+        {
+          "w": "themselves.",
+          "t": 2.191
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "themselves"
+      ],
+      "para": 6
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 632,
+      "durationInFrames": 85,
+      "text": "And every single one of them started with the empty bar.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "every",
+          "t": 0.375
+        },
+        {
+          "w": "single",
+          "t": 0.672
+        },
+        {
+          "w": "one",
+          "t": 0.927
+        },
+        {
+          "w": "of",
+          "t": 1.102
+        },
+        {
+          "w": "them",
+          "t": 1.211
+        },
+        {
+          "w": "started",
+          "t": 1.375
+        },
+        {
+          "w": "with",
+          "t": 1.743
+        },
+        {
+          "w": "the",
+          "t": 1.973
+        },
+        {
+          "w": "empty",
+          "t": 2.063
+        },
+        {
+          "w": "bar.",
+          "t": 2.509
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "empty"
+      ],
+      "para": 7
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 726,
+      "durationInFrames": 36,
+      "text": "So go be the beginner.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "go",
+          "t": 0.409
+        },
+        {
+          "w": "be",
+          "t": 0.597
+        },
+        {
+          "w": "the",
+          "t": 0.737
+        },
+        {
+          "w": "beginner.",
+          "t": 0.907
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "beginner"
+      ],
+      "para": 8
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 762,
+      "durationInFrames": 27,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.374
+        },
+        {
+          "w": "anyway.",
+          "t": 0.526
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway"
+      ],
+      "para": 8
+    }
+  ]
+}

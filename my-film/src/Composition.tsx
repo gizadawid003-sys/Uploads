@@ -14,6 +14,7 @@ import { SCREEN2_DURATION, Screen2Video } from "./glow/screen2/Screen2Video";
 import { TIRED_DURATION, TiredVideo } from "./glow/tired/TiredVideo";
 import { SAME24_DURATION, Same24Video } from "./glow/same24/scenes";
 import { STARE_DURATION, StareVideo } from "./glow/stare/scenes";
+import { STARE4_DURATION, Stare4Video } from "./glow/stare4/scenes";
 import { COMPOUND_DURATION, CompoundVideo } from "./glow/compound/CompoundVideo";
 import {
   MOTIVATION_DURATION,
@@ -205,6 +206,14 @@ export const MyComposition = () => {
         id="StareVertical"
         component={StareVideo}
         durationInFrames={STARE_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Stare4Vertical"
+        component={Stare4Video}
+        durationInFrames={STARE4_DURATION}
         fps={30}
         width={1080}
         height={1920}
