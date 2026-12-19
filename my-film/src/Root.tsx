@@ -1,6 +1,8 @@
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
 import { FreezeVideo, FREEZE_FRAMES } from "./freeze/FreezeVideo";
 import { HoopsVideo, HOOPS_FRAMES } from "./hoops/HoopsVideo";
+import { PennyVideo, PENNY_FRAMES } from "./penny/PennyVideo";
+import { DropVideo, DROP_FRAMES } from "./drop/DropVideo";
 import { SunoutVideo, SUNOUT_FRAMES } from "./sunout/SunoutVideo";
 import { SpoonVideo, SPOON_FRAMES } from "./spoon/SpoonVideo";
 import { TunnelVideo, TUNNEL_FRAMES } from "./tunnel/TunnelVideo";
@@ -52,6 +54,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="AntsForYou" component={AntsVideo} durationInFrames={ANTS_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="SunVanished" component={SunoutVideo} durationInFrames={SUNOUT_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="InfiniteIQ" component={HoopsVideo} durationInFrames={HOOPS_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="PennyOrMillion" component={PennyVideo} durationInFrames={PENNY_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="PhoneDrop" component={DropVideo} durationInFrames={DROP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="StopTime" component={FreezeVideo} durationInFrames={FREEZE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EarthStops" component={SpinVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />

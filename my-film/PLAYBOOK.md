@@ -92,3 +92,27 @@ Rules learned from real numbers. Update the scoreboard after every post.
 - [ ] **Shot changes about every 1.5–2.5 s.** In-shot camera moves count, but a static wide shot over 3 s is banned.
 
 **Track:** like rate = likes ÷ views, per video. The target is 4% or more. If the like prompt raises likes but cuts average watch time, move the prompt later.
+
+## v4: attention audit (added 19 Dec 2026)
+
+**Self-review of the last batch (Sun, Stop-time, Infinite-IQ):** the ideas were fine; attention leaked in small ways.
+
+**What went wrong:**
+- **Cluttered first frame.** A big white title box plus a scorebug buried the subject. The eye had three things to read before it saw Pip.
+- **Too many overlays at once.** Up to four labels on screen in the explainer beats.
+- **Shots with no face.** The basketball speed shot was from behind.
+- **Explainer sag.** About 12 s of "how it works" with no new image or number change: this is the retention dip.
+- **Jargon.** Formulas and physics words make the viewer feel like they're in class. Scroll.
+- **Comment bait only at the end.** By then most viewers have gone.
+- **Too long.** About 27 s.
+
+**Rules (non-negotiable from now on):**
+- [ ] **Frame 0 = motion + face + claim.** A sound hit on frame 0. The hook tag is one compact line (a pill, not a box).
+- [ ] **One focal point at a time.** No more than two text elements plus captions on screen.
+- [ ] **A face in every shot.** If the subject is an object (phone, coin), a reaction face cuts in within 2 s.
+- [ ] **A mini-payoff every ~3 s.** This can be a number jump, a reveal, a joke or a new place.
+- [ ] **Second person and the viewer's own stuff.** Use "your phone", "your money", not "an object".
+- [ ] **Vote or guess prompt at 2–5 s.** Examples: "COMMENT: CASE or PENNY", "WHY? GUESS IN THE COMMENTS".
+- [ ] **No formulas on screen.** Say it in pub words: "hits as hard as the 20th floor".
+- [ ] **A real-world receipt near the end.** One true story or number the viewer can check. It earns the share.
+- [ ] **Target length 22–26 s.**
