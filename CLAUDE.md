@@ -38,7 +38,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    v2 too tired: `TiredVertical`; v3 same 24 hours: `Same24Vertical`; v3 gym stare: `StareVertical`;
    v4 gym stare: `Stare4Vertical` / `Stare4MusicVertical`; v4 same 24 hours: `Same24v4Vertical` / `Same24v4MusicVertical`;
    v5 never feel ready: `Ready5Vertical` / `Ready5MusicVertical`; v5 time passes anyway: `Time5Vertical` / `Time5MusicVertical`;
-   v5 school won't make you rich: `School5Vertical` / `School5MusicVertical`; v5 they planned your life: `Plan5Vertical` / `Plan5MusicVertical`.
+   v5 school won't make you rich: `School5Vertical` / `School5MusicVertical`; v5 they planned your life: `Plan5Vertical` / `Plan5MusicVertical`;
+   v6 they'll ask how you did it: `Laugh6Vertical` / `Laugh6MusicVertical`; v6 this is your sign: `Sign6Vertical` / `Sign6MusicVertical`.
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -144,3 +145,16 @@ Use `src/glow/kit5.tsx`; see `src/glow/ready5/` and `src/glow/time5/`. Voice and
   with %), `Clock` (tick ring + hand). One simple graphic per beat. Monochrome: no accent colour.
 - **Camera:** still; at most a slow push-in per section and clean cuts. No shakes, no zoom kicks.
 - New ideas come from the 500-idea list (`ideas.txt`, also the shared doc): pick ones not made yet.
+
+## v6 additions (19 Dec 2026: "make them more consumerist… people who want to be rich but have no direction… hook them so they like and follow")
+
+Keeps the v5 look; fixes v5 frames that were mostly empty and a frame 0 of grey text. `src/glow/kit6.tsx`; see `src/glow/laugh6/`, `src/glow/sign6/`.
+
+- **Frame 0 = `HookTitle`:** the first line as a giant all-white 92px title (em word underlined); `Cap5` starts from line 2.
+- **Bigger, lower stage:** `FLOOR6` 1450, figures `S6` 1.4; labels at y≈1510.
+- **Numbers on screen:** money/day/screen-time counters that count up (`Counter6`, `money()`), a top-left stake that flips at the twist
+  (PEOPLE LAUGHING 5 → PEOPLE ASKING HOW 3).
+- **Relatable props:** phone feed of other people's rich lives, message cards (`Notif`), inner-voice `Bubble6`, bed/desk/laptop line art.
+- **Audience = wants to be rich, no direction:** call them out in their exact moment (1 a.m. in bed, laughed at for the dream), no how-to; twist voice
+  per paragraph (`"voice": {"af_bella": 0.6, "af_sarah": 0.4}` in the script, now supported by `make_voiceover_v4.py`).
+- **Follow trigger:** `Follow6` pill under "Show up anyway." ("FOLLOW IF THIS WAS YOUR SIGN"), text only, no extra voice time.

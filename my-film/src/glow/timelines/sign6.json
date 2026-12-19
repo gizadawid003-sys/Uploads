@@ -1,0 +1,436 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 641
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 641,
+  "beats": [],
+  "file": "vo/sign6/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 90,
+      "text": "It's one a.m. You're in bed, wanting a different life.",
+      "words": [
+        {
+          "w": "It's",
+          "t": 0.0
+        },
+        {
+          "w": "one",
+          "t": 0.324
+        },
+        {
+          "w": "a.m.",
+          "t": 0.605
+        },
+        {
+          "w": "You're",
+          "t": 1.072
+        },
+        {
+          "w": "in",
+          "t": 1.422
+        },
+        {
+          "w": "bed,",
+          "t": 1.514
+        },
+        {
+          "w": "wanting",
+          "t": 1.648
+        },
+        {
+          "w": "a",
+          "t": 2.156
+        },
+        {
+          "w": "different",
+          "t": 2.216
+        },
+        {
+          "w": "life.",
+          "t": 2.689
+        }
+      ],
+      "tag": "1 AM",
+      "em": [
+        "different"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 95,
+      "durationInFrames": 37,
+      "text": "You watch them buy the car.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "watch",
+          "t": 0.367
+        },
+        {
+          "w": "them",
+          "t": 0.603
+        },
+        {
+          "w": "buy",
+          "t": 0.8
+        },
+        {
+          "w": "the",
+          "t": 0.99
+        },
+        {
+          "w": "car.",
+          "t": 1.137
+        }
+      ],
+      "tag": "1 AM",
+      "em": [
+        "car."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 132,
+      "durationInFrames": 25,
+      "text": "Quit the job.",
+      "words": [
+        {
+          "w": "Quit",
+          "t": 0.0
+        },
+        {
+          "w": "the",
+          "t": 0.397
+        },
+        {
+          "w": "job.",
+          "t": 0.712
+        }
+      ],
+      "tag": "1 AM",
+      "em": [
+        "job."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 157,
+      "durationInFrames": 30,
+      "text": "Travel the world.",
+      "words": [
+        {
+          "w": "Travel",
+          "t": 0.0
+        },
+        {
+          "w": "the",
+          "t": 0.498
+        },
+        {
+          "w": "world.",
+          "t": 0.747
+        }
+      ],
+      "tag": "1 AM",
+      "em": [
+        "world."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 186,
+      "durationInFrames": 42,
+      "text": "And you think, why not me?",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "you",
+          "t": 0.326
+        },
+        {
+          "w": "think,",
+          "t": 0.419
+        },
+        {
+          "w": "why",
+          "t": 0.632
+        },
+        {
+          "w": "not",
+          "t": 0.995
+        },
+        {
+          "w": "me?",
+          "t": 1.276
+        }
+      ],
+      "tag": "1 AM",
+      "em": [
+        "me?"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 238,
+      "durationInFrames": 52,
+      "text": "Here's the part nobody posts.",
+      "words": [
+        {
+          "w": "Here's",
+          "t": 0.0
+        },
+        {
+          "w": "the",
+          "t": 0.572
+        },
+        {
+          "w": "part",
+          "t": 0.712
+        },
+        {
+          "w": "nobody",
+          "t": 0.907
+        },
+        {
+          "w": "posts.",
+          "t": 1.382
+        }
+      ],
+      "tag": "1 AM",
+      "em": [
+        "posts."
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 303,
+      "durationInFrames": 67,
+      "text": "Every one of them started exactly where you are.",
+      "words": [
+        {
+          "w": "Every",
+          "t": 0.0
+        },
+        {
+          "w": "one",
+          "t": 0.489
+        },
+        {
+          "w": "of",
+          "t": 0.622
+        },
+        {
+          "w": "them",
+          "t": 0.682
+        },
+        {
+          "w": "started",
+          "t": 0.865
+        },
+        {
+          "w": "exactly",
+          "t": 1.17
+        },
+        {
+          "w": "where",
+          "t": 1.606
+        },
+        {
+          "w": "you",
+          "t": 1.873
+        },
+        {
+          "w": "are.",
+          "t": 2.002
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "exactly"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 369,
+      "durationInFrames": 61,
+      "text": "Broke. Lost. No plan.",
+      "words": [
+        {
+          "w": "Broke.",
+          "t": 0.0
+        },
+        {
+          "w": "Lost.",
+          "t": 0.676
+        },
+        {
+          "w": "No",
+          "t": 1.24
+        },
+        {
+          "w": "plan.",
+          "t": 1.491
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "plan."
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 440,
+      "durationInFrames": 83,
+      "text": "The only difference? They stopped watching, and started.",
+      "words": [
+        {
+          "w": "The",
+          "t": 0.0
+        },
+        {
+          "w": "only",
+          "t": 0.255
+        },
+        {
+          "w": "difference?",
+          "t": 0.624
+        },
+        {
+          "w": "They",
+          "t": 1.031
+        },
+        {
+          "w": "stopped",
+          "t": 1.337
+        },
+        {
+          "w": "watching,",
+          "t": 1.603
+        },
+        {
+          "w": "and",
+          "t": 2.13
+        },
+        {
+          "w": "started.",
+          "t": 2.296
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "started."
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 522,
+      "durationInFrames": 72,
+      "text": "So put the phone down. This is your sign.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "put",
+          "t": 0.085
+        },
+        {
+          "w": "the",
+          "t": 0.598
+        },
+        {
+          "w": "phone",
+          "t": 0.719
+        },
+        {
+          "w": "down.",
+          "t": 0.779
+        },
+        {
+          "w": "This",
+          "t": 1.353
+        },
+        {
+          "w": "is",
+          "t": 1.795
+        },
+        {
+          "w": "your",
+          "t": 1.854
+        },
+        {
+          "w": "sign.",
+          "t": 1.981
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "sign."
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 602,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway."
+      ],
+      "para": 5
+    }
+  ]
+}

@@ -16,6 +16,8 @@ import { SAME24_DURATION, Same24Video } from "./glow/same24/scenes";
 import { STARE_DURATION, StareVideo } from "./glow/stare/scenes";
 import { SCHOOL5_DURATION, School5MusicVideo, School5Video } from "./glow/school5/scenes";
 import { PLAN5_DURATION, Plan5MusicVideo, Plan5Video } from "./glow/plan5/scenes";
+import { LAUGH6_DURATION, Laugh6MusicVideo, Laugh6Video } from "./glow/laugh6/scenes";
+import { SIGN6_DURATION, Sign6MusicVideo, Sign6Video } from "./glow/sign6/scenes";
 import { READY5_DURATION, Ready5MusicVideo, Ready5Video } from "./glow/ready5/scenes";
 import { TIME5_DURATION, Time5MusicVideo, Time5Video } from "./glow/time5/scenes";
 import { STARE4_DURATION, Stare4MusicVideo, Stare4Video } from "./glow/stare4/scenes";
@@ -227,6 +229,38 @@ export const MyComposition = () => {
         id="School5MusicVertical"
         component={School5MusicVideo}
         durationInFrames={SCHOOL5_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Laugh6Vertical"
+        component={Laugh6Video}
+        durationInFrames={LAUGH6_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Laugh6MusicVertical"
+        component={Laugh6MusicVideo}
+        durationInFrames={LAUGH6_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Sign6Vertical"
+        component={Sign6Video}
+        durationInFrames={SIGN6_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Sign6MusicVertical"
+        component={Sign6MusicVideo}
+        durationInFrames={SIGN6_DURATION}
         fps={30}
         width={1080}
         height={1920}

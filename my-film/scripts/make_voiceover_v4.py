@@ -80,7 +80,8 @@ cursor = 0  # samples at 24 kHz
 for pi, para in enumerate(spec["paras"]):
     speed = para.get("speed", BASE_SPEED)
     text = " ".join(l["text"] for l in para["lines"])
-    raw, _ = k.create(text, voice=STYLE, speed=speed, lang="en-us")
+    pstyle = sum(w * k.get_voice_style(v) for v, w in para["voice"].items()) if "voice" in para else STYLE
+    raw, _ = k.create(text, voice=pstyle, speed=speed, lang="en-us")
     y, lead = trim(raw)
     words = text.split()
     starts = word_starts(words, speed)

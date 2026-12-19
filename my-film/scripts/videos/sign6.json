@@ -1,0 +1,31 @@
+{
+  "title": "This is your sign",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.97, "lines": [
+      {"text": "It's one a.m. You're in bed, wanting a different life.", "tag": "1 AM", "em": ["different"]}
+    ]},
+    {"speed": 1.06, "gap": 6, "lines": [
+      {"text": "You watch them buy the car.", "tag": "1 AM", "em": ["car."]},
+      {"text": "Quit the job.", "tag": "1 AM", "em": ["job."]},
+      {"text": "Travel the world.", "tag": "1 AM", "em": ["world."]},
+      {"text": "And you think, why not me?", "tag": "1 AM", "em": ["me?"]}
+    ]},
+    {"speed": 0.94, "gap": 10, "lines": [
+      {"text": "Here's the part nobody posts.", "tag": "1 AM", "em": ["posts."]}
+    ]},
+    {"speed": 1.08, "gap": 14, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Every one of them started exactly where you are.", "tag": "THE TRUTH", "em": ["exactly"]},
+      {"text": "Broke. Lost. No plan.", "tag": "THE TRUTH", "em": ["plan."]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "The only difference? They stopped watching, and started.", "tag": "YOUR MOVE", "em": ["started."]},
+      {"text": "So put the phone down. This is your sign.", "tag": "YOUR MOVE", "em": ["sign."]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway."]}
+    ]}
+  ]
+}

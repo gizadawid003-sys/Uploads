@@ -1,0 +1,29 @@
+{
+  "title": "They'll ask how you did it",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.98, "lines": [
+      {"text": "Right now, they think your dream is a joke.", "tag": "THE LAUGH", "em": ["joke."]}
+    ]},
+    {"speed": 1.06, "gap": 6, "lines": [
+      {"text": "You stay in on Friday. They post the party.", "tag": "THE LAUGH", "em": ["party."]},
+      {"text": "You save every pound. They call you boring.", "tag": "THE LAUGH", "em": ["boring."]},
+      {"text": "You fail once. They laugh even louder.", "tag": "THE LAUGH", "em": ["louder."]}
+    ]},
+    {"speed": 0.94, "gap": 10, "lines": [
+      {"text": "But here's what they don't know.", "tag": "THE LAUGH", "em": ["know."]}
+    ]},
+    {"speed": 1.08, "gap": 14, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "One year from now, the same people will text you.", "tag": "THE TRUTH", "em": ["same"]},
+      {"text": "How did you do it?", "tag": "THE TRUTH", "em": ["how"]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "So let them laugh. Keep building in silence.", "tag": "YOUR MOVE", "em": ["building"]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway."]}
+    ]}
+  ]
+}

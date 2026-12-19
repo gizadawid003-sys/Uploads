@@ -1,0 +1,404 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 579
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 579,
+  "beats": [],
+  "file": "vo/laugh6/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 63,
+      "text": "Right now, they think your dream is a joke.",
+      "words": [
+        {
+          "w": "Right",
+          "t": 0.0
+        },
+        {
+          "w": "now,",
+          "t": 0.48
+        },
+        {
+          "w": "they",
+          "t": 0.693
+        },
+        {
+          "w": "think",
+          "t": 0.828
+        },
+        {
+          "w": "your",
+          "t": 1.009
+        },
+        {
+          "w": "dream",
+          "t": 1.177
+        },
+        {
+          "w": "is",
+          "t": 1.444
+        },
+        {
+          "w": "a",
+          "t": 1.621
+        },
+        {
+          "w": "joke.",
+          "t": 1.762
+        }
+      ],
+      "tag": "THE LAUGH",
+      "em": [
+        "joke."
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 69,
+      "durationInFrames": 71,
+      "text": "You stay in on Friday. They post the party.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "stay",
+          "t": 0.367
+        },
+        {
+          "w": "in",
+          "t": 0.58
+        },
+        {
+          "w": "on",
+          "t": 0.729
+        },
+        {
+          "w": "Friday.",
+          "t": 0.872
+        },
+        {
+          "w": "They",
+          "t": 1.203
+        },
+        {
+          "w": "post",
+          "t": 1.7
+        },
+        {
+          "w": "the",
+          "t": 1.76
+        },
+        {
+          "w": "party.",
+          "t": 2.011
+        }
+      ],
+      "tag": "THE LAUGH",
+      "em": [
+        "party."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 139,
+      "durationInFrames": 68,
+      "text": "You save every pound. They call you boring.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "save",
+          "t": 0.317
+        },
+        {
+          "w": "every",
+          "t": 0.525
+        },
+        {
+          "w": "pound.",
+          "t": 0.887
+        },
+        {
+          "w": "They",
+          "t": 1.249
+        },
+        {
+          "w": "call",
+          "t": 1.637
+        },
+        {
+          "w": "you",
+          "t": 1.77
+        },
+        {
+          "w": "boring.",
+          "t": 1.908
+        }
+      ],
+      "tag": "THE LAUGH",
+      "em": [
+        "boring."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 207,
+      "durationInFrames": 71,
+      "text": "You fail once. They laugh even louder.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "fail",
+          "t": 0.474
+        },
+        {
+          "w": "once.",
+          "t": 0.534
+        },
+        {
+          "w": "They",
+          "t": 0.936
+        },
+        {
+          "w": "laugh",
+          "t": 1.358
+        },
+        {
+          "w": "even",
+          "t": 1.547
+        },
+        {
+          "w": "louder.",
+          "t": 1.793
+        }
+      ],
+      "tag": "THE LAUGH",
+      "em": [
+        "louder."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 287,
+      "durationInFrames": 42,
+      "text": "But here's what they don't know.",
+      "words": [
+        {
+          "w": "But",
+          "t": 0.0
+        },
+        {
+          "w": "here's",
+          "t": 0.441
+        },
+        {
+          "w": "what",
+          "t": 0.669
+        },
+        {
+          "w": "they",
+          "t": 0.803
+        },
+        {
+          "w": "don't",
+          "t": 1.024
+        },
+        {
+          "w": "know.",
+          "t": 1.203
+        }
+      ],
+      "tag": "THE LAUGH",
+      "em": [
+        "know."
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 343,
+      "durationInFrames": 76,
+      "text": "One year from now, the same people will text you.",
+      "words": [
+        {
+          "w": "One",
+          "t": 0.0
+        },
+        {
+          "w": "year",
+          "t": 0.4
+        },
+        {
+          "w": "from",
+          "t": 0.545
+        },
+        {
+          "w": "now,",
+          "t": 0.756
+        },
+        {
+          "w": "the",
+          "t": 0.971
+        },
+        {
+          "w": "same",
+          "t": 1.181
+        },
+        {
+          "w": "people",
+          "t": 1.361
+        },
+        {
+          "w": "will",
+          "t": 1.762
+        },
+        {
+          "w": "text",
+          "t": 2.036
+        },
+        {
+          "w": "you.",
+          "t": 2.306
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "same"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 418,
+      "durationInFrames": 29,
+      "text": "How did you do it?",
+      "words": [
+        {
+          "w": "How",
+          "t": 0.0
+        },
+        {
+          "w": "did",
+          "t": 0.429
+        },
+        {
+          "w": "you",
+          "t": 0.564
+        },
+        {
+          "w": "do",
+          "t": 0.725
+        },
+        {
+          "w": "it?",
+          "t": 0.803
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "how"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 457,
+      "durationInFrames": 75,
+      "text": "So let them laugh. Keep building in silence.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "let",
+          "t": 0.442
+        },
+        {
+          "w": "them",
+          "t": 0.571
+        },
+        {
+          "w": "laugh.",
+          "t": 0.698
+        },
+        {
+          "w": "Keep",
+          "t": 0.983
+        },
+        {
+          "w": "building",
+          "t": 1.466
+        },
+        {
+          "w": "in",
+          "t": 1.809
+        },
+        {
+          "w": "silence.",
+          "t": 1.99
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "building"
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 539,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway."
+      ],
+      "para": 5
+    }
+  ]
+}

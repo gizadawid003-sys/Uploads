@@ -133,3 +133,11 @@ You'll be a year older either way. The only question is what you build with it �
 Grades, uni, job, retire at 67. Did anyone ever ask what YOU want? 👇 Save this if you needed it 💾
 
 #school #studentlife #mindset #selfimprovement #showupanyway
+
+## v6 — They'll ask how you did it (`Laugh6Vertical` / `Laugh6MusicVertical`)
+They laughed at your dream. Give it one year. 🤫 Who's laughing at yours right now? 👇
+#motivation #mindset #selfimprovement #getrich #showupanyway
+
+## v6 — This is your sign (`Sign6Vertical` / `Sign6MusicVertical`)
+If you're watching this in bed at 1am… this is your sign. 📵 Save this for tomorrow morning 💾
+#thisisyoursign #motivation #mindset #moneymindset #showupanyway
