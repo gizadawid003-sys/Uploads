@@ -1,0 +1,30 @@
+{
+  "title": "I'll start Monday",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.98, "lines": [
+      {"text": "You've said \"I'll start Monday\" fifty-two times.", "tag": "THE EXCUSE", "em": ["fifty-two"]}
+    ]},
+    {"speed": 1.06, "gap": 6, "lines": [
+      {"text": "The gym.", "tag": "THE EXCUSE", "em": ["gym."]},
+      {"text": "The business.", "tag": "THE EXCUSE", "em": ["business."]},
+      {"text": "Saving money.", "tag": "THE EXCUSE", "em": ["money."]},
+      {"text": "And every Monday, something comes up.", "tag": "THE EXCUSE", "em": ["something"]}
+    ]},
+    {"speed": 0.95, "gap": 10, "lines": [
+      {"text": "That's not a week. That's a whole year.", "tag": "THE EXCUSE", "em": ["year."]}
+    ]},
+    {"speed": 1.08, "gap": 14, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Monday isn't coming to save you.", "tag": "THE TRUTH", "em": ["save"]},
+      {"text": "The people you envy started on a random Tuesday.", "tag": "THE TRUTH", "em": ["tuesday."]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "So stop waiting for Monday. Start today.", "tag": "YOUR MOVE", "em": ["today."]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "tag": "YOUR MOVE", "em": ["anyway."]}
+    ]}
+  ]
+}

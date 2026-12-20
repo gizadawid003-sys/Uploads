@@ -145,3 +145,7 @@ If you're watching this in bed at 1am… this is your sign. 📵 Save this for t
 ## v6 — Paying to look rich (`Look6Vertical`, voice + SFX only)
 You're not broke because you earn too little. 💸 Be honest, what did you last buy to look rich? 👇
 #moneymindset #motivation #selfimprovement #financetips #showupanyway
+
+## v6 — I'll start Monday (`Monday6Vertical`, voice + SFX only)
+You've said "I'll start Monday" 52 times. 📅 What are you starting TODAY? Comment it 👇
+#motivation #discipline #selfimprovement #mindset #showupanyway
