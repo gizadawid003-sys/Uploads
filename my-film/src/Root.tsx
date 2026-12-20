@@ -4,6 +4,7 @@ import { HoopsVideo, HOOPS_FRAMES } from "./hoops/HoopsVideo";
 import { PennyVideo, PENNY_FRAMES } from "./penny/PennyVideo";
 import { DropVideo, DROP_FRAMES } from "./drop/DropVideo";
 import { GlideVideo, GLIDE_FRAMES } from "./glide/GlideVideo";
+import { DoorVideo, DOOR_FRAMES } from "./door/DoorVideo";
 import { SunoutVideo, SUNOUT_FRAMES } from "./sunout/SunoutVideo";
 import { SpoonVideo, SPOON_FRAMES } from "./spoon/SpoonVideo";
 import { TunnelVideo, TUNNEL_FRAMES } from "./tunnel/TunnelVideo";
@@ -56,6 +57,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SunVanished" component={SunoutVideo} durationInFrames={SUNOUT_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="InfiniteIQ" component={HoopsVideo} durationInFrames={HOOPS_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PennyOrMillion" component={PennyVideo} durationInFrames={PENNY_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="PlaneDoor" component={DoorVideo} durationInFrames={DOOR_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EngineOut" component={GlideVideo} durationInFrames={GLIDE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PhoneDrop" component={DropVideo} durationInFrames={DROP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="StopTime" component={FreezeVideo} durationInFrames={FREEZE_FRAMES} fps={60} width={1080} height={1920} />
