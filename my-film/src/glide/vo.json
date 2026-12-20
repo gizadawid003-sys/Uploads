@@ -1,0 +1,473 @@
+{
+ "dur": 26.019,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "af_heart",
+   "text": "Both engines just died. Thirty-five thousand feet.",
+   "start": 0.08,
+   "end": 2.807,
+   "words": [
+    {
+     "w": "Both",
+     "s": 0.1,
+     "e": 0.295
+    },
+    {
+     "w": "engines",
+     "s": 0.295,
+     "e": 0.88
+    },
+    {
+     "w": "just",
+     "s": 0.88,
+     "e": 1.075
+    },
+    {
+     "w": "died.",
+     "s": 1.075,
+     "e": 1.63
+    },
+    {
+     "w": "Thirty-five",
+     "s": 1.63,
+     "e": 2.215
+    },
+    {
+     "w": "thousand",
+     "s": 2.215,
+     "e": 2.605
+    },
+    {
+     "w": "feet.",
+     "s": 2.605,
+     "e": 2.8
+    }
+   ]
+  },
+  {
+   "id": "guess",
+   "who": "af_heart",
+   "text": "How far can you glide? Guess in kilometres.",
+   "start": 3.007,
+   "end": 5.133,
+   "words": [
+    {
+     "w": "How",
+     "s": 3.037,
+     "e": 3.202
+    },
+    {
+     "w": "far",
+     "s": 3.202,
+     "e": 3.366
+    },
+    {
+     "w": "can",
+     "s": 3.366,
+     "e": 3.531
+    },
+    {
+     "w": "you",
+     "s": 3.531,
+     "e": 3.695
+    },
+    {
+     "w": "glide?",
+     "s": 3.695,
+     "e": 3.86
+    },
+    {
+     "w": "Guess",
+     "s": 3.86,
+     "e": 4.304
+    },
+    {
+     "w": "in",
+     "s": 4.304,
+     "e": 4.469
+    },
+    {
+     "w": "kilometres.",
+     "s": 4.469,
+     "e": 5.127
+    }
+   ]
+  },
+  {
+   "id": "lem",
+   "who": "bm_george",
+   "text": "We're gonna drop like a rock!",
+   "start": 5.383,
+   "end": 7.021,
+   "words": [
+    {
+     "w": "We're",
+     "s": 5.403,
+     "e": 5.608
+    },
+    {
+     "w": "gonna",
+     "s": 5.608,
+     "e": 6.02
+    },
+    {
+     "w": "drop",
+     "s": 6.02,
+     "e": 6.396
+    },
+    {
+     "w": "like",
+     "s": 6.396,
+     "e": 6.601
+    },
+    {
+     "w": "a",
+     "s": 6.601,
+     "e": 6.807
+    },
+    {
+     "w": "rock!",
+     "s": 6.807,
+     "e": 7.013
+    }
+   ]
+  },
+  {
+   "id": "no",
+   "who": "af_heart",
+   "text": "Nope. You're a glider now.",
+   "start": 7.221,
+   "end": 8.41,
+   "words": [
+    {
+     "w": "Nope.",
+     "s": 7.241,
+     "e": 7.434
+    },
+    {
+     "w": "You're",
+     "s": 7.434,
+     "e": 7.628
+    },
+    {
+     "w": "a",
+     "s": 7.628,
+     "e": 7.821
+    },
+    {
+     "w": "glider",
+     "s": 7.821,
+     "e": 8.208
+    },
+    {
+     "w": "now.",
+     "s": 8.208,
+     "e": 8.401
+    }
+   ]
+  },
+  {
+   "id": "ratio",
+   "who": "af_heart",
+   "text": "Every kilometre down, seventeen forward.",
+   "start": 8.66,
+   "end": 10.753,
+   "words": [
+    {
+     "w": "Every",
+     "s": 8.68,
+     "e": 9.145
+    },
+    {
+     "w": "kilometre",
+     "s": 9.145,
+     "e": 9.61
+    },
+    {
+     "w": "down,",
+     "s": 9.61,
+     "e": 9.975
+    },
+    {
+     "w": "seventeen",
+     "s": 9.975,
+     "e": 10.44
+    },
+    {
+     "w": "forward.",
+     "s": 10.44,
+     "e": 10.75
+    }
+   ]
+  },
+  {
+   "id": "rat",
+   "who": "af_heart",
+   "text": "And a tiny propeller pops out for power.",
+   "start": 11.003,
+   "end": 12.842,
+   "words": [
+    {
+     "w": "And",
+     "s": 11.023,
+     "e": 11.174
+    },
+    {
+     "w": "a",
+     "s": 11.174,
+     "e": 11.324
+    },
+    {
+     "w": "tiny",
+     "s": 11.325,
+     "e": 11.626
+    },
+    {
+     "w": "propeller",
+     "s": 11.626,
+     "e": 12.079
+    },
+    {
+     "w": "pops",
+     "s": 12.079,
+     "e": 12.229
+    },
+    {
+     "w": "out",
+     "s": 12.23,
+     "e": 12.38
+    },
+    {
+     "w": "for",
+     "s": 12.38,
+     "e": 12.531
+    },
+    {
+     "w": "power.",
+     "s": 12.531,
+     "e": 12.833
+    }
+   ]
+  },
+  {
+   "id": "dist",
+   "who": "af_heart",
+   "text": "From up here? About a hundred and eighty kilometres.",
+   "start": 13.092,
+   "end": 15.376,
+   "words": [
+    {
+     "w": "From",
+     "s": 13.112,
+     "e": 13.25
+    },
+    {
+     "w": "up",
+     "s": 13.25,
+     "e": 13.388
+    },
+    {
+     "w": "here?",
+     "s": 13.388,
+     "e": 13.526
+    },
+    {
+     "w": "About",
+     "s": 13.526,
+     "e": 13.992
+    },
+    {
+     "w": "a",
+     "s": 13.992,
+     "e": 14.13
+    },
+    {
+     "w": "hundred",
+     "s": 14.13,
+     "e": 14.406
+    },
+    {
+     "w": "and",
+     "s": 14.406,
+     "e": 14.544
+    },
+    {
+     "w": "eighty",
+     "s": 14.544,
+     "e": 14.82
+    },
+    {
+     "w": "kilometres.",
+     "s": 14.82,
+     "e": 15.372
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "who": "af_heart",
+   "text": "Real story: 2001. Out of fuel over the Atlantic.",
+   "start": 15.726,
+   "end": 19.021,
+   "words": [
+    {
+     "w": "Real",
+     "s": 15.746,
+     "e": 15.922
+    },
+    {
+     "w": "story:",
+     "s": 15.922,
+     "e": 16.275
+    },
+    {
+     "w": "2001.",
+     "s": 16.275,
+     "e": 17.15
+    },
+    {
+     "w": "Out",
+     "s": 17.15,
+     "e": 17.326
+    },
+    {
+     "w": "of",
+     "s": 17.326,
+     "e": 17.782
+    },
+    {
+     "w": "fuel",
+     "s": 17.782,
+     "e": 17.959
+    },
+    {
+     "w": "over",
+     "s": 17.959,
+     "e": 18.311
+    },
+    {
+     "w": "the",
+     "s": 18.311,
+     "e": 18.487
+    },
+    {
+     "w": "Atlantic.",
+     "s": 18.487,
+     "e": 19.016
+    }
+   ]
+  },
+  {
+   "id": "glide",
+   "who": "af_heart",
+   "text": "It glided a hundred and twenty kilometres. Everyone survived.",
+   "start": 19.221,
+   "end": 22.181,
+   "words": [
+    {
+     "w": "It",
+     "s": 19.241,
+     "e": 19.381
+    },
+    {
+     "w": "glided",
+     "s": 19.381,
+     "e": 19.661
+    },
+    {
+     "w": "a",
+     "s": 19.661,
+     "e": 19.801
+    },
+    {
+     "w": "hundred",
+     "s": 19.801,
+     "e": 20.081
+    },
+    {
+     "w": "and",
+     "s": 20.081,
+     "e": 20.221
+    },
+    {
+     "w": "twenty",
+     "s": 20.221,
+     "e": 20.501
+    },
+    {
+     "w": "kilometres.",
+     "s": 20.501,
+     "e": 21.331
+    },
+    {
+     "w": "Everyone",
+     "s": 21.331,
+     "e": 21.751
+    },
+    {
+     "w": "survived.",
+     "s": 21.751,
+     "e": 22.171
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "who": "af_heart",
+   "text": "Touchdown.",
+   "start": 22.531,
+   "end": 23.201,
+   "words": [
+    {
+     "w": "Touchdown.",
+     "s": 22.551,
+     "e": 23.201
+    }
+   ]
+  },
+  {
+   "id": "clap",
+   "who": "bm_george",
+   "text": "Yesss! Woo!",
+   "start": 23.451,
+   "end": 24.408,
+   "words": [
+    {
+     "w": "Yesss!",
+     "s": 23.471,
+     "e": 23.936
+    },
+    {
+     "w": "Woo!",
+     "s": 23.936,
+     "e": 24.401
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "who": "af_heart",
+   "text": "And Lemon clapped.",
+   "start": 24.658,
+   "end": 25.619,
+   "words": [
+    {
+     "w": "And",
+     "s": 24.678,
+     "e": 24.866
+    },
+    {
+     "w": "Lemon",
+     "s": 24.866,
+     "e": 25.242
+    },
+    {
+     "w": "clapped.",
+     "s": 25.242,
+     "e": 25.618
+    }
+   ]
+  }
+ ]
+}
