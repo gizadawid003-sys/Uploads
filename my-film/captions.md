@@ -141,3 +141,7 @@ They laughed at your dream. Give it one year. 🤫 Who's laughing at yours right
 ## v6 — This is your sign (`Sign6Vertical` / `Sign6MusicVertical`)
 If you're watching this in bed at 1am… this is your sign. 📵 Save this for tomorrow morning 💾
 #thisisyoursign #motivation #mindset #moneymindset #showupanyway
+
+## v6 — Paying to look rich (`Look6Vertical`, voice + SFX only)
+You're not broke because you earn too little. 💸 Be honest, what did you last buy to look rich? 👇
+#moneymindset #motivation #selfimprovement #financetips #showupanyway

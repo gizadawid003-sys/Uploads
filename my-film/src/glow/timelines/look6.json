@@ -1,0 +1,404 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 633
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 633,
+  "beats": [],
+  "file": "vo/look6/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 62,
+      "text": "You're not broke because you earn too little.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "not",
+          "t": 0.389
+        },
+        {
+          "w": "broke",
+          "t": 0.627
+        },
+        {
+          "w": "because",
+          "t": 0.821
+        },
+        {
+          "w": "you",
+          "t": 1.192
+        },
+        {
+          "w": "earn",
+          "t": 1.298
+        },
+        {
+          "w": "too",
+          "t": 1.4
+        },
+        {
+          "w": "little.",
+          "t": 1.644
+        }
+      ],
+      "tag": "THE LIE",
+      "em": [
+        "little."
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 67,
+      "durationInFrames": 57,
+      "text": "New trainers, to look like you made it.",
+      "words": [
+        {
+          "w": "New",
+          "t": 0.0
+        },
+        {
+          "w": "trainers,",
+          "t": 0.406
+        },
+        {
+          "w": "to",
+          "t": 0.784
+        },
+        {
+          "w": "look",
+          "t": 1.049
+        },
+        {
+          "w": "like",
+          "t": 1.124
+        },
+        {
+          "w": "you",
+          "t": 1.337
+        },
+        {
+          "w": "made",
+          "t": 1.556
+        },
+        {
+          "w": "it.",
+          "t": 1.674
+        }
+      ],
+      "tag": "THE LIE",
+      "em": [
+        "trainers,"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 123,
+      "durationInFrames": 58,
+      "text": "Takeaway, because you deserve it.",
+      "words": [
+        {
+          "w": "Takeaway,",
+          "t": 0.0
+        },
+        {
+          "w": "because",
+          "t": 0.809
+        },
+        {
+          "w": "you",
+          "t": 1.171
+        },
+        {
+          "w": "deserve",
+          "t": 1.287
+        },
+        {
+          "w": "it.",
+          "t": 1.816
+        }
+      ],
+      "tag": "THE LIE",
+      "em": [
+        "deserve"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 181,
+      "durationInFrames": 57,
+      "text": "A new phone, on a payment plan.",
+      "words": [
+        {
+          "w": "A",
+          "t": 0.0
+        },
+        {
+          "w": "new",
+          "t": 0.136
+        },
+        {
+          "w": "phone,",
+          "t": 0.311
+        },
+        {
+          "w": "on",
+          "t": 0.667
+        },
+        {
+          "w": "a",
+          "t": 0.871
+        },
+        {
+          "w": "payment",
+          "t": 1.03
+        },
+        {
+          "w": "plan.",
+          "t": 1.448
+        }
+      ],
+      "tag": "THE LIE",
+      "em": [
+        "plan."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 247,
+      "durationInFrames": 64,
+      "text": "Forty likes. Zero pounds left.",
+      "words": [
+        {
+          "w": "Forty",
+          "t": 0.0
+        },
+        {
+          "w": "likes.",
+          "t": 0.624
+        },
+        {
+          "w": "Zero",
+          "t": 0.854
+        },
+        {
+          "w": "pounds",
+          "t": 1.422
+        },
+        {
+          "w": "left.",
+          "t": 1.815
+        }
+      ],
+      "tag": "THE LIE",
+      "em": [
+        "zero"
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 324,
+      "durationInFrames": 61,
+      "text": "You're broke because you're paying to look rich.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "broke",
+          "t": 0.35
+        },
+        {
+          "w": "because",
+          "t": 0.634
+        },
+        {
+          "w": "you're",
+          "t": 0.987
+        },
+        {
+          "w": "paying",
+          "t": 1.068
+        },
+        {
+          "w": "to",
+          "t": 1.274
+        },
+        {
+          "w": "look",
+          "t": 1.507
+        },
+        {
+          "w": "rich.",
+          "t": 1.659
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "look"
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 385,
+      "durationInFrames": 104,
+      "text": "The people actually getting rich? They look broke for years.",
+      "words": [
+        {
+          "w": "The",
+          "t": 0.0
+        },
+        {
+          "w": "people",
+          "t": 0.504
+        },
+        {
+          "w": "actually",
+          "t": 0.663
+        },
+        {
+          "w": "getting",
+          "t": 1.172
+        },
+        {
+          "w": "rich?",
+          "t": 1.546
+        },
+        {
+          "w": "They",
+          "t": 1.916
+        },
+        {
+          "w": "look",
+          "t": 2.146
+        },
+        {
+          "w": "broke",
+          "t": 2.399
+        },
+        {
+          "w": "for",
+          "t": 2.674
+        },
+        {
+          "w": "years.",
+          "t": 2.947
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "years."
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 498,
+      "durationInFrames": 88,
+      "text": "So stop paying to impress people who don't pay your bills.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "stop",
+          "t": 0.442
+        },
+        {
+          "w": "paying",
+          "t": 0.676
+        },
+        {
+          "w": "to",
+          "t": 0.922
+        },
+        {
+          "w": "impress",
+          "t": 1.159
+        },
+        {
+          "w": "people",
+          "t": 1.414
+        },
+        {
+          "w": "who",
+          "t": 1.684
+        },
+        {
+          "w": "don't",
+          "t": 1.862
+        },
+        {
+          "w": "pay",
+          "t": 2.138
+        },
+        {
+          "w": "your",
+          "t": 2.323
+        },
+        {
+          "w": "bills.",
+          "t": 2.454
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "bills."
+      ],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 594,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": "YOUR MOVE",
+      "em": [
+        "anyway."
+      ],
+      "para": 5
+    }
+  ]
+}
