@@ -1,0 +1,513 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 764
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 764,
+  "beats": [],
+  "file": "vo/hours7/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 98,
+      "text": "Trading hours for money is the slowest way to get rich.",
+      "words": [
+        {
+          "w": "Trading",
+          "t": 0.0
+        },
+        {
+          "w": "hours",
+          "t": 0.6
+        },
+        {
+          "w": "for",
+          "t": 0.913
+        },
+        {
+          "w": "money",
+          "t": 1.076
+        },
+        {
+          "w": "is",
+          "t": 1.252
+        },
+        {
+          "w": "the",
+          "t": 1.594
+        },
+        {
+          "w": "slowest",
+          "t": 1.732
+        },
+        {
+          "w": "way",
+          "t": 2.107
+        },
+        {
+          "w": "to",
+          "t": 2.451
+        },
+        {
+          "w": "get",
+          "t": 2.674
+        },
+        {
+          "w": "rich.",
+          "t": 2.876
+        }
+      ],
+      "tag": null,
+      "em": [
+        "slowest"
+      ],
+      "big": [
+        "slowest"
+      ],
+      "it": [],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 103,
+      "durationInFrames": 83,
+      "text": "You work eight hours. You get paid for eight hours.",
+      "words": [
+        {
+          "w": "You",
+          "t": 0.0
+        },
+        {
+          "w": "work",
+          "t": 0.367
+        },
+        {
+          "w": "eight",
+          "t": 0.558
+        },
+        {
+          "w": "hours.",
+          "t": 0.773
+        },
+        {
+          "w": "You",
+          "t": 1.078
+        },
+        {
+          "w": "get",
+          "t": 1.519
+        },
+        {
+          "w": "paid",
+          "t": 1.592
+        },
+        {
+          "w": "for",
+          "t": 1.775
+        },
+        {
+          "w": "eight",
+          "t": 2.008
+        },
+        {
+          "w": "hours.",
+          "t": 2.248
+        }
+      ],
+      "tag": null,
+      "em": [
+        "paid"
+      ],
+      "big": [],
+      "it": [
+        "paid"
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 185,
+      "durationInFrames": 55,
+      "text": "Want more money? Work more hours.",
+      "words": [
+        {
+          "w": "Want",
+          "t": 0.0
+        },
+        {
+          "w": "more",
+          "t": 0.306
+        },
+        {
+          "w": "money?",
+          "t": 0.502
+        },
+        {
+          "w": "Work",
+          "t": 0.701
+        },
+        {
+          "w": "more",
+          "t": 1.002
+        },
+        {
+          "w": "hours.",
+          "t": 1.234
+        }
+      ],
+      "tag": null,
+      "em": [
+        "more"
+      ],
+      "big": [
+        "more"
+      ],
+      "it": [],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 248,
+      "durationInFrames": 95,
+      "text": "But you only get twenty-four, and you're already using all of them.",
+      "words": [
+        {
+          "w": "But",
+          "t": 0.0
+        },
+        {
+          "w": "you",
+          "t": 0.426
+        },
+        {
+          "w": "only",
+          "t": 0.621
+        },
+        {
+          "w": "get",
+          "t": 0.795
+        },
+        {
+          "w": "twenty-four,",
+          "t": 0.935
+        },
+        {
+          "w": "and",
+          "t": 1.421
+        },
+        {
+          "w": "you're",
+          "t": 1.729
+        },
+        {
+          "w": "already",
+          "t": 1.794
+        },
+        {
+          "w": "using",
+          "t": 2.293
+        },
+        {
+          "w": "all",
+          "t": 2.574
+        },
+        {
+          "w": "of",
+          "t": 2.634
+        },
+        {
+          "w": "them.",
+          "t": 3.023
+        }
+      ],
+      "tag": null,
+      "em": [
+        "all"
+      ],
+      "big": [
+        "twenty-four,"
+      ],
+      "it": [
+        "all"
+      ],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 342,
+      "durationInFrames": 51,
+      "text": "That's the time ceiling.",
+      "words": [
+        {
+          "w": "That's",
+          "t": 0.0
+        },
+        {
+          "w": "the",
+          "t": 0.843
+        },
+        {
+          "w": "time",
+          "t": 0.965
+        },
+        {
+          "w": "ceiling.",
+          "t": 1.191
+        }
+      ],
+      "tag": null,
+      "em": [
+        "ceiling."
+      ],
+      "big": [
+        "ceiling."
+      ],
+      "it": [],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 407,
+      "durationInFrames": 71,
+      "text": "Rich people build things that earn while they sleep.",
+      "words": [
+        {
+          "w": "Rich",
+          "t": 0.0
+        },
+        {
+          "w": "people",
+          "t": 0.409
+        },
+        {
+          "w": "build",
+          "t": 0.784
+        },
+        {
+          "w": "things",
+          "t": 1.023
+        },
+        {
+          "w": "that",
+          "t": 1.336
+        },
+        {
+          "w": "earn",
+          "t": 1.435
+        },
+        {
+          "w": "while",
+          "t": 1.61
+        },
+        {
+          "w": "they",
+          "t": 1.863
+        },
+        {
+          "w": "sleep.",
+          "t": 1.923
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "sleep."
+      ],
+      "big": [],
+      "it": [
+        "sleep."
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 477,
+      "durationInFrames": 85,
+      "text": "Write a plan once. Sell it a thousand times.",
+      "words": [
+        {
+          "w": "Write",
+          "t": 0.0
+        },
+        {
+          "w": "a",
+          "t": 0.623
+        },
+        {
+          "w": "plan",
+          "t": 0.7
+        },
+        {
+          "w": "once.",
+          "t": 0.898
+        },
+        {
+          "w": "Sell",
+          "t": 1.238
+        },
+        {
+          "w": "it",
+          "t": 1.688
+        },
+        {
+          "w": "a",
+          "t": 1.748
+        },
+        {
+          "w": "thousand",
+          "t": 1.983
+        },
+        {
+          "w": "times.",
+          "t": 2.457
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "thousand"
+      ],
+      "big": [
+        "thousand"
+      ],
+      "it": [],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 561,
+      "durationInFrames": 75,
+      "text": "Same twenty-four hours. No ceiling.",
+      "words": [
+        {
+          "w": "Same",
+          "t": 0.0
+        },
+        {
+          "w": "twenty-four",
+          "t": 0.474
+        },
+        {
+          "w": "hours.",
+          "t": 1.143
+        },
+        {
+          "w": "No",
+          "t": 1.585
+        },
+        {
+          "w": "ceiling.",
+          "t": 1.889
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "no"
+      ],
+      "big": [
+        "no",
+        "ceiling."
+      ],
+      "it": [],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 646,
+      "durationInFrames": 71,
+      "text": "So build one thing tonight that pays you tomorrow.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "build",
+          "t": 0.442
+        },
+        {
+          "w": "one",
+          "t": 0.632
+        },
+        {
+          "w": "thing",
+          "t": 0.823
+        },
+        {
+          "w": "tonight",
+          "t": 1.057
+        },
+        {
+          "w": "that",
+          "t": 1.347
+        },
+        {
+          "w": "pays",
+          "t": 1.56
+        },
+        {
+          "w": "you",
+          "t": 1.833
+        },
+        {
+          "w": "tomorrow.",
+          "t": 1.893
+        }
+      ],
+      "tag": null,
+      "em": [
+        "tonight"
+      ],
+      "big": [
+        "tonight"
+      ],
+      "it": [],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 724,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": null,
+      "em": [
+        "anyway."
+      ],
+      "big": [
+        "anyway."
+      ],
+      "it": [],
+      "para": 5
+    }
+  ]
+}

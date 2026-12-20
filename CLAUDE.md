@@ -39,7 +39,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    v4 gym stare: `Stare4Vertical` / `Stare4MusicVertical`; v4 same 24 hours: `Same24v4Vertical` / `Same24v4MusicVertical`;
    v5 never feel ready: `Ready5Vertical` / `Ready5MusicVertical`; v5 time passes anyway: `Time5Vertical` / `Time5MusicVertical`;
    v5 school won't make you rich: `School5Vertical` / `School5MusicVertical`; v5 they planned your life: `Plan5Vertical` / `Plan5MusicVertical`;
-   v6 they'll ask how you did it: `Laugh6Vertical` / `Laugh6MusicVertical`; v6 this is your sign: `Sign6Vertical` / `Sign6MusicVertical`; v6 paying to look rich: `Look6Vertical`; v6 I'll start Monday: `Monday6Vertical` (both voice + SFX only, owner asked for no music).
+   v6 they'll ask how you did it: `Laugh6Vertical` / `Laugh6MusicVertical`; v6 this is your sign: `Sign6Vertical` / `Sign6MusicVertical`; v6 paying to look rich: `Look6Vertical`; v6 I'll start Monday: `Monday6Vertical` (both voice + SFX only, owner asked for no music);
+   v7 the time ceiling: `Hours7Vertical`; v7 go fail in public: `Fail7Vertical` (voice + SFX only).
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -158,3 +159,16 @@ Keeps the v5 look; fixes v5 frames that were mostly empty and a frame 0 of grey 
 - **Audience = wants to be rich, no direction:** call them out in their exact moment (1 a.m. in bed, laughed at for the dream), no how-to; twist voice
   per paragraph (`"voice": {"af_bella": 0.6, "af_sarah": 0.4}` in the script, now supported by `make_voiceover_v4.py`).
 - **Follow trigger:** `Follow6` pill under "Show up anyway." ("FOLLOW IF THIS WAS YOUR SIGN"), text only, no extra voice time.
+
+## v7 style (20 Dec 2026: owner sent two references, a money-mindset "solo ceiling" infographic and a cluberich "start now" short)
+
+`src/glow/kit7.tsx`; see `src/glow/hours7/` (graph format) and `src/glow/fail7/` (simple-shapes format). Voice-only renders (no bed).
+
+- **No stick men:** a person ICON (`Glyph`: head + shoulders), in a segmented ring (`Person7`, `lit` = fraction of segments on)
+  or tiny on a floor line. Helpers as small dashed-ring nodes (`Node7`) orbiting the ring.
+- **One graphic that grows all video:** ring + money line chart with a white price tag at its head (`Chart7`, `Tag7`, ceiling line);
+  or cards that get crossed (`Card7`), a loop, blocks that turn into stairs. Groups shrink/move to make room for a comparison.
+- **Captions `Cap7`:** small sentence-case words appear one by one with a blur-in; `big` words huge caps, `it` words thin italic serif
+  (script fields `"big": [...]`, `"it": [...]` per line, copied into the timeline by `make_voiceover_v4.py`). First line fully shown at frame 0.
+- **Labels:** tiny tracked caps (`Label7`), no outlined pills. Big numbers via `Big7`. End pill `End7`.
+- SVG gotcha: a glow `filter` on a perfectly horizontal `<line>` makes it disappear (zero-height bbox): use a thin `<rect>`.

@@ -124,6 +124,8 @@ for pi, para in enumerate(spec["paras"]):
                 "words": [{"w": w, "t": round(s - st[0], 3)} for w, s in zip(ws, st)],
                 "tag": line.get("tag"),
                 "em": line.get("em", []),
+                "big": line.get("big", []),
+                "it": line.get("it", []),
                 "para": pi,
             }
         )

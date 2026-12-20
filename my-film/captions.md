@@ -149,3 +149,11 @@ You're not broke because you earn too little. 💸 Be honest, what did you last 
 ## v6 — I'll start Monday (`Monday6Vertical`, voice + SFX only)
 You've said "I'll start Monday" 52 times. 📅 What are you starting TODAY? Comment it 👇
 #motivation #discipline #selfimprovement #mindset #showupanyway
+
+## v7 — The time ceiling (`Hours7Vertical`, voice + SFX only)
+Trading hours for money is the slowest way to get rich. ⏳ What would you build that sells while you sleep? 👇
+#moneymindset #sidehustle #entrepreneur #mindset #showupanyway
+
+## v7 — Go fail in public (`Fail7Vertical`, voice + SFX only)
+You're not scared of failing. You're scared of people SEEING you fail. 👀 Save this for when you need it 💾
+#motivation #mindset #entrepreneur #selfimprovement #showupanyway

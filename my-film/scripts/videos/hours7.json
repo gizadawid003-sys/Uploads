@@ -1,0 +1,30 @@
+{
+  "title": "The time ceiling",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.98, "lines": [
+      {"text": "Trading hours for money is the slowest way to get rich.", "em": ["slowest"], "big": ["slowest"]}
+    ]},
+    {"speed": 1.05, "gap": 6, "lines": [
+      {"text": "You work eight hours. You get paid for eight hours.", "em": ["paid"], "it": ["paid"]},
+      {"text": "Want more money? Work more hours.", "em": ["more"], "big": ["more"]}
+    ]},
+    {"speed": 0.98, "gap": 8, "lines": [
+      {"text": "But you only get twenty-four, and you're already using all of them.", "em": ["all"], "big": ["twenty-four,"], "it": ["all"]},
+      {"text": "That's the time ceiling.", "em": ["ceiling."], "big": ["ceiling."]}
+    ]},
+    {"speed": 1.08, "gap": 14, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Rich people build things that earn while they sleep.", "tag": "THE TRUTH", "em": ["sleep."], "it": ["sleep."]},
+      {"text": "Write a plan once. Sell it a thousand times.", "tag": "THE TRUTH", "em": ["thousand"], "big": ["thousand"]},
+      {"text": "Same twenty-four hours. No ceiling.", "tag": "THE TRUTH", "em": ["no"], "big": ["no", "ceiling."]}
+    ]},
+    {"speed": 1.02, "gap": 10, "lines": [
+      {"text": "So build one thing tonight that pays you tomorrow.", "em": ["tonight"], "big": ["tonight"]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "em": ["anyway."], "big": ["anyway."]}
+    ]}
+  ]
+}

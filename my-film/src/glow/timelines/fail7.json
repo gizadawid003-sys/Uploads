@@ -1,0 +1,470 @@
+{
+  "fps": 30,
+  "transition": 0,
+  "sceneOrder": [
+    "main"
+  ],
+  "sceneDurations": {
+    "main": 655
+  },
+  "sceneStarts": {
+    "main": 0
+  },
+  "totalFrames": 655,
+  "beats": [],
+  "file": "vo/fail7/voice.wav",
+  "lines": [
+    {
+      "scene": "main",
+      "file": null,
+      "from": 0,
+      "durationInFrames": 100,
+      "text": "You're not scared of failing. You're scared of people seeing you fail.",
+      "words": [
+        {
+          "w": "You're",
+          "t": 0.0
+        },
+        {
+          "w": "not",
+          "t": 0.389
+        },
+        {
+          "w": "scared",
+          "t": 0.627
+        },
+        {
+          "w": "of",
+          "t": 0.83
+        },
+        {
+          "w": "failing.",
+          "t": 0.938
+        },
+        {
+          "w": "You're",
+          "t": 1.203
+        },
+        {
+          "w": "scared",
+          "t": 1.794
+        },
+        {
+          "w": "of",
+          "t": 1.96
+        },
+        {
+          "w": "people",
+          "t": 2.232
+        },
+        {
+          "w": "seeing",
+          "t": 2.42
+        },
+        {
+          "w": "you",
+          "t": 2.753
+        },
+        {
+          "w": "fail.",
+          "t": 2.885
+        }
+      ],
+      "tag": null,
+      "em": [
+        "seeing"
+      ],
+      "big": [],
+      "it": [
+        "seeing"
+      ],
+      "para": 0
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 106,
+      "durationInFrames": 58,
+      "text": "So you plan. You research. You wait.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "you",
+          "t": 0.409
+        },
+        {
+          "w": "plan.",
+          "t": 0.57
+        },
+        {
+          "w": "You",
+          "t": 0.749
+        },
+        {
+          "w": "research.",
+          "t": 1.162
+        },
+        {
+          "w": "You",
+          "t": 1.476
+        },
+        {
+          "w": "wait.",
+          "t": 1.871
+        }
+      ],
+      "tag": null,
+      "em": [
+        "wait."
+      ],
+      "big": [
+        "wait."
+      ],
+      "it": [],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 164,
+      "durationInFrames": 61,
+      "text": "And a year later, you've failed at nothing.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "a",
+          "t": 0.174
+        },
+        {
+          "w": "year",
+          "t": 0.256
+        },
+        {
+          "w": "later,",
+          "t": 0.463
+        },
+        {
+          "w": "you've",
+          "t": 0.927
+        },
+        {
+          "w": "failed",
+          "t": 1.151
+        },
+        {
+          "w": "at",
+          "t": 1.466
+        },
+        {
+          "w": "nothing.",
+          "t": 1.699
+        }
+      ],
+      "tag": null,
+      "em": [
+        "nothing."
+      ],
+      "big": [],
+      "it": [
+        "nothing."
+      ],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 224,
+      "durationInFrames": 32,
+      "text": "And built nothing.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "built",
+          "t": 0.476
+        },
+        {
+          "w": "nothing.",
+          "t": 0.624
+        }
+      ],
+      "tag": null,
+      "em": [
+        "nothing."
+      ],
+      "big": [
+        "nothing."
+      ],
+      "it": [],
+      "para": 1
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 270,
+      "durationInFrames": 101,
+      "text": "Every rich person you look up to has a pile of failures behind them.",
+      "words": [
+        {
+          "w": "Every",
+          "t": 0.0
+        },
+        {
+          "w": "rich",
+          "t": 0.489
+        },
+        {
+          "w": "person",
+          "t": 0.684
+        },
+        {
+          "w": "you",
+          "t": 1.018
+        },
+        {
+          "w": "look",
+          "t": 1.172
+        },
+        {
+          "w": "up",
+          "t": 1.252
+        },
+        {
+          "w": "to",
+          "t": 1.424
+        },
+        {
+          "w": "has",
+          "t": 1.563
+        },
+        {
+          "w": "a",
+          "t": 1.82
+        },
+        {
+          "w": "pile",
+          "t": 1.88
+        },
+        {
+          "w": "of",
+          "t": 2.043
+        },
+        {
+          "w": "failures",
+          "t": 2.16
+        },
+        {
+          "w": "behind",
+          "t": 2.633
+        },
+        {
+          "w": "them.",
+          "t": 3.119
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "failures"
+      ],
+      "big": [
+        "failures"
+      ],
+      "it": [],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 370,
+      "durationInFrames": 63,
+      "text": "And every one of them became a step.",
+      "words": [
+        {
+          "w": "And",
+          "t": 0.0
+        },
+        {
+          "w": "every",
+          "t": 0.415
+        },
+        {
+          "w": "one",
+          "t": 0.641
+        },
+        {
+          "w": "of",
+          "t": 0.836
+        },
+        {
+          "w": "them",
+          "t": 1.074
+        },
+        {
+          "w": "became",
+          "t": 1.216
+        },
+        {
+          "w": "a",
+          "t": 1.59
+        },
+        {
+          "w": "step.",
+          "t": 1.898
+        }
+      ],
+      "tag": "THE TRUTH",
+      "em": [
+        "step."
+      ],
+      "big": [
+        "step."
+      ],
+      "it": [],
+      "para": 2
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 443,
+      "durationInFrames": 96,
+      "text": "Failing is how you climb. Never trying is how you stay.",
+      "words": [
+        {
+          "w": "Failing",
+          "t": 0.0
+        },
+        {
+          "w": "is",
+          "t": 0.594
+        },
+        {
+          "w": "how",
+          "t": 0.788
+        },
+        {
+          "w": "you",
+          "t": 0.948
+        },
+        {
+          "w": "climb.",
+          "t": 1.093
+        },
+        {
+          "w": "Never",
+          "t": 1.376
+        },
+        {
+          "w": "trying",
+          "t": 2.132
+        },
+        {
+          "w": "is",
+          "t": 2.352
+        },
+        {
+          "w": "how",
+          "t": 2.644
+        },
+        {
+          "w": "you",
+          "t": 2.747
+        },
+        {
+          "w": "stay.",
+          "t": 2.86
+        }
+      ],
+      "tag": null,
+      "em": [
+        "stay."
+      ],
+      "big": [
+        "stay."
+      ],
+      "it": [
+        "climb."
+      ],
+      "para": 3
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 549,
+      "durationInFrames": 59,
+      "text": "So go fail. Fast. In public.",
+      "words": [
+        {
+          "w": "So",
+          "t": 0.0
+        },
+        {
+          "w": "go",
+          "t": 0.409
+        },
+        {
+          "w": "fail.",
+          "t": 0.597
+        },
+        {
+          "w": "Fast.",
+          "t": 0.832
+        },
+        {
+          "w": "In",
+          "t": 1.251
+        },
+        {
+          "w": "public.",
+          "t": 1.575
+        }
+      ],
+      "tag": null,
+      "em": [
+        "public."
+      ],
+      "big": [
+        "public."
+      ],
+      "it": [],
+      "para": 4
+    },
+    {
+      "scene": "main",
+      "file": null,
+      "from": 615,
+      "durationInFrames": 28,
+      "text": "Show up anyway.",
+      "words": [
+        {
+          "w": "Show",
+          "t": 0.0
+        },
+        {
+          "w": "up",
+          "t": 0.424
+        },
+        {
+          "w": "anyway.",
+          "t": 0.555
+        }
+      ],
+      "tag": null,
+      "em": [
+        "anyway."
+      ],
+      "big": [
+        "anyway."
+      ],
+      "it": [],
+      "para": 5
+    }
+  ]
+}

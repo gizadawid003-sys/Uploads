@@ -1,0 +1,29 @@
+{
+  "title": "Go fail in public",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 12,
+  "paras": [
+    {"speed": 0.98, "lines": [
+      {"text": "You're not scared of failing. You're scared of people seeing you fail.", "em": ["seeing"], "it": ["seeing"]}
+    ]},
+    {"speed": 1.05, "gap": 6, "lines": [
+      {"text": "So you plan. You research. You wait.", "em": ["wait."], "big": ["wait."]},
+      {"text": "And a year later, you've failed at nothing.", "em": ["nothing."], "it": ["nothing."]},
+      {"text": "And built nothing.", "em": ["nothing."], "big": ["nothing."]}
+    ]},
+    {"speed": 1.08, "gap": 14, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Every rich person you look up to has a pile of failures behind them.", "tag": "THE TRUTH", "em": ["failures"], "big": ["failures"]},
+      {"text": "And every one of them became a step.", "tag": "THE TRUTH", "em": ["step."], "big": ["step."]}
+    ]},
+    {"speed": 1.0, "gap": 10, "lines": [
+      {"text": "Failing is how you climb. Never trying is how you stay.", "em": ["stay."], "it": ["climb."], "big": ["stay."]}
+    ]},
+    {"speed": 1.04, "gap": 10, "lines": [
+      {"text": "So go fail. Fast. In public.", "em": ["public."], "big": ["public."]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "em": ["anyway."], "big": ["anyway."]}
+    ]}
+  ]
+}
