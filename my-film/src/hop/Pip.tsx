@@ -28,6 +28,7 @@ export type PipPose = {
   liftR?: number; // 0..1 lift the +x leg only (hopping on one foot)
   fear?: number; // 0..1 worried brows, shrunken pupils, open "O" scream mouth
   shoot?: number; // 0..1 both hands up above the head, close together (jump shot)
+  tired?: number; // 0..1 dark bags under the eyes (no sleep)
 };
 
 export const defaultPose: PipPose = {
@@ -280,6 +281,16 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
               <mesh geometry={midSphere} material={Mx.spec} position={[0.022, 0.03, 0.03]} scale={0.014} />
               <mesh geometry={midSphere} material={Mx.spec} position={[-0.018, -0.022, 0.03]} scale={0.006} />
             </group>
+            {(p.tired ?? 0) > 0.01 && (
+              <>
+                <mesh geometry={midSphere} position={[0, -0.135, 0.07]} rotation={[0.5, 0, 0]} scale={[0.11, 0.035, 0.05]}>
+                  <meshStandardMaterial color="#5b2a6e" roughness={0.8} transparent opacity={0.7 * (p.tired ?? 0)} />
+                </mesh>
+                <mesh geometry={midSphere} position={[0, -0.185, 0.04]} rotation={[0.6, 0, 0]} scale={[0.085, 0.022, 0.04]}>
+                  <meshStandardMaterial color="#4a2050" roughness={0.8} transparent opacity={0.45 * (p.tired ?? 0)} />
+                </mesh>
+              </>
+            )}
             {/* eyelid: a peel-coloured shell that slides down to blink */}
             <group rotation={[lerp(-1.2, 1.55, lid), 0, 0]}>
               <mesh material={mm.lid} scale={[0.148, 0.178, 0.128]}>

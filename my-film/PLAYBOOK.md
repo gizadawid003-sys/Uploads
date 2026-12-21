@@ -116,3 +116,27 @@ Rules learned from real numbers. Update the scoreboard after every post.
 - [ ] **No formulas on screen.** Say it in pub words: "hits as hard as the 20th floor".
 - [ ] **A real-world receipt near the end.** One true story or number the viewer can check. It earns the share.
 - [ ] **Target length 22–26 s.**
+
+## v5: competitor teardown + self-diagnostic (added 21 Dec 2026)
+
+**Who we're up against.** Zack D. Films (3D "what happens if", reportedly ~24M subs; biggest short ~31 s, 250M+ views) and the 2026 wave of AI "What would happen if" shorts (skeleton/3D-body style, broad topics like "$1M every minute").
+
+**What they do better than us**
+- **One continuous scenario.** The viewer stays inside one situation that escalates stage by stage. We kept cutting away to diagrams, maps and metaphors, and every cutaway is a chance to scroll.
+- **Body-visceral, universal topics.** "What happens to YOUR body" beats physics trivia. Anyone with a body is the audience.
+- **Constant motion.** The camera never sits still and the character is always doing something.
+- **Minimal text.** Usually just captions plus one number.
+
+**What we do better (keep it)**
+- Recurring characters (Pip + Lemon) are a brand. Faceless AI channels have none.
+- Real-story receipts make the video shareable and believable.
+- Live counters give the eye a reason to stay.
+- Comment and like prompts written for the topic, not generic.
+
+**Rules added**
+- [ ] **One continuous scenario, staged escalation.** No cutaway diagrams. Explain through what happens to the character.
+- [ ] **Max one overlay + captions.** The HUD counter counts as the one; drop it when a story card is up.
+- [ ] **Broad + visceral topic.** It should apply to anyone: sleep, breath, hunger, cold, falling, the body.
+- [ ] **The counter IS the hook.** Big on frame 0, then it shrinks to a pill.
+- [ ] **Myth-bust beat early.** "You don't explode." The viewer's wrong belief is the retention hook.
+- [ ] **Callback ending.** Lemon closes the loop with a joke line that rewards the watch.
