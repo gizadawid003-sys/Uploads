@@ -1,0 +1,552 @@
+{
+ "fps": 30,
+ "transition": 0,
+ "sceneOrder": [
+  "main"
+ ],
+ "sceneDurations": {
+  "main": 778
+ },
+ "sceneStarts": {
+  "main": 0
+ },
+ "totalFrames": 778,
+ "beats": [],
+ "file": "vo/trade8/voice.wav",
+ "lines": [
+  {
+   "scene": "main",
+   "file": null,
+   "from": 0,
+   "durationInFrames": 73,
+   "text": "Would you take a hundred billion pounds, right now?",
+   "words": [
+    {
+     "w": "Would",
+     "t": 0
+    },
+    {
+     "w": "you",
+     "t": 0.05
+    },
+    {
+     "w": "take",
+     "t": 0.16
+    },
+    {
+     "w": "a",
+     "t": 0.36
+    },
+    {
+     "w": "hundred",
+     "t": 0.52
+    },
+    {
+     "w": "billion",
+     "t": 0.88
+    },
+    {
+     "w": "pounds,",
+     "t": 1.24
+    },
+    {
+     "w": "right",
+     "t": 1.8
+    },
+    {
+     "w": "now?",
+     "t": 2.12
+    }
+   ],
+   "tag": null,
+   "em": [
+    "billion"
+   ],
+   "big": [
+    "hundred",
+    "billion"
+   ],
+   "it": [],
+   "para": 0
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 72,
+   "durationInFrames": 29,
+   "text": "There's one catch.",
+   "words": [
+    {
+     "w": "There's",
+     "t": 0.01
+    },
+    {
+     "w": "one",
+     "t": 0.37
+    },
+    {
+     "w": "catch.",
+     "t": 0.61
+    }
+   ],
+   "tag": null,
+   "em": [
+    "catch."
+   ],
+   "big": [],
+   "it": [
+    "catch."
+   ],
+   "para": 1
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 103,
+   "durationInFrames": 33,
+   "text": "You'd be ninety-five.",
+   "words": [
+    {
+     "w": "You'd",
+     "t": 0.017
+    },
+    {
+     "w": "be",
+     "t": 0.217
+    },
+    {
+     "w": "ninety-five.",
+     "t": 0.377
+    }
+   ],
+   "tag": null,
+   "em": [
+    "ninety-five."
+   ],
+   "big": [
+    "ninety-five."
+   ],
+   "it": [],
+   "para": 1
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 151,
+   "durationInFrames": 33,
+   "text": "You just said no.",
+   "words": [
+    {
+     "w": "You",
+     "t": 0.01
+    },
+    {
+     "w": "just",
+     "t": 0.29
+    },
+    {
+     "w": "said",
+     "t": 0.57
+    },
+    {
+     "w": "no.",
+     "t": 0.89
+    }
+   ],
+   "tag": null,
+   "em": [
+    "no."
+   ],
+   "big": [
+    "no."
+   ],
+   "it": [],
+   "para": 2
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 193,
+   "durationInFrames": 93,
+   "text": "So you turned down a hundred billion, just to keep your time.",
+   "words": [
+    {
+     "w": "So",
+     "t": 0.01
+    },
+    {
+     "w": "you",
+     "t": 0.17
+    },
+    {
+     "w": "turned",
+     "t": 0.41
+    },
+    {
+     "w": "down",
+     "t": 0.69
+    },
+    {
+     "w": "a",
+     "t": 0.97
+    },
+    {
+     "w": "hundred",
+     "t": 1.13
+    },
+    {
+     "w": "billion,",
+     "t": 1.45
+    },
+    {
+     "w": "just",
+     "t": 2.13
+    },
+    {
+     "w": "to",
+     "t": 2.41
+    },
+    {
+     "w": "keep",
+     "t": 2.53
+    },
+    {
+     "w": "your",
+     "t": 2.73
+    },
+    {
+     "w": "time.",
+     "t": 2.97
+    }
+   ],
+   "tag": "THE TRUTH",
+   "em": [
+    "time."
+   ],
+   "big": [
+    "time."
+   ],
+   "it": [],
+   "para": 3
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 294,
+   "durationInFrames": 70,
+   "text": "Then why did you give away five hours of it today?",
+   "words": [
+    {
+     "w": "Then",
+     "t": 0.01
+    },
+    {
+     "w": "why",
+     "t": 0.21
+    },
+    {
+     "w": "did",
+     "t": 0.45
+    },
+    {
+     "w": "you",
+     "t": 0.61
+    },
+    {
+     "w": "give",
+     "t": 0.77
+    },
+    {
+     "w": "away",
+     "t": 0.93
+    },
+    {
+     "w": "five",
+     "t": 1.21
+    },
+    {
+     "w": "hours",
+     "t": 1.49
+    },
+    {
+     "w": "of",
+     "t": 1.81
+    },
+    {
+     "w": "it",
+     "t": 1.93
+    },
+    {
+     "w": "today?",
+     "t": 2.05
+    }
+   ],
+   "tag": null,
+   "em": [
+    "five"
+   ],
+   "big": [
+    "five",
+    "hours"
+   ],
+   "it": [],
+   "para": 4
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 373,
+   "durationInFrames": 25,
+   "text": "For nothing.",
+   "words": [
+    {
+     "w": "For",
+     "t": 0.017
+    },
+    {
+     "w": "nothing.",
+     "t": 0.297
+    }
+   ],
+   "tag": null,
+   "em": [
+    "nothing."
+   ],
+   "big": [],
+   "it": [
+    "nothing."
+   ],
+   "para": 4
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 397,
+   "durationInFrames": 68,
+   "text": "That's seventy-six days a year. Gone.",
+   "words": [
+    {
+     "w": "That's",
+     "t": 0.01
+    },
+    {
+     "w": "seventy-six",
+     "t": 0.33
+    },
+    {
+     "w": "days",
+     "t": 1.05
+    },
+    {
+     "w": "a",
+     "t": 1.29
+    },
+    {
+     "w": "year.",
+     "t": 1.45
+    },
+    {
+     "w": "Gone.",
+     "t": 1.97
+    }
+   ],
+   "tag": null,
+   "em": [
+    "gone."
+   ],
+   "big": [
+    "gone."
+   ],
+   "it": [],
+   "para": 5
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 475,
+   "durationInFrames": 113,
+   "text": "A dying billionaire would pay everything for the hours you scroll past.",
+   "words": [
+    {
+     "w": "A",
+     "t": 0.01
+    },
+    {
+     "w": "dying",
+     "t": 0.17
+    },
+    {
+     "w": "billionaire",
+     "t": 0.53
+    },
+    {
+     "w": "would",
+     "t": 1.17
+    },
+    {
+     "w": "pay",
+     "t": 1.37
+    },
+    {
+     "w": "everything",
+     "t": 1.65
+    },
+    {
+     "w": "for",
+     "t": 2.13
+    },
+    {
+     "w": "the",
+     "t": 2.29
+    },
+    {
+     "w": "hours",
+     "t": 2.45
+    },
+    {
+     "w": "you",
+     "t": 2.89
+    },
+    {
+     "w": "scroll",
+     "t": 3.05
+    },
+    {
+     "w": "past.",
+     "t": 3.53
+    }
+   ],
+   "tag": null,
+   "em": [
+    "everything"
+   ],
+   "big": [],
+   "it": [
+    "everything"
+   ],
+   "para": 6
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 599,
+   "durationInFrames": 41,
+   "text": "You're not broke. You're early.",
+   "words": [
+    {
+     "w": "You're",
+     "t": 0.01
+    },
+    {
+     "w": "not",
+     "t": 0.25
+    },
+    {
+     "w": "broke.",
+     "t": 0.45
+    },
+    {
+     "w": "You're",
+     "t": 0.89
+    },
+    {
+     "w": "early.",
+     "t": 1.13
+    }
+   ],
+   "tag": null,
+   "em": [
+    "early."
+   ],
+   "big": [
+    "early."
+   ],
+   "it": [],
+   "para": 7
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 650,
+   "durationInFrames": 73,
+   "text": "So spend today like it's worth a hundred billion.",
+   "words": [
+    {
+     "w": "So",
+     "t": 0.01
+    },
+    {
+     "w": "spend",
+     "t": 0.21
+    },
+    {
+     "w": "today",
+     "t": 0.65
+    },
+    {
+     "w": "like",
+     "t": 0.85
+    },
+    {
+     "w": "it's",
+     "t": 1.05
+    },
+    {
+     "w": "worth",
+     "t": 1.25
+    },
+    {
+     "w": "a",
+     "t": 1.57
+    },
+    {
+     "w": "hundred",
+     "t": 1.77
+    },
+    {
+     "w": "billion.",
+     "t": 2.09
+    }
+   ],
+   "tag": null,
+   "em": [
+    "today"
+   ],
+   "big": [
+    "today"
+   ],
+   "it": [],
+   "para": 8
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 730,
+   "durationInFrames": 28,
+   "text": "Show up anyway.",
+   "words": [
+    {
+     "w": "Show",
+     "t": 0.01
+    },
+    {
+     "w": "up",
+     "t": 0.33
+    },
+    {
+     "w": "anyway.",
+     "t": 0.53
+    }
+   ],
+   "tag": null,
+   "em": [
+    "anyway."
+   ],
+   "big": [
+    "anyway."
+   ],
+   "it": [],
+   "para": 9
+  }
+ ]
+}

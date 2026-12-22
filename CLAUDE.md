@@ -40,7 +40,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    v5 never feel ready: `Ready5Vertical` / `Ready5MusicVertical`; v5 time passes anyway: `Time5Vertical` / `Time5MusicVertical`;
    v5 school won't make you rich: `School5Vertical` / `School5MusicVertical`; v5 they planned your life: `Plan5Vertical` / `Plan5MusicVertical`;
    v6 they'll ask how you did it: `Laugh6Vertical` / `Laugh6MusicVertical`; v6 this is your sign: `Sign6Vertical` / `Sign6MusicVertical`; v6 paying to look rich: `Look6Vertical`; v6 I'll start Monday: `Monday6Vertical` (both voice + SFX only, owner asked for no music);
-   v7 the time ceiling: `Hours7Vertical`; v7 go fail in public: `Fail7Vertical` (voice + SFX only).
+   v7 the time ceiling: `Hours7Vertical`; v7 go fail in public: `Fail7Vertical` (voice + SFX only);
+   v8 would you take a hundred billion: `Trade8Vertical` (voice + SFX only).
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -172,3 +173,18 @@ Keeps the v5 look; fixes v5 frames that were mostly empty and a frame 0 of grey 
   (script fields `"big": [...]`, `"it": [...]` per line, copied into the timeline by `make_voiceover_v4.py`). First line fully shown at frame 0.
 - **Labels:** tiny tracked caps (`Label7`), no outlined pills. Big numbers via `Big7`. End pill `End7`.
 - SVG gotcha: a glow `filter` on a perfectly horizontal `<line>` makes it disappear (zero-height bbox): use a thin `<rect>`.
+
+## v8 standard (22 Dec 2026 diagnostic of v7: "alright, could be better"; keeps the v7 look, fixes its retention problems)
+
+Measured against the 70K-like reference: v7 changed 8-24x less of the screen, its first 3 s were almost frozen, graphics were
+small, and captions drifted 0.15 s on average (0.46 s worst) from the voice. `src/glow/kit8.tsx`; see `src/glow/trade8/`.
+
+- **Hook = a question the viewer answers in their head** (an offer, then a catch), and the script uses their answer against them.
+  Frame 0 is the finished thumbnail and the camera is already moving. The last frame matches the first so it loops.
+- **Camera never stops:** `Cam8` (one world, whips/push-ins/pull-outs, drift, `hits` on key words). No hold over ~0.5 s.
+- **Things break, burn, fly:** `Ring8` (life in years / day in hours), `Burst`, `Shock`, `Money8`, `Notes`, `Phone8`, a scale, a 365-day grid.
+  Every key word has its own visible event and SFX (`scripts/make_audio_v8.py`: shatter, rewind, suck, thud, coin).
+- **Real word timings:** after the voiceover run `python scripts/align_words.py <sherpa-onnx-zipformer-small-en dir> . <video> --write`
+  (model: k2-fsa/sherpa-onnx releases, asr-models, `sherpa-onnx-zipformer-small-en-2023-06-26`).
+- **Captions `Cap8`:** 60px, big words ~117px, fixed layout. Keep graphics below y ≈ 680 when captions run 4 lines.
+- **Check before delivering:** `python scripts/motion_check.py - out/<video>.mp4`: aim for >5% changed px/step, first 3 s >8%, static 0%.

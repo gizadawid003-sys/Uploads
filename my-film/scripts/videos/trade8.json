@@ -1,0 +1,40 @@
+{
+  "title": "Would you take a hundred billion?",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 14,
+  "paras": [
+    {"speed": 1.06, "lines": [
+      {"text": "Would you take a hundred billion pounds, right now?", "em": ["billion"], "big": ["hundred", "billion"]}
+    ]},
+    {"speed": 0.98, "gap": 6, "lines": [
+      {"text": "There's one catch.", "em": ["catch."], "it": ["catch."]},
+      {"text": "You'd be ninety-five.", "em": ["ninety-five."], "big": ["ninety-five."]}
+    ]},
+    {"speed": 0.94, "gap": 18, "lines": [
+      {"text": "You just said no.", "em": ["no."], "big": ["no."]}
+    ]},
+    {"speed": 1.08, "gap": 9, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "So you turned down a hundred billion, just to keep your time.", "tag": "THE TRUTH", "em": ["time."], "big": ["time."]}
+    ]},
+    {"speed": 1.06, "gap": 9, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Then why did you give away five hours of it today?", "em": ["five"], "big": ["five", "hours"]},
+      {"text": "For nothing.", "em": ["nothing."], "it": ["nothing."]}
+    ]},
+    {"speed": 1.0, "gap": 8, "lines": [
+      {"text": "That's seventy-six days a year. Gone.", "em": ["gone."], "big": ["gone."]}
+    ]},
+    {"speed": 1.04, "gap": 10, "lines": [
+      {"text": "A dying billionaire would pay everything for the hours you scroll past.", "em": ["everything"], "it": ["everything"]}
+    ]},
+    {"speed": 0.98, "gap": 12, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "You're not broke. You're early.", "em": ["early."], "big": ["early."]}
+    ]},
+    {"speed": 1.05, "gap": 10, "lines": [
+      {"text": "So spend today like it's worth a hundred billion.", "em": ["today"], "big": ["today"]}
+    ]},
+    {"speed": 1.04, "gap": 8, "lines": [
+      {"text": "Show up anyway.", "em": ["anyway."], "big": ["anyway."]}
+    ]}
+  ]
+}

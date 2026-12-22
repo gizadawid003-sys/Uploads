@@ -157,3 +157,7 @@ Trading hours for money is the slowest way to get rich. ⏳ What would you build
 ## v7 — Go fail in public (`Fail7Vertical`, voice + SFX only)
 You're not scared of failing. You're scared of people SEEING you fail. 👀 Save this for when you need it 💾
 #motivation #mindset #entrepreneur #selfimprovement #showupanyway
+
+## v8 — Would you take a hundred billion? (`Trade8Vertical`, voice + SFX only)
+£100 billion, but you wake up 95. Taking it? 👀 Comment YES or NO 👇
+#mindset #motivation #moneymindset #discipline #showupanyway
