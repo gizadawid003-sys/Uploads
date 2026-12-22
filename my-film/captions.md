@@ -161,3 +161,7 @@ You're not scared of failing. You're scared of people SEEING you fail. 👀 Save
 ## v8 — Would you take a hundred billion? (`Trade8Vertical`, voice + SFX only)
 £100 billion, but you wake up 95. Taking it? 👀 Comment YES or NO 👇
 #mindset #motivation #moneymindset #discipline #showupanyway
+
+## v8 — The person beating you has your face (`Face8Vertical`, voice + SFX only)
+Same age. Same phone. Same £12. One of you started. 👀 What are you starting tonight? 👇
+#motivation #mindset #discipline #selfimprovement #showupanyway

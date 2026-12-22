@@ -14,7 +14,7 @@ import type { TimelineData } from "./timeline";
 type Line8 = { from: number; words: { w: string; t: number }[]; big?: string[]; it?: string[] };
 const nw = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-export const Cap8: React.FC<{ data: TimelineData; y?: number; size?: number }> = ({ data, y = 455, size = 60 }) => {
+export const Cap8: React.FC<{ data: TimelineData; y?: number; size?: number; hook?: number }> = ({ data, y = 455, size: base = 60, hook = 1 }) => {
   const frame = useCurrentFrame();
   const lines = data.lines as unknown as Line8[];
   let li = 0;
@@ -22,6 +22,7 @@ export const Cap8: React.FC<{ data: TimelineData; y?: number; size?: number }> =
   const row = (l: Line8, idx: number, out: number) => {
     const big = new Set((l.big ?? []).map(nw));
     const it = new Set((l.it ?? []).map(nw));
+    const size = idx === 0 ? base * hook : base; // the hook line can be bigger
     return (
       <div
         key={idx}
@@ -40,7 +41,7 @@ export const Cap8: React.FC<{ data: TimelineData; y?: number; size?: number }> =
             <span key={i}>
               <span
                 style={{
-                  display: "inline-block", opacity: a, filter: a < 1 ? `blur(${(1 - a) * 10}px)` : undefined,
+                  display: "inline-block", marginRight: isBig ? "0.1em" : 0, opacity: a, filter: a < 1 ? `blur(${(1 - a) * 10}px)` : undefined,
                   scale: String(1 + (isBig ? 0.16 : 0.05) * pop), translate: `0 ${(1 - a) * 14}px`,
                   fontFamily: isIt ? serif : fontFamily, fontStyle: isIt ? "italic" : "normal", fontWeight: isBig ? 800 : isIt ? 400 : 700,
                   fontSize: isBig ? size * 1.95 : isIt ? size * 1.75 : size, letterSpacing: isBig ? "-0.02em" : 0,

@@ -21,6 +21,7 @@ import { SIGN6_DURATION, Sign6MusicVideo, Sign6Video } from "./glow/sign6/scenes
 import { LOOK6_DURATION, Look6Video } from "./glow/look6/scenes";
 import { MONDAY6_DURATION, Monday6Video } from "./glow/monday6/scenes";
 import { HOURS7_DURATION, Hours7Video } from "./glow/hours7/scenes";
+import { FACE8_DURATION, Face8Video } from "./glow/face8/scenes";
 import { TRADE8_DURATION, Trade8Video } from "./glow/trade8/scenes";
 import { FAIL7_DURATION, Fail7Video } from "./glow/fail7/scenes";
 import { READY5_DURATION, Ready5MusicVideo, Ready5Video } from "./glow/ready5/scenes";
@@ -258,6 +259,14 @@ export const MyComposition = () => {
         id="Trade8Vertical"
         component={Trade8Video}
         durationInFrames={TRADE8_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Face8Vertical"
+        component={Face8Video}
+        durationInFrames={FACE8_DURATION}
         fps={30}
         width={1080}
         height={1920}

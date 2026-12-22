@@ -1,0 +1,509 @@
+{
+ "fps": 30,
+ "transition": 0,
+ "sceneOrder": [
+  "main"
+ ],
+ "sceneDurations": {
+  "main": 690
+ },
+ "sceneStarts": {
+  "main": 0
+ },
+ "totalFrames": 690,
+ "beats": [],
+ "file": "vo/face8/voice.wav",
+ "lines": [
+  {
+   "scene": "main",
+   "file": null,
+   "from": 0,
+   "durationInFrames": 66,
+   "text": "The person beating you at life has your face.",
+   "words": [
+    {
+     "w": "The",
+     "t": 0
+    },
+    {
+     "w": "person",
+     "t": 0.05
+    },
+    {
+     "w": "beating",
+     "t": 0.44
+    },
+    {
+     "w": "you",
+     "t": 0.8
+    },
+    {
+     "w": "at",
+     "t": 0.96
+    },
+    {
+     "w": "life",
+     "t": 1.12
+    },
+    {
+     "w": "has",
+     "t": 1.36
+    },
+    {
+     "w": "your",
+     "t": 1.56
+    },
+    {
+     "w": "face.",
+     "t": 1.8
+    }
+   ],
+   "tag": null,
+   "em": [
+    "face."
+   ],
+   "big": [
+    "your",
+    "face."
+   ],
+   "it": [],
+   "para": 0
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 69,
+   "durationInFrames": 92,
+   "text": "Same age. Same phone. Same broke bank account.",
+   "words": [
+    {
+     "w": "Same",
+     "t": 0.01
+    },
+    {
+     "w": "age.",
+     "t": 0.45
+    },
+    {
+     "w": "Same",
+     "t": 0.89
+    },
+    {
+     "w": "phone.",
+     "t": 1.25
+    },
+    {
+     "w": "Same",
+     "t": 1.85
+    },
+    {
+     "w": "broke",
+     "t": 2.25
+    },
+    {
+     "w": "bank",
+     "t": 2.53
+    },
+    {
+     "w": "account.",
+     "t": 2.77
+    }
+   ],
+   "tag": null,
+   "em": [
+    "broke"
+   ],
+   "big": [
+    "broke"
+   ],
+   "it": [],
+   "para": 1
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 168,
+   "durationInFrames": 60,
+   "text": "One year ago, you both said, tomorrow.",
+   "words": [
+    {
+     "w": "One",
+     "t": 0.01
+    },
+    {
+     "w": "year",
+     "t": 0.25
+    },
+    {
+     "w": "ago,",
+     "t": 0.49
+    },
+    {
+     "w": "you",
+     "t": 0.81
+    },
+    {
+     "w": "both",
+     "t": 1.01
+    },
+    {
+     "w": "said,",
+     "t": 1.33
+    },
+    {
+     "w": "tomorrow.",
+     "t": 1.61
+    }
+   ],
+   "tag": null,
+   "em": [
+    "tomorrow."
+   ],
+   "big": [],
+   "it": [
+    "tomorrow."
+   ],
+   "para": 2
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 237,
+   "durationInFrames": 33,
+   "text": "You went back to sleep.",
+   "words": [
+    {
+     "w": "You",
+     "t": 0.01
+    },
+    {
+     "w": "went",
+     "t": 0.17
+    },
+    {
+     "w": "back",
+     "t": 0.37
+    },
+    {
+     "w": "to",
+     "t": 0.61
+    },
+    {
+     "w": "sleep.",
+     "t": 0.73
+    }
+   ],
+   "tag": null,
+   "em": [
+    "sleep."
+   ],
+   "big": [],
+   "it": [
+    "sleep."
+   ],
+   "para": 3
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 273,
+   "durationInFrames": 21,
+   "text": "They got up.",
+   "words": [
+    {
+     "w": "They",
+     "t": 0.01
+    },
+    {
+     "w": "got",
+     "t": 0.29
+    },
+    {
+     "w": "up.",
+     "t": 0.57
+    }
+   ],
+   "tag": null,
+   "em": [
+    "up."
+   ],
+   "big": [
+    "got",
+    "up."
+   ],
+   "it": [],
+   "para": 3
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 299,
+   "durationInFrames": 86,
+   "text": "Nobody clapped. Nobody bought. For months, nothing.",
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 0.01
+    },
+    {
+     "w": "clapped.",
+     "t": 0.53
+    },
+    {
+     "w": "Nobody",
+     "t": 0.97
+    },
+    {
+     "w": "bought.",
+     "t": 1.49
+    },
+    {
+     "w": "For",
+     "t": 1.89
+    },
+    {
+     "w": "months,",
+     "t": 2.13
+    },
+    {
+     "w": "nothing.",
+     "t": 2.65
+    }
+   ],
+   "tag": null,
+   "em": [
+    "nothing."
+   ],
+   "big": [],
+   "it": [
+    "nothing."
+   ],
+   "para": 4
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 395,
+   "durationInFrames": 25,
+   "text": "Then it worked.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 0.01
+    },
+    {
+     "w": "it",
+     "t": 0.33
+    },
+    {
+     "w": "worked.",
+     "t": 0.61
+    }
+   ],
+   "tag": null,
+   "em": [
+    "worked."
+   ],
+   "big": [
+    "worked."
+   ],
+   "it": [],
+   "para": 5
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 441,
+   "durationInFrames": 48,
+   "text": "And you're still waiting to feel ready.",
+   "words": [
+    {
+     "w": "And",
+     "t": 0.01
+    },
+    {
+     "w": "you're",
+     "t": 0.13
+    },
+    {
+     "w": "still",
+     "t": 0.33
+    },
+    {
+     "w": "waiting",
+     "t": 0.57
+    },
+    {
+     "w": "to",
+     "t": 0.97
+    },
+    {
+     "w": "feel",
+     "t": 1.13
+    },
+    {
+     "w": "ready.",
+     "t": 1.37
+    }
+   ],
+   "tag": null,
+   "em": [
+    "ready."
+   ],
+   "big": [],
+   "it": [
+    "ready."
+   ],
+   "para": 6
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 498,
+   "durationInFrames": 36,
+   "text": "Here's the scary part.",
+   "words": [
+    {
+     "w": "Here's",
+     "t": 0.01
+    },
+    {
+     "w": "the",
+     "t": 0.37
+    },
+    {
+     "w": "scary",
+     "t": 0.49
+    },
+    {
+     "w": "part.",
+     "t": 0.97
+    }
+   ],
+   "tag": null,
+   "em": [
+    "scary"
+   ],
+   "big": [],
+   "it": [
+    "scary"
+   ],
+   "para": 7
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 540,
+   "durationInFrames": 62,
+   "text": "A year from tonight, you'll be one of them.",
+   "words": [
+    {
+     "w": "A",
+     "t": 0.01
+    },
+    {
+     "w": "year",
+     "t": 0.25
+    },
+    {
+     "w": "from",
+     "t": 0.49
+    },
+    {
+     "w": "tonight,",
+     "t": 0.65
+    },
+    {
+     "w": "you'll",
+     "t": 0.97
+    },
+    {
+     "w": "be",
+     "t": 1.21
+    },
+    {
+     "w": "one",
+     "t": 1.33
+    },
+    {
+     "w": "of",
+     "t": 1.49
+    },
+    {
+     "w": "them.",
+     "t": 1.61
+    }
+   ],
+   "tag": null,
+   "em": [
+    "one"
+   ],
+   "big": [
+    "one"
+   ],
+   "it": [],
+   "para": 7
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 599,
+   "durationInFrames": 39,
+   "text": "Tonight, you choose.",
+   "words": [
+    {
+     "w": "Tonight,",
+     "t": 0.003
+    },
+    {
+     "w": "you",
+     "t": 0.563
+    },
+    {
+     "w": "choose.",
+     "t": 0.803
+    }
+   ],
+   "tag": null,
+   "em": [
+    "choose."
+   ],
+   "big": [
+    "you",
+    "choose."
+   ],
+   "it": [],
+   "para": 7
+  },
+  {
+   "scene": "main",
+   "file": null,
+   "from": 642,
+   "durationInFrames": 28,
+   "text": "Show up anyway.",
+   "words": [
+    {
+     "w": "Show",
+     "t": 0.01
+    },
+    {
+     "w": "up",
+     "t": 0.33
+    },
+    {
+     "w": "anyway.",
+     "t": 0.53
+    }
+   ],
+   "tag": null,
+   "em": [
+    "anyway."
+   ],
+   "big": [
+    "anyway."
+   ],
+   "it": [],
+   "para": 8
+  }
+ ]
+}

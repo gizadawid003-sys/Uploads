@@ -41,7 +41,8 @@ components (`src/glow/scenes.tsx` = part1, `src/glow/<video>/` for later parts) 
    v5 school won't make you rich: `School5Vertical` / `School5MusicVertical`; v5 they planned your life: `Plan5Vertical` / `Plan5MusicVertical`;
    v6 they'll ask how you did it: `Laugh6Vertical` / `Laugh6MusicVertical`; v6 this is your sign: `Sign6Vertical` / `Sign6MusicVertical`; v6 paying to look rich: `Look6Vertical`; v6 I'll start Monday: `Monday6Vertical` (both voice + SFX only, owner asked for no music);
    v7 the time ceiling: `Hours7Vertical`; v7 go fail in public: `Fail7Vertical` (voice + SFX only);
-   v8 would you take a hundred billion: `Trade8Vertical` (voice + SFX only).
+   v8 would you take a hundred billion: `Trade8Vertical` (voice + SFX only);
+   v8 the person beating you has your face: `Face8Vertical` (voice + SFX only).
 4. Check clarity: transcribe the render with a local Whisper model; fix any line it mishears.
 
 New videos can use `src/glow/kit.tsx` (`makeVideo`, `makeOutro`, `shake`, `Flash`, `Dark`, `beatsOf`)
@@ -188,3 +189,5 @@ small, and captions drifted 0.15 s on average (0.46 s worst) from the voice. `sr
   (model: k2-fsa/sherpa-onnx releases, asr-models, `sherpa-onnx-zipformer-small-en-2023-06-26`).
 - **Captions `Cap8`:** 60px, big words ~117px, fixed layout. Keep graphics below y ≈ 680 when captions run 4 lines.
 - **Check before delivering:** `python scripts/motion_check.py - out/<video>.mp4`: aim for >5% changed px/step, first 3 s >8%, static 0%.
+- **Second v8 format (`src/glow/face8/`): you vs the you who started.** Two rings, a coin-flip reveal, a side-scrolling flat year that
+  takes off, a fork with a roulette. `Cap8 hook={1.22}` enlarges the first line. Give the payoff line ~20 frames of gap after it.

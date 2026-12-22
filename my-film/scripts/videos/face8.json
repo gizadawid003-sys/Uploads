@@ -1,0 +1,38 @@
+{
+  "title": "The person beating you has your face",
+  "voice": {"af_heart": 0.5, "af_sarah": 0.5},
+  "speed": 1.0,
+  "tail": 14,
+  "paras": [
+    {"speed": 1.0, "lines": [
+      {"text": "The person beating you at life has your face.", "em": ["face."], "big": ["your", "face."]}
+    ]},
+    {"speed": 1.08, "gap": 9, "lines": [
+      {"text": "Same age. Same phone. Same broke bank account.", "em": ["broke"], "big": ["broke"]}
+    ]},
+    {"speed": 1.02, "gap": 8, "lines": [
+      {"text": "One year ago, you both said, tomorrow.", "em": ["tomorrow."], "it": ["tomorrow."]}
+    ]},
+    {"speed": 1.04, "gap": 9, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "You went back to sleep.", "em": ["sleep."], "it": ["sleep."]},
+      {"text": "They got up.", "em": ["up."], "big": ["got", "up."]}
+    ]},
+    {"speed": 1.04, "gap": 9, "lines": [
+      {"text": "Nobody clapped. Nobody bought. For months, nothing.", "em": ["nothing."], "it": ["nothing."]}
+    ]},
+    {"speed": 0.98, "gap": 10, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Then it worked.", "em": ["worked."], "big": ["worked."]}
+    ]},
+    {"speed": 1.02, "gap": 21, "lines": [
+      {"text": "And you're still waiting to feel ready.", "em": ["ready."], "it": ["ready."]}
+    ]},
+    {"speed": 1.0, "gap": 10, "voice": {"af_bella": 0.6, "af_sarah": 0.4}, "lines": [
+      {"text": "Here's the scary part.", "em": ["scary"], "it": ["scary"]},
+      {"text": "A year from tonight, you'll be one of them.", "em": ["one"], "big": ["one"]},
+      {"text": "Tonight, you choose.", "em": ["choose."], "big": ["you", "choose."]}
+    ]},
+    {"speed": 1.04, "gap": 9, "lines": [
+      {"text": "Show up anyway.", "em": ["anyway."], "big": ["anyway."]}
+    ]}
+  ]
+}
