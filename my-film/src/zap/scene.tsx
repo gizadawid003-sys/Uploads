@@ -88,10 +88,10 @@ const around = (c: V3, r: number, h: number) => (f: number, i: number): [V3, V3]
 const Strike: React.FC<{ t: number; at: number; from: V3; to: V3; w?: number; len?: number; light?: number }> = ({ t, at, from, to, w = 0.07, len = 0.42, light = 1 }) => {
   const a = t - at;
   if (a < 0 || a > len) return null;
-  const k = (1 - a / len) * (a < 0.06 ? 1 : 0.72 + 0.28 * Math.sin(a * 70));
+  const k = (1 - a / len) ** 1.3; // one clean fade: a flickering strike breaks the 3-flashes-a-second safety limit
   return (
     <>
-      <Bolt a={from} b={to} seed={Math.floor(at * 97) + Math.floor(a * 12)} k={k} w={w * (1 - 0.4 * (a / len))} forks={7} />
+      <Bolt a={from} b={to} seed={Math.floor(at * 97) + Math.floor(a * 6)} k={k} w={w * (1 - 0.4 * (a / len))} forks={7} />
       <Glow at={to} s={6 * w * 8} color="#9cc4ff" k={k * 0.9} />
       <pointLight position={[to[0], to[1] + 1.3, to[2] + 0.6]} color="#bcd6ff" intensity={34 * k * light} distance={26} decay={1.6} />
     </>
@@ -321,7 +321,7 @@ export const ZapScene: React.FC<{ t: number }> = ({ t }) => {
           <Hairy t={t} up={0.9} frazz={0.5} burnt={0.7} a={{ who: "lemon", at: SEAT(1), spin: -0.2, scale: P * 0.9, pose: { mouth: 0.5, lookX: Math.sin(a * 5 + 1), lookY: 0.5, cover: a > 0.6 ? 0 : 0.4 } }} />
         </Auto>
         <Shell t={t} k={1 - 0.6 * smooth(win(a, 1.0, 1.7))} />
-        <pointLight position={[0, 2.3, 1.2]} color="#a9ccff" intensity={13 + 5 * Math.sin(t * 40)} distance={8} />
+        <pointLight position={[0, 2.3, 1.2]} color="#a9ccff" intensity={13 + 1.2 * Math.sin(t * 9)} distance={8} />
       </>
     );
   } else if (t < LAST) {
@@ -369,11 +369,11 @@ export const ZapScene: React.FC<{ t: number }> = ({ t }) => {
 };
 /** the charge running down the outside of the car, never the inside */
 const Shell: React.FC<{ t: number; k: number }> = ({ t, k }) => {
-  const f = Math.floor(t * 13);
+  const f = Math.floor(t * 8);
   const lines: V3[][] = [-1, 1].flatMap((s) => [
     [[0.1 * s, 1.6, -0.1], [s * 0.66, 1.56, 0.3], [s * 0.8, 0.88, 0.86], [s * 0.86, 0.6, 1.0], [s * 0.95, 0.03, 1.2]] as V3[],
     [[0.1 * s, 1.6, -0.2], [s * 0.68, 1.55, -0.7], [s * 0.82, 0.9, -1.0], [s * 0.95, 0.03, -1.15]] as V3[],
     [[0, 1.6, 0], [s * 0.4, 1.56, 0.4], [s * 0.45, 0.9, 1.0], [s * 0.5, 0.75, 1.85], [s * 0.55, 0.03, 2.05]] as V3[],
   ]);
-  return <>{lines.flatMap((l, i) => l.slice(1).map((p, j) => <Bolt key={`${i}-${j}`} a={l[j]} b={p} seed={f * 7 + i * 31 + j * 3} k={k * (0.55 + 0.45 * hash(f + i * 3 + j))} w={0.013} forks={1} amp={0.12} />))}</>;
+  return <>{lines.flatMap((l, i) => l.slice(1).map((p, j) => <Bolt key={`${i}-${j}`} a={l[j]} b={p} seed={f * 7 + i * 31 + j * 3} k={k * (0.75 + 0.25 * hash(f + i * 3 + j))} w={0.013} forks={1} amp={0.12} />))}</>;
 };

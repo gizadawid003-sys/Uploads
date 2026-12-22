@@ -229,6 +229,7 @@ Rules learned from real numbers. Update the scoreboard after every post.
 - [ ] **Portrait is narrow:** two characters need the camera at 3.3 m or further, about 0.45 to 0.6 either side of centre.
 - [ ] **Check the hook with the sound off at 0, 0.3 and 0.9 s.** The first tsunami draft had the sea already gone, so nothing vanished.
 - [ ] **Smoke and flashes never hide the characters for more than half a second.**
+- [ ] **No more than 3 flashes in any second** (photosensitive viewers, platform limits). Lightning gets one clean fade, never a flicker. Measure the final video, not the draft.
 - [ ] **Real tragedies:** keep the joke on Lemon, never on the event or the people in it.
 - [ ] **Safety advice is checked against an official source before the voice is recorded.**
 
