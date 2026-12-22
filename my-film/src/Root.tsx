@@ -1,4 +1,8 @@
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
+import { ToppleVideo, TOPPLE_FRAMES } from "./topple/ToppleVideo";
+import { LiftVideo, LIFT_FRAMES } from "./lift/LiftVideo";
+import { GravVideo, GRAV_FRAMES } from "./grav/GravVideo";
+import { GumVideo, GUM_FRAMES } from "./gum/GumVideo";
 import { CrowdVideo, CROWD_FRAMES } from "./crowd/CrowdVideo";
 import { GulpVideo, GULP_FRAMES } from "./gulp/GulpVideo";
 import { FreezeVideo, FREEZE_FRAMES } from "./freeze/FreezeVideo";
@@ -62,6 +66,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="InfiniteIQ" component={HoopsVideo} durationInFrames={HOOPS_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PennyOrMillion" component={PennyVideo} durationInFrames={PENNY_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PlaneDoor" component={DoorVideo} durationInFrames={DOOR_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Topple" component={ToppleVideo} durationInFrames={TOPPLE_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="LiftFall" component={LiftVideo} durationInFrames={LIFT_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Gravity" component={GravVideo} durationInFrames={GRAV_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="GumBubble" component={GumVideo} durationInFrames={GUM_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EveryHuman" component={CrowdVideo} durationInFrames={CROWD_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Swallowed" component={GulpVideo} durationInFrames={GULP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="NoSleep" component={SleepVideo} durationInFrames={SLEEP_FRAMES} fps={60} width={1080} height={1920} />

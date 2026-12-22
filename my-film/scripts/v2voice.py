@@ -63,13 +63,18 @@ def _map(u, segs, start=False):
     return segs[-1][1]
 
 
-def voice(name, lines, speed=1.12, v="af_heart", lead=0.08, src_dir=None):
+def voice(name, lines, speed=1.12, v="af_heart", lead=0.08, src_dir=None, starts=None):
+    """starts: {line id: earliest start in seconds}, for lines that must hit a clock on screen"""
     from kokoro_onnx import Kokoro
 
     k = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
     out, meta, at = [], [], lead
     for ln in lines:
         lid, text, pause = ln[0], ln[1], ln[2]
+        if starts and lid in starts:
+            if at > starts[lid] + 0.02:
+                print("LATE", lid, round(at - starts[lid], 2))
+            at = max(at, starts[lid])
         spd = ln[3] if len(ln) > 3 else speed
         say = (ln[4] if len(ln) > 4 else None) or text  # what the voice reads (numbers spelt out)
         who = ln[5] if len(ln) > 5 else v  # a different voice for a character's line

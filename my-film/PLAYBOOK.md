@@ -164,3 +164,40 @@ Rules learned from real numbers. Update the scoreboard after every post.
 - [ ] **Show the calculation as a calculation.** Numbers we worked out ourselves go in the pinned comment with the working.
 
 **Tools:** `src/kit/sea.tsx` (ocean, sky, spray), `src/crowd/world.tsx` `Heads` (thousands of fruit people), `src/gulp/whale.tsx`.
+
+## v7: the clock and the promise (added 22 Dec 2026)
+
+**What the channel numbers say.** Nearly every normal Short finishes between about 850 and 1,460 views, whatever the topic (penny 938, basketball 1,056, Moon 1,250, core 1,237, giant animals 1,460). When the topic changes and the result doesn't, the topic isn't the limit. The likely limits are the first two seconds (swipe-aways) and how few people react: 4–18 likes and almost no comments per video. Whale had the fastest start so far (825 views in about 2 h).
+
+**Honest limit of that read.** vidIQ doesn't show viewed-vs-swiped or retention. Only YouTube Studio does. Check both there before trusting any theory.
+
+**What was wrong with whale and human ball**
+- Compositions held for 1–3 s with nothing new in them.
+- Washed-out skies and pale grading.
+- The middle sagged because there was no visible goal to wait for.
+- The ending wasn't promised at the start, so there was no reason to stay for it.
+
+**New rules**
+- [ ] **Promise the ending in the first 3 seconds, then show progress towards it** (`kit/hud.tsx` Readout: live number, bar, goal label).
+- [ ] **Something changes on a clock the viewer can predict** (doubles every second, each one 1.5x bigger, floors running out). Small channels with breakout Shorts mostly use this shape.
+- [ ] **One hook type per video, and write down which**, so results can be compared.
+- [ ] **No composition held past ~2 s** without a cut, a new object or a gag.
+- [ ] **Show the action, not where it's going.** The chase camera must keep the moving thing in frame.
+- [ ] **On-screen numbers must agree with each other** (lift display vs signs on the wall).
+- [ ] **HUD, captions and faces never overlap.** Check at the moment of the joke, not just at the cut.
+- [ ] **Captions need a colour that isn't in the shot** (yellow over pink gum, not pink).
+
+**Hook test running now**
+
+| Video | Hook type | First line | Result after 48 h |
+|---|---|---|---|
+| Gum | Clock with a promise | This bubble doubles every second. | |
+| Domino | Impossible claim + tension | This domino's smaller than a pea, and Pip's about to sneeze. | |
+| Lift | Choice under threat | Your lift just snapped. Do you jump? | |
+| Gravity | Survival clock | Gravity doubles every second. How long do you last? | |
+
+**Reading the test:** wait 48 h and at least 1,000 views each. Compare viewed-vs-swiped first, then average percentage viewed. Make the next batch in the style of the winner.
+
+**Posting:** one a day, spaced out. On 14 Dec three went up within 3 minutes and finished between 4 and 1,460 views.
+
+**New kit:** `kit/land.tsx` (Air, Land with real curvature, Deck, makeTown/Town that can be crushed per building), `kit/hud.tsx` (Readout, pill, fade), `scripts/v7kit.py` (sound design), `v2voice.voice(starts=…)` for lines that must land on a clock.
