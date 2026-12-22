@@ -140,3 +140,27 @@ Rules learned from real numbers. Update the scoreboard after every post.
 - [ ] **The counter IS the hook.** Big on frame 0, then it shrinks to a pill.
 - [ ] **Myth-bust beat early.** "You don't explode." The viewer's wrong belief is the retention hook.
 - [ ] **Callback ending.** Lemon closes the loop with a joke line that rewards the watch.
+
+## v6: the mute test (added 22 Dec 2026)
+
+**What went wrong with NoSleep and NoSuit.** They were delivered without a dense frame check. Watched back at 2 fps:
+- The voice told the story while the picture stood still: the same ball facing camera, talking-head style. Nothing worked on mute.
+- NoSleep: ~4 s of a near-black motionless bed, a dark brown hook where nothing happens for 2.3 s, a joke that never reads.
+- NoSuit: ~5.5 s (23%) of two characters smiling while the voice describes a man passing out. The danger was never shown.
+- Captions covered mouths, and the HUD sat under TikTok's top tabs.
+
+**Hook research (mostly creator blogs, so treat as advice, not proof).** They agree on: start mid-action, show the problem or payoff in frame 0, put the hook on screen for muted viewers, move from the first frame, open a question the viewer wants closed.
+
+**Rules added**
+- [ ] **Mute test.** With no sound and no captions, can a stranger say what is happening in every shot?
+- [ ] **Frame 0 is the poster.** The biggest image of the video is already on screen and already moving. No build-up.
+- [ ] **A physical event in every shot.** Something hits, falls, swallows, bursts or arrives. Nobody just stands there.
+- [ ] **No pose held longer than ~1.5 s.** If the line is long, change the angle or the action.
+- [ ] **Face the emotion.** If the voice says danger, the face shows danger.
+- [ ] **No dead frames.** The character (or the thing being explained) is lit and in frame, always.
+- [ ] **Loop it.** The last frame leads into the first, so a rewatch starts by itself.
+- [ ] **Keep out of the way.** Captions below the mouth; nothing important in the top ~230 px.
+- [ ] **Dense review before delivery.** Draft every 14th frame, fix, then check the final at 2 fps. Never deliver from a handful of stills.
+- [ ] **Show the calculation as a calculation.** Numbers we worked out ourselves go in the pinned comment with the working.
+
+**Tools:** `src/kit/sea.tsx` (ocean, sky, spray), `src/crowd/world.tsx` `Heads` (thousands of fruit people), `src/gulp/whale.tsx`.

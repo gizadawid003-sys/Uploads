@@ -20,6 +20,7 @@ export const wordAt = (vo: VoTrack, id: string, re: RegExp) => {
   return w.s;
 };
 
+const WEAK = /^(a|an|the|with|and|but|or|of|to|in|on|for|so|by|your|its|is|it|as|you)$/i;
 type Chunk = { words: VoWord[]; from: number; to: number };
 const chunkCache = new WeakMap<VoTrack, Chunk[]>();
 export const chunks = (vo: VoTrack): Chunk[] => {
@@ -38,6 +39,15 @@ export const chunks = (vo: VoTrack): Chunk[] => {
       const chars = cur.reduce((n, x) => n + x.w.length + 1, 0);
       if (cur.length >= 3 || /[.,?!;:]$/.test(w.w) || !next || next.s - w.e > 0.22 || chars + (next?.w.length ?? 0) > 16) flush();
     });
+  }
+  // never strand a small word at the end of a caption ("DAY ELEVEN WITH"): carry it to the next one
+  for (let i = 0; i < out.length - 1; i++) {
+    const c = out[i].words;
+    const n = out[i + 1].words;
+    if (c.length > 1 && n.length < 4 && WEAK.test(c[c.length - 1].w)) {
+      n.unshift(c.pop()!);
+      out[i + 1].from = n[0].s - 0.04;
+    }
   }
   for (let i = 0; i < out.length - 1; i++) out[i].to = Math.min(out[i].to, out[i + 1].from);
   chunkCache.set(vo, out);

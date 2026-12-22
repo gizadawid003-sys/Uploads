@@ -1,4 +1,6 @@
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
+import { CrowdVideo, CROWD_FRAMES } from "./crowd/CrowdVideo";
+import { GulpVideo, GULP_FRAMES } from "./gulp/GulpVideo";
 import { FreezeVideo, FREEZE_FRAMES } from "./freeze/FreezeVideo";
 import { HoopsVideo, HOOPS_FRAMES } from "./hoops/HoopsVideo";
 import { PennyVideo, PENNY_FRAMES } from "./penny/PennyVideo";
@@ -60,6 +62,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="InfiniteIQ" component={HoopsVideo} durationInFrames={HOOPS_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PennyOrMillion" component={PennyVideo} durationInFrames={PENNY_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PlaneDoor" component={DoorVideo} durationInFrames={DOOR_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="EveryHuman" component={CrowdVideo} durationInFrames={CROWD_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Swallowed" component={GulpVideo} durationInFrames={GULP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="NoSleep" component={SleepVideo} durationInFrames={SLEEP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="NoSuit" component={VacVideo} durationInFrames={VAC_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EngineOut" component={GlideVideo} durationInFrames={GLIDE_FRAMES} fps={60} width={1080} height={1920} />
