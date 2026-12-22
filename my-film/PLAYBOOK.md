@@ -201,3 +201,7 @@ Rules learned from real numbers. Update the scoreboard after every post.
 **Posting:** one a day, spaced out. On 14 Dec three went up within 3 minutes and finished between 4 and 1,460 views.
 
 **New kit:** `kit/land.tsx` (Air, Land with real curvature, Deck, makeTown/Town that can be crushed per building), `kit/hud.tsx` (Readout, pill, fade), `scripts/v7kit.py` (sound design), `v2voice.voice(starts=…)` for lines that must land on a clock.
+
+**Render speed:** one render does all its 3D on a single processor thread, whatever `--concurrency` says. To use the machine properly, run up to three videos at once as separate `remotion render` commands with `--concurrency=2` each, not one after another with 4.
+**Audio renders** need `--browser-executable` too, or they try to download a browser and fail.
+**Mix check:** the voice should sit at least 8 dB above music and effects on every line. `Sounds` has a `duck` prop for this.
