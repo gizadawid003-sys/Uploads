@@ -205,3 +205,41 @@ Rules learned from real numbers. Update the scoreboard after every post.
 **Render speed:** one render does all its 3D on a single processor thread, whatever `--concurrency` says. To use the machine properly, run up to three videos at once as separate `remotion render` commands with `--concurrency=2` each, not one after another with 4.
 **Audio renders** need `--browser-executable` too, or they try to download a browser and fail.
 **Mix check:** the voice should sit at least 8 dB above music and effects on every line. `Sounds` has a `duck` prop for this.
+
+## v8: survival choices (added 22 Dec 2026)
+
+**What was wrong with the v7 batch**
+- Cameras eased to a stop at every cut, so each shot died before the next one started.
+- Characters slid instead of running, and hands floated near things instead of holding them.
+- Domino held one side angle from 4 to 12 s; the lift brake was filmed from an angle where nobody could tell what it was; gravity had 2 s with no new information.
+- Four unrelated ideas: nothing told a viewer why they should come back.
+
+**Format: "your gut gets it wrong"**
+1. Frame 0 is the danger, already happening, with "you" or "your" in the first line.
+2. Ask a two-way choice by 1.5 s (`Vote`). Lemon confidently picks the wrong one.
+3. Show why it's wrong, with one number that surprises.
+4. Give the right answer in three steps or fewer. It has to be real advice from an official source.
+5. One true story or fact nobody expects.
+6. Lemon's callback joke, then `NextUp` names the next danger. That is the reason to follow, so post them in order.
+
+**New rules**
+- [ ] **No camera stops at a cut.** Use `glide`, never a plain ease that lands before the cut.
+- [ ] **Every pose change has a wind-up and a wobble** (`windup`, `spring01`, `ring`).
+- [ ] **Running uses `run` + `stride`; holding uses `handL`/`handR`.**
+- [ ] **Portrait is narrow:** two characters need the camera at 3.3 m or further, about 0.45 to 0.6 either side of centre.
+- [ ] **Check the hook with the sound off at 0, 0.3 and 0.9 s.** The first tsunami draft had the sea already gone, so nothing vanished.
+- [ ] **Smoke and flashes never hide the characters for more than half a second.**
+- [ ] **Real tragedies:** keep the joke on Lemon, never on the event or the people in it.
+- [ ] **Safety advice is checked against an official source before the voice is recorded.**
+
+**Hook test**
+
+| Video | Hook type | First line | Result after 48 h |
+|---|---|---|---|
+| Car | Choice under threat | Your car's sinking. Do you open the door? | |
+| Bear | Choice under threat | A bear's charging at you. Do you run? | |
+| Lightning | Body sign | Your hair just stood up. Lightning's picked you. | |
+| Sea | Something's missing | The sea just vanished. You've got minutes. | |
+| Pan | Choice at home | Your pan's on fire. Do you grab the water? | |
+
+**New kit:** `kit/motion.ts`, `kit/beast.ts` (animals with real fur), `kit/nature.tsx` (grass, woods, mountains), `kit/fx.tsx` (lightning, rain, fire, RoomLight), `kit/auto.tsx` (a car you can sit in), `kit/quiz.tsx` (Vote, Tag, NextUp), `tide/world.tsx` Bore (a tsunami front), `car/world.tsx` Lake (water in section).

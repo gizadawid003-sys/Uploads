@@ -17,11 +17,12 @@ export const CARS = st("stapp") - 0.12; // cut: the street
 export const CITY = st("city") - 0.05; // cut: the skyline
 export const SKY = st("sky") - 0.12; // cut: above the rooftops, the sky comes down
 export const HOUSE = T0 + 12; // the house folds
+export const PINNED = HOUSE + 0.72; // cut: nose to nose while the top of the air comes down past them
 export const ANKLE = st("ankle") - 0.35; // cut: Pip, in vacuum from the ankles up
 export const ZAPS = [17.42, 17.66, 18.02];
 export const zap = (t: number) => Math.max(...ZAPS.map((z) => (t > z ? Math.exp(-(t - z) * 11) : 0)));
 export const THIN = st("thin") - 0.15; // cut: afterwards
-export const CUTS = [FACE, CARS, CITY, SKY, ANKLE, THIN];
+export const CUTS = [FACE, CARS, CITY, SKY, PINNED, ANKLE, THIN];
 export const sec = (t: number) => Math.max(0, Math.min(t, OFF) - T0);
 /** the dial steps once a second, with a short climb */
 export const gOf = (t: number) => {

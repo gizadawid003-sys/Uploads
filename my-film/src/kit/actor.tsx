@@ -37,8 +37,12 @@ export const Actor: React.FC<{ t: number; a: ActorDef }> = ({ t, a }) => {
     spin: a.spin,
     blink: Math.max(a.pose?.blink ?? 0, blinkAt(t, off)),
   };
+  // running: two small hops a cycle, squashing on contact
+  const run = p.run ?? 0;
+  if (run > 0) p.squash *= 1 - 0.07 * run * Math.max(0, -Math.cos(2 * (p.stride ?? 0)));
+  const hop = run * 0.07 * (0.5 + 0.5 * Math.cos(2 * (p.stride ?? 0)));
   const bob = a.walking ? Math.abs(Math.sin(t * 40 * 0.55)) * 0.018 : 0;
-  const y = BODY_Y * p.squash * (1 - 0.2 * (p.tuck ?? 0)) + bob + (a.lift ?? 0);
+  const y = BODY_Y * p.squash * (1 - 0.2 * (p.tuck ?? 0)) + bob + hop + (a.lift ?? 0);
   const color = a.fx?.bodyColor ?? COLORS[a.who];
   const fx: PipFx | undefined = color || a.fx ? { xray: 0, stress: 0, crack: 0, ...a.fx, bodyColor: color } : undefined;
   return (

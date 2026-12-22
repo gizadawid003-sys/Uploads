@@ -13,17 +13,17 @@ float fb(vec2 p){ float s=0.0,a=0.5; for(int i=0;i<5;i++){ s+=a*vn(p); p=mat2(1.
 `;
 
 /* ---------------- sky ---------------- */
-export type AirProps = { sun: V3; alt?: number; zenith?: string; horizon?: string; glow?: string; cloud?: number; t?: number; env?: number; space?: number };
+export type AirProps = { sun: V3; alt?: number; zenith?: string; horizon?: string; glow?: string; cloud?: number; t?: number; env?: number; space?: number; puff?: string };
 const airMat = (box: boolean) =>
   new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: { sun: { value: new THREE.Vector3() }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, dip: { value: 0 }, space: { value: 0 }, cloud: { value: 0 }, t: { value: 0 } },
+    uniforms: { sun: { value: new THREE.Vector3() }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, dip: { value: 0 }, space: { value: 0 }, cloud: { value: 0 }, t: { value: 0 }, puff: { value: new THREE.Color(1.08, 1.05, 1.0) } },
     vertexShader: box
       ? `varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`
       : `varying vec3 vP; void main(){ vP=normalize(position); vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.0); gl_Position=p.xyww; }`,
-    fragmentShader: `${NOISE} uniform vec3 sun,zenith,horizon,glow; uniform float dip,space,cloud,t; varying vec3 vP;
+    fragmentShader: `${NOISE} uniform vec3 sun,zenith,horizon,glow,puff; uniform float dip,space,cloud,t; varying vec3 vP;
       void main(){ vec3 d=normalize(vP); float e=asin(clamp(d.y,-1.0,1.0))+dip; float up=max(e,0.0);
         vec3 c=mix(horizon,zenith,pow(clamp(sin(min(up,1.5708)),0.0,1.0),0.5));
         // from high up the air is only a thin bright line on the horizon
@@ -35,14 +35,14 @@ const airMat = (box: boolean) =>
         c+=glow*(pow(s,8.0)*0.28*(1.0-space)+pow(s,60.0)*0.45+smoothstep(0.9988,0.9994,s)*8.0);
         vec2 q=d.xz/(max(d.y,0.0)+0.14);
         if(cloud>0.0){ float n=fb(q*1.1+vec2(t*0.015,0.0))*0.72+fb(q*3.6+4.0)*0.36; float m=smoothstep(0.5,0.72,n)*smoothstep(0.015,0.2,d.y)*cloud;
-          float lit=smoothstep(0.35,0.75,fb(q*1.1+normalize(sun).xz*0.2+vec2(t*0.015,0.0))); c=mix(c,mix(vec3(1.08,1.05,1.0),mix(horizon,zenith,0.35)*0.9,lit*0.8),m); }
+          float lit=smoothstep(0.35,0.75,fb(q*1.1+normalize(sun).xz*0.2+vec2(t*0.015,0.0))); c=mix(c,mix(puff,mix(horizon,zenith,0.35)*0.9,lit*0.8),m); }
         if(space>0.0){ vec3 g=floor(d*210.0); float r=h21(g.xy+g.z*17.0); vec3 l=fract(d*210.0)-0.5; c+=vec3(1.0)*smoothstep(0.985,1.0,r)*smoothstep(0.32,0.05,length(l))*space*smoothstep(0.03,0.2,up)*1.2; }
         gl_FragColor=vec4(c,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   });
-export const Air: React.FC<AirProps> = ({ sun, alt = 0, zenith = "#1f6fd6", horizon = "#cfe6f7", glow = "#ffe6b8", cloud = 0, t = 0, env = 0.6, space }) => {
+export const Air: React.FC<AirProps> = ({ sun, alt = 0, zenith = "#1f6fd6", horizon = "#cfe6f7", glow = "#ffe6b8", cloud = 0, t = 0, env = 0.6, space, puff }) => {
   const { gl, scene } = useThree();
   const mat = useMemo(() => airMat(false), []);
   const sp = space ?? Math.min(1, Math.max(0, (Math.log10(Math.max(alt, 1)) - 3.95) / 0.85));
@@ -55,6 +55,7 @@ export const Air: React.FC<AirProps> = ({ sun, alt = 0, zenith = "#1f6fd6", hori
     u.dip.value = flat ? 0 : Math.acos(RE / (RE + Math.max(0, alt)));
     u.space.value = flat ? 0 : sp;
     u.cloud.value = cloud;
+    if (puff) u.puff.value.set(puff);
     u.t.value = flat ? 0 : t;
   };
   useLayoutEffect(() => {

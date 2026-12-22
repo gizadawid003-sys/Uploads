@@ -3,7 +3,7 @@ import { DustPuff } from "../hop/props";
 import { Actor } from "../kit/actor";
 import { V3, cam as kcam, easeIn, easeOut, lerp, lerpV, smooth, win } from "../kit";
 import { Air, Land, Town } from "../kit/land";
-import { BACK, BLESS, CHOO, UP, DARK, DUR, DUST, HIT, LAST, N, TW, TWX, X, YOU, angles, front, hOf } from "./timeline";
+import { ANG, BACK, BLESS, CHOO, UP, DARK, DUR, DUST, HIT, LAST, N, TW, TWX, X, YOU, angles, front, hOf } from "./timeline";
 import { ClockTower, Dominoes, Droplets, Garden, Path, Pea, ROOF, Skyscraper, TOWN } from "./world";
 
 const P = 0.78;
@@ -58,6 +58,11 @@ const chase = (t: number): Cam => {
   const az = lerp(-0.5, 0.05, smooth(win(n, 2, 11))) + lerp(0, -0.45, smooth(win(n, 13, 22)));
   const D = lerp(3.9, 4.6, smooth(win(n, 8, 20)));
   const y = lerp(0.62, 0.42, smooth(win(n, 6, 16)));
+  const near = { near: H * 0.08, far: 60000 };
+  // 1: down the line, they fall towards you. 2: from above, ahead of the wave. 4: at the foot of the next one, looking up
+  if (t >= ANG[0] && t < ANG[1]) { const k = win(t, ANG[0], ANG[1]); return { ...kcam([x + H * lerp(5.4, 4.6, k), H * lerp(0.5, 0.75, k), H * lerp(3.6, 3.0, k)], [x + H * 0.35, H * 0.72, 0], 46), ...near }; }
+  if (t >= ANG[1] && t < ANG[2]) { const k = win(t, ANG[1], ANG[2]); return { ...kcam([x - H * lerp(2.6, 2.2, k), H * lerp(2.5, 1.9, k), H * lerp(3.0, 3.6, k)], [x + H * 1.2, H * 0.6, 0], 46), ...near }; }
+  if (t >= ANG[3]) { const k = win(t, ANG[3], DARK); return { ...kcam([x + H * lerp(4.9, 4.2, k), H * lerp(0.2, 0.32, k), H * lerp(3.3, 2.7, k)], [x + H * 0.75, H * 0.95, 0], 50), ...near }; }
   return { ...kcam([x + H * (0.35 + D * Math.sin(az)), H * y + 0.0015, H * D * Math.cos(az)], [x + H * 0.36, H * 0.84, 0], 44), near: H * 0.08, far: 60000 };
 };
 

@@ -29,6 +29,10 @@ export type PipPose = {
   fear?: number; // 0..1 worried brows, shrunken pupils, open "O" scream mouth
   shoot?: number; // 0..1 both hands up above the head, close together (jump shot)
   tired?: number; // 0..1 dark bags under the eyes (no sleep)
+  run?: number; // 0..1 a real gait: feet swing fore and aft and lift on the way through, arms pump against them
+  stride?: number; // gait phase in radians (one full cycle = 2 pi)
+  handL?: [number, number, number, number?]; // grip target in body space (x, y, z) + optional weight, for the -x hand
+  handR?: [number, number, number, number?]; // same for the +x hand
 };
 
 export const defaultPose: PipPose = {
@@ -240,17 +244,35 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
       .lerp(v(side * 0.56, -0.24, 0.26), clasp)
       .lerp(v(side * 0.55, -0.28, 0.32), cover)
       .lerp(v(side * 0.56, 0.4, 0.16), p.shoot ?? 0);
+    const run = p.run ?? 0;
+    if (run > 0) {
+      const sw = Math.sin((p.stride ?? 0) + (side > 0 ? Math.PI : 0));
+      hand.lerp(v(side * 0.6, -0.12 + 0.16 * Math.abs(sw), 0.1 + 0.42 * sw), run);
+      mid.lerp(v(side * 0.68, -0.26, 0.06 - 0.12 * sw), run);
+    }
+    const grip = isRight ? p.handR : p.handL;
+    if (grip) {
+      const w = grip[3] ?? 1;
+      const g = v(grip[0], grip[1], grip[2]);
+      hand.lerp(g, w);
+      // the elbow hangs below and outside the line from shoulder to grip
+      mid.lerp(v(side * 0.5, -0.02, 0).lerp(g, 0.5).add(v(side * 0.12, -0.14, 0.04)), w);
+    }
     return { side, shoulder: v(side * 0.44, -0.02, 0), mid, hand };
   });
 
   const legs = [-1, 1].map((side) => {
     const t = clamp01(p.tuck + (side > 0 ? p.liftR ?? 0 : 0) + pedal * 0.45 * Math.sin(ph * 0.55 + (side > 0 ? 0 : Math.PI)));
-    return {
-      side,
-      hip: v(side * 0.2, -0.4, 0),
-      mid: v(side * lerp(0.24, 0.34, t), lerp(-0.64, -0.5, t), lerp(0.0, 0.08, t)),
-      foot: v(side * lerp(0.24, 0.28, t), lerp(-0.86, -0.62, t), lerp(0.04, 0.22, t)),
-    };
+    const mid = v(side * lerp(0.24, 0.34, t), lerp(-0.64, -0.5, t), lerp(0.0, 0.08, t));
+    const foot = v(side * lerp(0.24, 0.28, t), lerp(-0.86, -0.62, t), lerp(0.04, 0.22, t));
+    const run = p.run ?? 0;
+    if (run > 0) {
+      const a = (p.stride ?? 0) + (side > 0 ? 0 : Math.PI);
+      const lift = Math.max(0, Math.cos(a)); // off the ground while it swings forward
+      foot.lerp(v(side * 0.2, -0.86 + 0.26 * lift, 0.04 + 0.4 * Math.sin(a)), run);
+      mid.lerp(v(side * 0.22, -0.62 + 0.12 * lift, 0.06 + 0.24 * Math.sin(a) + 0.12 * lift), run);
+    }
+    return { side, hip: v(side * 0.2, -0.4, 0), mid, foot };
   });
 
   const lid = Math.min(1, p.blink);

@@ -158,7 +158,8 @@ export const LiftScene: React.FC<{ t: number }> = ({ t }) => {
     const heat = smooth(win(t, BITE, BITE + 0.4));
     const jx = CW / 2 + 0.05;
     const jy = CH * 0.55;
-    c = near(kcam(lerpV([jx + 0.44, jy + 1.75, 0.95], [jx + 0.42, jy + 1.4, 0.5], k), [jx + 0.2, jy + 0.1, -0.02], 48), 0.03);
+    // square on to the rail: a red pad either side of it, and a gap you can watch close
+    c = near(kcam([jx + lerp(2.15, 1.6, k), jy + lerp(0.35, 0.18, k), lerp(0.5, 0.16, k)], [jx + 0.2, jy + 0.04, 0], 44), lerp(2.15, 1.6, k) - 0.45);
     shake = j(t > BITE ? 0.05 : 0.012);
     expo = t > BITE ? 1.05 : 0.95;
     body = (

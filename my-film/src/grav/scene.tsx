@@ -3,7 +3,7 @@ import { DustPuff, House, Tree } from "../hop/props";
 import { Actor } from "../kit/actor";
 import { V3, cam as kcam, clamp01, easeIn, easeOut, hash, lerp, lerpV, smooth, win } from "../kit";
 import { Air, Bld, Deck, Land, Town, makeTown } from "../kit/land";
-import { ANKLE, CARS, CITY, DUR, FACE, HOUSE, OFF, RIP, SKY, SLAM, T0, THIN, airH, beat, sec, squash, zap } from "./timeline";
+import { PINNED, ANKLE, CARS, CITY, DUR, FACE, HOUSE, OFF, RIP, SKY, SLAM, T0, THIN, airH, beat, sec, squash, zap } from "./timeline";
 import { Cracks, Hatch, RIM, SkyLayer, Storm, Trampoline } from "./world";
 
 const P = 0.78;
@@ -202,6 +202,7 @@ export const GravScene: React.FC<{ t: number }> = ({ t }) => {
     // the camera rides just above the top of the air
     const cy = 0.72 + 1.12 * H;
     c = { ...kcam([lerp(5.5, 0.6, smooth(k)), cy, lerp(13.5, 4.9, smooth(win(t, SKY + 0.6, ANKLE - 0.2)))], [lerp(-1.6, 0, k), 0.3 + 0.62 * H, lerp(-9, 0, smooth(win(t, SKY + 1.0, ANKLE - 0.2)))], 50), near: 0.1, far: 9e5 };
+    if (t >= PINNED) { const q = win(t, PINNED, ANKLE); c = { ...kcam([lerp(-1.7, -0.55, q), lerp(0.95, 0.62, q), lerp(4.1, 2.9, q)], [0, lerp(0.75, 0.32, smooth(q)), 0], 48), near: 0.05, far: 9e5 }; }
     shake = sh(0.05 + 0.02 * Math.min(top, 5));
     expo = 0.95;
     const fall = t > HOUSE + 0.3 ? Math.exp(-(t - HOUSE - 0.3) * 5) : 0;

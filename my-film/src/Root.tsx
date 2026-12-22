@@ -1,5 +1,10 @@
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
 import { ToppleVideo, TOPPLE_FRAMES } from "./topple/ToppleVideo";
+import { BearVideo, BEAR_FRAMES } from "./bear/BearVideo";
+import { ZapVideo, ZAP_FRAMES } from "./zap/ZapVideo";
+import { CarVideo, CAR_FRAMES } from "./car/CarVideo";
+import { TideVideo, TIDE_FRAMES } from "./tide/TideVideo";
+import { PanVideo, PAN_FRAMES } from "./pan/PanVideo";
 import { LiftVideo, LIFT_FRAMES } from "./lift/LiftVideo";
 import { GravVideo, GRAV_FRAMES } from "./grav/GravVideo";
 import { GumVideo, GUM_FRAMES } from "./gum/GumVideo";
@@ -67,6 +72,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PennyOrMillion" component={PennyVideo} durationInFrames={PENNY_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PlaneDoor" component={DoorVideo} durationInFrames={DOOR_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Topple" component={ToppleVideo} durationInFrames={TOPPLE_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="BearCharge" component={BearVideo} durationInFrames={BEAR_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Zapped" component={ZapVideo} durationInFrames={ZAP_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="CarSink" component={CarVideo} durationInFrames={CAR_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="SeaGone" component={TideVideo} durationInFrames={TIDE_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="PanFire" component={PanVideo} durationInFrames={PAN_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="LiftFall" component={LiftVideo} durationInFrames={LIFT_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Gravity" component={GravVideo} durationInFrames={GRAV_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="GumBubble" component={GumVideo} durationInFrames={GUM_FRAMES} fps={60} width={1080} height={1920} />

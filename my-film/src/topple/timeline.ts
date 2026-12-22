@@ -20,7 +20,9 @@ export const BLESS = st("bless");
 export const DUST = BLESS - 0.42; // cut: back in the garden
 export const UP = wordAt(VO, "sneeze", /^and/i) - 0.08; // cut: Pip's face
 export const BACK = CHOO - 0.42; // cut: back to the tiny one, just before it happens
-export const CUTS = [UP, BACK, DARK, LAST, DUST];
+/** the chase changes angle on these, so no camera set-up outstays its welcome */
+export const ANG = [GUESS - 0.35, YOU - 0.12, HOUSE - 0.12, st("ben") - 0.1];
+export const CUTS = [UP, BACK, ...ANG, DARK, LAST, DUST];
 
 /* ---------------- the chain: 5 mm, each one 1.5x bigger ---------------- */
 export const N = 29;

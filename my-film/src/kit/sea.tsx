@@ -40,6 +40,7 @@ export type SeaProps = {
   foam?: { c: [number, number]; r: number; k: number; hole?: number }; // churned white water
   shape?: { c: [number, number]; rx: number; rz: number; k: number }; // dark body below
   scale?: number; // size of the grid
+  clip?: number; // nothing drawn nearer than this z (for cutaways)
 };
 
 const polar = () => {
@@ -67,7 +68,7 @@ const polar = () => {
   return g;
 };
 
-export const Sea: React.FC<SeaProps> = ({ t, center = [0, 0, 0], amp = 0.12, len = 1.6, sun, deep = "#04294a", shallow = "#1296a8", zenith = "#2f7fd0", horizon = "#cfe6f2", haze = 0.004, ring, foam, shape, scale = 3000 }) => {
+export const Sea: React.FC<SeaProps> = ({ t, center = [0, 0, 0], amp = 0.12, len = 1.6, sun, deep = "#04294a", shallow = "#1296a8", zenith = "#2f7fd0", horizon = "#cfe6f2", haze = 0.004, ring, foam, shape, scale = 3000, clip = 1e9 }) => {
   const geo = useMemo(polar, []);
   const mat = useMemo(
     () =>
@@ -79,18 +80,19 @@ export const Sea: React.FC<SeaProps> = ({ t, center = [0, 0, 0], amp = 0.12, len
           deep: { value: new THREE.Color() }, shallow: { value: new THREE.Color() }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() },
           haze: { value: 0 }, ringC: { value: new THREE.Vector2() }, ringR: { value: 0 }, ringA: { value: 0 }, ringW: { value: 1 },
           foamC: { value: new THREE.Vector2() }, foamR: { value: 1 }, foamK: { value: 0 }, foamH: { value: 0 },
-          shC: { value: new THREE.Vector2() }, shR: { value: new THREE.Vector2(1, 1) }, shK: { value: 0 },
+          shC: { value: new THREE.Vector2() }, shR: { value: new THREE.Vector2(1, 1) }, shK: { value: 0 }, clipZ: { value: 1e9 },
         },
         vertexShader: `${HEIGHT} varying vec3 vW;
           void main(){ vec4 w = modelMatrix*vec4(position,1.0); w.y += swell(w.xz)*exp(-length(w.xz-cameraPosition.xz)/(len*90.0)) + ring(w.xz); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
         fragmentShader: `${NOISE}${HEIGHT}
-          uniform vec3 sun, deep, shallow, zenith, horizon; uniform float haze; uniform vec2 foamC; uniform float foamR, foamK, foamH; uniform vec2 shC, shR; uniform float shK; varying vec3 vW;
+          uniform vec3 sun, deep, shallow, zenith, horizon; uniform float haze; uniform vec2 foamC; uniform float foamR, foamK, foamH; uniform vec2 shC, shR; uniform float shK, clipZ; varying vec3 vW;
           float chop(vec2 p, float d){ float k = len; float s=0.0;
             s += 0.16*amp*fbm(p/k*1.6 + vec2(t*0.5,-t*0.35)/sqrt(k))*exp(-d/(k*70.0))*3.0;
             s += 0.07*amp*fbm(p/k*6.0 - vec2(t*0.9,t*0.7)/sqrt(k))*exp(-d/(k*22.0))*3.0;
             return s; }
           float H(vec2 p, float d){ return swell(p)*exp(-d/(len*140.0)) + ring(p) + chop(p,d); }
           void main(){
+            if(vW.z>clipZ) discard;
             vec3 V = cameraPosition - vW; float d = length(V); V /= d;
             float e = max(0.015*len, d*0.0016);
             vec2 p = vW.xz;
@@ -135,6 +137,7 @@ export const Sea: React.FC<SeaProps> = ({ t, center = [0, 0, 0], amp = 0.12, len
     u.zenith.value.set(zenith);
     u.horizon.value.set(horizon);
     u.haze.value = haze;
+    u.clipZ.value = clip;
     u.ringA.value = ring?.a ?? 0;
     if (ring) {
       u.ringC.value.set(...ring.c);
