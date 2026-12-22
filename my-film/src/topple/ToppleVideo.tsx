@@ -3,7 +3,7 @@ import { FilmLook, Sfx, Sounds, Stage } from "../kit";
 import { Voice } from "../kit/v2";
 import { ToppleOverlay } from "./Overlay";
 import { ToppleScene } from "./scene";
-import { BACK, UP, CHOO, DARK, DUR, DUST, GUESS, HIT, LAST, YOU, start } from "./timeline";
+import { BACK, UP, CHOO, DARK, DUR, DUST, GUESS, HIT, LAST, YOU, start, VO } from "./timeline";
 
 const s = (n: string) => `topple/${n}.wav`;
 const SFX: Sfx[] = [
@@ -39,7 +39,7 @@ export const ToppleVideo: React.FC = () => {
       <FilmLook vignette={0.3} grain={0.05} />
       <ToppleOverlay t={t} />
       <Voice src="topple/vo.wav" />
-      <Sounds music="topple/music.wav" musicVol={0.32} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.6) }))} />
+      <Sounds music="topple/music.wav" musicVol={0.27} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.5) }))} duck={{ lines: VO.lines, to: 0.6 }} />
     </AbsoluteFill>
   );
 };

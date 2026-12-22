@@ -3,7 +3,7 @@ import { FilmLook, Sfx, Sounds, Stage } from "../kit";
 import { Voice } from "../kit/v2";
 import { GravOverlay } from "./Overlay";
 import { GravScene } from "./scene";
-import { ANKLE, ZAPS, CARS, CITY, DUR, FACE, HOUSE, OFF, RIP, SKY, SLAM, T0, THIN } from "./timeline";
+import { ANKLE, ZAPS, CARS, CITY, DUR, FACE, HOUSE, OFF, RIP, SKY, SLAM, T0, THIN, VO } from "./timeline";
 
 const s = (n: string) => `grav/${n}.wav`;
 const SFX: Sfx[] = [
@@ -40,7 +40,7 @@ export const GravVideo: React.FC = () => {
       <FilmLook vignette={0.3} grain={0.05} />
       <GravOverlay t={t} />
       <Voice src="grav/vo.wav" />
-      <Sounds music="grav/music.wav" musicVol={0.32} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.6) }))} />
+      <Sounds music="grav/music.wav" musicVol={0.27} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.5) }))} duck={{ lines: VO.lines, to: 0.62 }} />
     </AbsoluteFill>
   );
 };

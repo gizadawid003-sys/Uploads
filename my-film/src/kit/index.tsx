@@ -235,15 +235,21 @@ export const EndCard: React.FC<{ t: number; at: number; kicker: string; title: R
 
 /* ---------- sound ---------- */
 export type Sfx = { at: number; src: string; vol: number };
-export const Sounds: React.FC<{ music: string; musicVol?: number; sfx: Sfx[] }> = ({ music, musicVol = 0.6, sfx }) => {
+/** `duck`: while one of these lines is spoken, music and effects drop to `to` of their level */
+export const Sounds: React.FC<{ music: string; musicVol?: number; sfx: Sfx[]; duck?: { lines: { start: number; end: number }[]; to: number } }> = ({ music, musicVol = 0.6, sfx, duck }) => {
   const { fps } = useVideoConfig();
+  const under = (t: number) => {
+    if (!duck) return 1;
+    const k = Math.max(0, ...duck.lines.map((l) => Math.min(1, Math.max(0, Math.min((t - l.start + 0.1) / 0.1, (l.end + 0.18 - t) / 0.18)))));
+    return 1 - (1 - duck.to) * k;
+  };
   const r = (s: number) => Math.round(s * fps);
   return (
     <>
-      <Audio src={staticFile(music)} volume={(f) => musicVol * interpolate(f, [0, r(0.2)], [0, 1], CLAMP)} />
+      <Audio src={staticFile(music)} volume={(f) => musicVol * interpolate(f, [0, r(0.2)], [0, 1], CLAMP) * under(f / fps)} />
       {sfx.map((s, i) => (
         <Sequence key={i} from={r(s.at)} layout="none">
-          <Audio src={staticFile(s.src)} volume={s.vol} />
+          <Audio src={staticFile(s.src)} volume={duck ? (f) => (s.vol ?? 1) * under(s.at + f / fps) : s.vol} />
         </Sequence>
       ))}
     </>

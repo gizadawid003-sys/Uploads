@@ -3,7 +3,7 @@ import { FilmLook, Sfx, Sounds, Stage } from "../kit";
 import { Voice } from "../kit/v2";
 import { LiftOverlay } from "./Overlay";
 import { LiftScene } from "./scene";
-import { BITE, DUR, FLAT, IN, JUMP, JUMPQ, LIVED, OUT, PRAY, REAL, SIX, SPLAT, STAIRS, STOP } from "./timeline";
+import { BITE, DUR, FLAT, IN, JUMP, JUMPQ, LIVED, OUT, PRAY, REAL, SIX, SPLAT, STAIRS, STOP, VO } from "./timeline";
 
 const s = (n: string) => `lift/${n}.wav`;
 const SFX: Sfx[] = [
@@ -43,7 +43,7 @@ export const LiftVideo: React.FC = () => {
       <FilmLook vignette={0.4} grain={0.06} />
       <LiftOverlay t={t} />
       <Voice src="lift/vo.wav" />
-      <Sounds music="lift/music.wav" musicVol={0.32} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.6) }))} />
+      <Sounds music="lift/music.wav" musicVol={0.27} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.5) }))} duck={{ lines: VO.lines, to: 0.32 }} />
     </AbsoluteFill>
   );
 };

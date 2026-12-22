@@ -3,7 +3,7 @@ import { FilmLook, Sfx, Sounds, Stage } from "../kit";
 import { Voice } from "../kit/v2";
 import { GumOverlay } from "./Overlay";
 import { GumScene } from "./scene";
-import { CITY1, DUR, FALLOUT, MORE, ORBIT, PIN, PLANET, POP, RIDE1, RIDE2 } from "./timeline";
+import { CITY1, DUR, FALLOUT, MORE, ORBIT, PIN, PLANET, POP, RIDE1, RIDE2, VO } from "./timeline";
 
 const s = (n: string) => `gum/${n}.wav`;
 const SFX: Sfx[] = [
@@ -35,7 +35,7 @@ export const GumVideo: React.FC = () => {
       <FilmLook vignette={0.28} grain={0.05} />
       <GumOverlay t={t} />
       <Voice src="gum/vo.wav" />
-      <Sounds music="gum/music.wav" musicVol={0.32} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.6) }))} />
+      <Sounds music="gum/music.wav" musicVol={0.27} sfx={SFX.map((x) => ({ ...x, vol: Math.min(1, x.vol * 0.5) }))} duck={{ lines: VO.lines, to: 0.38 }} />
     </AbsoluteFill>
   );
 };
