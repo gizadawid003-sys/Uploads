@@ -284,3 +284,15 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - [ ] Pip is in the first frame, drives the story and gets the last beat.
 - [ ] Lemon gets one or two short gags per video, and only when they make Pip's problem worse.
 - [ ] Never call it "Pip and Lemon" in captions, titles or prompts.
+
+## v10: what the numbers said on 23 December 2026
+
+**Posting:** the 4th or later Short on the same day got 1–14 views, 7 times out of 7 (12, 13, 14 and 22 Dec). No other listed Short finished under 100. It's a pattern, not a proven cause, but post 2 a day at most.
+
+**Best:** the snapped lift on TikTok (1.5K views; the other nine have a median of 236). **Worst:** human ball (1,525 views, 5 likes, 0.33%). The average like rate on the 22 Shorts above 800 views is 0.83%.
+
+**Mistakes to design out**
+- [ ] Pip leaves the screen: human ball 0:06–0:12, lift 0:12–0:16. Keep him in every shot.
+- [ ] The story stops for a fact. Facts have to happen to Pip or go.
+- [ ] Endings land on a fact, not a feeling: 2 shares in total across the last 10 TikToks.
+- [ ] Pip wants one thing, and his own actions cause each step that makes it worse.
