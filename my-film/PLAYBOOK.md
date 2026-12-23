@@ -296,3 +296,17 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - [ ] The story stops for a fact. Facts have to happen to Pip or go.
 - [ ] Endings land on a fact, not a feeling: 2 shares in total across the last 10 TikToks.
 - [ ] Pip wants one thing, and his own actions cause each step that makes it worse.
+
+**Pip stories built from v10 (23 December 2026)**
+
+| Video | One want | Clue in frame one | Turn | Result after 48 h |
+|---|---|---|---|---|
+| The Last Hug | Save his friend | The snowman's arm points at the freezer | "He was never waving." | |
+| The Rope | Win a tug of war | The rope is tied to his own waist | "And it's tied to him." | |
+
+- [ ] **Hide the twist in plain sight.** Put the clue in the first frame and in every shot after it, so the reveal can replay it and people rewatch to check.
+- [ ] **If Pip has to leave the frame, he's back inside half a second,** and he comes back funnier than he left.
+- [ ] **Keep running damage on him** (spines, cactus hat). The state carries the joke between shots.
+- [ ] **End on the mistake starting again,** so the last frame runs into the first.
+
+**New kit:** `rope/world.tsx` (tiny planet, `ropePath` round it, `Belt`, `bodyW` for where a point on Pip is), `hug/world.tsx` (snowman that melts, freezer, garden, kitchen).

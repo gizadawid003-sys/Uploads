@@ -47,6 +47,8 @@ import { BLINK_FRAMES, BlinkVideo } from "./blink/BlinkVideo";
 import { DEEP_FRAMES, DeepVideo } from "./deep/DeepVideo";
 import { THINK_FRAMES, ThinkVideo } from "./think/ThinkVideo";
 import { DOORS_FRAMES, DoorsVideo } from "./doors/DoorsVideo";
+import { HUG_FRAMES, HugVideo } from "./hug/HugVideo";
+import { ROPE_FRAMES, RopeVideo } from "./rope/RopeVideo";
 import { SHADE_FRAMES, ShadeVideo } from "./shade/ShadeVideo";
 
 export const RemotionRoot: React.FC = () => {
@@ -81,6 +83,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LiftDown" component={DeepVideo} durationInFrames={DEEP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="HearThoughts" component={ThinkVideo} durationInFrames={THINK_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="TenDoors" component={DoorsVideo} durationInFrames={DOORS_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="LastHug" component={HugVideo} durationInFrames={HUG_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="RopePlanet" component={RopeVideo} durationInFrames={ROPE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="ShadowSwap" component={ShadeVideo} durationInFrames={SHADE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Topple" component={ToppleVideo} durationInFrames={TOPPLE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="BearCharge" component={BearVideo} durationInFrames={BEAR_FRAMES} fps={60} width={1080} height={1920} />
