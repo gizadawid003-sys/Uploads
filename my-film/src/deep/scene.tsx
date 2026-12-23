@@ -137,8 +137,8 @@ export const DeepScene: React.FC<{ t: number }> = ({ t }) => {
         <Shaft y={-0.8 * Math.pow(Math.max(0, 1 - win(t, HOLE, HOLE + 1.0)), 2) * 12} m={m} blur={0.6 * v} inner={1.28} seams="lava" />
         {sq > 0.02 && [-1, 1].map((s) => <group key={s} position={[s * lerp(2.4, 1.0, sq), 0, 0]}>{Array.from({ length: 34 }).map((_, i) => <mesh key={i} geometry={foliageGeo} position={[s * 0.75 * hash(i * 3), -0.6 + 4.2 * hash(i * 5), 0.95 - 0.5 * hash(i * 7)]} rotation={[i, i * 2, 0]} scale={0.32 + 0.22 * hash(i * 9)} castShadow receiveShadow><meshStandardMaterial color={["#6a2c1c", "#7d3620", "#54221a"][i % 3]} roughness={0.9} emissive="#ff3a08" emissiveIntensity={0.22} /></mesh>)}</group>)}
         <Lift hot={1} narrow={nar}>
-          <Actor t={t} a={{ who: "pip", at: [-x, 0, 0.18], spin: lerp(0.2, 0.05, sq), scale: P, fx: bake(0.55 + 0.4 * sq, "pip"), pose: { fear: 1, mouth: 0.6 + 0.3 * Math.sin(t * 9), squash: lerp(1, 1.42, sq) + 0.03 * Math.sin(t * 13), lookX: 0.8, lookY: 0.2 * Math.sin(t * 5), armsUp: sq, tired: 0.6 } }} />
-          <Actor t={t} a={{ who: "lemon", at: [x, 0, 0.12], spin: lerp(-0.2, -0.05, sq), scale: P * 0.95, fx: bake(0.4 + 0.45 * sq, "lemon"), pose: { mouth: 0.6, blink: 0.3, squash: lerp(1, 1.45, sq) + 0.03 * Math.sin(t * 12 + 1), lookX: -0.8, armsUp: sq * 0.9 } }} />
+          <Actor t={t} a={{ who: "pip", at: [-x, 0, 0.18], spin: lerp(0.2, 0.05, sq), scale: P, face: <Helmet />, fx: bake(0.55 + 0.4 * sq, "pip"), pose: { fear: 1, mouth: 0.6 + 0.3 * Math.sin(t * 9), squash: lerp(1, 1.42, sq) + 0.03 * Math.sin(t * 13), lookX: 0.8, lookY: 0.2 * Math.sin(t * 5), armsUp: sq, tired: 0.6 } }} />
+          <Actor t={t} a={{ who: "lemon", at: [x, 0, 0.12], spin: lerp(-0.2, -0.05, sq), scale: P * 0.95, face: <Helmet c="#ff5a3c" />, fx: bake(0.4 + 0.45 * sq, "lemon"), pose: { mouth: 0.6, blink: 0.3, squash: lerp(1, 1.45, sq) + 0.03 * Math.sin(t * 12 + 1), lookX: -0.8, armsUp: sq * 0.9 } }} />
           <Sweat t={t} at={[0, 1.1, 0.2]} n={16} seed={9} />
         </Lift>
         {void th}

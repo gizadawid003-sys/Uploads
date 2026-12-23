@@ -156,7 +156,7 @@ export const BlinkScene: React.FC<{ t: number }> = ({ t }) => {
     const u = smooth(win(t, NOSE - 0.25, CHOO));
     const b = t - CHOO;
     const k = glide(t, PEP, CHOO);
-    c = near(kcam(lerpV([0.3, 1.2, 3.15], [-0.04, 1.1, 2.0], smooth(k * 0.9)), [lerp(0.18, 0, k), lerp(1.12, 1.02, k), 0], 48));
+    c = near(kcam(lerpV([0.3, 1.2, 3.15], [-0.04, 1.1, 2.0], smooth(k * 0.9)), [lerp(0.18, 0, k), lerp(1.04, 0.92, k), 0], 48));
     shake = handheld(t, 0.01 + 0.03 * u, 0.8 * u);
     body = (
       <Room h={h}>
@@ -172,7 +172,7 @@ export const BlinkScene: React.FC<{ t: number }> = ({ t }) => {
     const a = t - WAKE;
     const face = t >= YOU;
     const k = face ? glide(t, YOU, DUR) : glide(t, WAKE, YOU);
-    c = face ? near(kcam(lerpV([-0.36, 1.0, 2.5], [-0.42, 0.97, 1.6], k), [-0.42, lerp(0.86, 0.92, k), 0.1], 46)) : near(kcam(lerpV([0.0, 1.12, 3.0], [0.1, 1.2, 3.7], k), [0, 1.0, 0], 50));
+    c = face ? near(kcam(lerpV([-0.36, 1.0, 2.5], [-0.42, 0.97, 1.6], k), [-0.42, lerp(0.8, 0.8, k), 0.1], 46)) : near(kcam(lerpV([0.0, 1.12, 3.0], [0.1, 1.2, 3.7], k), [0, 1.0, 0], 50));
     shake = handheld(t, 0.01);
     const turn = spring01(t - LATE + 0.15, 2.4, 0.6);
     body = (

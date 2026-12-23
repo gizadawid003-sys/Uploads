@@ -26,7 +26,7 @@ export const BlinkOverlay: React.FC<{ t: number }> = ({ t }) => {
       {t >= RATE && t < FINE && (
         <>
           <Digital v={hhmm(20 + n)} pop={1 + 0.06 * ring(t - (n ? nthBlink(n) : RATE - 1), 6, 9)} color={n > 9 ? "#ff6a5a" : "#fff"} />
-          <div style={{ position: "absolute", top: 478, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 62, color: "#ffd23f", WebkitTextStroke: "12px #000", paintOrder: "stroke fill" }}>{n} blink{n === 1 ? "" : "s"} = {n} hour{n === 1 ? "" : "s"}</div>
+          <div style={{ position: "absolute", top: 478, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 86, color: "#ffd23f", WebkitTextStroke: "12px #000", paintOrder: "stroke fill" }}>{n} blink{n === 1 ? "" : "s"} = {n} hour{n === 1 ? "" : "s"}</div>
         </>
       )}
       <BigStat t={t} from={DAY + 0.1} to={SIX} label="ONE NORMAL DAY" value="14,400 blinks" color="#fff" top={250} size={122} />

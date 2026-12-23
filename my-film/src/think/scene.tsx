@@ -42,7 +42,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
   } else if (t < PIG) {
     const k = glide(t, HAT, PIG);
     const b = t - HAT2;
-    c = near(kcam(lerpV([-0.3, 1.18, 3.4], [0.1, 1.2, 3.0], k), [lerp(-0.02, 0.05, k), 1.12, 0], 50));
+    c = near(kcam(lerpV([-0.3, 1.18, 3.4], [0.1, 1.2, 3.0], k), [lerp(-0.02, 0.05, k), 1.04, 0], 50));
     const pull = smooth(win(t, HAT2 + 0.2, PIG - 0.1));
     body = (
       <Cabin>
@@ -53,7 +53,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
     );
   } else if (t < LEM) {
     const k = glide(t, PIG, LEM);
-    c = near(kcam(lerpV([0.35, 1.45, 2.1], [0.55, 1.5, 1.6], k), [0.5, lerp(1.24, 1.3, k), 0.2], 48));
+    c = near(kcam(lerpV([0.35, 1.45, 2.5], [0.55, 1.5, 2.0], k), [0.5, lerp(1.06, 1.06, k), 0.2], 48));
     body = (
       <Cabin>
         <Crew t={t} look={[0.2, 0.3]} shock={smooth(win(t, PIG + 0.9, PIG + 1.0))} />
@@ -63,7 +63,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
   } else if (t < NIL) {
     const a = t - LEM;
     const k = glide(t, LEM, NIL);
-    c = near(kcam(lerpV([-0.2, 1.15, 3.0], [0.08, 1.15, 2.65], k), [0.04, 1.08, 0], 50));
+    c = near(kcam(lerpV([-0.2, 1.15, 3.0], [0.08, 1.15, 2.65], k), [0.04, 0.99, 0], 50));
     const turn = spring01(a - 0.05, 2.2, 0.65);
     body = (
       <Cabin>
@@ -106,7 +106,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
     const k = glide(t, BEAR, COUNT);
     const up = clamp01(spring01(a, 1.5, 0.6));
     const m = t - MORE;
-    c = near(kcam(lerpV([0.25, 1.25, 4.3], [-0.12, 1.3, 3.75], k), [0, lerp(1.12, 1.3, up), 0], 50));
+    c = near(kcam(lerpV([0.25, 1.25, 4.3], [-0.12, 1.3, 3.75], k), [0, lerp(1.1, 1.2, up), 0], 50));
     shake = add3(handheld(t, 0.011), [0, 0.06 * ring(a, 6, 5), 0]);
     const shove = 0.2 * up;
     body = (
@@ -121,7 +121,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
   } else if (t < PHEW) {
     const k = glide(t, COUNT, PHEW);
     const done = t > ZERO;
-    c = near(kcam(lerpV([-0.05, 1.05, 2.9], [0.03, 1.03, 2.1], k), [-0.02, 1.08, 0], 48));
+    c = near(kcam(lerpV([-0.05, 1.05, 2.9], [0.03, 1.0, 2.3], k), [-0.02, 0.9, 0], 48));
     body = (
       <Cabin red={done ? 0 : 0.25}>
         <Crew t={t} look={[0, 0.9]} />
@@ -132,7 +132,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
     // the minute is up. he is just talking now.
     const o = smooth(win(t, OOPS + 0.25, OOPS + 0.42));
     const k = glide(t, PHEW, COO);
-    c = near(kcam(lerpV([-0.35, 1.15, 3.6], [0.02, 1.15, 2.9], k), [lerp(-0.12, 0, k), 1.1, 0], 50));
+    c = near(kcam(lerpV([-0.35, 1.15, 3.6], [0.02, 1.15, 2.9], k), [lerp(-0.12, 0, k), 1.02, 0], 50));
     body = (
       <Cabin>
         <Crew t={t} look={[-0.5, -0.1]} shock={o} />
@@ -145,7 +145,7 @@ export const ThinkScene: React.FC<{ t: number }> = ({ t }) => {
     const a = t - COO;
     const wake = smooth(win(a, 0.12, 0.35));
     const k = you ? glide(t, YOU, DUR) : glide(t, COO, YOU);
-    c = you ? near(kcam(lerpV([0.05, 1.22, 3.5], [0, 1.18, 2.9], k), [0, 1.08, 0], 50)) : near(kcam(lerpV([0.25, 1.35, 2.75], [0.42, 1.38, 2.25], k), [0.4, 1.24, 0.2], 48));
+    c = you ? near(kcam(lerpV([0.05, 1.22, 3.7], [0, 1.18, 3.2], k), [0, 1.08, 0], 50)) : near(kcam(lerpV([0.25, 1.35, 3.0], [0.42, 1.36, 2.55], k), [0.4, 1.02, 0.2], 48));
     const fl = you ? 0 : ring(a - 0.2, 3, 2.5);
     expo = 0.98;
     body = (

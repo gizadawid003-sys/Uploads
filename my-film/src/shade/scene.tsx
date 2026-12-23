@@ -33,7 +33,7 @@ export const ShadeScene: React.FC<{ t: number }> = ({ t }) => {
     body = (
       <Room h={13} a={wallC.a} b={wallC.b} window={false} clock={false}>
         <Actor t={t} a={{ who: "pip", at: [-0.5, 0, 0.3], spin: lerp(0.12, 2.5, look), scale: P, held: mug, blinks: false, pose: { mouth: 0.2, handL: [-0.42, -0.14, 0.5, 1], lookX: t < TURN ? 0.7 * smooth(win(t, 0.45, 0.62)) : t > BACK ? -0.3 : 0, fear: smooth(win(t, BACK + 0.35, BACK + 0.5)), blink: t > BACK + 0.2 && t < BACK + 0.3 ? 1 : 0 } }} />
-        <Ink t={t} flat eyes={eyes} a={{ at: [0.5, 0, WALL], spin: 0, scale: 1.62, thin: 0.02, blinks: false, pose: caught ? { handL: [-0.42, -0.14, 0.5, 1], mouth: 0.2 } : { wave: w, wavePhase: t * 13, armsUp: 0, tilt: 0.09 * Math.sin(t * 6.5), squash: 1 + 0.05 * Math.sin(t * 13), mouth: 0.9 * eyes, handL: [-0.62, -0.34, 0, 0.8] } }} />
+        <Ink t={t} flat eyes={eyes} a={{ at: [0.58, 0, WALL], spin: 0, scale: 1.62, thin: 0.02, blinks: false, pose: caught ? { handL: [-0.42, -0.14, 0.5, 1], mouth: 0.2 } : { wave: w, wavePhase: t * 13, armsUp: 0, tilt: 0.09 * Math.sin(t * 6.5), squash: 1 + 0.05 * Math.sin(t * 13), mouth: 0.9 * eyes, handL: [-0.62, -0.34, 0, 0.8] } }} />
       </Room>
     );
   } else if (t < LIFE) {
@@ -90,7 +90,7 @@ export const ShadeScene: React.FC<{ t: number }> = ({ t }) => {
     // everyone is behind him, and he is going flat
     const a = t - WORSE;
     const k = win(t, WORSE, IDEA);
-    c = near(kcam(lerpV([-0.1, 1.05, 2.7], [0.1, 1.05, 2.2], glide(t, WORSE, IDEA)), [0, 1.0, 0], 50));
+    c = near(kcam(lerpV([-0.1, 1.05, 2.7], [0.1, 1.05, 2.2], glide(t, WORSE, IDEA)), [0, 0.84, 0], 50));
     const f = smooth(k * 1.1);
     body = (
       <Room h={19.8} a={wallC.a} b={wallC.b} clock={false} lampOn={0.8}>
@@ -104,7 +104,7 @@ export const ShadeScene: React.FC<{ t: number }> = ({ t }) => {
     const k = glide(t, IDEA, CLICK);
     const reach = spring01(t - CLICK + 0.5, 2.6, 0.7);
     const see = smooth(win(t, CLICK - 0.75, CLICK - 0.55));
-    c = near(kcam(lerpV([-0.35, 1.15, 4.0], [-0.12, 1.15, 3.3], k), [lerp(0.06, -0.08, k), 1.04, 0], 50));
+    c = near(kcam(lerpV([-0.35, 1.15, 4.0], [-0.12, 1.15, 3.3], k), [lerp(0.06, -0.08, k), 1.0, 0], 50));
     body = (
       <Room h={21.5} a={wallC.a} b={wallC.b} window={false} clock={false} lampOn={1}>
         <group position={[-0.74, 1.3, 0.1]} rotation={[0, 0.2, 0]}><mesh geometry={BOX} material={RM.dark} position={[0, -0.66, -0.03]} scale={[0.07, 1.34, 0.05]} castShadow /><mesh geometry={BOX} material={RM.white} scale={[0.24, 0.34, 0.05]} castShadow /><mesh geometry={BOX} material={RM.red} position={[0, 0.02, 0.04]} rotation={[-0.4, 0, 0]} scale={[0.09, 0.16, 0.06]} /></group>
@@ -118,7 +118,7 @@ export const ShadeScene: React.FC<{ t: number }> = ({ t }) => {
     const a = t - CLICK;
     const k = glide(t, CLICK, MORN);
     const big = smooth(win(t, ALL, ALL + 0.35));
-    c = near(kcam(lerpV([0, 1.05, 2.5], [0, 1.4, 4.7], smooth(win(t, DARK - 0.1, ALL + 0.7))), [0, lerp(1.0, 1.65, smooth(win(t, DARK, ALL + 0.7))), 0], 50));
+    c = near(kcam(lerpV([0, 1.05, 2.5], [0, 1.4, 4.7], smooth(win(t, DARK - 0.1, ALL + 0.7))), [0, lerp(0.9, 1.42, smooth(win(t, DARK, ALL + 0.7))), 0], 50));
     shake = handheld(t, 0.01 + 0.012 * k);
     expo = 1;
     const list = Array.from({ length: 34 }).map((_, i) => ({ i, x: (hash(i * 3 + 1) - 0.5) * 4.6, y: 0.05 + 2.7 * hash(i * 5 + 2), z: -1.0 - 2.2 * hash(i * 7), s: 0.55 + 0.6 * hash(i * 11), t0: i < 3 ? DARK + 0.3 + i * 0.2 : lerp(DARK + 0.95, ALL + 0.55, hash(i * 13)) }));
@@ -129,7 +129,7 @@ export const ShadeScene: React.FC<{ t: number }> = ({ t }) => {
         <pointLight position={[0.6, 1.8, 1.9]} color="#fff1e6" intensity={3.4} distance={3.2} />
         <Actor t={t} a={{ who: "pip", at: [0, 0, 0], spin: 0, scale: P, blinks: false, pose: { mouth: t < DARK + 0.7 ? 0.5 : 0.75, blink: a < 0.12 ? 1 : t > DARK + 0.55 && t < DARK + 0.65 ? 1 : 0, fear: smooth(win(t, DARK + 0.3, DARK + 0.5)), lookX: t < DARK + 0.3 ? 0 : 0.9 * Math.sin((t - DARK) * 4.2), lookY: 0.7 * big, squash: 1 - 0.12 * big + 0.025 * Math.sin(t * 40) * big, cover: 0.9 * big } }} />
         {list.map((e) => { const o = clamp01((t - e.t0) / 0.1); const bl = hash(e.i + Math.floor(t * 1.7 + e.i * 0.3)) > 0.82 ? 1 - Math.abs(((t * 1.7 + e.i * 0.3) % 1) - 0.5) * 9 : 0; return o <= 0 ? null : <Ink key={e.i} t={t} flat eyes={o} a={{ at: [e.x, e.y, e.z], spin: -e.x * 0.12, scale: e.s, blinks: false, pose: { blink: Math.max(0.18, bl), mouth: 0.8, lookX: -e.x * 0.3, lookY: 0.5 - e.y * 0.35 } }} />; })}
-        {big > 0 && <Ink t={t} flat eyes={big} a={{ at: [0, 0.4, -5.2], spin: 0, scale: 4.6, blinks: false, pose: { blink: 0.22, mouth: 0.95, lookY: -0.7, squash: 1 + 0.02 * Math.sin(t * 5), handL: [-0.75, 0.05, 0.4, 1], handR: [0.75, 0.05, 0.4, 1] } }} />}
+        {big > 0 && <Ink t={t} flat eyes={big} a={{ at: [0, 0.22, -5.2], spin: 0, scale: 4.6, blinks: false, pose: { blink: 0.22, mouth: 0.95, lookY: -0.7, squash: 1 + 0.02 * Math.sin(t * 5), handL: [-0.75, 0.05, 0.4, 1], handR: [0.75, 0.05, 0.4, 1] } }} />}
       </>
     );
   } else {
@@ -142,8 +142,8 @@ export const ShadeScene: React.FC<{ t: number }> = ({ t }) => {
     const late = t - 0.07;
     body = (
       <Room h={8.4} a={wallC.a} b={wallC.b} window={false} clock={false}>
-        <Ink t={t} a={{ at: [-0.52, 0, 0.3], spin: 0.12, scale: P, held: mug, pose: { ...pose, handL: [-0.42, -0.14, 0.5, 1], blink: 0.25 } }} />
-        <Actor t={t} a={{ who: "pip", at: [0.5, 0, WALL], spin: 0, scale: 1.62, thin: 0.02, fx: { bodyColor: "#e07a2a" }, blinks: false, pose: { wave: w, wavePhase: late * 13, tilt: 0.09 * w * Math.sin(late * 6.5), squash: 1 + 0.05 * w * Math.sin(late * 13), fear: 1, mouth: 0.6, handL: [-0.62, -0.34, 0, 0.8], lookX: -0.5 * (1 - w) } }} />
+        <Ink t={t} a={{ at: [-0.6, 0, 0.3], spin: -0.08, scale: P, held: mug, pose: { ...pose, handL: [-0.42, -0.14, 0.5, 1], blink: 0.25 } }} />
+        <Actor t={t} a={{ who: "pip", at: [0.58, 0, WALL], spin: 0, scale: 1.62, thin: 0.02, fx: { bodyColor: "#e07a2a" }, blinks: false, pose: { wave: w, wavePhase: late * 13, tilt: 0.09 * w * Math.sin(late * 6.5), squash: 1 + 0.05 * w * Math.sin(late * 13), fear: 1, mouth: 0.6, handL: [-0.62, -0.34, 0, 0.8], lookX: -0.5 * (1 - w) } }} />
       </Room>
     );
   }

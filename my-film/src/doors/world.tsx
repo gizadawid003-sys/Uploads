@@ -13,8 +13,8 @@ const num = new Map<number, THREE.CanvasTexture>();
 export const numTex = (n: number) => { if (num.has(n)) return num.get(n)!; const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!; x.fillStyle = "#fff8e6"; x.beginPath(); x.arc(64, 64, 62, 0, 7); x.fill(); x.lineWidth = 8; x.strokeStyle = "#1a1330"; x.stroke(); x.fillStyle = "#1a1330"; x.font = `800 ${n > 9 ? 70 : 84}px Inter, Arial, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), 64, 70); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; num.set(n, t); return t; };
 /** one numbered door. `open` 0..1, `bulge` pushes the slab outwards, `inside` sits in the doorway */
 export const Door: React.FC<{ n: number; at: V3; spin?: number; open?: number; bulge?: number; s?: number; glow?: string; inside?: React.ReactNode }> = ({ n, at, spin = 0, open = 0, bulge = 0, s = 1, glow = "#0b0714", inside }) => {
-  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: COL[n - 1], roughness: 0.38, clearcoat: 0.45 }), [n]);
-  const m2 = useMemo(() => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(COL[n - 1]).multiplyScalar(0.82), roughness: 0.4, clearcoat: 0.4 }), [n]);
+  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: COL[n - 1], roughness: 0.55, clearcoat: 0.1 }), [n]);
+  const m2 = useMemo(() => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(COL[n - 1]).multiplyScalar(0.82), roughness: 0.55, clearcoat: 0.1 }), [n]);
   return (
     <group position={at} rotation={[0, spin, 0]} scale={s}>
       <mesh position={[0, 0.98, -0.1]}><planeGeometry args={[1.0, 1.96]} /><meshBasicMaterial color={glow} toneMapped={false} /></mesh>

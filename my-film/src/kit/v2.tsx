@@ -102,7 +102,7 @@ export const BigStat: React.FC<{ t: number; from: number; to: number; label: str
   const a = smooth(clamp01((t - from) / 0.18)) * (1 - smooth(clamp01((t - (to - 0.15)) / 0.15)));
   return (
     <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * -30}px) scale(${0.9 + 0.1 * a})` }}>
-      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, letterSpacing: 6, color: "rgba(255,255,255,0.92)", textShadow: STROKE }}>{label}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 54, letterSpacing: 3, color: "#fff", WebkitTextStroke: "10px #000", paintOrder: "stroke fill" }}>{label}</div>
       <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: size, lineHeight: 1.0, color, WebkitTextStroke: "8px #000", paintOrder: "stroke fill", textShadow: STROKE, fontVariantNumeric: "tabular-nums" }}>{value}</div>
     </div>
   );
