@@ -30,3 +30,38 @@ W = lambda k, i: L[k]["words"][i]["s"]
 print(NAME, "total", round(TOTAL, 2), {k: (round(v["start"], 2), round(v["end"], 2)) for k, v in L.items()})
 if os.environ.get("VO_ONLY"):
     raise SystemExit
+
+RULE, ONE, HALF, MATH, WHY, OUT, LEMN, ASK = S("rule") - 0.12, S("one") - 0.12, S("half") - 0.14, S("math") - 0.14, S("why") - 0.1, S("out") - 0.12, S("lem") - 0.14, S("ask") - 0.12
+KILLS, CREAK = W("why", 7), E("lem") + 0.12
+CHOMP = CREAK + 0.52
+chase(0, RULE, 40, 0.95)
+place(music, braam(41.2, 1.4), 0, 0.8)
+place(music, braam(38.9, 1.4), W("hook", 5), 0.8)
+sneak(RULE, ONE, 1.1)
+clock(RULE, ONE, 0.36, 0.5)
+comedy(ONE, HALF, g=1.1)
+chase(HALF, MATH, 41, 0.9)
+mystery(MATH, KILLS, step=0.115, g=1.1)
+place(music, sfx_riser(KILLS - MATH, 250, 1800), MATH, 0.25)
+chase(KILLS, LEMN, 43, 1.0)
+sneak(LEMN, CREAK, 1.0)
+heart(CREAK - 0.1, CHOMP, 110, 170, 1.0)
+comedy(CHOMP + 0.42, ASK)
+chase(ASK, DUR, 40, 0.85)
+duck_under(vo, depth=0.5)
+finish(fade_at=DUR - 0.05)
+write("thump.wav", sfx_thud(0.4, 62) * 1.3 + bp(noise(0.4), 200, 1500) * np.exp(-t_(0.4) * 26) * 0.6)
+write("growl.wav", growl(1.3, 58, 0.3))
+write("coin.wav", coin())
+write("slam.wav", sfx_thud(0.6, 60) * 1.4 + bp(noise(0.6), 200, 2400) * np.exp(-t_(0.6) * 16))
+write("gulp.wav", np.sin(2 * np.pi * np.cumsum(420 * np.exp(-t_(0.2) * 7) + 90) / SR) * np.exp(-t_(0.2) * 12))
+write("door.wav", creak(0.3, 260, 480) * 0.7 + np.pad(sfx_thud(0.2, 120), (0, int(0.3 * SR) - int(0.2 * SR))) * 0.6)
+write("cash.wav", sum(np.pad(coin(0.35), (int(o * SR), int((0.9 - o) * SR)))[: int(1.25 * SR)] for o in (0, 0.09, 0.2, 0.27, 0.41, 0.56)) * 0.6 + hp(noise(1.25), 2500) * np.exp(-t_(1.25) * 3.5) * 0.25)
+write("cheer.wav", bp(noise(0.9), 500, 3000) * np.sin(np.pi * t_(0.9) / 0.9) * 0.6)
+write("chomp.wav", chomp())
+write("ding.wav", ding(1568, 1.0))
+write("step.wav", sfx_step())
+write("creak.wav", creak(0.75, 150, 380) * 1.3)
+write("shoe.wav", sfx_thud(0.2, 170))
+write("burp.wav", burp())
+write("whoosh.wav", sfx_whip(0.45))

@@ -82,8 +82,8 @@ export const Room: React.FC<{ h: number; ruin?: number; a?: string; b?: string; 
     <>
       <color attach="background" args={["#1a1420"]} />
       <RoomLight k={lerp(0.14, 0.32, d) * dim} />
-      <hemisphereLight args={[d > 0.5 ? "#fff3e0" : "#c3c8ff", "#a8744a", lerp(0.62, 0.95, d) * dim]} />
-      <Sun target={[0, 0.7, 0]} dir={[sx * 0.7, 1.05, 1]} size={4.4} dist={14} color={d > 0.4 ? "#ffefd2" : "#aebcff"} intensity={lerp(0.9, 2.5, d) * dim} />
+      <hemisphereLight args={[d > 0.5 ? "#fff3e0" : "#dcd6ff", "#a8744a", lerp(0.62, 0.95, d) * dim]} />
+      <Sun target={[0, 0.7, 0]} dir={[sx * 0.7, 1.05, 1]} size={4.4} dist={14} color={d > 0.4 ? "#ffefd2" : "#efe0f2"} intensity={lerp(0.9, 2.5, d) * dim} />
       {lamp > 0.02 && <pointLight position={[1.9, 2.0, 0.5]} color="#ffbf70" intensity={11 * lamp * dim} distance={8} />}
       <mesh position={[0, 1.9, -1.9]} material={wall} receiveShadow><planeGeometry args={[11, 5]} /></mesh>
       <mesh geometry={BOX} material={M.white} position={[0, 0.09, -1.87]} scale={[11, 0.18, 0.05]} />
@@ -113,7 +113,7 @@ export const Room: React.FC<{ h: number; ruin?: number; a?: string; b?: string; 
       {ruin > 0.05 && (
         <>
           <Web at={[-1.35, 2.7, -1.6]} s={1.0 * ruin} /><Web at={[1.55, 2.45, -1.5]} s={0.9 * ruin} flip />
-          {Array.from({ length: 26 }).map((_, i) => { const u = hash(i * 3 + 1), side = i % 2 ? 1 : -1; return <mesh key={i} geometry={foliageGeo} material={M.leaf} position={[side * (0.35 + 1.75 * hash(i)), lerp(0.05, 3.2, u) , -1.78]} scale={[0.22 * ruin, 0.17 * ruin, 0.08]} rotation={[0, 0, i]} />; })}
+          {Array.from({ length: 26 }).map((_, i) => { const u = hash(i * 3 + 1), side = i % 2 ? 1 : -1; return <mesh key={i} geometry={foliageGeo} material={M.leaf} position={[side * (1.18 + 1.0 * hash(i)) - (side < 0 ? 0.55 : 0), lerp(0.05, 3.3, u), -1.74]} scale={[0.22 * ruin, 0.17 * ruin, 0.08]} rotation={[0, 0, i]} />; })}
           {Array.from({ length: 12 }).map((_, i) => <mesh key={`g${i}`} geometry={foliageGeo} material={M.leaf} position={[(i % 2 ? 1 : -1) * (0.9 + 1.1 * hash(i * 7)), 0.03, -1.3 + 1.7 * hash(i * 5)]} scale={[0.17 * ruin, 0.13 * ruin, 0.17 * ruin]} />)}
         </>
       )}

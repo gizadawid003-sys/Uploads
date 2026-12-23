@@ -43,6 +43,12 @@ import { MirrorVideo } from "./mirror/MirrorVideo";
 import { GiantVideo } from "./giant/GiantVideo";
 import { SpinVideo } from "./spin/SpinVideo";
 
+import { BLINK_FRAMES, BlinkVideo } from "./blink/BlinkVideo";
+import { DEEP_FRAMES, DeepVideo } from "./deep/DeepVideo";
+import { THINK_FRAMES, ThinkVideo } from "./think/ThinkVideo";
+import { DOORS_FRAMES, DoorsVideo } from "./doors/DoorsVideo";
+import { SHADE_FRAMES, ShadeVideo } from "./shade/ShadeVideo";
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -71,6 +77,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="InfiniteIQ" component={HoopsVideo} durationInFrames={HOOPS_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PennyOrMillion" component={PennyVideo} durationInFrames={PENNY_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PlaneDoor" component={DoorVideo} durationInFrames={DOOR_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="BlinkHour" component={BlinkVideo} durationInFrames={BLINK_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="LiftDown" component={DeepVideo} durationInFrames={DEEP_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="HearThoughts" component={ThinkVideo} durationInFrames={THINK_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="TenDoors" component={DoorsVideo} durationInFrames={DOORS_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="ShadowSwap" component={ShadeVideo} durationInFrames={SHADE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Topple" component={ToppleVideo} durationInFrames={TOPPLE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="BearCharge" component={BearVideo} durationInFrames={BEAR_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Zapped" component={ZapVideo} durationInFrames={ZAP_FRAMES} fps={60} width={1080} height={1920} />

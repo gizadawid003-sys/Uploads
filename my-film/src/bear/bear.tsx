@@ -16,12 +16,12 @@ const hind = (s: number, u: number): Prim[] => [
   { b: u + 2, a: [s * 0.3, 0.09, -0.76], c: [s * 0.3, 0.085, -0.56], ra: 0.112, rc: 0.105 },
 ];
 const at = (x: number, y: number, z: number): V3 => [x, y, z];
-const def = (kind: "grizzly" | "black" | "cinnamon"): BeastDef => {
+const def = (kind: "grizzly" | "black" | "cinnamon" | "polar"): BeastDef => {
   const griz = kind === "grizzly";
-  const base = new THREE.Color(kind === "black" ? "#1d1a1c" : griz ? "#5f3416" : "#7a3f18");
-  const dark = new THREE.Color(kind === "black" ? "#0c0b0d" : griz ? "#2b1509" : "#3d1c0a");
-  const tip = new THREE.Color(kind === "black" ? "#4a464c" : griz ? "#d79a52" : "#b86a2c");
-  const tan = new THREE.Color(kind === "black" ? "#9a7148" : "#c08a52");
+  const base = new THREE.Color(kind === "polar" ? "#f1ece0" : kind === "black" ? "#1d1a1c" : griz ? "#5f3416" : "#7a3f18");
+  const dark = new THREE.Color(kind === "polar" ? "#cfc7b6" : kind === "black" ? "#0c0b0d" : griz ? "#2b1509" : "#3d1c0a");
+  const tip = new THREE.Color(kind === "polar" ? "#ffffff" : kind === "black" ? "#4a464c" : griz ? "#d79a52" : "#b86a2c");
+  const tan = new THREE.Color(kind === "polar" ? "#e6dfd0" : kind === "black" ? "#9a7148" : "#c08a52");
   return {
     k: 0.034,
     cell: 0.05,
@@ -78,7 +78,7 @@ const def = (kind: "grizzly" | "black" | "cinnamon"): BeastDef => {
   };
 };
 /** the lower jaw is its own piece, so the mouth really opens */
-const jawDef = (kind: "grizzly" | "black" | "cinnamon"): BeastDef => ({
+const jawDef = (kind: "grizzly" | "black" | "cinnamon" | "polar"): BeastDef => ({
   ...def(kind),
   cell: 0.025,
   blades: 2600,
@@ -93,7 +93,7 @@ const jawDef = (kind: "grizzly" | "black" | "cinnamon"): BeastDef => ({
   ],
 });
 const cache = new Map<string, ReturnType<typeof bake>>();
-const get = (k: "grizzly" | "black" | "cinnamon", jaw = false) => {
+const get = (k: "grizzly" | "black" | "cinnamon" | "polar", jaw = false) => {
   if (jaw) {
     if (!cache.has(k + "J")) cache.set(k + "J", bake(jawDef(k)));
     return cache.get(k + "J")!;
@@ -136,7 +136,7 @@ export type BearPose = {
   angry?: number; // 0..1 lids
   swipe?: number; // 0..1 right paw raised
 };
-export const Bear: React.FC<{ kind?: "grizzly" | "black" | "cinnamon"; at: V3; spin?: number; s?: number; pose: BearPose }> = ({ kind = "grizzly", at: pos, spin = 0, s = 1.5, pose: p }) => {
+export const Bear: React.FC<{ kind?: "grizzly" | "black" | "cinnamon" | "polar"; at: V3; spin?: number; s?: number; pose: BearPose }> = ({ kind = "grizzly", at: pos, spin = 0, s = 1.5, pose: p }) => {
   const b = useMemo(() => get(kind), [kind]);
   const skinG = useMemo(() => toGeo(b.skin), [b]);
   const furG = useMemo(() => toGeo(b.fur), [b]);
