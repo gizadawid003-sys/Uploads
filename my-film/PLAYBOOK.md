@@ -244,3 +244,38 @@ Rules learned from real numbers. Update the scoreboard after every post.
 | Pan | Choice at home | Your pan's on fire. Do you grab the water? | |
 
 **New kit:** `kit/motion.ts`, `kit/beast.ts` (animals with real fur), `kit/nature.tsx` (grass, woods, mountains), `kit/fx.tsx` (lightning, rain, fire, RoomLight), `kit/auto.tsx` (a car you can sit in), `kit/quiz.tsx` (Vote, Tag, NextUp), `tide/world.tsx` Bore (a tsunami front), `car/world.tsx` Lake (water in section).
+
+---
+
+# v9: one weird rule that keeps getting worse (23 December 2026)
+
+The survival quizzes felt samey. This batch drops the quiz. Each video is one rule, stated in the first line, and every few seconds that rule costs more.
+
+**Format: "the rule"**
+1. Say the rule in one short sentence, and show it happen within the first second or two.
+2. First cost is tiny and funny (breakfast). Second hurts (your birthday). Third is absurd (600 days).
+3. One real number in the middle, so the joke is also worth sharing.
+4. The clever way out fails, and it fails because of the rule.
+5. The last line lands on the viewer: "you've blinked five times since this started", "check yours", "first thought, go".
+
+**New rules**
+- [ ] **No recap, no "comment below" speech.** The last line is a question or an accusation, then cut.
+- [ ] **Something on screen counts:** clock, depth, timer, money, you/it bar. A moving number is a reason to stay.
+- [ ] **Captions sit at 72% of the height.** Mouths and eyes stay above that. Aim the camera lower to lift the faces.
+- [ ] **Ten of anything has to fit.** Check both edges of the frame, then stack in rows.
+- [ ] **Props stay between shots.** The hard hats vanished for one shot in the first lift draft.
+- [ ] **Send new videos on their own.** Old re-uploads go in a separate message.
+- [ ] **Measure flashes with the flash script on the final file,** not on the draft.
+- [ ] **Render finals in parts** so a restart costs minutes, not the whole video.
+
+**Hook test**
+
+| Video | Hook type | First line | Result after 48 h |
+|---|---|---|---|
+| Blink | Impossible rule | Every time you blink, you skip an hour. | |
+| Lift down | Trapped | This lift only goes down. | |
+| Shadow | Something's wrong | Your shadow just moved without you. | |
+| Thoughts | Embarrassment | For sixty seconds, everyone can hear your thoughts. | |
+| Ten doors | Greed vs risk | Ten doors. Nine have cash. One eats you. | |
+
+**New kit:** `kit/room.tsx` (a room that can age and rot), `kit/lids.tsx` (full-screen eyelids), `kit/think.tsx` (thought clouds), `scripts/v9kit.py` (ticks, creaks, coins, chomps), `doors/world.tsx` (Door, Monster, CashBurst, Pile), `deep/world.tsx` (lift, shaft, mine), `bear/bear.tsx` polar bear, `Pip` `ink` (living shadow).
