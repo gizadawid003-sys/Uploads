@@ -76,7 +76,7 @@ conc.onBeforeCompile = (s) => {
     .replace("#include <common>", `#include <common>\nvarying vec3 vQ; varying vec3 vQn; float hs(vec2 p){ p=fract(p*vec2(0.1031,0.103)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); } float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y); }`)
     .replace("#include <color_fragment>", `#include <color_fragment>\n vec2 q=abs(vQn.x)>0.5?vQ.zy:vQ.xy; float g=ns(q*1.7)*0.5+ns(q*7.0)*0.3+ns(q*31.0)*0.2; diffuseColor.rgb*=0.6+0.7*g; vec2 b=abs(fract(q/vec2(1.23,1.55))-0.5); diffuseColor.rgb*=1.0-0.35*smoothstep(0.488,0.496,max(b.x,b.y)); diffuseColor.rgb*=1.0-0.3*smoothstep(0.5,0.9,ns(vec2(q.x*5.0,q.y*0.35)));`);
 };
-const doorM = new THREE.MeshPhysicalMaterial({ color: "#1f4a86", emissive: "#153a78", emissiveIntensity: 0.35, metalness: 0.35, roughness: 0.3, clearcoat: 0.7 });
+const doorM = new THREE.MeshPhysicalMaterial({ color: "#4a78b8", emissive: "#3a68a8", emissiveIntensity: 0.42, metalness: 0.35, roughness: 0.3, clearcoat: 0.7 });
 const signs = new Map<number, THREE.Texture>();
 const sign = (n: number) => {
   if (!signs.has(n)) {

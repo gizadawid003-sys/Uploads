@@ -11,7 +11,7 @@ const P = 0.78;
 const TOP = CH - 0.02; // the ceiling
 const near = (c: Cam, n = 0.05): Cam => ({ ...c, near: n, far: 400 });
 
-/** warm lamp inside, cold light outside, streaks of passing floors on everybody */
+/** warm lamp inside, cold light outside. Floors pass ten times a second, so the lamps only shimmer: a full pulse is a strobe */
 const Rig: React.FC<{ t: number; k?: number; warm?: number }> = ({ t, k = 1, warm = 1 }) => {
   const f = drop(t) / 3.1;
   const pulse = Math.pow(0.5 + 0.5 * Math.cos((f % 1) * Math.PI * 2), 3) * (speed(t) > 0.5 ? 1 : 0.3);
@@ -21,8 +21,8 @@ const Rig: React.FC<{ t: number; k?: number; warm?: number }> = ({ t, k = 1, war
       <Air sun={[0.4, 0.8, 0.5]} zenith="#38507a" horizon="#c08a5a" glow="#ffd9a0" env={0.42} space={0} />
       <hemisphereLight args={["#cfdcff", "#6a4a30", 0.55 * k]} />
       <spotLight position={[0, 5.5, 1.1]} angle={0.6} penumbra={0.7} intensity={60 * k} distance={16} color="#ffe9c4" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} />
-      <pointLight position={[1.4, lerp(-1.4, 3.4, f % 1), 1.5]} intensity={(4 + 16 * pulse) * warm} distance={7} color="#6fd0ff" />
-      <pointLight position={[-1.4, lerp(-1.4, 3.4, (f + 0.5) % 1), 1.3]} intensity={(4 + 14 * pulse) * warm} distance={7} color="#ffae5c" />
+      <pointLight position={[1.4, 1 + 0.5 * Math.cos(f * Math.PI * 2), 1.5]} intensity={(8 + 2 * pulse) * warm} distance={7} color="#6fd0ff" />
+      <pointLight position={[-1.4, 1 - 0.5 * Math.cos(f * Math.PI * 2), 1.3]} intensity={(7 + 2 * pulse) * warm} distance={7} color="#ffae5c" />
       <pointLight position={[0, 1.2, 3.2]} intensity={6 * k} distance={9} color="#fff0dc" />
     </>
   );
