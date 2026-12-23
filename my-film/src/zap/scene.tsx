@@ -52,9 +52,9 @@ const Hair: React.FC<{ t: number; up: number; color: string; seed?: number; len?
   return <mesh geometry={geo} material={m} frustumCulled={false} castShadow />;
 };
 /** an actor with hair: `up` 0 floppy .. 1 on end; `shock` flashes the bones; `burnt` chars the peel */
-const Hairy: React.FC<{ t: number; a: ActorDef; up: number; shock?: number; burnt?: number; frazz?: number; hat?: boolean }> = ({ t, a, up, shock = 0, burnt = 0, frazz = 0, hat }) => {
+const Hairy: React.FC<{ t: number; a: ActorDef; up: number; shock?: number; burnt?: number; frazz?: number; hat?: boolean; steady?: boolean }> = ({ t, a, up, shock = 0, burnt = 0, frazz = 0, hat, steady }) => {
   const s = a.scale ?? P;
-  const on = shock > 0.02 && Math.sin(t * 46) > -0.35;
+  const on = shock > 0.02 && (steady || Math.sin(t * 46) > -0.35);
   const base = { pip: "#ff7000", lemon: "#ffd23f", lime: "#7cc943" }[a.who] ?? "#ffd23f";
   const col = "#" + new THREE.Color(base).lerp(new THREE.Color("#120e0d"), Math.min(0.95, burnt * 1.05)).getHexString();
   const y = 0.98 * (1.2 / 1.44) * (a.pose?.squash ?? 1) + (a.lift ?? 0);
@@ -335,8 +335,10 @@ export const ZapScene: React.FC<{ t: number }> = ({ t }) => {
     body = (
       <>
         <Storm t={t} at={[0, 0, 0]} />
-        <Hairy t={t} up={0.25 + 0.75 * (n ? 1 : 0)} hat shock={n && lastHit < 0.13 ? 1 : 0} burnt={0.1 * n} frazz={0.08 * n} a={{ who: "lime", at: [0, 0.12 * hit(lastHit, 0.17), 0], spin: 0.1, scale: P * 1.02, pose: { fear: 0, mouth: ok > 0 ? 0.55 : 0.2, blink: n && !ok ? 0.5 : 0, lookY: 0.1, handR: [0.62, 0.3, 0.36, ok], squash: 1 - 0.09 * hit(lastHit, 0.17) + 0.08 * ring(t - LIVED, 3, 4), tilt: n && !ok ? 0.05 * (n % 2 ? 1 : -1) : 0 } }} />
-        {SEVEN.map((h, i) => { const q = t - h; return q >= 0 && q < 0.22 ? <group key={i}><Bolt a={[(i % 2 ? 1 : -1) * 2.6, 9, -4]} b={[0, 1.3, 0]} seed={i * 17 + 3} k={1 - q / 0.22} w={0.05} forks={5} /><pointLight position={[0, 1.8, 1.4]} color="#bcd6ff" intensity={12 * (1 - q / 0.22)} distance={9} /></group> : null; })}
+        <Hairy t={t} up={0.25 + 0.75 * (n ? 1 : 0)} hat steady shock={(n === 1 || n === 7) && lastHit < 0.15 ? 1 : 0} burnt={0.1 * n} frazz={0.08 * n} a={{ who: "lime", at: [0, 0.12 * hit(lastHit, 0.17), 0], spin: 0.1, scale: P * 1.02, pose: { fear: 0, mouth: ok > 0 ? 0.55 : 0.2, blink: n && !ok ? 0.5 : 0, lookY: 0.1, handR: [0.62, 0.3, 0.36, ok], squash: 1 - 0.09 * hit(lastHit, 0.17) + 0.08 * ring(t - LIVED, 3, 4), tilt: n && !ok ? 0.05 * (n % 2 ? 1 : -1) : 0 } }} />
+        {SEVEN.map((h, i) => { const q = t - h; return q >= 0 && q < 0.22 ? <group key={i}><Bolt a={[(i % 2 ? 1 : -1) * 2.6, 9, -4]} b={[0, 1.3, 0]} seed={i * 17 + 3} k={0.8 * (1 - q / 0.22)} w={0.036} forks={5} /></group> : null; })}
+        {/* seven strikes, one swell of light: seven separate flashes in a second is a seizure risk */}
+        <pointLight position={[0, 1.8, 1.4]} color="#bcd6ff" intensity={8 * smooth(win(t, SEVEN[0], SEVEN[0] + 0.12)) * (1 - smooth(win(t, SEVEN[6], SEVEN[6] + 0.5)))} distance={9} />
         {n > 0 && <Smoke t={t} at={[0, 1.3, 0]} k={n / 7} />}
       </>
     );
