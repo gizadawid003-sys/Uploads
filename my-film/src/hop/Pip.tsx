@@ -123,7 +123,15 @@ export type PipExtras = {
   kit?: number;
   /** Thermal-camera silhouette: every part drawn as flat hot white. */
   heat?: boolean;
+  /** a living shadow: every part goes dark. `eyes` 0..1 opens its white eyes, `flat` = unlit silhouette */
+  ink?: { eyes: number; flat?: boolean };
+  /** anything stuck to the body (tape, beard, hat); moves and squashes with it */
+  face?: React.ReactNode;
 };
+const inkSet = (body: THREE.Material, white: THREE.Material) => ({ ...(Object.fromEntries(Object.keys(M).map((k) => [k, body])) as unknown as typeof M), sclera: white, teeth: white } as unknown as typeof M);
+const INK_WHITE = new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false });
+const INK_FLAT = inkSet(new THREE.MeshBasicMaterial({ color: "#1a1330", toneMapped: false }), INK_WHITE);
+const INK_3D = inkSet(new THREE.MeshPhysicalMaterial({ color: "#1c1638", roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.4, sheen: 1, sheenColor: new THREE.Color("#8f7bff"), sheenRoughness: 0.4 }), INK_WHITE);
 
 export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number]; scale?: number; fx?: PipFx } & PipExtras> = ({
   pose,
@@ -138,6 +146,8 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
   invis = 0,
   kit = 1,
   heat = false,
+  ink,
+  face,
 }) => {
   const p = pose;
   const vis = 1 - invis;
@@ -214,8 +224,10 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
     fxMats.bone.opacity = fx.xray;
     fxMats.bone.color.setRGB(1, 1 - 0.55 * fx.stress, 1 - 0.85 * fx.stress);
   }
-  const Mx = heat ? HEAT_ALL : M;
-  const mm = heat ? (HEAT_ALL as unknown as typeof mats) : mats;
+  const INK = ink ? (ink.flat ? INK_FLAT : INK_3D) : null;
+  const eyeK = ink ? Math.max(0.001, ink.eyes) : 1;
+  const Mx = INK ?? (heat ? HEAT_ALL : M);
+  const mm = (INK ?? (heat ? HEAT_ALL : mats)) as typeof mats;
   const sx = 1 / Math.sqrt(p.squash);
   const sy = p.squash;
 
@@ -295,7 +307,7 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
 
         {/* Eyes */}
         {[-1, 1].map((side) => (
-          <group key={side} position={[side * 0.15, 0.12, 0.37]} rotation={[0, side * 0.18, 0]}>
+          <group key={side} position={[side * 0.15, 0.12, 0.37]} rotation={[0, side * 0.18, 0]} scale={[1, eyeK, eyeK < 0.05 ? 0.01 : 1]} visible={eyeK > 0.01}>
             <mesh geometry={sphere} material={Mx.sclera} scale={[0.14, 0.17, 0.12]} />
             <group position={[p.lookX * 0.045, p.lookY * 0.05, 0.095]} scale={[1 - 0.38 * fear, 1 - 0.38 * fear, 1]}>
               <mesh geometry={midSphere} material={Mx.iris} scale={[0.072, 0.082, 0.03]} />
@@ -335,8 +347,9 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
           <mesh key={side} geometry={midSphere} material={mm.blush} position={[side * 0.29, -0.05, 0.375]} rotation={[0, side * 0.62, 0]} scale={[0.075 * (1 - 0.6 * fear), 0.045 * (1 - 0.6 * fear), 0.012]} />
         ))}
 
+        {face}
         {/* Mouth */}
-        <group position={[0, -0.12, 0.462]} rotation={[-0.28, 0, 0]}>
+        <group position={[0, -0.12, 0.462]} rotation={[-0.28, 0, 0]} visible={eyeK > 0.3}>
           {fear < 0.5 ? (
             <>
               <mesh material={Mx.mouth} scale={[0.13, lerp(0.05, 0.14, p.mouth), 1]}>

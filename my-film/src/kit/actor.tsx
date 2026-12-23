@@ -1,4 +1,4 @@
-import { Pip, PipFx, PipPose, defaultPose } from "../hop/Pip";
+import { Pip, PipFx, PipExtras, PipPose, defaultPose } from "../hop/Pip";
 import type { V3 } from "./index";
 
 // A fruit character (Pip or a friend) standing on the ground at `at`.
@@ -23,6 +23,10 @@ export type ActorDef = {
   scale?: number;
   fx?: Partial<PipFx>;
   visible?: boolean;
+  blinks?: boolean; // false = no automatic blinks
+  ink?: PipExtras["ink"];
+  face?: React.ReactNode;
+  thin?: number; // depth scale: 0.03 = pressed flat against a wall
 };
 
 export const Actor: React.FC<{ t: number; a: ActorDef }> = ({ t, a }) => {
@@ -35,7 +39,7 @@ export const Actor: React.FC<{ t: number; a: ActorDef }> = ({ t, a }) => {
     phase: t * 40,
     ...a.pose,
     spin: a.spin,
-    blink: Math.max(a.pose?.blink ?? 0, blinkAt(t, off)),
+    blink: a.blinks === false ? a.pose?.blink ?? 0 : Math.max(a.pose?.blink ?? 0, blinkAt(t, off)),
   };
   // running: two small hops a cycle, squashing on contact
   const run = p.run ?? 0;
@@ -46,8 +50,8 @@ export const Actor: React.FC<{ t: number; a: ActorDef }> = ({ t, a }) => {
   const color = a.fx?.bodyColor ?? COLORS[a.who];
   const fx: PipFx | undefined = color || a.fx ? { xray: 0, stress: 0, crack: 0, ...a.fx, bodyColor: color } : undefined;
   return (
-    <group position={a.at} scale={a.scale ?? 1}>
-      <Pip pose={p} position={[0, y, 0]} scale={S} fx={fx} held={a.held} heldBoth={a.both} />
+    <group position={a.at} scale={[a.scale ?? 1, a.scale ?? 1, (a.scale ?? 1) * (a.thin ?? 1)]}>
+      <Pip pose={p} position={[0, y, 0]} scale={S} fx={fx} held={a.held} heldBoth={a.both} ink={a.ink} face={a.face} />
     </group>
   );
 };
