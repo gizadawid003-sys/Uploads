@@ -279,3 +279,8 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 | Ten doors | Greed vs risk | Ten doors. Nine have cash. One eats you. | |
 
 **New kit:** `kit/room.tsx` (a room that can age and rot), `kit/lids.tsx` (full-screen eyelids), `kit/think.tsx` (thought clouds), `scripts/v9kit.py` (ticks, creaks, coins, chomps), `doors/world.tsx` (Door, Monster, CashBurst, Pile), `deep/world.tsx` (lift, shaft, mine), `bear/bear.tsx` polar bear, `Pip` `ink` (living shadow).
+
+**Whose channel it is (from the owner, 23 December 2026):** it's Pip's channel. Lemon is a small side character, not a co-star.
+- [ ] Pip is in the first frame, drives the story and gets the last beat.
+- [ ] Lemon gets one or two short gags per video, and only when they make Pip's problem worse.
+- [ ] Never call it "Pip and Lemon" in captions, titles or prompts.
