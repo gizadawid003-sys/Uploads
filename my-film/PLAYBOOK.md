@@ -310,3 +310,22 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - [ ] **End on the mistake starting again,** so the last frame runs into the first.
 
 **New kit:** `rope/world.tsx` (tiny planet, `ropePath` round it, `Belt`, `bodyW` for where a point on Pip is), `hug/world.tsx` (snowman that melts, freezer, garden, kitchen).
+
+## v11: making people press like (24 Dec 2026)
+
+**The numbers.** Retention is fine (whale 93.7%, human ball 107.6%, gravity 79.1%). Likes are not: most Shorts sit at 0.2-1.5% likes per view. Best: core gets cold 1.46%, hoops 1.23%, canyon 1.15%, flat Earth 1.10%, thoughts 1.05%, giant animals 1.03%. Worst: rope 0.23%, human ball 0.35%, ants 0.37%. On the thoughts Short, 50% swiped away before it started.
+
+**What that says.** People finish the video and feel nothing they want to thank. The worst three are pure spectacle or pure gag. Small animated channels that reach 5-15% nearly all show the same thing: a kindness that was hidden until the end.
+
+**Rules**
+1. Weird-rule or danger hook stays (it earns the watch). The payoff is kindness, never just a twist.
+2. Frame 0 is a big moving face with the problem readable on mute.
+3. No narrator and no captions over the emotional peak. Music, faces, movement, 2-4 s.
+4. Hold the last feeling 1.5-2 s before the loop. An instant loop leaves no moment to press like.
+5. 24-30 s, 50-75 words.
+6. Every video in a batch is a different genre (creepy, comedy, awe, sad, action).
+7. Finish pass: `src/kit/look.tsx` (bloom, contact shadow, focus blur) as the last child of Stage. About 40% more render time.
+8. Max 2 Shorts a day. The 4th on one day has died 8 times out of 8.
+9. My own scores were wrong on The Rope (8.5 given, 2 likes earned). Score "would I thank them for this?" separately from "is it funny?".
+
+**Batch built on these rules:** under (monster under the bed), mayfly (one-day friend), cloud (rain cloud), whale52 (52 hertz whale), float (gravity off for Pip only, tests a story-linked like prompt).
