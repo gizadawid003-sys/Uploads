@@ -217,7 +217,7 @@ const ride = (t: number): Shot => {
         <group position={[0, y, 0]} rotation={[pitch, yaw, roll]}>
           <PaperPlane />
           <PipActor t={t} a={pip} />
-          <Fly t={t} at={[0, 0.048, 0.62]} rot={[0.1, 0, 0]} k={0.36} p={{ wings: 0.16, buzz: 0, head: [-0.2, 0.28 * Math.sin(a * 3), 0.1 * Math.sin(a * 6)], smile: 0.9, glow: 0.55, armL: [-0.24, 0.72 + 0.03 * Math.sin(t * 21), 0.1], armR: [0.24, 0.72 + 0.03 * Math.cos(t * 21), 0.1], hatTilt: 0.1 * Math.sin(t * 19), tail: 0.35 + 0.1 * Math.sin(t * 16) }} />
+          <Fly t={t} at={[0, 0.048, 0.62]} rot={[0.1, 0, 0]} k={0.36} p={{ wings: 0.95, sweep: 0.5, buzz: 0, head: [-0.2, 0.28 * Math.sin(a * 3), 0.1 * Math.sin(a * 6)], smile: 0.9, glow: 0.55, armL: [-0.24, 0.72 + 0.03 * Math.sin(t * 21), 0.1], armR: [0.24, 0.72 + 0.03 * Math.cos(t * 21), 0.1], hatTilt: 0.1 * Math.sin(t * 19), tail: 0.35 + 0.1 * Math.sin(t * 16) }} />
         </group>
         <Glow at={[-1.9, 1.7, -8]} s={7} color="#ffb060" k={0.5} />
       </Golden>
@@ -315,7 +315,7 @@ const lake = (t: number): Shot => {
           <PipActor t={t} a={pip} />
           {a > -0.05 && <group position={hat} rotation={[0.5 * Math.sin(hatFall * 6) * (1 - hatFall), 0, 0.6 * Math.sin(hatFall * 7) * (1 - hatFall)]} scale={0.3}><Hat /></group>}
         </Lake>
-        {show > 0.01 && <Fly t={t} at={up} rot={[-0.08 * rise, lerp(1.15, 0.2, smooth(win(t, LAKE + 0.6, LAKE + 1.05))), 0.05 * Math.sin(t * 3)]} k={0.29 * (0.35 + 0.65 * show)} p={{ hat: a > -0.05 ? 0 : 1, glow: 0.45 + 0.55 * rise + 3 * turn, smile: 0.3 + 0.5 * rise, blink: 0.95 * smooth(win(t, LAKE + 0.95, LAKE + 1.2)), wings: lerp(0.4, 1, rise), buzz: 0.6 * rise, kick: rise, head: [-0.55 + 0.3 * smooth(win(t, LAKE + 0.9, ZERO)), lerp(0.5, 0, rise), 0.1], wet: 1, armL: lerpV([-0.13, 0.27, 0.24], [-0.34, 0.45, 0.1], rise), armR: lerpV(wave(t * (t < LAKE + 0.5 ? 1 : 0)), [0.34, 0.45, 0.1], rise), tail: 0.4 * rise }} />}
+        {show > 0.01 && <Fly t={t} at={up} rot={[-0.08 * rise, lerp(1.15, 0.2, smooth(win(t, LAKE + 0.6, LAKE + 1.05))), 0.05 * Math.sin(t * 3)]} k={0.29 * (0.35 + 0.65 * show)} p={{ hat: a > -0.05 ? 0 : 1, glow: 0.45 + 0.45 * rise + 1.2 * turn, smile: 0.3 + 0.5 * rise, blink: 0.95 * smooth(win(t, LAKE + 0.95, LAKE + 1.2)), wings: lerp(0.4, 1, rise), buzz: 0.6 * rise, kick: rise, head: [-0.55 + 0.3 * smooth(win(t, LAKE + 0.9, ZERO)), lerp(0.5, 0, rise), 0.1], wet: 1, armL: lerpV([-0.13, 0.27, 0.24], [-0.34, 0.45, 0.1], rise), armR: lerpV(wave(t * (t < LAKE + 0.5 ? 1 : 0)), [0.34, 0.45, 0.1], rise), tail: 0.4 * rise }} />}
         <Halo at={lerpV([up[0], up[1] + 0.13, up[2]], lit, turn)} s={0.75 + 0.7 * turn} color="#ffc65a" k={0.22 * rise + 0.22 * hit(a + 0.15, 1.1)} />
         <pointLight position={lerpV([up[0], up[1] + 0.2, up[2] + 0.25], [lit[0], lit[1], lit[2] + 0.3], turn)} color="#ffb85a" intensity={0.7 + 1.8 * rise + 5 * smooth(clamp01(a * 2))} distance={9} decay={1.5} />
         <pointLight position={[0.8, 1.6, 2.4]} color="#ffb85a" intensity={4.5 * smooth(win(t, ZERO + 0.5, WIDE + 0.4))} distance={9} decay={1.4} />

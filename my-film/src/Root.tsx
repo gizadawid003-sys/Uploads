@@ -1,3 +1,8 @@
+import { UnderVideo, UNDER_FRAMES } from "./under/UnderVideo";
+import { MayflyVideo, MAYFLY_FRAMES } from "./mayfly/MayflyVideo";
+import { CloudVideo, CLOUD_FRAMES } from "./cloud/CloudVideo";
+import { Whale52Video, WHALE52_FRAMES } from "./whale52/Whale52Video";
+import { FloatVideo, FLOAT_FRAMES } from "./float/FloatVideo";
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
 import { ToppleVideo, TOPPLE_FRAMES } from "./topple/ToppleVideo";
 import { BearVideo, BEAR_FRAMES } from "./bear/BearVideo";
@@ -103,6 +108,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PhoneDrop" component={DropVideo} durationInFrames={DROP_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="StopTime" component={FreezeVideo} durationInFrames={FREEZE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="EarthStops" component={SpinVideo} durationInFrames={60 * 60} fps={60} width={1080} height={1920} />
+      <Composition id="UnderBed" component={UnderVideo} durationInFrames={UNDER_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="OneDayFriend" component={MayflyVideo} durationInFrames={MAYFLY_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="RainCloud" component={CloudVideo} durationInFrames={CLOUD_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Whale52" component={Whale52Video} durationInFrames={WHALE52_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="GravityOffPip" component={FloatVideo} durationInFrames={FLOAT_FRAMES} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );

@@ -91,7 +91,7 @@ export const Meadow: React.FC<{ t: number; children?: React.ReactNode }> = ({ t,
 /* ---------- birthday room ---------- */
 const canvasTex = (w: number, h: number, draw: (x: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 export const Banner: React.FC<{ text: string; at: V3; w?: number; c?: string; swing?: number }> = ({ text, at, w = 1.9, c = "#ff3d7f", swing = 0 }) => {
-  const tex = useMemo(() => canvasTex(1024, 240, (x) => { x.fillStyle = "#fffaf0"; x.fillRect(0, 0, 1024, 240); x.strokeStyle = c; x.lineWidth = 16; x.strokeRect(14, 14, 996, 212); x.fillStyle = c; x.font = "800 108px Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 512, 128); }), [text, c]);
+  const tex = useMemo(() => canvasTex(1024, 240, (x) => { x.fillStyle = "#fffaf0"; x.fillRect(0, 0, 1024, 240); x.strokeStyle = c; x.lineWidth = 16; x.strokeRect(14, 14, 996, 212); x.fillStyle = c; x.font = "800 86px Inter, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 512, 128); }), [text, c]);
   useEffect(() => () => tex.dispose(), [tex]);
   return <group position={at} rotation={[0.04, 0, swing]}><mesh castShadow><planeGeometry args={[w, w * 0.234]} /><meshStandardMaterial map={tex} roughness={0.8} side={THREE.DoubleSide} /></mesh></group>;
 };
@@ -115,7 +115,7 @@ export const Party: React.FC<{ t: number; n: number; children?: React.ReactNode;
       <mesh position={[0, 2, -1.9]} receiveShadow><planeGeometry args={[10, 5]} /><meshStandardMaterial map={wall} roughness={0.9} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[10, 8]} /><meshStandardMaterial map={floor} roughness={0.35} /></mesh>
       <mesh geometry={BOX} material={cream} position={[0, 0.1, -1.86]} scale={[10, 0.2, 0.08]} />
-      {sign && <Banner text={`HAPPY ${["1ST", "2ND", "3RD", "24TH"][n - 1]} HOUR!`} at={[-0.02, 1.66, -1.7]} c={["#ff3d7f", "#7a3df0", "#0f9fd8", "#ff3d7f"][n - 1]} swing={sw} w={1.95} />}
+      {sign && <Banner text={`HAPPY ${["1ST", "2ND", "3RD", "24TH"][n - 1]} HOUR!`} at={[-0.02, 1.66, -1.7]} c={["#ff3d7f", "#7a3df0", "#0f9fd8", "#ff3d7f"][n - 1]} swing={sw} w={1.42} />}
       {Array.from({ length: 22 }).map((_, i) => { const u = i / 21, x = lerp(-2.1, 2.1, u), y = 2.42 - 0.34 * (1 - (2 * u - 1) ** 2) * 1; return <mesh key={i} geometry={triG} material={pm[(i + n) % 6]} position={[x, y, -1.6]} rotation={[0.1 * Math.sin(t * 3 + i), 0, (0.5 - u) * -0.5]} />; })}
       {Array.from({ length: 9 }).map((_, i) => { const s = i % 2 ? 1 : -1, x = s * (0.95 + 0.5 * hash(i * 3)), y = 1.05 + 0.95 * hash(i * 5 + 2) + 0.03 * Math.sin(t * 1.6 + i), z = -1.2 - 0.3 * hash(i * 7); return <group key={i} position={[x, y, z]} rotation={[0, 0, 0.08 * Math.sin(t * 1.3 + i * 2)]}><mesh geometry={BALL} material={pm[(i + n * 2) % 6]} scale={[0.2, 0.24, 0.2]} castShadow /><mesh position={[0, -0.25, 0]} material={pm[(i + n * 2) % 6]}><coneGeometry args={[0.03, 0.05, 12]} /></mesh><mesh geometry={CYL} material={cream} position={[0, -0.75, 0]} scale={[0.003, 1, 0.003]} /></group>; })}
       <Confetti t={t} a={a} />

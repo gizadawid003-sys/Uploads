@@ -329,3 +329,9 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 9. My own scores were wrong on The Rope (8.5 given, 2 likes earned). Score "would I thank them for this?" separately from "is it funny?".
 
 **Batch built on these rules:** under (monster under the bed), mayfly (one-day friend), cloud (rain cloud), whale52 (52 hertz whale), float (gravity off for Pip only, tests a story-linked like prompt).
+
+**What the first swarm taught us (24 Dec 2026)**
+- Changing which effects `<Look>` uses mid-render (for example `ao` from above 0 to 0) froze the picture in one build. Keep the set the same through a video where you can, and run freezedetect with d=0.12.
+- Build one video in isolation with its own entry file (`src/entries/<name>.tsx`), bundle and public folder. Five can then run at once without touching each other.
+- Read every sign and counter on the full-size frame. Both late fixes were text that was cropped or overlapping.
+- To measure: after 48 h compare likes per view on these five against the old 0.83% average. Float's "Your turn" ending is the only like prompt.
