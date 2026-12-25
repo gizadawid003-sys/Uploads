@@ -376,3 +376,11 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Time tags ("YEAR 1, 3, 5, 9", then "YEAR 18") explain a jump in time faster than any line.
 - `src/stone/petrify.tsx`: wrap anything in `<Petrify>` and it turns to carved stone or back as a wave passes. Works on every standard material.
 - `src/stone/cast.tsx` (Duck of any age, PipBeard, seven townspeople, Pigeon) and `src/stone/world.tsx` (Square in six seasons, golden Bell, Shock, Dust, Chips) are reusable. About 1.7 s a frame.
+
+**Pip fell through the floor, so did his fish (25 Dec 2026): fall, built to be as busy as possible**
+- One continuous 15-second fall through 15 rooms, a floor breaking on the beat (128 bpm), rooms getting shorter: 5 beats down to half a beat. Then a hard stop into quiet sky. The quiet only works because of the noise before it.
+- A tiny goal keeps a busy video readable: "Got it / Lost it" three times. Without the fishbowl it is only wallpaper.
+- Busy means things cover his face. Rules that fixed it: camera stays above each floor until it has gone, front chunks fly sideways within two frames, dust rings are only drawn behind him, glass bowls need a strongly coloured fish.
+- **Fast room changes flash.** Bright and dark rooms back to back gave 8 brightness swings a second (limit 6). Keep neighbouring rooms at a similar brightness and change the colour instead. Measure the fast parts small before the full render (`--scale=0.2`, then the flash check): one minute instead of thirty.
+- Old characters hidden in the rooms are the reason to rewatch and the pinned-comment question.
+- `src/fall/shaft.tsx` (floors that break, Burst, Ring, Streaks), `src/fall/rooms.tsx` (19 rooms), `src/fall/fish.tsx` (Fish, Bowl, Bed) are reusable.

@@ -31,7 +31,7 @@ export const Slab: React.FC<{ y: number; a: number; m: Look3; v?: number; bits?:
   <group position={[0, y, 0]}>
     {shaft.map((g, i) => <mesh key={i} geometry={g} material={m[i]} receiveShadow castShadow={i === 0} />)}
     {bits && <Guts />}
-    {a < 1.15 && PIECES.map((p, i) => { const q = Math.max(0, a), k = 0.5 + p.h, d = Math.hypot(...p.c) + 0.2, fast = clamp01((v - 6) / 4), out = lerp(0.9, 5.5, fast) * k * q, front = p.c[1] > 0 ? 0.35 : 1; return <group key={i} position={[p.c[0] + ((p.c[0] || 0.1) / d) * out * (p.c[1] > 0 ? 1.5 : 1) + (p.c[1] > 0.2 ? Math.sign(p.c[0] || 1) * 1.1 * clamp01(q * 7) * fast : 0), -0.3 - (v * lerp(0.75 + 0.55 * p.h, 0.12 + 0.3 * p.h, fast) * q + 2.2 * q * q), p.c[1] + (p.c[1] / d) * out * front]} rotation={[q * (p.h - 0.5) * 9, q * (hash(i * 3) - 0.5) * 4, q * (hash(i * 5) - 0.5) * 9]}>{p.g.map((g, j) => <mesh key={j} geometry={g} material={m[j]} castShadow receiveShadow />)}</group>; })}
+    {a < 1.15 && PIECES.map((p, i) => { const q = Math.max(0, a), k = 0.5 + p.h, d = Math.hypot(...p.c) + 0.2, fast = clamp01((v - 6.5) / 1.8), out = lerp(0.9, 5.5, fast) * k * q, front = p.c[1] > 0 ? 0.35 : 1; return <group key={i} position={[p.c[0] + ((p.c[0] || 0.1) / d) * out * (p.c[1] > 0 ? 1.5 : 1) + (p.c[1] > 0.2 ? Math.sign(p.c[0] || 1) * 1.9 * clamp01(q * 22) * fast : 0), -0.3 - (v * lerp(0.75 + 0.55 * p.h, 0.12 + 0.3 * p.h, fast) * q + 2.2 * q * q), p.c[1] + (p.c[1] / d) * out * front]} rotation={[q * (p.h - 0.5) * 9, q * (hash(i * 3) - 0.5) * 4, q * (hash(i * 5) - 0.5) * 9]}>{p.g.map((g, j) => <mesh key={j} geometry={g} material={m[j]} castShadow receiveShadow />)}</group>; })}
   </group>
 );
 /* what lives between the floors: pipes, wires, stones, a mouse with a lamp on */
@@ -71,7 +71,7 @@ export const Burst: React.FC<{ a: number; at: V3; kind: string; colors: string[]
   return on ? <instancedMesh ref={r} args={[G[kind], m, n]} frustumCulled={false} castShadow /> : null;
 };
 /** a ring of dust where he goes through */
-export const Ring: React.FC<{ a: number; y: number; color?: string }> = ({ a, y, color = "#fff4dc" }) => { const u = clamp01(a / 0.4); return a <= 0 || u >= 1 ? null : <mesh position={[0, y + 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1.1 + 4.6 * (1 - (1 - u) ** 3)}><ringGeometry args={[0.86, 1, 64]} /><meshBasicMaterial color={color} transparent opacity={0.85 * (1 - u) ** 1.5} depthWrite={false} side={THREE.DoubleSide} /></mesh>; };
+export const Ring: React.FC<{ a: number; y: number; color?: string }> = ({ a, y, color = "#fff4dc" }) => { const u = clamp01(a / 0.4); return a <= 0 || u >= 1 ? null : <mesh position={[0, y + 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1.1 + 4.6 * (1 - (1 - u) ** 3)}><ringGeometry args={[0.86, 1, 64, 1, -0.45, Math.PI + 0.9]} /><meshBasicMaterial color={color} transparent opacity={0.85 * (1 - u) ** 1.5} depthWrite={false} side={THREE.DoubleSide} /></mesh>; };
 /** speed lines round the camera */
 const lineG = new THREE.BoxGeometry(0.012, 1, 0.012);
 export const Streaks: React.FC<{ t: number; y: number; k: number; v: number; color?: string }> = ({ t, y, k, v, color = "#ffffff" }) => {

@@ -254,7 +254,7 @@ def home():
 
 cut(CREAK, home, 0.02)
 
-LEVELS = [(0, -16), (SKY, -27), (FWOOMP, -20), (RIP, -23), (FACE, -19), (LETGO - 0.05, -16.5), (SAFE, -25), (CARE + 0.3, -21), (SHUT, None), (DIVE, -13.5), (MEET, -14), (BED, -20), (CREAK, None), (DUR, None)]
+LEVELS = [(0, -16), (R0["ocean"], -21), (R0["candy"], -16), (SKY, -31), (FWOOMP, -21), (RIP, -27), (FACE, -19), (LETGO - 0.05, -16.5), (SAFE, -25), (CARE + 0.3, -21), (SHUT, None), (DIVE, -13.5), (MEET, -14), (BED, -20), (CREAK, None), (DUR, None)]
 gains = np.ones_like(music)
 for (a, lv), (b, _) in zip(LEVELS, LEVELS[1:]):
     i, j = int(a * SR), int(b * SR)
@@ -295,7 +295,8 @@ fx("fbed", smash(wood, body=(200, 2200)))
 fx("ftea", smash(wood + [(2900, 14, 22, 0.22), (4300, 10, 30, 0.14)]))
 fx("fdisco", smash([(3800, 26, 26, 0.18), (5600, 18, 30, 0.12), (900, 6, 14, 0.12)], body=(700, 6000)))
 fx("fjungle", smash([(300, 12, 30, 0.35)], body=(150, 1500)) + 0.5 * bp(noise(1.1), 2500, 8000) * np.exp(-t_(1.1) * 6))
-fx("focean", mix(1.7, (splash(1.6, 1.2), 0, 1.2), (smash([], body=(120, 900)), 0, 0.8)))
+fx("focean", mix(1.0, (splash(1.0, 1.2) * np.exp(-t_(1.0) * 4.5), 0, 1.6), (smash([], body=(120, 900)), 0, 0.8)), r=0.2)
+fx("splatcake", mix(0.6, (lp(noise(0.5), 1400) * np.exp(-t_(0.5) * 14), 0, 1.0), (pop(700, 160, 0.16), 0, 0.8), (sfx_thud(0.25, 120), 0, 0.8), *[(pop(900, 1500, 0.05), 0.12 + 0.05 * i, 0.25) for i in range(6)]))
 fx("fcandy", smash([(1700, 26, 40, 0.24), (2500, 22, 45, 0.2)], body=(500, 4200)))
 fx("fice", smash([(4600, 34, 16, 0.2), (6800, 24, 22, 0.13), (3100, 12, 14, 0.18)], body=(1500, 9000)))
 fx("fpin", mix(1.1, (smash([(1200, 10, 12, 0.2)], body=(300, 5000)), 0, 1.0), (chip(1568, 0.3), 0.02, 0.8), (chip(2093, 0.4), 0.09, 0.8)))
