@@ -356,3 +356,16 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - `src/hatch/creature.tsx` (fur, Moon, Baby, Paw, FluffCape) and `src/hatch/world.tsx` (Roof, Street with flood, Room with a roof that lifts, Above) are reusable.
 - Speed: these sets cost about 3.5 s a frame. Turning off contact shading and focus blur in `<Look>` brought that to 2.3 s with no visible loss, because haze and fur already do that job.
 - `Blanket` `drape` is a radius: 0 means flat, but small values curl it into a ball. Ease it from big to small, never up from 0.
+
+## v12: what the numbers said on 25 December 2026
+
+**The ceiling moved.** The Last Hug ("He was never waving") reached 2,780 views in about 24 hours, the channel record. Before it, only human ball had passed 1,460 (it is now on 2,083). Santa had 911 views and 9 likes (0.99%) after 6 hours. Both are stories with a kindness hidden in them. The Rope, a pure gag, has 4 likes from 1,161 views (0.34%).
+**Still weak:** The Last Hug's like rate is only 0.68%. A sad ending got it watched, not liked. Kindness that costs something and then comes back is the next thing to test (hatch, draw).
+
+**Hooks, measured for the first time** (engaged views as a share of all views, older videos only)
+- Best: teaspoon 69%, Moon close 61%, core goes cold 59%, giant animals 58%, silence illegal 57%, flat Earth 55%.
+- Worst: the penny choice 29%, basketball 34%, swallowed by a whale 39%, engines out 40%, Sun vanished 42%.
+- Reading: something impossible already happening to the world keeps people. A choice, a sport or a real-life situation loses them in the first seconds. Small sample, and the older videos were longer, so treat it as a lean, not a law.
+- No figures yet for anything posted from 23 December on. Check again from 28 December.
+
+**The reusable prompt is in `PROMPT.md`.**
