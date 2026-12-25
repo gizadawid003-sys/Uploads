@@ -184,7 +184,7 @@ const shot = (t: number): Shot => {
     const a = t - NEAR, o = t - OFF, l = t - LAY, c = t - CALM, off = k01(o, 0.05, 0.4), lay = k01(t, OFF + 0.4, LAY), still = k01(l, 0.0, 0.3), happy = k01(c, 0.05, 0.6), p = glide(t, NEAR, CURL, 0.4), y = waterY(-0.7, -3, t, 0.95, 0.05);
     const bb: BabyProps = { t, at: [0.16, 3.3 + 0.03 * Math.sin(t * 2), -6.6 + 0.22 * bump(c, 0.0, 0.7, 0.2, 0.3)], s: 2.6, rx: 0.1 + 0.05 * happy, rz: 0.05 * Math.sin(c * 9) * bump(c, 0.0, 0.8, 0.15, 0.25) };
     const nose = BW(bb, BROWTOP), b = pip(lerp(-1.0, -0.86, lay), y + BED_TOP + PY - 0.1 + 0.16 * lay, lerp(-2.6, -3.05, lay), { ry: lerp(1.15, 1.35, lay) - 0.45 * happy, rz: -0.1 * lay });
-    const sh = out([0, -0.05, 0.62], b), hold = mix(sh, add3(nose, [0, 0.1, 0.2]), lay), hp = l > 0.25 ? add3(nose, [-0.42, 0.05 + 0.05 * Math.abs(Math.sin(l * 6)), 0.2]) : null;
+    const sh = out([0, -0.05, 0.62], b), app = 1 - k01(l, -0.06, 0.16), hold = mix(sh, add3(nose, [0, 0.1 + 0.22 * app, 0.2 + 0.62 * app]), lay), hp = l > 0.25 ? add3(nose, [-0.42, 0.05 + 0.05 * Math.abs(Math.sin(l * 6)), 0.2]) : null;
     return {
       c: near(kcam(mix([-0.25, 2.55, 3.0], [-0.1, 2.75, 1.9], p), mix([-0.12, 2.75, -5], [0.0, 2.95, -5], p), 50)), shake: handheld(t, 0.008, 0.03), expo: 1.18, focus: [0, 2.8, -4], range: 3.2, blur: 1.4, bloom: 0.7,
       body: (
@@ -192,7 +192,7 @@ const shot = (t: number): Shot => {
           <Baby {...bb} smile={lerp(-0.55, 0.75, happy)} open={0.04} worry={lerp(1, 0.25, happy)} wet={lerp(1, 0.7, happy)} shiver={0.7 * (1 - still)} look={l < 0 ? [lerp(-0.25, -0.35, off), lerp(-0.45, -0.3, off)] : [lerp(0, -0.75, k01(c, 0.6, 0.8)), lerp(-0.5, -0.75, still)]} blink={bump(a, 0.35, 0.5, 0.05, 0.06) + clamp01(bump(c, 0.04, 0.74, 0.12, 0.12)) + 0.15 * happy} ears={[lerp(1, 0.45, happy), lerp(1, 0.55, happy)]} sniff={bump(l, 0.12, 0.45, 0.1, 0.15)} glow={lerp(0.5, 0.8, happy)} reflect={0.6} />
           <BedBoat t={t} at={[-0.95, y, -2.5]} ry={0.5} rz={0.02 * Math.sin(t * 1.4)} />
           <Fruit t={t} b={b} pose={{ mouth: lerp(0.1, 0.4, happy), fear: 0.35 * (1 - lay), lookX: 0.3, lookY: lerp(0.35, -0.1, off * (1 - lay)) + 0.2 * lay, handL: off < 0.02 ? [-0.3, 0.1, 0.42, 1] : H(b, hp ?? add3(hold, [-0.32, 0.02, 0.1])), handR: off < 0.02 ? [0.3, 0.1, 0.42, 1] : H(b, hp ? add3(hp, [-0.05, -0.25, 0.1]) : add3(hold, [-0.3, 0.02, -0.16])) }} hat={off < 0.98 ? <Cape t={t} k={1 - off} swing={0.3 * ring(o, 2, 3)} /> : undefined} />
-          {off > 0.05 && <Blanket t={t} at={hold} rot={[lerp(0.9, 1.0, lay), lerp(0.5, 0, lay), 0]} w={1.45 * off} h={1.1 * off} drape={lerp(0, 0.75, k01(l, -0.12, 0.12))} flutter={(1 - still) * off} />}
+          {off > 0.05 && <Blanket t={t} at={hold} rot={[lerp(0.9, 1.0, lay), lerp(0.5, 0, lay), 0]} w={1.45 * off} h={1.1 * off} drape={0.75 / Math.max(0.05, k01(l, -0.05, 0.2))} flutter={(1 - still) * off} />}
         </Street>
       ),
     };

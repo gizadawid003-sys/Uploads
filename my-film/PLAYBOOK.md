@@ -355,3 +355,4 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - The critics' best catches: a blanket seen edge-on reads as a plaster (tilt it to the camera), one set-up held for five seconds is a jump cut, a character vanishing between shots, and the emotional beat being the shortest one.
 - `src/hatch/creature.tsx` (fur, Moon, Baby, Paw, FluffCape) and `src/hatch/world.tsx` (Roof, Street with flood, Room with a roof that lifts, Above) are reusable.
 - Speed: these sets cost about 3.5 s a frame. Turning off contact shading and focus blur in `<Look>` brought that to 2.3 s with no visible loss, because haze and fur already do that job.
+- `Blanket` `drape` is a radius: 0 means flat, but small values curl it into a ball. Ease it from big to small, never up from 0.
