@@ -507,3 +507,18 @@ squeak = np.sin(2 * np.pi * np.cumsum(720 + 340 * np.sin(np.pi * t / 0.22)) / SR
 fx("hug", mix(0.8, (cloth(0.5), 0, 0.8), (squeak, 0.34, 0.4)))
 fx("hi", mix(0.45, (hi[:int(0.2 * SR)], 0, 1.0), (stone_hit(420, 0.2), 0.185, 0.9)), 0.004, 0.02)
 print("effects written")
+
+# the giant bell and the crowd step back when the voice returns (about 1.3 s after the bell lands)
+import wave as _w
+for _n, _at in (("bong", BONG), ("town", BONG + 0.15), ("whooshout", BONG + 0.03)):
+    _p = os.path.join(OUT, _n + ".wav")
+    with _w.open(_p) as _f:
+        _par, _x = _f.getparams(), np.frombuffer(_f.readframes(_f.getnframes()), np.int16).astype(float)
+    _x = _x.reshape(-1, _par.nchannels)
+    _k = S("knew") - 0.12 - _at
+    _tt = np.arange(len(_x)) / _par.framerate
+    _x = _x * (1 - 0.72 * np.clip((_tt - _k) / 0.22, 0, 1))[:, None]
+    with _w.open(_p, "wb") as _f:
+        _f.setparams(_par)
+        _f.writeframes(np.clip(_x, -32768, 32767).astype(np.int16).tobytes())
+

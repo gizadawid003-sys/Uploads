@@ -11,7 +11,7 @@ export const StoneOverlay: React.FC<{ t: number }> = ({ t }) => {
       <VoCaptions t={Math.max(t, 0.08)} vo={VO} top={1390} accent="#ffd23f" />
       <CutFlash t={t} cuts={[BONG]} amt={0.45} />
       {/* his eyelids: to him it was one blink */}
-      {shut > 0 && [0, 1].map((i) => <div key={i} style={{ position: "absolute", left: -200, right: -200, height: 1100, background: "#0a0608", borderRadius: "50%", [i ? "bottom" : "top"]: -1100 + 1130 * shut } as React.CSSProperties} />)}
+      {shut > 0 && [0, 1].map((i) => <div key={i} style={{ position: "absolute", left: -900, right: -900, height: 1700, background: "#7a3208", borderBottom: i ? undefined : "26px solid #2a0f04", borderTop: i ? "26px solid #2a0f04" : undefined, borderRadius: "50%", [i ? "bottom" : "top"]: -1700 + (1920 / 2 + 130) * shut } as React.CSSProperties} />)}
     </AbsoluteFill>
   );
 };
