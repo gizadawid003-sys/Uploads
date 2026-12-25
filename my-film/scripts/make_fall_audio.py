@@ -254,7 +254,7 @@ def home():
 
 cut(CREAK, home, 0.02)
 
-LEVELS = [(0, -16), (R0["ocean"], -21), (R0["candy"], -16), (SKY, -31), (FWOOMP, -21), (RIP, -27), (FACE, -19), (LETGO - 0.05, -16.5), (SAFE, -25), (CARE + 0.3, -21), (SHUT, None), (DIVE, -13.5), (MEET, -14), (BED, -20), (CREAK, None), (DUR, None)]
+LEVELS = [(0, -16), (R0["ocean"], -21), (R0["candy"], -16), (SKY, -31), (FWOOMP, -22), (RIP, -27), (FACE, -24), (LETGO - 0.05, -20.5), (SAFE, -28), (CARE + 0.3, -21), (SHUT, None), (DIVE, -13.5), (MEET, -14), (BED, -20), (CREAK, None), (DUR, None)]
 gains = np.ones_like(music)
 for (a, lv), (b, _) in zip(LEVELS, LEVELS[1:]):
     i, j = int(a * SR), int(b * SR)
