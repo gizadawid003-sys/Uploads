@@ -335,3 +335,9 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Build one video in isolation with its own entry file (`src/entries/<name>.tsx`), bundle and public folder. Five can then run at once without touching each other.
 - Read every sign and counter on the full-size frame. Both late fixes were text that was cropped or overlapping.
 - To measure: after 48 h compare likes per view on these five against the old 0.83% average. Float's "Your turn" ending is the only like prompt.
+
+**Christmas one-off (25 Dec 2026): santa**
+- "Santa has never stopped at Pip's house." Pip tries a sign, lights, a runway, then hides as the tree. The sack is empty because his house is last, and Pip had a present for Santa all along. The empty stocking and the empty sack let out the same moth.
+- Glow on a white beard burns out fast: keep `Gift` glow under 0.15 when it sits next to white.
+- Two characters under one blanket need `tuck: 1`, or the shoes poke through.
+- Hands that cross a face ruin the shot. Hold props from the near side.

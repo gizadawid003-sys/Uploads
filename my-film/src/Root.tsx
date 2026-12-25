@@ -3,6 +3,7 @@ import { MayflyVideo, MAYFLY_FRAMES } from "./mayfly/MayflyVideo";
 import { CloudVideo, CLOUD_FRAMES } from "./cloud/CloudVideo";
 import { Whale52Video, WHALE52_FRAMES } from "./whale52/Whale52Video";
 import { FloatVideo, FLOAT_FRAMES } from "./float/FloatVideo";
+import { SantaVideo, SANTA_FRAMES } from "./santa/SantaVideo";
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
 import { ToppleVideo, TOPPLE_FRAMES } from "./topple/ToppleVideo";
 import { BearVideo, BEAR_FRAMES } from "./bear/BearVideo";
@@ -113,6 +114,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RainCloud" component={CloudVideo} durationInFrames={CLOUD_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Whale52" component={Whale52Video} durationInFrames={WHALE52_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="GravityOffPip" component={FloatVideo} durationInFrames={FLOAT_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="SantaSkipsPip" component={SantaVideo} durationInFrames={SANTA_FRAMES} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );
