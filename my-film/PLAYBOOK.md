@@ -341,3 +341,11 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Glow on a white beard burns out fast: keep `Gift` glow under 0.15 when it sits next to white.
 - Two characters under one blanket need `tuck: 1`, or the shoes poke through.
 - Hands that cross a face ruin the shot. Hold props from the near side.
+
+**Living crayon (25 Dec 2026): draw**
+- "Everything Pip draws comes to life. He can't draw." The fifth leg is red so people can follow it. The dog hides it, Pip snaps the eraser and draws himself a blue one.
+- `src/draw/crayon.tsx` is reusable: `wax()` for the scribbled fill, `ink()` for the outline that redraws 8 times a second, `lump()`/`cut()` for shapes baked at real size, `Word` for handwriting, `Burst` for the pop lines. Clean Pip next to scribbly things is the strongest look so far.
+- Pop things off paper by scaling z from 0.03 to 1 with a spring. Going back is the same in reverse.
+- Never name a constant `OUT` in an audio script: audiokit uses it for the folder.
+- Aim the camera low so feet sit above the captions. The legs were the joke and the words covered them at first.
+- Say "eraser", not "rubber": in the US it means something else.
