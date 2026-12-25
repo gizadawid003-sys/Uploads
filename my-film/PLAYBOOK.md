@@ -349,3 +349,9 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Never name a constant `OUT` in an audio script: audiokit uses it for the folder.
 - Aim the camera low so feet sit above the captions. The legs were the joke and the words covered them at first.
 - Say "eraser", not "rubber": in the US it means something else.
+
+**The Moon just hatched (25 Dec 2026): hatch, one video made by a swarm**
+- How the swarm worked: three critics picked the idea from eight, one director fixed the beat times and wrote the shots, three builders made the creature, the sets and the sound against a written interface, then two critics tore up the draft. Splitting one video by craft gave a much better look than one builder doing everything.
+- The critics' best catches: a blanket seen edge-on reads as a plaster (tilt it to the camera), one set-up held for five seconds is a jump cut, a character vanishing between shots, and the emotional beat being the shortest one.
+- `src/hatch/creature.tsx` (fur, Moon, Baby, Paw, FluffCape) and `src/hatch/world.tsx` (Roof, Street with flood, Room with a roof that lifts, Above) are reusable.
+- Speed: these sets cost about 3.5 s a frame. Turning off contact shading and focus blur in `<Look>` brought that to 2.3 s with no visible loss, because haze and fur already do that job.

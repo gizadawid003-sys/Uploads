@@ -5,6 +5,7 @@ import { Whale52Video, WHALE52_FRAMES } from "./whale52/Whale52Video";
 import { FloatVideo, FLOAT_FRAMES } from "./float/FloatVideo";
 import { SantaVideo, SANTA_FRAMES } from "./santa/SantaVideo";
 import { DrawVideo, DRAW_FRAMES } from "./draw/DrawVideo";
+import { HatchVideo, HATCH_FRAMES } from "./hatch/HatchVideo";
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
 import { ToppleVideo, TOPPLE_FRAMES } from "./topple/ToppleVideo";
 import { BearVideo, BEAR_FRAMES } from "./bear/BearVideo";
@@ -117,6 +118,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GravityOffPip" component={FloatVideo} durationInFrames={FLOAT_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="SantaSkipsPip" component={SantaVideo} durationInFrames={SANTA_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PipCantDraw" component={DrawVideo} durationInFrames={DRAW_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="MoonHatched" component={HatchVideo} durationInFrames={HATCH_FRAMES} fps={60} width={1080} height={1920} />
       <Still id="PipAvatar" component={PipAvatar} width={1080} height={1080} />
     </>
   );
