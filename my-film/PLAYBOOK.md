@@ -369,3 +369,10 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - No figures yet for anything posted from 23 December on. Check again from 28 December.
 
 **The reusable prompt is in `PROMPT.md`.**
+
+**Everyone turned to stone (25 Dec 2026): stone, the first video made with PROMPT.md**
+- Eight ideas, three critics. "The world pauses" won two votes but repeated the stopping-time Short, so its best part (nine years to save a duckling, then the duckling pays it back) moved into a new premise. Turned to stone also fixes the critics' worry that a frozen world looks like a still photo: weather, seasons and falling things still move.
+- What the fresh critics caught in the draft: the bell and the duck were never in one picture, so nobody knew why he pushed; closed eyes while straining look like sleep; a two-frame flash of colour reads as a glitch (give it 0.5 s); the old duck needed the same scarf to be recognised; two shut pairs of eyes for two seconds is a dead frame.
+- Time tags ("YEAR 1, 3, 5, 9", then "YEAR 18") explain a jump in time faster than any line.
+- `src/stone/petrify.tsx`: wrap anything in `<Petrify>` and it turns to carved stone or back as a wave passes. Works on every standard material.
+- `src/stone/cast.tsx` (Duck of any age, PipBeard, seven townspeople, Pigeon) and `src/stone/world.tsx` (Square in six seasons, golden Bell, Shock, Dust, Chips) are reusable. About 1.7 s a frame.
