@@ -1,0 +1,189 @@
+{
+ "dur": 32.756,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "af_heart",
+   "text": "Every time Pip helps someone, he shrinks.",
+   "start": 0.06,
+   "end": 2.087,
+   "words": [
+    {
+     "w": "Every",
+     "s": 0.08,
+     "e": 0.68
+    },
+    {
+     "w": "time",
+     "s": 0.68,
+     "e": 0.88
+    },
+    {
+     "w": "Pip",
+     "s": 0.88,
+     "e": 1.08
+    },
+    {
+     "w": "helps",
+     "s": 1.08,
+     "e": 1.28
+    },
+    {
+     "w": "someone,",
+     "s": 1.28,
+     "e": 1.68
+    },
+    {
+     "w": "he",
+     "s": 1.68,
+     "e": 1.88
+    },
+    {
+     "w": "shrinks.",
+     "s": 1.88,
+     "e": 2.08
+    }
+   ]
+  },
+  {
+   "id": "tall",
+   "who": "af_heart",
+   "text": "And tonight, he has to be this tall.",
+   "start": 2.637,
+   "end": 4.349,
+   "words": [
+    {
+     "w": "And",
+     "s": 2.657,
+     "e": 2.819
+    },
+    {
+     "w": "tonight,",
+     "s": 2.82,
+     "e": 3.374
+    },
+    {
+     "w": "he",
+     "s": 3.374,
+     "e": 3.536
+    },
+    {
+     "w": "has",
+     "s": 3.536,
+     "e": 3.698
+    },
+    {
+     "w": "to",
+     "s": 3.698,
+     "e": 3.861
+    },
+    {
+     "w": "be",
+     "s": 3.861,
+     "e": 4.023
+    },
+    {
+     "w": "this",
+     "s": 4.023,
+     "e": 4.185
+    },
+    {
+     "w": "tall.",
+     "s": 4.185,
+     "e": 4.347
+    }
+   ]
+  },
+  {
+   "id": "nobody",
+   "who": "af_heart",
+   "text": "So tonight, he helps nobody.",
+   "start": 4.699,
+   "end": 6.341,
+   "words": [
+    {
+     "w": "So",
+     "s": 4.719,
+     "e": 4.897
+    },
+    {
+     "w": "tonight,",
+     "s": 4.897,
+     "e": 5.452
+    },
+    {
+     "w": "he",
+     "s": 5.452,
+     "e": 5.629
+    },
+    {
+     "w": "helps",
+     "s": 5.629,
+     "e": 5.807
+    },
+    {
+     "w": "nobody.",
+     "s": 5.807,
+     "e": 6.339
+    }
+   ]
+  },
+  {
+   "id": "nobody2",
+   "who": "af_heart",
+   "text": "Nobody.",
+   "start": 8.291,
+   "end": 9.026,
+   "words": [
+    {
+     "w": "Nobody.",
+     "s": 8.311,
+     "e": 9.021
+    }
+   ]
+  },
+  {
+   "id": "nobody3",
+   "who": "af_heart",
+   "text": "Nobody!",
+   "start": 9.876,
+   "end": 10.573,
+   "words": [
+    {
+     "w": "Nobody!",
+     "s": 9.896,
+     "e": 10.566
+    }
+   ]
+  },
+  {
+   "id": "then",
+   "who": "af_heart",
+   "text": "So everybody helped Pip.",
+   "start": 20.173,
+   "end": 21.556,
+   "words": [
+    {
+     "w": "So",
+     "s": 20.193,
+     "e": 20.344
+    },
+    {
+     "w": "everybody",
+     "s": 20.344,
+     "e": 21.099
+    },
+    {
+     "w": "helped",
+     "s": 21.099,
+     "e": 21.402
+    },
+    {
+     "w": "Pip.",
+     "s": 21.402,
+     "e": 21.553
+    }
+   ]
+  }
+ ]
+}
