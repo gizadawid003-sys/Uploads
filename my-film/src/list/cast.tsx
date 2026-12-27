@@ -632,7 +632,7 @@ const threadM = lazy(() => dskin("#b9a88c", { r: 0.8, rim: 0.2, fill: 0.08 })), 
 /* one clear pointing finger along the pen, a short thumb pressed flat against it, two curled fingers, the back of the hand, a ribbed cuff. The hand runs up +y; `rot` slants it */
 const GAX = V(-0.02, 1, 0.42).normalize(), GCUFF: V3 = [-0.25, 10.55, 1.35];
 const giantG = lazy(() => {
-  const B = new Build(), St = new Build(), c = "#ece4d4", dk = "#d6c9b0", uvs: number[] = [], W = (g: THREE.BufferGeometry, a: number, b: number) => { const U = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * a, U.getY(i) * b); return g; };
+  const B = new Build(), St = new Build(), c = "#fdfcfa", dk = "#e9e3d8", uvs: number[] = [], W = (g: THREE.BufferGeometry, a: number, b: number) => { const U = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * a, U.getY(i) * b); return g; };
   const put = (g: THREE.BufferGeometry, p: V3 = [0, 0, 0], s: V3 = [1, 1, 1], r: V3 = [0, 0, 0], col = c) => { const U = g.attributes.uv; for (let i = 0; i < U.count; i++) uvs.push(U.getX(i), U.getY(i)); B.add(g, col, p, s, r); };
   const finger = (pts: V3[], rs: number[]) => { const rr = spl(rs.map((_, i) => i / (rs.length - 1)), rs), len = new THREE.CatmullRomCurve3(pts.map((p) => V(...p)), false, "centripetal").getLength(); put(W(sweep(pts, rr, 44, 34), len * 1.5, 9)); };
   finger([[0.02, 1.72, 0.66], [-0.10, 2.95, 1.22], [-0.32, 4.35, 1.62], [-0.20, 6.0, 1.45]], [0.80, 0.98, 1.05, 1.30]);
