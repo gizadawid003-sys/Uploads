@@ -93,7 +93,7 @@ const P: React.FC<PipP> = ({ t, b, pose, flower, frot = [0, 0, 0], n = left, out
   const m = pose?.mouth ?? 0, none = m < 0 || (pose?.cover ?? 0) > 0.6, mv = none ? NOMOUTH : m < 0.12 ? lerp(NOMOUTH, 0.12, m / 0.12) : m;
   return (
     <>
-      <Fruit t={t} b={b} blinks={false} pose={{ ...pose, mouth: mv, fear: mv < 0 ? Math.min(0.49, pose?.fear ?? 0) : pose?.fear, blink: 0 }} hat={<>{(pose?.fear ?? 0) <= 0.01 && <Brows r={0.03 * Math.max(0, pose?.lookY ?? 0)} />}<Lids k={pose?.blink ?? 0} joy={joy} />{!none && <Lips k={1 - m / 0.03} mood={mood} />}{tears > 0.03 && <Tears k={tears} t={t} />}{face}</>} held={flower === undefined ? undefined : <group scale={1 / US} rotation={frot}><Flower t={t} at={[0, 0.02, 0.075]} droop={flower} /></group>} />
+      <Fruit t={t} b={b} color={t > RAIN && t < COMETS ? "#ff8a1e" : undefined} blinks={false} pose={{ ...pose, mouth: mv, fear: mv < 0 ? Math.min(0.49, pose?.fear ?? 0) : pose?.fear, blink: 0 }} hat={<>{(pose?.fear ?? 0) <= 0.01 && <Brows r={0.03 * Math.max(0, pose?.lookY ?? 0)} />}<Lids k={pose?.blink ?? 0} joy={joy} />{!none && <Lips k={1 - m / 0.03} mood={mood} />}{tears > 0.03 && <Tears k={tears} t={t} />}{face}</>} held={flower === undefined ? undefined : <group scale={1 / US} rotation={frot}><Flower t={t} at={[0, 0.02, 0.075]} droop={flower} /></group>} />
       {num && <Counter t={t} at={cat ?? [b.c[0], b.c[1] + CY, b.c[2]]} n={n} out={o} s={cs} tone={tone} rattle={rattle} glow={glow} ry={cry} />}
     </>
   );
@@ -159,7 +159,7 @@ const finale = (t: number): Shot => {
   const cover = u < T ? 0 : spring01(u - T + 0.045, 5, 0.6), high = singing && u > T - 0.62;
   // where he looks: up at the number, at us, up again
   const ey = u < T ? (u > T - 0.42 ? lerp(0, 1.4, k01(u, T - 0.4, T - 0.3)) : 0) : u < -0.9 ? lerp(1.4, 0.0, k01(u, -1.5, -1.4)) : u < 0.78 ? lerp(0, 1.5, k01(u, -0.22, -0.02)) : lerp(1.5, 0.02, k01(u, 0.78, 0.88));
-  const ex = u < T ? 0 : -0.7 * bump(u, -1.36, -1.05, 0.05, 0.06) + 0.65 * bump(u, -0.98, -0.62, 0.05, 0.06) - 0.34 * bump(u, 0.06, 0.2, 0.04, 0.04) + 0.3 * bump(u, 0.2, 0.33, 0.04, 0.04) - 0.8 * sh;
+  const ex = u < T ? 0 : -0.7 * bump(u, -1.36, -1.05, 0.05, 0.06) + 0.65 * bump(u, -0.98, -0.62, 0.05, 0.06) - 0.34 * bump(u, 0.06, 0.2, 0.04, 0.04) + 0.3 * bump(u, 0.2, 0.33, 0.04, 0.04) - 0.8 * sh + 0.85 * bump(u, 2.2, 2.68, 0.06, 0.08);
   const bl = u < T ? (high ? 0.72 * (1 - k01(u, T - 0.42, T - 0.36)) : singing ? 0.62 + 0.3 * Math.sin(a * 4.6) : 0) : Math.max(0.85 * hit(clap - 0.02, 0.22), bump(u, -1.44, -1.28, 0.04, 0.06), bump(u, -0.62, -0.48, 0.04, 0.06), 0.9 * bump(u, 0.37, 0.5, 0.03, 0.06), bump(u, 0.76, 0.9, 0.04, 0.05), bump(u, 1.98, 2.12, 0.04, 0.06));
   const sq = u < SG ? 1 + 0.1 * breath + 0.05 * bump(u, BREATH - DUR, BREATH - DUR + 0.2, 0.05, 0.1) : 1 + (u < T ? 0.045 * Math.abs(beat) - 0.02 + 0.07 * blast * Math.sin(u * 60) : 0.1 * ring(clap, 4.5, 6) - 0.05 * gulp) - 0.09 * flinch + 0.045 * hum + 0.008 * Math.sin(tt * 3.4);
   const kk = 1 + infl, tremb = u > T ? 0.004 * Math.sin(tt * 47) : 0;
@@ -169,7 +169,7 @@ const finale = (t: number): Shot => {
     handL: u < T ? (singing ? [-0.82 - 0.06 * beat, 0.35 + 0.22 * Math.sin(a * 4.6), 0.3, 1 - cover] : [-0.6 - 0.1 * breath, lerp(-0.4, 0.1, breath), 0.15 - 0.25 * breath, 1]) : [-0.068, -0.118, lerp(0.8, 0.585, cw), cw],
     handR: u < T ? (singing ? [0.82 + 0.06 * beat, 0.35 - 0.22 * Math.sin(a * 4.6), 0.3, 1 - cover] : [0.6 + 0.1 * breath, lerp(-0.4, 0.1, breath), 0.15 - 0.25 * breath, 1]) : [0.066, -0.142, lerp(0.8, 0.6, cw), cw],
   };
-  const mouth: V3 = out([0, -0.14, 0.5], b);
+  const mouth: V3 = out([0, -0.14, 0.5], b), esc = up ? smooth((u - 2.12) / 0.3) * (1 - smooth((u - 2.62) / 0.1)) : 0; // a word tries to get out between his fingers; he shoves it back
   const rat = up ? bump(u, 0.35, 0.86, 0.03, 0.2) + 0.7 * hum : 0.8 * bump(u, T, T + 0.35, 0.02, 0.25);
   const cs = u < T - 0.62 ? 1 : 0.86, cOff = u < T - 0.62 ? CY + 0.12 * infl * 5 : 0.7;
   const num: V3 = [EP[0] + 0.01 * Math.sin(tt * 1.7), PY + cOff + 0.022 * Math.sin(tt * 2.6) - 0.035 * flinch, EP[2] + (u < T - 0.62 ? 0 : 0.06)];
@@ -196,10 +196,10 @@ const finale = (t: number): Shot => {
         {[0, 1, 2, 3].map((i) => { const w = (q * 0.95 + i * 0.26) % 1; return <WordBead key={i} t={tt} seed={i} lite text={SONG[(i * 3 + 1) % 10]} at={[lerp(0.1, 1.9, w), 1.12 + 0.25 * Math.sin(i * 2.1) + 0.08 * Math.sin(w * 8 + i), 0.5 - 0.5 * w]} s={0.8} rot={[0, 0, 0.3 * Math.sin(w * 9 + i)]} k={1 - smooth((w - 0.8) / 0.2)} halo={0.5} />; })}</Porch> };
   }
   /* d: the last long note, thirteen, twelve, eleven... and round to the first frame, and on */
-  const inn = u > 2.16 ? smooth((u - 2.16) / 1.5) * 0.95 : 0, dz = u < 0 ? lerp(3.02, 2.62, smooth((u - T + 0.62) / 2.57) * 0.72 + 0.28 * win(u, T - 0.62, 0)) : 2.62 - 0.045 * u;
-  const cz = dz - 0.72 * inn;
-  return { c: near(kcam([EP[0] - 0.02 + 0.03 * Math.sin(u * 0.9), 1.0 - 0.02 * inn, EP[2] + cz], [EP[0], 0.985 - 0.06 * inn, EP[2]], 44)), shake: add3(handheld(tt, 0.005, 0.1), [0, 0.02 * ring(clap, 7, 7) + 0.006 * ring(u - 0.38, 9, 8), 0]), expo: 1.04,
-    body: <Porch t={tt} open={1} frame={false} gate={false}>{lights}{crowd(false)}{pipEl}{singing && <Song t={tt} a={a} from={mouth} wide={0.78} toward={[0, 0, 0.75]} size={0.62} />}<Sparks a={u - 0.38} at={add3(num, [0, 0, 0.1])} n={16} seed={3} /></Porch> };
+  const eye = spring01(u - 1.08, 3.4, 0.62) * (1 - spring01(u - 2.0, 2.6, 0.5)), wide = spring01(u - 2.0, 2.6, 0.5), inn = u > 2.45 ? smooth((u - 2.45) / 1.2) * 0.42 : 0, dz = u < 0 ? lerp(3.02, 2.62, smooth((u - T + 0.62) / 2.57) * 0.72 + 0.28 * win(u, T - 0.62, 0)) : 2.62 - 0.045 * u;
+  const cz = dz - 0.72 * inn - 0.98 * eye + 0.2 * wide;
+  return { c: near(kcam([EP[0] - 0.02 + 0.03 * Math.sin(u * 0.9) + 0.03 * eye, 1.0 - 0.02 * inn - 0.12 * eye, EP[2] + cz], [EP[0] + 0.03 * eye, 0.985 - 0.06 * inn - 0.06 * eye, EP[2]], 44)), shake: add3(handheld(tt, 0.005, 0.1), [0, 0.02 * ring(clap, 7, 7) + 0.006 * ring(u - 0.38, 9, 8), 0]), expo: 1.04,
+    body: <Porch t={tt} open={1} frame={false} gate={false}>{lights}{crowd(false)}{pipEl}{singing && <Song t={tt} a={a} from={mouth} wide={0.78} toward={[0, 0, 0.75]} size={0.62} />}<Sparks a={u - 0.38} at={add3(num, [0, 0, 0.1])} n={16} seed={3} />{esc > 0.02 && <WordBead t={tt} text="hi" at={out([0.1 + 0.32 * esc, -0.12 + 0.2 * esc, 0.58 + 0.12 * esc], b)} s={1.15 * Math.min(1, esc * 1.6)} rot={[0, 0.2, -0.35 + 0.5 * esc + 0.12 * Math.sin(u * 40) * esc]} />}</Porch> };
 };
 /** her flower, worn in the bun from the moment the town turns up */
 const FlowerBun: React.FC<{ t: number }> = ({ t }) => <Flower t={t} at={[-0.13, 0.62, 0.06]} rot={[0.35, 0, 0.45]} s={0.8} droop={0.2} />;
@@ -296,8 +296,8 @@ const rainShot = (t: number): Shot => {
     const tiltUp = i === 3 ? k01(t, 37.3, GONE + 0.02) : 0;
     const C: [V3, V3, V3, V3, number][] = [
       [[0.08, 0.86, 2.6], [0.06, 0.86, 2.35], [0.0, 1.06, -0.8], [0.0, 1.05, -0.8], 47],
-      [[0.36, 0.84, 1.9], [0.3, 0.82, 1.68], [-0.02, 1.07, -0.78], [0.0, 1.05, -0.78], 46],
-      [[0.22, 0.98, 1.25], [0.17, 0.98, 1.1], [-0.23, 1.1, -0.74], [-0.24, 1.09, -0.74], 45],
+      [[0.36, 0.86, 2.2], [0.3, 0.84, 2.0], [-0.04, 1.04, -0.78], [-0.02, 1.02, -0.78], 46],
+      [[0.22, 0.96, 1.72], [0.17, 0.96, 1.55], [-0.2, 0.99, -0.74], [-0.2, 0.98, -0.74], 45],
       [[0.14, 0.86, 0.78], [0.12, 0.88, 0.66], [-0.21, 0.78, -0.6], [-0.21, 0.78, -0.6], 45],
     ];
     const [p0, p1, l0, l1, f] = C[i];
@@ -414,11 +414,11 @@ const townShot = (t: number): Shot => {
     const g = glide(t, COMETS, 55.4, 0.1), a = t - COMETS + 1.05, num: V3 = [0.02, 1.86 + 0.03 * Math.sin(t * 3), 0.95], b = pip(0.02, PY + 0.04 * Math.abs(Math.sin(t * 5)), 0.95, { ry: 0.1 * Math.sin(t * 2) });
     return { c: near(kcam(mix([-0.12, 0.6, -1.7], [0.16, 3.0, -3.7], smooth(g) * 0.65 + 0.35 * g), mix([0.05, 1.7, 5], [0.0, 1.35, 6], g), 52)), shake: handheld(t, 0.006, 0.05), expo: 1.08, bloom: 0.7,
       body: <Porch t={t} view="back" open={1} frame={false}><Key p={[0, 2.4, 2.6]} i={5} c="#ffbf52" d={5} />
-        <Comets t={t} a={a} from={MANY} to={num} n={420} spread={[3, 2, 4]} high={9} dur={1.9} over={2.4} s={3.0} />
-        <Comets t={t} a={a + 0.4} from={[[-1.4, 1.2, 3.6], [1.4, 1.2, 3.6], [0.2, 1.3, 4.2], [3, 0.5, 9], [-3, 0.5, 9]]} to={num} n={60} spread={[0.5, 0.3, 0.6]} high={1.5} dur={1.3} over={3.0} s={1.1} />
+        <Comets t={t} a={a} from={MANY} to={num} n={230} spread={[3.6, 2, 4]} high={9} dur={1.9} over={2.4} s={4.2} />
+        <Comets t={t} a={a + 0.4} from={[[-1.4, 1.2, 3.6], [1.4, 1.2, 3.6], [0.2, 1.3, 4.2], [3, 0.5, 9], [-3, 0.5, 9]]} to={num} n={90} spread={[0.8, 0.4, 0.7]} high={1.9} dur={1.35} over={3.0} s={1.9} />
         <Nan t={t} at={[0.74, 0, 0.9]} ry={-0.15} arms={0.7} joy={1} lean={0.1 * Math.sin(t * 3)}><FlowerBun t={t} /></Nan><Blueberry t={t} at={[-0.6, 0, 0.98]} ry={0.1} joy={0.9} />
         {([[3, -1.15, 2.7], [0, 1.2, 2.75]] as [number, number, number][]).map(([i, x, z]) => <Folk key={i} t={t} i={i} at={[x, 0, z]} ry={PI + (x < 0 ? -0.2 : 0.2)} cheer={1} look={[0, 0.8]} />)}<Lemon t={t} at={[0.18, 0, 3.0]} ry={PI} pianoKey={1} talk={0.7} pose={{ armsUp: 0.9 }} />
-        <Fruit t={t} b={b} blinks={false} pose={{ mouth: 0.8, armsUp: 0.75 + 0.1 * Math.sin(t * 6), lookY: 0.8 }} /><Counter t={t} at={num} n={left} ry={PI} tone={0} s={1.05} glow={1.15} /></Porch> };
+        <Fruit t={t} b={b} color="#ff9430" blinks={false} pose={{ mouth: 0.8, armsUp: 0.75 + 0.1 * Math.sin(t * 6), lookY: 0.8 }} /><Counter t={t} at={num} n={left} ry={PI} tone={0} s={1.05} glow={1.15} /></Porch> };
   }
   /* 3. eight thousand two hundred and four */
   const a = t - 55.4, up = 1 - k01(a, 0.62, 0.74), pop = hit(t - 55.9, 0.3), b = pip(EP[0], PY + 0.12 * Math.max(0, Math.sin(clamp01((t - 55.9) / 0.26) * PI)), EP[2], { ry: 0.05, rx: -0.1 * up }), num: V3 = [EP[0], PY + CY, EP[2]];

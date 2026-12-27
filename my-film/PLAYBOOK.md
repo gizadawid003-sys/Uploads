@@ -384,3 +384,24 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - **Fast room changes flash.** Bright and dark rooms back to back gave 8 brightness swings a second (limit 6). Keep neighbouring rooms at a similar brightness and change the colour instead. Measure the fast parts small before the full render (`--scale=0.2`, then the flash check): one minute instead of thirty.
 - Old characters hidden in the rooms are the reason to rewatch and the pinned-comment question.
 - `src/fall/shaft.tsx` (floors that break, Burst, Ring, Streaks), `src/fall/rooms.tsx` (19 rooms), `src/fall/fish.tsx` (Fish, Bowl, Bed) are reusable.
+
+## v13: what big animated accounts do, and three videos built on it (26 and 27 Dec 2026)
+
+**From our own numbers:** only 40 to 60% of views count as engaged on most videos (The Last Hug 47%, best teaspoon 69%). The first second is the leak, not the length. The two newest stories had the best like rates yet: whale 1.6%, rain cloud 1.2%, against about 0.7% before.
+**From competitors** (vidIQ breakdowns, one full script): the whole premise as one sentence on frame 0; someone to lose; a countdown you can see; one object planted early that pays off; looks bad, turns sweet; many big TikTok stories run 1 to 3 minutes.
+
+**words: "Pip has 10 words left." (62 s, the first over a minute, for TikTok's reward rules)**
+- He says exactly ten words, and the counter lets people count along. The last four go to a stranger, who kept them.
+- Shared by two directors, split at a cut, with one director owning both the opening and the ending so the loop matches.
+**tall: "Every time Pip helps someone, he shrinks." (33 s)**
+- The growing rule has to be shown before it is needed (the pear tidies his leaf at 3.6 s and he pops up a hair).
+**match: "The sun went out. Everyone got one match." (31.5 s)**
+- The ending causes the opening: the moth blows, and frame 0 is the sun going out.
+
+**Lessons**
+- Three critics with different jobs (bored scroller, editor, "would I like it?") on the script before anything is built was the best-value step so far. They found a broken loop and a plot hole for almost nothing.
+- Eleven builders at once used up a whole 5-hour usage limit. Next time: critics, then at most 3 or 4 builders.
+- Pip's orange turns red under blue light. Lean his peel toward yellow at night (`dusk()` in `src/match/hero.tsx`, `color` on `Fruit`).
+- Captions land on his mouth in close-ups: check every close-up with the caption on.
+- `final_lin.sh` style mastering (one fixed gain and a limiter) keeps quiet scenes quiet; loudnorm flattens them.
+- Reusable: `src/words/cast.tsx` (Counter, WordBead, Comets, Blueberry, Nan, 8 Folk), `src/words/world.tsx` (town, porch, rain street with reflections, piano), `src/tall/world.tsx` (night funfair, drop with refraction, coaster), `src/tall/cast.tsx` (ant, ladybug, snail, pear, kid), `src/match/world.tsx` (Sun, Country with rivers of light), `src/match/cast.tsx` (Moth, Flame, Match, Crowd).

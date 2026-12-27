@@ -8,7 +8,7 @@ import { Look } from "../kit/look";
 import { add3, dart, glide, handheld, hit, ring, spring01, windup, wobble } from "../kit/motion";
 import type { Bod } from "../float/people";
 import { Crowd, Folk, FOLK_SPEED, Halo, Hugger, Lemon, LemonHat, Match, Moth, cupAt, cupFlameAt, flameLight, folkFlame, huggerFlame, lemonFlame, lemonHatAt, matchTip, mothMouth } from "./cast";
-import { Face, Hero, STAND, acting, eyesAt, into, lookAt, out } from "./hero";
+import { Face, Hero, STAND, dusk, acting, eyesAt, into, lookAt, out } from "./hero";
 import { BURNT, CAKE, CHOOSE, DAY, DOWN, DROPS, DUR, FIRE, GLOW, GO, GRAB, GUST, HID, HID2, HID3, INHALE, KID, LATE, LIGHT, MAN, OFFER, PATCH as SPREAD, PLAN, PUFF, RIVER, SNIFF, STRIKE, TICK, TOP, TOUCH, UPALL, WIDE, WINDOWS } from "./timeline";
 import { BED1, Bedroom1, CELL, Canopy, Cell, Chalk, Country, Gust, Hill, Ladder, PATCH, Parachutes, SAFE1, SUN, Safe, Sky, Sun, Village, bulb, chalkTip, chuteAt, dayLevel, groundY, ladderAt } from "./world";
 
@@ -284,17 +284,17 @@ const Candle: React.FC<{ t: number }> = ({ t }) => {
 
 /* ================================================================ 7. ONE WAS NEVER ENOUGH ================================================================ */
 const Wide: React.FC<{ t: number }> = ({ t }) => {
-  const a = t - WIDE, u = 1 - Math.exp(-a * 3.4), z = lerp(38, 108, u) + 3.2 * a, y = lerp(5, 18.5, u) + 0.9 * a;
-  return <><Rig c={{ pos: [lerp(1.5, 0, u) + 0.8 * a, y, z], look: [0, lerp(4.5, 6.2, u), 0], fov: 46, roll: 0.012 * Math.sin(a) }} shake={handheld(t, 0.05)} />
+  const a = t - WIDE, u = 1 - Math.exp(-a * 2.7), z = lerp(38, 100, u) + 6.5 * a, y = lerp(5, 17.5, u) + 2.6 * a;
+  return <><Rig c={{ pos: [lerp(1.5, -3, u) + 5.5 * a, y, z], look: [0, lerp(4.5, 6.2, u), 0], fov: 46, roll: 0.012 * Math.sin(a) }} shake={handheld(t, 0.05)} />
     <Sky t={t} day={0} /><Sun t={t} lit={0} /><Country t={t} day={0} dot={1} windows={0} /></>;
 };
 
 /* ================================================================ 8. EVERYBODY ELSE (20.55 to 24.35) ================================================================ */
 const Man: React.FC<{ t: number }> = ({ t }) => {
-  const at: V3 = add3(BED1.seat, [-0.12, 0, 0.05]), see = k01(t, MAN + 0.2, MAN + 0.36), own = k01(t, MAN + 0.52, MAN + 0.66), st = MAN + 0.85, lit = t >= st ? 1 : 0, hold = 0.55 * k01(t, MAN + 0.5, MAN + 0.7), fl = huggerFlame(at, lerp(0, 0.45, see) * (1 - own), 1 - own, hold, 1.05, 0.02), flare = hit(Math.max(0, t - st), 0.45) * lit;
+  const at: V3 = add3(BED1.seat, [-0.12, 0, 0.05]), see = k01(t, MAN + 0.2, MAN + 0.36), own = k01(t, MAN + 0.42, MAN + 0.55), st = MAN + 0.68, lit = t >= st ? 1 : 0, hold = 0.55 * k01(t, MAN + 0.4, MAN + 0.58), fl = huggerFlame(at, lerp(0, 0.45, see) * (1 - own), 1 - own, hold, 1.05, 0.02), flare = hit(Math.max(0, t - st), 0.45) * lit;
   const cam = camK(t, [[MAN, -0.42, 1.5, 1.45, 0.12, 1.55, -0.6, 48, 0.02], [WINDOWS, -0.22, 1.4, 1.12, 0.06, 1.38, -0.6, 46, -0.01]]);
   return <><Rig c={cam} shake={handheld(t, 0.008)} /><Bedroom1 t={t} glint={null} dot={1}>
-    <Hugger t={t} at={at} ry={lerp(0, 0.45, see) * (1 - own)} hug={1 - own} hold={hold} wake={k01(t, MAN - 0.1, MAN + 0.12)} look={[lerp(lerp(0, 0.95, k01(t, MAN + 0.12, MAN + 0.2)), 0.25, own), lerp(lerp(0, 0.9, k01(t, MAN + 0.12, MAN + 0.2)), lit ? 0 : -0.5, own)]} awe={Math.max(see * (1 - own), lit)} smile={lit ? 1 : 0} lit={lit} burn={0.02} s={1.05} />
+    <Hugger t={t} at={at} ry={lerp(0, 0.45, see) * (1 - own)} hug={1 - own} hold={hold} wake={k01(t, MAN - 0.1, MAN + 0.12)} look={[lerp(lerp(0, 0.95, k01(t, MAN + 0.12, MAN + 0.2)), 0.25, own), lerp(lerp(0, 0.9, k01(t, MAN + 0.12, MAN + 0.2)), lit ? 0 : -0.5, own)]} awe={Math.max(see * (1 - own), lit)} smile={lit ? 1 : 0} lit={lit} burn={lit ? 0.02 : 0} s={1.05} />
     <pointLight position={lit ? add3(fl, [0, 0.05, 0.28]) : [0.3, 1.7, 1.2]} color={lit ? "#ff9238" : "#b9c6ff"} intensity={lit ? 0.75 + 0.8 * flare : 1.6} distance={5} decay={1.5} />{lit > 0 && <Halo t={t} at={fl} k={0.55} sparks={18} r={0.9} />}
   </Bedroom1></>;
 };
@@ -396,8 +396,8 @@ const Cake: React.FC<{ t: number }> = ({ t }) => {
   // Lemon's hat: strains, pops, whirls in and lands on top of the party hat
   const hatT = 29.85, off = clamp01((t - hatT) / 0.4), h0 = lemonHatAt(LD, 0.5), h1: V3 = [MD[0] + 0.03, MD[1] + 0.98 + 0.006 * Math.sin(t * 50), MD[2] - 0.06], arc = Math.sin(PI * off), hp: V3 = [lerp(h0[0], h1[0], off) - 0.3 * arc, lerp(h0[1], h1[1], off) + 0.5 * arc, lerp(h0[2], h1[2], off) + 0.4 * arc], hatP: V3 = gone ? add3(h1, [0.9 * puff, 4.4 * puff, -4.5 * puff]) : hp;
   const cam = cu ? camK(t, [[CAKE, MD[0] + 0.28, 0.36, MD[2] + 1.3, MD[0] + 0.02, 0.24, MD[2], 42, 0.03], [INHALE, MD[0] + 0.12, 0.18, MD[2] + 1.1, MD[0] + 0.02, 0.3, MD[2], 43, 0.0]])
-    : !gone ? camK(t, [[INHALE, 0.0, 0.22, 4.55, 0.02, 0.52, 2.2, 54, 0.0], [29.9, 0.14, 0.24, 4.75, 0.06, 0.58, 2.2, 55, -0.03], [30.6, 0.02, 0.24, 4.45, 0.04, 0.5, 2.2, 54, 0.02], [PUFF, 0.02, 0.24, 4.42, 0.04, 0.5, 2.2, 54, 0.02]])
-    : camK(t, [[PUFF, 0.02, 0.24, 4.42, 0.04, 0.5, 2.2, 54, 0.02], [PUFF + 0.12, 0.1, 0.26, 4.6, 0.04, 0.62, 2.0, 57, 0.0], [PUFF + 0.38, 0.45, 0.4, 4.9, 0.3, 3.4, -0.5, 58, 0.04], [DUR, PD[0] + 0.2, PD[1] + 0.5, PD[2] + 2.78, PD[0] + 0.03, PD[1] + 1.0, PD[2], 50, 0.02]]);
+    : !gone ? camK(t, [[INHALE, 0.0, 0.22, 4.55, 0.02, 0.52, 2.2, 54, 0.0], [29.9, 0.0, 0.26, 5.1, -0.06, 0.6, 2.2, 54, -0.03], [30.6, -0.1, 0.26, 5.3, -0.13, 0.62, 2.2, 54, 0.02], [PUFF, -0.1, 0.26, 5.2, -0.13, 0.62, 2.2, 54, 0.02]])
+    : camK(t, [[PUFF, -0.1, 0.26, 5.2, -0.13, 0.62, 2.2, 54, 0.02], [PUFF + 0.12, 0.02, 0.27, 5.1, -0.04, 0.72, 2.0, 57, 0.0], [PUFF + 0.38, 0.45, 0.4, 4.9, 0.3, 3.4, -0.5, 58, 0.04], [DUR, PD[0] + 0.2, PD[1] + 0.5, PD[2] + 2.78, PD[0] + 0.03, PD[1] + 1.0, PD[2], 50, 0.02]]);
   const bits = suck * (1 - full), M = mothMouth(MD, 0, 1.2, inh);
   return <><Rig c={cam} shake={add3(handheld(t, 0.008), mul([Math.sin(t * 71), Math.sin(t * 83), 0], 0.005 * inh * (1 - gone) + 0.02 * hit(Math.max(0, puff), 0.3) * gone))} />
     <Top t={t} day={1} lit={1}>
@@ -416,6 +416,7 @@ const Cake: React.FC<{ t: number }> = ({ t }) => {
 const SHOTS: [number, React.FC<{ t: number }>][] = [[0, Hook], [PLAN, Plan], [GO, Go], [HID, Hid1], [HID2, Hid2], [HID3, Hid3], [TOP, Scale1], [STRIKE - 0.16, AtTop], [KID, Kid], [CHOOSE, AtTop], [DOWN, Down], [14.88, Candle], [WIDE, Wide], [MAN, Man], [WINDOWS, Town], [WINDOWS + 0.47, Break], [RIVER, River1], [RIVER + 0.85, River2], [RIVER + 1.42, They], [UPALL, UpAll], [FIRE, Fire], [DAY, Cheer], [LATE, Late], [CAKE, Cake]];
 export const MatchScene: React.FC<{ t: number }> = ({ t }) => {
   let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1][0] - 1e-4) i++; const Shot = SHOTS[i][1];
+  dusk(clamp01((t - TICK) / 0.4) * (1 - clamp01((t - FIRE - 0.4) / 1.2))); // blue light turns his orange red: lean the peel toward yellow at night
   return <><Shot key={i} t={t} /><Exposure value={1.05} /><Look bloom={0.5} threshold={1} ao={0} /></>;
 };
 void [GLOW, cupAt, eyesAt, into, mixV];

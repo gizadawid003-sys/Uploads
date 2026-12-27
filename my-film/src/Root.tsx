@@ -6,6 +6,9 @@ import { FloatVideo, FLOAT_FRAMES } from "./float/FloatVideo";
 import { SantaVideo, SANTA_FRAMES } from "./santa/SantaVideo";
 import { DrawVideo, DRAW_FRAMES } from "./draw/DrawVideo";
 import { HatchVideo, HATCH_FRAMES } from "./hatch/HatchVideo";
+import { WordsVideo, WORDS_FRAMES } from "./words/WordsVideo";
+import { TallVideo, TALL_FRAMES } from "./tall/TallVideo";
+import { MatchVideo, MATCH_FRAMES } from "./match/MatchVideo";
 import { FallVideo, FALL_FRAMES } from "./fall/FallVideo";
 import { StoneVideo, STONE_FRAMES } from "./stone/StoneVideo";
 import { AntsVideo, ANTS_FRAMES } from "./ants/AntsVideo";
@@ -120,6 +123,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GravityOffPip" component={FloatVideo} durationInFrames={FLOAT_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="SantaSkipsPip" component={SantaVideo} durationInFrames={SANTA_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PipCantDraw" component={DrawVideo} durationInFrames={DRAW_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="TenWordsLeft" component={WordsVideo} durationInFrames={WORDS_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="ShrinksWhenHeHelps" component={TallVideo} durationInFrames={TALL_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="OneMatch" component={MatchVideo} durationInFrames={MATCH_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="FellThroughFloor" component={FallVideo} durationInFrames={FALL_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="MoonHatched" component={HatchVideo} durationInFrames={HATCH_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="TurnedToStone" component={StoneVideo} durationInFrames={STONE_FRAMES} fps={60} width={1080} height={1920} />

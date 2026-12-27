@@ -1,4 +1,4 @@
-import { BURNT, CAKE, CHOOSE, DAY, DOWN, FIRE, GLOW, GO, GRAB, HID, HID2, HID3, INHALE, KID, LATE, LIGHT, MAN, OFFER, PATCH, PLAN, PUFF, RIVER, SNIFF, STRIKE, TICK, TOP, TOUCH, UPALL, WIDE, WINDOWS } from "./timeline";
+import { BURNT, CAKE, CHOOSE, DAY, DOWN, FIRE, GLOW, GO, GRAB, HID, HID2, HID3, INHALE, LATE, LIGHT, MAN, OFFER, PATCH, PLAN, PUFF, RIVER, SNIFF, STRIKE, TICK, TOP, TOUCH, UPALL, WIDE, WINDOWS } from "./timeline";
 
 type S = [number, string, number];
 /** printed by the script: the part of the first beat that the player's fade-in eats */
@@ -26,7 +26,7 @@ export const SFX_LIST: S[] = [
   // one light in a dark country
   [WIDE - 0.02, "wind2", 0.65],
   // everybody else
-  [MAN + 0.1, "hm", 0.5], [MAN + 0.45, "bedcreak", 0.35], [WINDOWS - 0.152, "mini1", 0.55], [WINDOWS + 0.09, "mini2", 0.45], [WINDOWS + 0.14, "mini3", 0.45], [WINDOWS + 0.2, "mini4", 0.45], [WINDOWS + 0.42, "thirty", 0.8], [WINDOWS + 0.1, "unlock", 0.6],
+  [MAN + 0.1, "hm", 0.5], [MAN + 0.45, "bedcreak", 0.35], [MAN + 0.68, "mini1", 0.6], [WINDOWS + 0.09, "mini2", 0.45], [WINDOWS + 0.14, "mini3", 0.45], [WINDOWS + 0.2, "mini4", 0.45], [WINDOWS + 0.42, "thirty", 0.8], [WINDOWS + 0.1, "unlock", 0.6],
   [RIVER, "river", 0.8], [UPALL, "holdup", 0.6],
   // the sun catches
   [FIRE, "whoomph", 1.1], [FIRE + 0.05, "sweep", 1.15], [FIRE + 0.3, "aah", 0.65], [FIRE, "hum", 0.45], [26.0, "birds1", 0.35], [DAY, "cheer", 1.1],

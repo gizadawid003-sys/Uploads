@@ -33,6 +33,8 @@ const M = {
   fire2: new THREE.MeshBasicMaterial({ color: new THREE.Color(2.8, 2.2, 1.0), toneMapped: false }),
   soot: new THREE.MeshStandardMaterial({ color: "#5b5058", roughness: 0.95 }),
 };
+const DAYC = new THREE.Color("#ff7000"), DUSKC = new THREE.Color("#ff8e18"), LIDD = new THREE.Color("#ee7410"), LIDN = new THREE.Color("#f08c1c");
+export const dusk = (k: number) => { M.body.color.copy(DAYC).lerp(DUSKC, k); M.lid.color.copy(LIDD).lerp(LIDN, k); };
 /** everything his face can do. Leave things out for a calm, friendly face */
 export type Face = {
   /** where he looks: -1..1 across and up, seen from his own side: +x is his left hand side on screen when he faces us = screen right */ look?: [number, number];
