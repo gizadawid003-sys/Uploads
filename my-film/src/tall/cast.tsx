@@ -35,7 +35,7 @@ vec3 fairEnv(vec3 r){
   return c;
 }`;
 type Skin = { r?: number; coat?: number; sheen?: string; head?: string; paint?: string; rim?: number; fill?: number; gloss?: number; bump?: THREE.Texture; bumpK?: number; map?: THREE.Texture; side?: THREE.Side; vc?: boolean; uni?: Record<string, THREE.IUniform>; vert?: string; vhead?: string; opacity?: number; metal?: number };
-const skin = (color: string, o: Skin = {}) => {
+export const skin = (color: string, o: Skin = {}) => {
   const base = { color, roughness: o.r ?? 0.5, metalness: o.metal ?? 0, vertexColors: !!o.vc, side: o.side ?? THREE.FrontSide, map: o.map ?? null, bumpMap: o.bump ?? null, bumpScale: o.bumpK ?? 1, transparent: o.opacity !== undefined, opacity: o.opacity ?? 1, depthWrite: o.opacity === undefined };
   const m = o.sheen ? new THREE.MeshPhysicalMaterial({ ...base, sheen: 0.8, sheenColor: new THREE.Color(o.sheen), sheenRoughness: 0.55 }) : new THREE.MeshStandardMaterial(base);
   const glow = `{ vec3 vv = normalize(vViewPosition); float nv = clamp(dot(vv, normal),0.,1.); float fr = pow(1.-nv, 3.);
@@ -66,14 +66,14 @@ const knitT = canvas(256, 256, (g) => { g.fillStyle = "#222"; g.fillRect(0, 0, 2
 const grainT = canvas(256, 256, (g) => { g.fillStyle = "#808080"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { const v = Math.floor(90 + 110 * hash(i)); g.fillStyle = `rgba(${v},${v},${v},0.55)`; g.beginPath(); g.arc(256 * hash(i * 3 + 1), 256 * hash(i * 5 + 2), 0.8 + 2.4 * hash(i * 7), 0, TAU); g.fill(); } }, false);
 
 /* ================================================================== geometry */
-const BALL = new THREE.SphereGeometry(1, 40, 28);
-const MID = new THREE.SphereGeometry(1, 24, 16);
-const DOT = new THREE.SphereGeometry(1, 14, 10);
+export const BALL = new THREE.SphereGeometry(1, 40, 28);
+export const MID = new THREE.SphereGeometry(1, 24, 16);
+export const DOT = new THREE.SphereGeometry(1, 14, 10);
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 28);
 type Rad = number | [number, number, number?]; // [start, end, belly]
 const rad = (r: Rad) => (typeof r === "number" ? () => r : (k: number) => lerp(r[0], r[1], k) + (r[2] ?? 0) * Math.sin(Math.PI * k));
 /** a tapered, round-ended tube through points. uv.x runs along it, uv.y around it (0 = the `up` side) */
-const sweep = (pts: V3[], r: Rad | ((k: number) => number), seg = 18, n = 8, closed = false, up?: V3) => {
+export const sweep = (pts: V3[], r: Rad | ((k: number) => number), seg = 18, n = 8, closed = false, up?: V3) => {
   const cv = new THREE.CatmullRomCurve3(pts.map(V), closed, "centripetal"), rf = typeof r === "function" ? r : rad(r);
   const c: THREE.Vector3[] = [], T: THREE.Vector3[] = [];
   for (let i = 0; i <= seg; i++) c.push(cv.getPoint(i / seg));
@@ -101,7 +101,7 @@ const sweep = (pts: V3[], r: Rad | ((k: number) => number), seg = 18, n = 8, clo
   g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
   return g;
 };
-const Sweep: React.FC<{ pts: V3[]; r: Rad; m: THREE.Material; seg?: number; n?: number; closed?: boolean; shadow?: boolean }> = ({ pts, r, m, seg = 16, n = 8, closed = false, shadow = true }) => {
+export const Sweep: React.FC<{ pts: V3[]; r: Rad; m: THREE.Material; seg?: number; n?: number; closed?: boolean; shadow?: boolean }> = ({ pts, r, m, seg = 16, n = 8, closed = false, shadow = true }) => {
   const key = pts.map((p) => p.map((x) => x.toFixed(5)).join()).join(";") + "|" + String(r);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const g = useMemo(() => sweep(pts, r, seg, n, closed), [key, seg, n, closed]);
@@ -110,7 +110,7 @@ const Sweep: React.FC<{ pts: V3[]; r: Rad; m: THREE.Material; seg?: number; n?: 
 };
 type Part = { g: THREE.BufferGeometry; c: string; p?: V3; r?: V3; s?: V3 | number };
 /** many painted pieces -> one mesh (use a `vc` material) */
-const merge = (parts: Part[]) => mergeGeometries(parts.map(({ g, c, p = [0, 0, 0], r = [0, 0, 0], s = 1 }) => {
+export const merge = (parts: Part[]) => mergeGeometries(parts.map(({ g, c, p = [0, 0, 0], r = [0, 0, 0], s = 1 }) => {
   const q = g.index ? g.toNonIndexed() : g.clone(), k = new THREE.Color(c), n = q.attributes.position.count, col = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) col.set([k.r, k.g, k.b], i * 3);
   Object.keys(q.attributes).forEach((a) => { if (!["position", "normal", "uv"].includes(a)) q.deleteAttribute(a); });
@@ -127,9 +127,9 @@ const spl = (xs: number[], ys: number[]) => (x: number) => {
   const a = sl(i) * h, b = sl(i + 1) * h, t2 = t * t, t3 = t2 * t;
   return ys[i] * (2 * t3 - 3 * t2 + 1) + a * (t3 - 2 * t2 + t) + ys[i + 1] * (3 * t2 - 2 * t3) + b * (t3 - t2);
 };
-const egg = (a: number, b: number, c: number) => (x: number, y: number) => c * Math.sqrt(Math.max(0.02, 1 - (x / a) ** 2 - (y / b) ** 2));
+export const egg = (a: number, b: number, c: number) => (x: number, y: number) => c * Math.sqrt(Math.max(0.02, 1 - (x / a) ** 2 - (y / b) ** 2));
 /** rubber-hose elbow: a point beside the line a-b, bowing toward `out` */
-const elbow = (a: V3, b: V3, len: number, o: V3): V3 => { const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), h = Math.sqrt(Math.max(0.0004, (len / 2) ** 2 - (d / 2) ** 2)), l = Math.hypot(...o) || 1; return [(a[0] + b[0]) / 2 + (o[0] / l) * h, (a[1] + b[1]) / 2 + (o[1] / l) * h, (a[2] + b[2]) / 2 + (o[2] / l) * h]; };
+export const elbow = (a: V3, b: V3, len: number, o: V3): V3 => { const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), h = Math.sqrt(Math.max(0.0004, (len / 2) ** 2 - (d / 2) ** 2)), l = Math.hypot(...o) || 1; return [(a[0] + b[0]) / 2 + (o[0] / l) * h, (a[1] + b[1]) / 2 + (o[1] / l) * h, (a[2] + b[2]) / 2 + (o[2] / l) * h]; };
 
 /* ================================================================== faces */
 const EYE_HEAD = `uniform vec3 uG; uniform vec2 uE; uniform vec3 uA; uniform vec3 uB; uniform float uW;
@@ -168,7 +168,7 @@ const HAIR = new THREE.ConeGeometry(0.03, 0.34, 6).translate(0, 0.17, 0);
 const lashM = skin("#1a0f1c", { r: 0.5, rim: 0.1 });
 type EyeP = { at: V3; r: number; side: number; look: N2; blink: number; lid: THREE.Material; iris: [string, string]; yaw?: number; squint?: number; sad?: number; wide?: number; pup?: number; ir?: number; tall?: number; lash?: number; wet?: number; lidOpen?: number };
 /** one eye: painted ball, two real lids with lash line. `squint` lifts the lower lid (a happy eye), `sad` tilts the lids down at the outside */
-const Eye: React.FC<EyeP> = ({ at, r, side, look, blink, lid, iris, yaw = 0, squint = 0, sad = 0, wide = 0, pup = 1, ir = 0.62, tall = 1.12, lash = 0, wet = 0, lidOpen = 1 }) => {
+export const Eye: React.FC<EyeP> = ({ at, r, side, look, blink, lid, iris, yaw = 0, squint = 0, sad = 0, wide = 0, pup = 1, ir = 0.62, tall = 1.12, lash = 0, wet = 0, lidOpen = 1 }) => {
   const { m, U } = useEye(iris[0], iris[1]);
   U.uG.value.set(Math.sin(look[0] * 0.55) + -side * 0.07, Math.sin(look[1] * 0.5), Math.cos(look[0] * 0.55)).normalize();
   U.uE.value.set(ir, ir * 0.56 * pup); U.uW.value = wet;
@@ -187,7 +187,7 @@ const Eye: React.FC<EyeP> = ({ at, r, side, look, blink, lid, iris, yaw = 0, squ
   );
 };
 /** brow: `up` raises, `worry` +1 lifts the inner end (sad, scared), -1 drops it (cross, determined) */
-const Brow: React.FC<{ at: V3; w: number; side: number; m: THREE.Material; up?: number; worry?: number; thick?: number; yaw?: number; arch?: number }> = ({ at, w, side, m, up = 0, worry = 0, thick = 0.16, yaw = 0.25, arch = 0.28 }) => (
+export const Brow: React.FC<{ at: V3; w: number; side: number; m: THREE.Material; up?: number; worry?: number; thick?: number; yaw?: number; arch?: number }> = ({ at, w, side, m, up = 0, worry = 0, thick = 0.16, yaw = 0.25, arch = 0.28 }) => (
   <group position={[at[0], at[1] + up * w * 0.55, at[2]]} rotation={[-0.15, side * yaw, -side * worry * 0.42]} scale={w}>
     <Sweep pts={[[-0.55 * side, 0.02 + 0.10 * worry, 0], [0, arch * (1 - 0.4 * Math.abs(worry)), 0.05], [0.55 * side, -0.13, -0.06]]} r={[thick * 0.95, thick * 0.45, thick * 0.25]} m={m} seg={12} n={7} shadow={false} />
   </group>
@@ -209,7 +209,7 @@ const mouthM = [0, 1, 2, 3].map((teeth) => {
 });
 type MouthP = { proj: (x: number, y: number) => number; y: number; w: number; h: number; open: number; smile: number; round?: number; teeth?: 0 | 1 | 2 | 3; lip: THREE.Material; lipR?: number; wob?: number; x?: number };
 /** a real mouth on a curved face: `open` 0..1, `smile` -1..1, `round` 0..1 = an "oh". Lips are a tube, inside: dark, teeth, tongue */
-const Mouth: React.FC<MouthP> = ({ proj, y, w, h, open, smile, round = 0, teeth = 1, lip, lipR = 0.012, wob = 0, x = 0 }) => {
+export const Mouth: React.FC<MouthP> = ({ proj, y, w, h, open, smile, round = 0, teeth = 1, lip, lipR = 0.012, wob = 0, x = 0 }) => {
   const key = [y, w, h, open, smile, round, wob, x].map((q) => q.toFixed(4)).join();
   const { g, l } = useMemo(() => {
     const nu = 26, nv = 7, P: number[] = [], A: number[] = [], I: number[] = [], top: V3[] = [], bot: V3[] = [], W = w * (1 - 0.48 * round) * (1 + 0.08 * Math.max(0, smile)), o = Math.max(0, open) * h, sm = smile * w * 0.42 * (1 - 0.7 * round);
@@ -225,13 +225,13 @@ const Mouth: React.FC<MouthP> = ({ proj, y, w, h, open, smile, round = 0, teeth 
   useEffect(() => () => { g.dispose(); l.dispose(); }, [g, l]);
   return <>{open > 0.03 && <mesh geometry={g} material={mouthM[teeth]} />}<mesh geometry={l} material={lip} /></>;
 };
-const tearM = skin("#bfe6ff", { r: 0.05, gloss: 1.6, rim: 0.8, fill: 0.3, opacity: 0.72 });
+export const tearM = skin("#bfe6ff", { r: 0.05, gloss: 1.6, rim: 0.8, fill: 0.3, opacity: 0.72 });
 const useLook = (t: number, look: N2 | undefined, seed: number): N2 => { if (look) return [look[0] + 0.03 * wobble(t, 3, seed), look[1] + 0.03 * wobble(t, 3, seed + 4)]; const d = dart(t, seed, 1.3); return [d[0] * 0.4, d[1] * 0.35]; };
 
 /* ================================================================== hands and feet */
 const MITT = merge([{ g: MID, c: "#ffffff", s: [0.95, 1.05, 0.85] }, { g: DOT, c: "#ffffff", p: [-0.72, 0.32, 0.42], s: [0.38, 0.55, 0.38], r: [0, 0, 0.5] }]);
 type ArmP = { a: V3; b: V3; len: number; bow: V3; r: Rad; m: THREE.Material; mitt: THREE.Material; mr: number; side: number; mrot?: V3 };
-const Arm: React.FC<ArmP> = ({ a, b, len, bow, r, m, mitt, mr, side, mrot }) => <><Sweep pts={[a, elbow(a, b, len, bow), b]} r={r} m={m} seg={14} /><mesh geometry={MITT} material={mitt} position={b} rotation={mrot} scale={[mr * side, mr, mr]} castShadow /></>;
+export const Arm: React.FC<ArmP> = ({ a, b, len, bow, r, m, mitt, mr, side, mrot }) => <><Sweep pts={[a, elbow(a, b, len, bow), b]} r={r} m={m} seg={14} /><mesh geometry={MITT} material={mitt} position={b} rotation={mrot} scale={[mr * side, mr, mr]} castShadow /></>;
 const gloveM = skin("#eee4d2", { r: 0.85, sheen: "#ffffff", rim: 0.3 });
 const hoseM = skin("#33242e", { r: 0.5, rim: 0.4, gloss: 0.25 });
 
@@ -495,7 +495,7 @@ const flagM = ["#ffc23d", "#3f7fd6", "#f0dfbd", "#e87fa6", "#5aa84f"].map((c) =>
 const appleM = skin("#ffffff", { r: 0.25, coat: 1.1, rim: 0.45, paint: `{ float a = atan(vO.z,vO.x); float n = .5+.5*sin(a*3.+1.); float st = .5+.5*sin(a*46.+3.*sin(a*7.)); vec3 red = ${lin("#d4121f")}, yel = ${lin("#ffc04a")}; float k = smoothstep(.15,1.05,vO.y*.7+.35*n)*.8; diffuseColor.rgb = mix(red*(.8+.25*st),yel,k*(.55+.45*st)); }` });
 const APPLE = (() => { const p: THREE.Vector2[] = [], q = spl([0, 0.08, 0.2, 0.45, 0.7, 0.88, 0.97, 1], [0.0, 0.42, 0.72, 0.97, 0.98, 0.72, 0.36, 0]), y = spl([0, 0.08, 0.2, 0.45, 0.7, 0.88, 0.97, 1], [-0.72, -0.86, -0.72, -0.12, 0.5, 0.82, 0.76, 0.56]); for (let i = 0; i <= 20; i++) p.push(new THREE.Vector2(Math.max(0.001, q(i / 20)), y(i / 20))); return new THREE.LatheGeometry(p, 30); })();
 const APPLE_TOP = merge([{ g: sweep([[0, 0.55, 0], [0.02, 0.85, 0], [0.12, 1.15, 0.02]], [0.05, 0.065], 8, 7), c: "#5a3a1e" }, { g: DOT, c: "#5fae3c", p: [0.36, 1.02, 0.03], s: [0.32, 0.035, 0.15], r: [0.2, 0.2, 0.35] }]);
-const vcM = skin("#ffffff", { vc: true, r: 0.5, rim: 0.35, gloss: 0.3 });
+export const vcM = skin("#ffffff", { vc: true, r: 0.5, rim: 0.35, gloss: 0.3 });
 /** `s` = radius in metres */
 export const Apple: React.FC<{ at: V3; rot?: V3; s?: number }> = ({ at, rot = [0, 0, 0], s = 0.055 }) => <group position={at} rotation={rot} scale={s}><mesh geometry={APPLE} material={appleM} castShadow receiveShadow /><mesh geometry={APPLE_TOP} material={vcM} castShadow /></group>;
 
@@ -725,11 +725,11 @@ export const Shoes: React.FC<{ at: V3; ry?: number; s?: number; wobble?: number;
     ))}
   </group>
 );
-const LEAFG = (() => { // his leaf: the same outline (0.30 x 0.13), but with a rib, a curl and a point
+export const LEAFG = (() => { // his leaf: the same outline (0.30 x 0.13), but with a rib, a curl and a point
   const P: number[] = [], I: number[] = [], nu = 24, nv = 10; for (let i = 0; i <= nu; i++) { const u = i / nu, x = (u - 0.5) * 0.3, w = 0.065 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.pow(u, 0.85))), 0.72) + 0.0008; for (let j = 0; j <= nv; j++) { const q = (j / nv) * 2 - 1; P.push(x, 0.018 * Math.abs(q) * Math.sin(Math.PI * u) - 0.028 * (u - 0.45) ** 2 * 4 + 0.0025 * Math.sin((u * 7 - Math.abs(q) * 1.6) * TAU) * Math.abs(q), q * w); if (i < nu && j < nv) { const k = i * (nv + 1) + j; I.push(k, k + 1, k + nv + 1, k + 1, k + nv + 2, k + nv + 1); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
 })();
-const leafM = skin("#3e9a3a", { r: 0.4, gloss: 0.6, rim: 0.4, fill: 0.14, side: THREE.DoubleSide, paint: `{ float u = vO.x/.3+.5, q = abs(vO.z)/.065; float v = 1.-smoothstep(.02,.05,abs(fract(u*7.-q*1.6)-.5)-.0); float rib = 1.-smoothstep(.03,.07,q); diffuseColor.rgb = mix(diffuseColor.rgb*(.82+.35*(1.-q)),${lin("#a6e07a")},clamp(rib*.9+v*.45,0.,1.)); }` });
+export const leafM = skin("#3e9a3a", { r: 0.4, gloss: 0.6, rim: 0.4, fill: 0.14, side: THREE.DoubleSide, paint: `{ float u = vO.x/.3+.5, q = abs(vO.z)/.065; float v = 1.-smoothstep(.02,.05,abs(fract(u*7.-q*1.6)-.5)-.0); float rib = 1.-smoothstep(.03,.07,q); diffuseColor.rgb = mix(diffuseColor.rgb*(.82+.35*(1.-q)),${lin("#a6e07a")},clamp(rib*.9+v*.45,0.,1.)); }` });
 const leafStem = skin("#5a3a1e", { r: 0.9, rim: 0.3 });
 /** `s` as for the Actor: 1 = the leaf of a 1.2 m Pip (0.25 m long), 0.0375 = of a 4.5 cm Pip. Origin at its middle */
 export const Leaf: React.FC<{ at: V3; rot?: V3; s?: number }> = ({ at, rot = [0, 0, 0], s = 1 }) => <group position={at} rotation={rot} scale={s * S}><mesh geometry={LEAFG} material={leafM} castShadow receiveShadow /><Sweep pts={[[-0.145, -0.02, 0], [-0.17, -0.03, 0], [-0.195, -0.045, 0.004]]} r={[0.005, 0.0075]} m={leafStem} seg={6} n={6} /></group>;

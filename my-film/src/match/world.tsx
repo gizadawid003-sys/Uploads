@@ -88,7 +88,7 @@ const OUT = `
 /** sky colours, shared by the sky itself, the haze and the lake, so the far land always melts into the right colour */
 const AIR = `uniform sampler2D tN1; uniform float uT,uDay,uFront,uW,uHaze,uMist,uWin,uRiver,uDot,uSkyDay,uSkyF,uSunR; uniform vec3 uSunC,uDotP;
 vec3 nightAir(vec3 d,vec3 sd){ float e=max(d.y,-0.05); vec3 c=mix(vec3(0.140,0.055,0.370),vec3(0.018,0.032,0.255),smoothstep(-0.03,0.27,e)); c=mix(c,vec3(0.005,0.012,0.105),smoothstep(0.16,0.75,e)); float m=max(dot(d,sd),0.0); return c+vec3(0.10,0.035,0.17)*pow(m,7.0)*0.5; }
-vec3 dayAir(vec3 d,vec3 sd){ float e=max(d.y,-0.05); float D=length(uSunC-cameraPosition); float g=max(acos(clamp(dot(d,sd),-1.0,1.0))-asin(min(0.97,uSunR/D)),0.0); vec3 c=mix(vec3(0.40,0.55,0.60),vec3(0.085,0.34,0.72),smoothstep(-0.05,0.15,e)); c=mix(c,vec3(0.022,0.150,0.55),smoothstep(0.10,0.62,e)); c=mix(c,vec3(0.86,0.46,0.12),exp(-g*10.0)*0.60); return c+vec3(0.50,0.20,0.02)*exp(-g*26.0)*0.40; }
+vec3 dayAir(vec3 d,vec3 sd){ float e=max(d.y,-0.05); float D=length(uSunC-cameraPosition); float g=max(acos(clamp(dot(d,sd),-1.0,1.0))-asin(min(0.97,uSunR/D)),0.0); vec3 c=mix(vec3(0.40,0.55,0.60),vec3(0.085,0.34,0.72),smoothstep(-0.05,0.15,e)); c=mix(c,vec3(0.022,0.150,0.55),smoothstep(0.10,0.62,e)); c=mix(c,vec3(0.86,0.46,0.12),exp(-g*15.0)*0.55); return c+vec3(0.50,0.20,0.02)*exp(-g*26.0)*0.32; }
 float skyK(vec3 d,vec3 sd){ return max(uSkyDay,smoothstep(0.0,1.0,(uSkyF-acos(clamp(dot(d,sd),-1.0,1.0)))/0.42)); }
 vec3 air(vec3 d){ vec3 sd=normalize(uSunC-cameraPosition); float k=skyK(d,sd); vec3 c=mix(nightAir(d,sd),dayAir(d,sd),k); return c+vec3(0.95,0.27,0.07)*k*(1.0-k)*1.5*step(0.0,uSkyF); }
 `;
@@ -285,7 +285,7 @@ export const Sky: React.FC<{ t: number; day: number; sweep?: number; sun?: V3; s
 
 /* ================================================================ THE SUN ================================================================ */
 /** brightness of a bulb just switched off: a jump down, one stutter, then nothing. Use it for `day` too */
-export const bulb = (tick: number) => (tick < 0 ? 1 : tick < 0.05 ? 1 + tick * 2 : tick < 0.12 ? lerp(1.1, 0.2, smooth((tick - 0.05) / 0.07)) : tick < 0.2 ? lerp(0.2, 0.52, smooth((tick - 0.12) / 0.08)) : 0.52 * (1 - smooth((tick - 0.2) / 0.26)));
+export const bulb = (tick: number) => (tick < 0 ? 1 : tick < 0.08 ? lerp(1, 0.16, smooth(tick / 0.08)) : tick < 0.15 ? lerp(0.16, 0.42, smooth((tick - 0.08) / 0.07)) : 0.42 * (1 - smooth((tick - 0.15) / 0.17)));
 const CR = Array.from({ length: 15 }).map((_, i) => { const y = 1 - (2 * (i + 0.5)) / 15, a = i * 2.39996 + 0.6 * hash(i), r = Math.sqrt(1 - y * y); return { d: new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)), r: 0.16 + 0.24 * hash(i * 7.3), k: 0.4 + 0.5 * hash(i * 3.1) }; });
 const rockR = (v: THREE.Vector3) => {
   let h = 0.34 * Math.sin(v.x * 4.1 + 1) * Math.sin(v.y * 3.7 + 2) + 0.24 * Math.sin(v.z * 6.3 + v.x * 3) + 0.13 * Math.sin(v.y * 11 + v.z * 7) + 0.1 * Math.sin(v.x * 17 + v.y * 9);

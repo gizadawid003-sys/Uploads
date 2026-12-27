@@ -489,7 +489,7 @@ export const Flower: React.FC<{ t?: number; at?: V3; rot?: V3; s?: number; droop
 };
 /** loose strands at the end of a snapped rope */
 const Fray: React.FC<{ at: V3; up?: number; k: number; t: number }> = ({ at, up = 1, k, t }) => <>{Array.from({ length: 7 }).map((_, i) => { const a = i * 0.9, q = 0.03 + 0.09 * k * (0.6 + 0.5 * hash(i)); return <Cord key={i} a={at} b={[at[0] + q * Math.cos(a) + 0.01 * Math.sin(t * 9 + i), at[1] + up * 0.11 * (0.6 + 0.6 * hash(i + 3)), at[2] + q * Math.sin(a)]} r={0.0065} />; })}</>;
-export const Piano: React.FC<{ t: number; fall: number; flower?: boolean; leg3?: boolean }> = ({ t, fall, flower = true, leg3 = false }) => {
+export const Piano: React.FC<{ t: number; fall: number; flower?: boolean; leg3?: boolean; rope?: boolean }> = ({ t, fall, flower = true, leg3 = false, rope = true }) => {
   const a = fall - 1.65, p = pianoAt(fall), r = pianoTilt(fall), up = a < 0, cut = fall > GO, sq = hit(a, 0.12), whip = Math.max(0, fall - GO);
   const LEGS: V3[] = [[-0.55, 0, 0.3], [0.55, 0, 0.3], [-0.4, 0, -0.78]], E = new THREE.Euler(...r), W = (q: V3): V3 => { const v = new THREE.Vector3(...q).applyEuler(E); return [p[0] + v.x, p[1] + v.y, p[2] + v.z]; };
   const hook: V3 = W([0, 1.55, -0.12]), out = (c: V3, i: number, k = 1): V3 => { const d = Math.atan2(c[2] + 0.1 + 0.2 * (hash(i + 2) - 0.5), c[0] + 0.3 * (hash(i) - 0.5)), s = k * (0.55 + 0.65 * hash(i + 7)); const vx = Math.cos(d) * s, vz = Math.sin(d) * s * 0.8 - 0.15; return [vx < 0 ? vx * 0.7 : vx, 1.8 + 1.9 * hash(i + 11), vz > 0 && Math.abs(c[0]) > 0.2 ? -vz - 0.1 : vz]; };
@@ -498,7 +498,7 @@ export const Piano: React.FC<{ t: number; fall: number; flower?: boolean; leg3?:
     <group>
       <Baked g={crane} />
       {/* the rope: strand after strand lets go */}
-      {!cut ? <><Cord a={hook} b={[lerp(hook[0], TOP[0], 0.42), lerp(hook[1], TOP[1], 0.42), lerp(hook[2], 0, 0.42)]} r={0.026} /><Cord a={[lerp(hook[0], TOP[0], 0.58), lerp(hook[1], TOP[1], 0.58), 0]} b={TOP} r={0.026} />{[0, 1, 2].map((i) => { const gone = [fall > 0, fall > 0.42, false][i], f = (u: number): V3 => [lerp(hook[0], TOP[0], u) + 0.014 * Math.cos(i * 2.1), lerp(hook[1], TOP[1], u), lerp(hook[2], 0, u) + 0.014 * Math.sin(i * 2.1)]; return gone ? null : <Cord key={i} a={f(0.4)} b={f(0.6)} r={0.0085} />; })}<Fray at={[lerp(hook[0], TOP[0], 0.42), lerp(hook[1], TOP[1], 0.42), 0]} k={0.5 + 0.5 * clamp01(fall + 1)} t={t} /><Fray at={[lerp(hook[0], TOP[0], 0.58), lerp(hook[1], TOP[1], 0.58), 0]} up={-1} k={0.5 + 0.5 * clamp01(fall + 1)} t={t + 3} /></>
+      {!rope ? null : !cut ? <><Cord a={hook} b={[lerp(hook[0], TOP[0], 0.42), lerp(hook[1], TOP[1], 0.42), lerp(hook[2], 0, 0.42)]} r={0.026} /><Cord a={[lerp(hook[0], TOP[0], 0.58), lerp(hook[1], TOP[1], 0.58), 0]} b={TOP} r={0.026} />{[0, 1, 2].map((i) => { const gone = [fall > 0, fall > 0.42, false][i], f = (u: number): V3 => [lerp(hook[0], TOP[0], u) + 0.014 * Math.cos(i * 2.1), lerp(hook[1], TOP[1], u), lerp(hook[2], 0, u) + 0.014 * Math.sin(i * 2.1)]; return gone ? null : <Cord key={i} a={f(0.4)} b={f(0.6)} r={0.0085} />; })}<Fray at={[lerp(hook[0], TOP[0], 0.42), lerp(hook[1], TOP[1], 0.42), 0]} k={0.5 + 0.5 * clamp01(fall + 1)} t={t} /><Fray at={[lerp(hook[0], TOP[0], 0.58), lerp(hook[1], TOP[1], 0.58), 0]} up={-1} k={0.5 + 0.5 * clamp01(fall + 1)} t={t + 3} /></>
         : (() => { const L = 0.75, q: V3[] = [TOP]; for (let i = 1; i <= 7; i++) { const w = 1.3 * Math.exp(-whip * 1.4) * Math.sin(whip * 9 - i * 0.55) + 0.05 * Math.sin(t * 2 - i * 0.3); q.push([q[i - 1][0] + (L / 7) * Math.sin(w), q[i - 1][1] - (L / 7) * Math.cos(w), 0]); } return <>{q.slice(1).map((z, i) => <Cord key={i} a={q[i]} b={z} r={0.024} />)}<Fray at={q[7]} up={-1} k={1} t={t} /></>; })()}
       {up && <group position={p} rotation={r} scale={[1, 1, 1]}>
         {([[-0.6, 0.35], [0.6, 0.35], [-0.5, -0.8], [0.35, -0.4]] as [number, number][]).map(([x, z], i) => <Cord key={i} a={[x, LIDY + 0.06, z]} b={[0, 1.42 - (cut ? 0.28 * smooth(whip / 0.3) : 0), -0.12]} r={0.016} />)}
@@ -692,7 +692,7 @@ export const Den: React.FC<{ t: number; wave?: number; nan?: React.ReactNode; ch
       <Baked g={denOut} cast={false} /><Cottage t={t} at={DEN_C} s={DEN_S} ry={-0.06} nan={nan ?? children2} near />
       <Baked g={denRoom} two />{bar && <Baked g={denBar} />}
       {([[-1.12, 1.6, 0.36, 0, 0.05], [-1.62, 1.42, 0.32, 1, -0.07], [-1.55, 1.92, 0.34, 2, 0.06], [1.42, 1.18, 0.34, 3, -0.06]] as [number, number, number, number, number][]).map(([x, y, s, i, r]) => <mesh key={i} geometry={sheetG[i]} material={drawings()} position={[x, y, RZ + 0.03]} rotation={[0, 0, r]} scale={[s, s, 1]} castShadow receiveShadow />)}
-      <mesh geometry={shaftG()} material={ADDV()} renderOrder={57} />
+      {bar && <mesh geometry={shaftG()} material={ADDV()} renderOrder={57} />}
       {children}
       <Puffs glow max={40} list={[...Array.from({ length: 32 }).map((_, i) => { const u = (t * 0.03 * (0.6 + hash(i)) + hash(i * 3)) % 1; return { p: [1.7 * (hash(i + 1) - 0.55) + 0.06 * Math.sin(t * 0.7 + i), 2.0 - 1.8 * u, -1.35 + 2.1 * hash(i + 6)] as V3, s: 0.008 + 0.009 * hash(i + 2), o: 0.7 * Math.sin(PI * u), c: "#ffe9b8" }; }), { p: [DEN_NAN[0], DEN_NAN[1], DEN_NAN[2] + 0.4] as V3, s: 1.25 + 0.25 * wave * Math.sin(t * 9), o: 0.28 + 0.25 * wave, c: "#ffb050" }]} />
     </>

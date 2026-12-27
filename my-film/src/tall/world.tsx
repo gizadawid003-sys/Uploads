@@ -407,12 +407,12 @@ const marqueeM = lazy(() => { const map = canvasTex(1024, 330, (x) => { x.fillSt
       vec3 bg=mix(vec3(0.050,0.018,0.060),vec3(0.34,0.050,0.050),l*(0.55+0.45*vU.y)); bg=mix(bg,vec3(0.02,0.24,0.09),gr); vec3 tx=mix(vec3(0.20,0.15,0.17),vec3(1.75,1.22,0.58),l); tx=mix(tx,vec3(0.5,2.1,0.9),gr); vec3 c=mix(bg,tx,a); gl_FragColor=vec4(c,1.0); ${OUTC} }` }); });
 export const BULB_X = [0, 1, 2, 3, 4].map((i) => 0.62 - 0.06 - 0.34 + 0.17 * i);
 /** origin = foot of the post. Everything readable stands to the left of it, over the head of whoever is being measured */
-const HeightSign: React.FC<{ t: number; bulbs: number; ding?: number }> = ({ t, bulbs, ding = -1 }) => {
+const HeightSign: React.FC<{ t: number; bulbs: number; ding?: number; dingK?: number }> = ({ t, bulbs, ding = -1, dingK = 1 }) => {
   const G = signG(), M = useMemo(() => ({
     face: new THREE.MeshStandardMaterial({ map: handT(), roughness: 0.55 }), plank: new THREE.MeshStandardMaterial({ map: plankT(), roughness: 0.6 }), brass: new THREE.MeshPhysicalMaterial({ color: "#ffbe4a", metalness: 0.9, roughness: 0.22, envMapIntensity: 1.6, side: THREE.DoubleSide }),
     neon: new THREE.MeshBasicMaterial({ color: "#ff3020" }), core: new THREE.MeshBasicMaterial({ color: "#ff8080" }), glass: Array.from({ length: 5 }, () => new THREE.MeshPhysicalMaterial({ color: "#4a3f48", roughness: 0.08, clearcoat: 1, emissive: "#ffb050", emissiveIntensity: 0 })), wire: new THREE.MeshBasicMaterial({ color: "#1c1418" }),
   }), []);
-  const g = ding < 0 ? 0 : smooth(ding / 0.05) * (1 - smooth((ding - 1.0) / 0.45)) * (0.82 + 0.18 * Math.cos(ding * 15)), sw = ding < 0 ? 0 : ring(ding, 3.4, 3.2), pop = ding < 0 ? 0 : ring(ding, 4.2, 5);
+  const g = ding < 0 ? 0 : dingK * smooth(ding / 0.05) * (1 - smooth((ding - (dingK < 1 ? 0.25 : 1.0)) / 0.45)) * (0.82 + 0.18 * Math.cos(ding * 15)), sw = ding < 0 ? 0 : ring(ding, 3.4, 3.2), pop = ding < 0 ? 0 : ring(ding, 4.2, 5);
   const buzz = 1 + 0.05 * Math.sin(t * 47) * Math.sin(t * 9.1), col = new THREE.Color(0.92 * buzz, 0.002, 0.030).lerp(new THREE.Color(0.02, 0.80, 0.16), g); M.neon.color.copy(col); M.core.color.setRGB(1.25, 0.20, 0.24).lerp(new THREE.Color(0.45, 1.15, 0.62), g);
   const lit = [0, 1, 2, 3, 4].map((i) => clamp01(bulbs - i)); lit.forEach((b, i) => { M.glass[i].emissiveIntensity = (3.4 - 1.6 * g) * b * (0.95 + 0.05 * Math.sin(t * 8 + i * 2)); M.glass[i].emissive.set(g > 0.5 ? "#8dffb0" : "#ffb458"); M.glass[i].color.set("#4a3f48").lerp(C("#ffdca0"), b); });
   const mq = marqueeM(); useLayoutEffect(() => { mq.uniforms.on.value = bulbs; mq.uniforms.gr.value = g * 0.75; });
@@ -439,7 +439,7 @@ const HeightSign: React.FC<{ t: number; bulbs: number; ding?: number }> = ({ t, 
       <group position={[0.2, 1.595, -0.02]} rotation={[0, 0, 0.75 * (ding < 0 ? 0 : ring(ding, 2.6, 2.2))]}><mesh geometry={G.bell} material={M.brass} position={[0, -0.125, 0]} castShadow /><mesh geometry={BALLS} material={M.wire} position={[0.05 * (ding < 0 ? 0 : ring(ding, 2.6, 2.0)), -0.13, 0]} scale={0.017} /></group>
       <Glows list={[...lit.map((b, i) => ({ p: [-0.40 + 0.17 * i, by + 0.03, 0.05] as V3, s: 0.24, c: g > 0.5 ? "#6dff9a" : "#ffa040", k: 0.42 * b })), ...[-0.98, -0.80, -0.62, -0.44, -0.26, -0.08, 0.1].map((x) => ({ p: [x, LINE_Y, 0.08] as V3, s: 0.34, c: g > 0.4 ? "#10ff60" : "#ff0014", k: g > 0.4 ? 0.20 : 0.50 }))]} />
       <pointLight position={[-0.32, LINE_Y - 0.03, 0.30]} color={g > 0.4 ? "#3cff88" : "#ff4a30"} intensity={0.34 + 0.12 * g} distance={2.2} decay={1.8} />
-      {g > 0 && [0, 1, 2].map((i) => { const u = clamp01((ding - i * 0.09) / 0.5); return u <= 0 || u >= 1 ? null : <mesh key={i} position={[0.2, 1.5, 0.05]} scale={0.10 + 0.32 * u}><torusGeometry args={[1, 0.045 * (1 - u), 6, 40]} /><meshBasicMaterial color={C("#baffcf", 1.6)} transparent opacity={0.75 * (1 - u)} depthWrite={false} /></mesh>; })}
+      {g > 0 && dingK === 1 && [0, 1, 2].map((i) => { const u = clamp01((ding - i * 0.09) / 0.5); return u <= 0 || u >= 1 ? null : <mesh key={i} position={[0.2, 1.5, 0.05]} scale={0.10 + 0.32 * u}><torusGeometry args={[1, 0.045 * (1 - u), 6, 40]} /><meshBasicMaterial color={C("#baffcf", 1.6)} transparent opacity={0.75 * (1 - u)} depthWrite={false} /></mesh>; })}
     </group>
   );
 };
@@ -507,10 +507,10 @@ const fairMotes = lazy(() => { const o = lampsObj([...motes(54, [-0.4, 1.4, -1.1
 
 const FLOSS = (t: number) => [[-3.0, 0.7, -3.6, 2.3], [-1.0, 0.45, -4.0, 2.0], [1.2, 0.6, -3.9, 2.3], [3.0, 0.8, -4.4, 2.6], [-1.9, 1.2, -7.4, 3.4], [1.9, 1.1, -7.9, 3.4]].map((q, i) => ({ p: [q[0] + 0.3 * Math.sin(t * 0.25 + i * 2), q[1], q[2]] as V3, s: q[3], c: i % 2 ? "#ff6a9a" : "#ff9a6a", k: 0.10 }));
 /** the funfair. `focus`/`span`: middle and half-width of the area with crisp shadows (shrink it for close shots of tiny people) */
-export const Fair: React.FC<{ t: number; bulbs?: number; ding?: number; wet?: number; focus?: V3; span?: number; crowd?: boolean; litter?: boolean; mirror?: boolean; light?: number; children?: React.ReactNode }> = ({ t, bulbs = 5, ding, wet = 1, focus = [-0.3, 0.4, 0.1], span = 2.6, crowd = true, litter: lit = true, mirror = true, light = 1, children }) => (
+export const Fair: React.FC<{ t: number; bulbs?: number; ding?: number; dingK?: number; wet?: number; focus?: V3; span?: number; crowd?: boolean; litter?: boolean; mirror?: boolean; light?: number; children?: React.ReactNode }> = ({ t, bulbs = 5, ding, dingK = 1, wet = 1, focus = [-0.3, 0.4, 0.1], span = 2.6, crowd = true, litter: lit = true, mirror = true, light = 1, children }) => (
   <>
     <NightSky /><Lights at={focus} size={span} k={light} /><Skyline t={t} /><primitive object={fairground()} dispose={null} /><primitive object={fairMotes()} dispose={null} /><Glows list={FLOSS(t)} order={10} />
-    {crowd && <Crowd t={t} />}<Balloons t={t} /><HeightSign t={t} bulbs={bulbs} ding={ding} /><Ground t={t} wet={wet} litter={lit} mirror={mirror} />
+    {crowd && <Crowd t={t} />}<Balloons t={t} /><HeightSign t={t} bulbs={bulbs} ding={ding} dingK={dingK} /><Ground t={t} wet={wet} litter={lit} mirror={mirror} />
     {children}
   </>
 );
