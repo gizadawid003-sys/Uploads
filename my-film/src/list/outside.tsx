@@ -617,7 +617,7 @@ const catMat = (() => { const all = new Map<string, THREE.MeshLambertMaterial>()
           vec2 e=(vec2(abs(q.x)-0.43,q.y-0.08))/vec2(0.285,0.33); float le=length(e), aa=max(fwidth(le),0.004); if(le<1.12){ vec3 ir=vI.y<0.5?vec3(0.36,0.66,0.16):vI.y<1.5?vec3(0.95,0.68,0.10):vI.y<2.5?vec3(0.16,0.50,0.86):vec3(0.85,0.40,0.08); ir*=0.72+0.5*smoothstep(0.7,-0.7,e.y); float pu=length(e/vec2(0.56,0.70)); ir=mix(vec3(0.012,0.010,0.016),ir,smoothstep(1.0-aa*2.0,1.0+aa*2.0,pu)); vec2 g=vec2(e.x*sign(q.x)+0.28,e.y-0.34); float hl=smoothstep(0.26+aa,0.26-aa,length(g))+0.7*smoothstep(0.12+aa,0.12-aa,length(g-vec2(0.52,-0.62)));
             vec3 ey=mix(ir,vec3(0.015,0.012,0.02),smoothstep(0.86-aa,0.86+aa,le)); ey=mix(ey,vec3(1.0),clamp(hl,0.0,1.0)); float lid=mix(1.2,-0.75,bl)+0.25*abs(e.x)*bl; ey=mix(ey,coat*0.8,smoothstep(lid-aa,lid+aa,e.y)); ey=mix(ey,vec3(0.02),bl*smoothstep(0.10+aa,0.10,abs(e.y-lid))); C=mix(ey,C,smoothstep(1.02-aa,1.02+aa,le)); shine=0.6*step(le,1.0); }
           vec2 m=q-vec2(0.0,-0.27); C=mix(C,vec3(0.86,0.30,0.32),smoothstep(1.1,0.85,length(m/vec2(0.11,0.075)))); vec2 w=vec2(abs(q.x)-0.12,q.y+0.40); float wl=abs(length(w)-0.12); C=mix(C,vec3(0.10,0.05,0.05),smoothstep(0.045,0.02,wl)*step(w.y,0.0)*(1.0-uMew));
-          float mw=uMew*(0.55+0.45*sin(uT*5.0+sd*50.0)); if(mw>0.02){ float r=length((q-vec2(0.0,-0.58))/vec2(0.17,0.24)/mw); C=mix(C,mix(vec3(0.75,0.22,0.24),vec3(0.16,0.02,0.03),smoothstep(-0.75,-0.45,q.y)),smoothstep(1.05,0.95,r)); } }
+          float mw=uMew*mix(0.80+0.20*sin(uT*5.0+sd*50.0),1.45,catBig); if(mw>0.02){ float r=length((q-vec2(0.0,-0.58))/vec2(0.17,0.24)/mw); C=mix(C,mix(vec3(0.75,0.22,0.24),vec3(0.16,0.02,0.03),smoothstep(-0.75,-0.45,q.y)),smoothstep(1.05,0.95,r)); } }
       }
       diffuseColor.rgb*=C;`).replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=C*uSelf;").replace("#include <opaque_fragment>", `
       { vec3 Vw=normalize(cameraPosition-vWp), Nw=normalize(vWn); float nv=clamp(dot(Nw,Vw),0.0,1.0); if(catBig>0.5) outgoingLight=mix(outgoingLight,vec3(0.40,0.60,0.80),0.10); outgoingLight+=(C*0.9+0.05)*pow(1.0-nv,2.4)*(0.55+0.45*Nw.y)*0.7*(1.0-shine)+shine*0.10*vec3(0.7,0.85,1.0); }
@@ -728,18 +728,19 @@ export const Doorway: React.FC<{ t: number; open: number; children?: React.React
 const cloudM = once(() => new THREE.ShaderMaterial({ uniforms: U, vertexShader: `${NOISE} varying vec3 vN,vP; varying float vF,vY; float s3(vec3 p){ return sin(p.x)*sin(p.y+1.3)*sin(p.z+2.1); }
   void main(){ vec4 c=instanceMatrix*vec4(position,1.0); float R=length(instanceMatrix[0].xyz); vec3 n=normalize(mat3(instanceMatrix)*normal), q=c.xyz*(2.6/R); float d=0.10*abs(s3(q*1.3+uT0()))+0.0; c.xyz+=n*R*(0.20*s3(q*1.1)+0.11*s3(q*2.7+2.0)+0.045*s3(q*6.1+4.0)); vN=n; vY=position.y; vP=(modelMatrix*c).xyz; vF=R; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.0); }`.replace("float d=0.10*abs(s3(q*1.3+uT0()))+0.0; ", ""),
   fragmentShader: `${UNI} ${NOISE} varying vec3 vN,vP; varying float vF,vY; float f2(vec3 p){ return 0.5*(wn(p.xy+p.z*0.7)+wn(p.zy+p.x*0.8+4.0)); } float b3(vec3 p){ return (wn(p.xy+p.z)+wn(p.zy*1.1+p.x+4.0)+wn(p.xz+p.y*1.2+8.0))/3.0; }
-  void main(){ vec3 V=normalize(cameraPosition-vP), L=normalize(vec3(-0.86,0.50,-0.06)); float s=2.4/vF; vec3 q=vP*s, e=vec3(0.22,0.0,0.0); float b0=b3(q); vec3 g=vec3(b3(q+e.xyy)-b0,b3(q+e.yxy)-b0,b3(q+e.yyx)-b0); vec3 q2=q*3.1; float d0=f2(q2); vec3 g2=vec3(f2(q2+e.xyy)-d0,f2(q2+e.yxy)-d0,f2(q2+e.yyx)-d0); vec3 N=normalize(normalize(vN)-g*2.6-g2*0.9); float nv=clamp(dot(N,V),0.0,1.0), l=clamp(dot(N,L)*0.72+0.24,0.0,1.0); l=l*l*(3.0-2.0*l); l*=0.45+0.55*smoothstep(-0.35,0.55,vY+0.5*(b0-0.5)); float dist=length(cameraPosition-vP), low=smoothstep(-3.6,-1.2,vP.y-dist*0.008);
-    vec3 c=mix(vec3(0.13,0.24,0.56),vec3(0.84,0.71,0.56),l*(0.25+0.75*low)); c=mix(c,vec3(0.86,0.56,0.44),0.42*smoothstep(0.35,0.6,l)*(1.0-smoothstep(0.6,0.85,l))); c*=0.90+0.22*b0; c+=vec3(0.16,0.15,0.13)*pow(1.0-nv,3.0)*(0.3+0.7*l); vec3 sk=sky0(normalize(vec3(-V.x,0.03,-V.z))); c=mix(c,sk*0.96,1.0-exp(-pow(dist*0.0085,1.7)));
+  void main(){ vec3 V=normalize(cameraPosition-vP), L=normalize(vec3(-0.86,0.50,-0.06)); float s=2.4/vF; vec3 q=vP*s, e=vec3(0.22,0.0,0.0); float b0=b3(q); vec3 g=vec3(b3(q+e.xyy)-b0,b3(q+e.yxy)-b0,b3(q+e.yyx)-b0); vec3 q2=q*3.1; float d0=f2(q2); vec3 g2=vec3(f2(q2+e.xyy)-d0,f2(q2+e.yxy)-d0,f2(q2+e.yyx)-d0); vec3 N=normalize(normalize(vN)-g*1.15-g2*0.22); float nv=clamp(dot(N,V),0.0,1.0), l=clamp(dot(N,L)*0.60+0.44,0.0,1.0); l=l*l*(3.0-2.0*l); l*=0.55+0.45*smoothstep(-0.45,0.45,vY+0.4*(b0-0.5)); float dist=length(cameraPosition-vP), low=smoothstep(-3.6,-1.2,vP.y-dist*0.008);
+    vec3 c=mix(vec3(0.55,0.57,0.68),vec3(0.97,0.88,0.74),l*(0.40+0.60*low)); c=mix(c,vec3(0.92,0.70,0.58),0.30*smoothstep(0.30,0.55,l)*(1.0-smoothstep(0.55,0.85,l))); c*=0.95+0.10*b0; c=mix(c,vec3(0.86,0.81,0.76),0.80*pow(1.0-nv,1.7)); vec3 sk=sky0(normalize(vec3(-V.x,0.03,-V.z))); c=mix(c,sk*0.96,1.0-exp(-pow(dist*0.0085,1.7)));
     gl_FragColor=vec4(c,1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }` }));
-const icoG = [5, 3, 2].map((d) => { const g = lump(0, 0, d); return g; });
+const icoG = [7, 4, 2].map((d) => { const g = lump(0, 0, d); return g; });
 type Cl = { p: V3; s: V3; r: number };
 const gapAt = (x: number, z: number) => Math.sin(x * 0.42 + 1.2) * Math.sin(z * 0.38 + 0.4) + 0.5 * Math.sin(x * 0.17 - z * 0.23 + 2);
 const CLOUDS = once(() => { const L: Cl[] = []; let i = 0;
   for (let j = 0; j < 15; j++) { const a = (j / 15) * TAU + 0.2 * hash(j), r = 1.45 + 0.55 * hash(j + 4); L.push({ p: [r * Math.sin(a), -2.42 - 0.12 * hash(j * 3), r * Math.cos(a)], s: [0.62, 0.44, 0.6], r: j }); }
-  for (let ring0 = 2.7; ring0 < 74; ring0 *= 1.135) { const n = Math.round(Math.min(30, 13 + ring0 * 0.6)); for (let j = 0; j < n; j++) { i++; const h = (k: number) => hash(i * 4.3 + k), a = ((j + 0.7 * h(1)) / n) * TAU, r = ring0 * (0.94 + 0.16 * h(2)), x = r * Math.sin(a), z = r * Math.cos(a), s = (ring0 * TAU / n) * (0.50 + 0.24 * h(3)); if (r < 34 && gapAt(x, z) > 0.42) continue; const hump = 0.5 * s * h(4) + 0.10 * r * Math.max(0, Math.sin(a * 3 + r * 0.12)) * smooth((r - 9) / 20); L.push({ p: [x, -2.5 - 0.42 * s + hump * 0.8, z], s: [s, s * (0.62 + 0.24 * h(5)), s], r: h(6) * 6 }); } }
+  for (let j = 0; j < 9; j++) { const a = (j / 9) * TAU + 0.3 * hash(j + 9), r = 0.55 + 0.35 * hash(j * 7); L.push({ p: [r * Math.sin(a), -2.62 - 0.1 * hash(j * 3), r * Math.cos(a)], s: [0.6, 0.46, 0.58], r: j + 20 }); }
+  for (let ring0 = 2.7; ring0 < 74; ring0 *= 1.135) { const n = Math.round(Math.min(30, 13 + ring0 * 0.6)); for (let j = 0; j < n; j++) { i++; const h = (k: number) => hash(i * 4.3 + k), a = ((j + 0.7 * h(1)) / n) * TAU, r = ring0 * (0.94 + 0.16 * h(2)), x = r * Math.sin(a), z = r * Math.cos(a), s = (ring0 * TAU / n) * (0.50 + 0.24 * h(3)); if (r < 34 && r > 3.4 && gapAt(x, z) > 0.30) continue; const hump = 0.5 * s * h(4) + 0.10 * r * Math.max(0, Math.sin(a * 3 + r * 0.12)) * smooth((r - 9) / 20); L.push({ p: [x, -2.5 - 0.42 * s + hump * 0.8, z], s: [s, s * (0.62 + 0.24 * h(5)), s], r: h(6) * 6 }); } }
   for (let k = 0; k < 8; k++) { const a = PI + (k - 3.5) * 0.36 + 0.1 * hash(k), R = 24 + 22 * hash(k * 3 + 1), H = 5 + 7 * hash(k * 5 + 2); for (let j = 0; j < 13; j++) { const u = j / 12, w = (1 - u) ** 0.7; L.push({ p: [R * Math.sin(a) + (hash(k * 9 + j) - 0.5) * 9 * w, -3 + H * u * 1.05, R * Math.cos(a) + (hash(k * 7 + j * 3) - 0.5) * 5 * w], s: [2.0 + 2.1 * w * (0.6 + 0.6 * hash(j + k)), 1.8 + 1.4 * w, 2.0 + 1.6 * w], r: j }); } }
   return L; });
 const villageG = mold((m) => {
@@ -756,7 +757,7 @@ const SKYDAY: Mood = { ...DAY, zen: "#1f6fd8", mid: "#6fb4f2", hor: "#dcecf2", f
 export const CloudTop: React.FC<{ t: number; k?: number; children?: React.ReactNode }> = ({ t, k = 1, children }) => {
   const L = CLOUDS(), k1 = Math.max(0, k);
   const lay = (lod: number): Fill => (set) => { L.forEach((c, i) => { const r = Math.hypot(c.p[0], c.p[2]), l = r < 7 ? 0 : r < 22 ? 1 : 2; if (l !== lod) return; const near = Math.exp(-(((r - 1.6) / 1.5) ** 2)), q = 1 - 0.62 * near * (1 - k1), dr = r > 7 ? 0.05 * t : 0; set(tf([c.p[0] * q + dr, c.p[1] + 0.05 * Math.sin(t * 0.8 + i) * (r < 7 ? 1 : 0.3) + 0.28 * near * (k1 - 1), c.p[2] * q], c.s, [0, c.r + 0.02 * t, 0]), NOA, NOA); }); };
-  const birds: { m: M4; a: number[] }[] = []; for (let i = 0; i < 9; i++) { const a = t * 0.55 + i * 0.7 + 0.2 * Math.sin(i * 5), r = 3.0 + 1.0 * hash(i), y = -0.7 + 1.9 * hash(i * 3) + 0.15 * Math.sin(t * 2 + i); birds.push({ m: tf([r * Math.sin(a), y, r * Math.cos(a)], 0.9, [0, a + PI / 2, -0.35]), a: [0, t * 13 + i * 2, 1, 0] }); }
+  const birds: { m: M4; a: number[] }[] = []; for (let i = 0; i < 11; i++) { const a = t * 0.55 + i * 0.57 + 0.2 * Math.sin(i * 5), r = 2.3 + 1.0 * hash(i), y = -1.3 + 1.6 * hash(i * 3) + 0.15 * Math.sin(t * 2 + i); birds.push({ m: tf([r * Math.sin(a), y, r * Math.cos(a)], 0.42, [0, a + PI / 2, -0.35]), a: [0, t * 17 + i * 2, 1, 0] }); }
   for (let i = 0; i < 13; i++) { const s = i ? (i % 2 ? 1 : -1) : 0, j = Math.ceil(i / 2); birds.push({ m: tf([-9 + t * 1.1 + s * j * 0.62 - 0 * j, 2.4 + 0.08 * Math.sin(t * 3 + i), -14 + j * 0.5], 2.2, [0, 2.4, 0]), a: [0, t * 7 + i * 0.6, 1, 0] }); }
   return (
     <>
@@ -765,7 +766,7 @@ export const CloudTop: React.FC<{ t: number; k?: number; children?: React.ReactN
       {[0, 1, 2].map((l) => <Many key={l} g={icoG[l]} mat={cloudM()} max={900} cast={false} fill={lay(l)} />)}
       <Toys g={birdG()} max={24} fill={(set) => { for (const b of birds) set(b.m, b.a, NOA); }} />
       <group position={[-5.2, 1.6 + 0.12 * Math.sin(t * 0.7), -15]} rotation={[0, 0.3, 0.05 * Math.sin(t * 0.9)]}><Baked g={balloonG} two cast={false} /></group>
-      <Puffs max={40} list={Array.from({ length: 34 }).map((_, i) => { const a = i * 2.4 + 0.03 * t, r = i < 14 ? 1.75 + 0.5 * hash(i) : 4 + 9 * hash(i * 3), q = i < 14 ? lerp(0.45, 1, clamp01(k1)) : 1; return { p: [r * q * Math.sin(a), (i < 14 ? -2.15 : -2.3) + 0.25 * hash(i * 5), r * q * Math.cos(a)] as V3, s: i < 14 ? 0.55 : 1 + 1.2 * hash(i), o: 0.34, c: "#eee6dc", r: i }; })} />
+      <Puffs max={70} list={Array.from({ length: 60 }).map((_, i) => { const w = i < 22, a = i * 2.4 + 0.03 * t, r = w ? 1.6 + 0.6 * hash(i) : 3 + 11 * hash(i * 3), q = w ? lerp(0.45, 1, clamp01(k1)) : 1; return { p: [r * q * Math.sin(a), (w ? -2.42 : -2.2) + 0.2 * hash(i * 5), r * q * Math.cos(a)] as V3, s: w ? 0.55 : 1.1 + 1.4 * hash(i), o: w ? 0.45 : 0.42, c: "#f2eadd", r: i }; })} />
       {children}
     </>
   );
@@ -807,3 +808,32 @@ export const RoofTop: React.FC<{ t: number; a: number; r?: number; children?: Re
     </>
   );
 };
+
+/* ================================================================ Nan's front door, from her garden (Lemon is dragged out of it) ================================================================ */
+const frontG = mold((m) => {
+  const W0 = "#eadbbd", T = "#e8e0d0"; m.at(ID);
+  for (const s of [-1, 1]) { m.add(CUBE, tf([s * 1.65, 1.6, -0.1], [2.3, 3.2, 0.2]), W0, 1, 3 + s); m.add(bev(2.06, 0.34, 0.12, 0.03), tf([s * 1.66, 0.15, 0.03]), STONE, 5, 3 + s); m.add(bev(0.12, 2.08, 0.2, 0.02), tf([s * 0.555, 1.02, 0.0]), T); }
+  m.add(CUBE, tf([0, 2.62, -0.1], [1.0, 1.16, 0.2]), W0, 1, 5); m.add(bev(1.24, 0.12, 0.2, 0.02), tf([0, 2.06, 0]), T); m.add(bev(1.34, 0.1, 0.52, 0.03), tf([0, 0.02, 0.2]), STONE, 5, 2);
+  for (const s of [-1, 1]) windowAt(m, s * 1.66, 1.42, 0.62, 0.86, 0, 2, { lod: 0, trim: T, shut: "#3f7d74", box: true });
+  // the little porch, its brackets, a lantern
+  roof(m, tf([0, 2.34, 0.16]), { L: 1.8, span: 0.8, rise: 0.46, over: 0.12, sag: 0.03, nu: 12, nv: 7 }, "#c4613b", 7, true, OAK); for (const s of [-1, 1]) { m.bar([s * 0.74, 1.82, 0.03], [s * 0.74, 2.3, 0.42], 0.032, OAK); m.bar([s * 0.74, 2.3, 0.0], [s * 0.74, 2.3, 0.5], 0.032, OAK); }
+  // roses climbing up both sides
+  for (const s of [-1, 1]) for (let i = 0; i < 15; i++) { const u = i / 14, x = s * (0.86 + 0.09 * Math.sin(u * 9 + s) + 0.05 * hash(i)), y = 0.2 + 1.9 * u; m.add(BUSHLET[i % 3], tf([x, y, 0.09], [0.13, 0.13, 0.09]), ["#5b9446", "#4f8a4c", "#77a848"][i % 3], 7, 0, 0.9); for (let j = 0; j < 3; j++) m.add(BEAD, tf([x + 0.2 * (hash(i * 3 + j) - 0.5), y + 0.2 * (hash(i * 5 + j) - 0.5), 0.17 + 0.03 * hash(j + i)], 0.034 + 0.014 * hash(i + j * 3)), ["#e8485a", "#f07a8a", "#e8c8c0"][(i + j) % 3], 0, 0, 0.9 + 0.25 * hash(i + j)); }
+  // path, lawn, beds
+  m.add(grid(1, 1, (u, v) => [lerp(-0.62, 0.62, u), 0.024, lerp(8, 0.4, v)]), ID, "#c9a184", 5, 9); m.add(grid(1, 1, (u, v) => [lerp(-12, 12, u), 0.004, lerp(12, -8, v)]), ID, "#7f9f4e", 3);
+  for (const s of [-1, 1]) for (let i = 0; i < 30; i++) { const x = s * (0.8 + 1.9 * hash(i * 2 + s)), z = 0.24 + 0.5 * hash(i * 3 + 5), h = 0.14 + 0.24 * hash(i); tuft(m, [x, h * 0.5, z], 0.1, 7, i, 0.13); m.add(BEAD, tf([x, 0.06 + h, z], 0.042), FLOWERS[i % 5]); m.add(SPECK, tf([x, 0.075 + h, z + 0.03], 0.024), "#f2b03c"); }
+  for (const s of [-1, 1]) for (let i = 0; i < 22; i++) { const z = 1.0 + 0.3 * i, x = s * (0.74 + 0.05 * hash(i)); m.add(bev(0.16, 0.12, 0.27, 0.03), tf([x, 0.03, z], 1, [0, 0.1 * (hash(i) - 0.5), 0]), "#b9a994", 5, i); if (i % 3 === 0) { tuft(m, [x + s * 0.2, 0.06, z], 0.09, 7, i + 40, 0.12); m.add(BEAD, tf([x + s * 0.2, 0.2, z], 0.04), FLOWERS[(i + 2) % 5]); } }
+  // the far end of the hall: the kitchen, bright
+  m.add(CUBE, tf([0, 1.4, -4.66], [2, 2.8, 0.1]), "#8a7a58", 12, 1, 0.8); m.add(CUBE, tf([0.12, 0.98, -4.6], [0.8, 1.96, 0.02]), "#ffd9a0", 12, 2, 2.2);
+});
+/** her front door from the garden path, facing +z: door hole x -0.5..0.5, y 0.03..2.0 at z = 0, the hall behind it, path along +z. Camera about [0, 1.3, 4.3] */
+export const FrontDoor: React.FC<{ t: number; children?: React.ReactNode }> = ({ t, children }) => (
+  <>
+    <Light t={t} m={DAY} lit={0} size={3.2} at={[0, 0.8, 1.0]} inI={0.3} />
+    <Baked g={frontG} two /><group rotation={[0, PI, 0]}><Baked g={hallG} two cast={false} order={-4} /><group position={[-0.5, 0.03, 0.075]} rotation={[0, -1.72 - 0.03 * Math.sin(t * 31), 0]}><Baked g={doorG} cast={false} /></group></group>
+    <Puffs glow max={16} list={Array.from({ length: 14 }).map((_, i) => ({ p: [(hash(i * 3) - 0.5) * 2 + 0.2 * Math.sin(t * 0.7 + i), 0.4 + 1.8 * hash(i * 5) + 0.1 * Math.sin(t + i * 2), 0.6 + 1.8 * hash(i * 7)] as V3, s: 0.014 + 0.01 * hash(i), o: 0.7, c: "#ffe9b0" }))} />
+    {children}
+  </>
+);
+export { Puffs as AirPuffs };
+export const LAMPPOST: V3 = POSTS[1];

@@ -369,20 +369,20 @@ const snailBody = (hp: V3, len: number, ph: number, amp: number) => {
   const N = g.attributes.normal as THREE.BufferAttribute; for (let i = 0; i <= nu; i++) { const a = i * (nv + 1), b = a + nv, n = V(N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)).normalize(); N.setXYZ(a, n.x, n.y, n.z); N.setXYZ(b, n.x, n.y, n.z); }
   return g;
 };
-export type SnailPipP = { t: number; at: V3; up?: V3; heading?: number; s?: number; move?: number; ghost?: number; tint?: number; tache?: number; tie?: number; look?: N2; open?: number; round?: number; smile?: number; brow?: number; worry?: number; blink?: number; blinks?: boolean; sad?: number; wide?: number; tear?: number; wet?: number; stretch?: number; face?: V3; turn?: number; nod?: number; tilt?: number; roll?: number; hop?: number; squash?: number; pup?: number };
+export type SnailPipP = { t: number; at: V3; up?: V3; heading?: number; s?: number; move?: number; ghost?: number; tint?: number; tache?: number; tie?: number; look?: N2; open?: number; round?: number; smile?: number; brow?: number; worry?: number; blink?: number; blinks?: boolean; sad?: number; wide?: number; tear?: number; wet?: number; stretch?: number; face?: V3; faceUp?: V3; turn?: number; nod?: number; tilt?: number; roll?: number; hop?: number; squash?: number; pup?: number };
 const snailQ = (up: V3, heading: number) => { const Y = V(...up).normalize(), wall = 1 - Math.min(1, Math.abs(Y.y)), F = wall < 0.3 ? V(0, 0, 1) : V(1, 0, 0); F.addScaledVector(Y, -F.dot(Y)).normalize().applyAxisAngle(Y, heading); const X = Y.clone().cross(F), M = new THREE.Matrix4().makeBasis(X, Y, F); return { q: new THREE.Quaternion().setFromRotationMatrix(M), X, Y, F, wall }; };
 const snailHead = (up: V3, stretch: number, sad: number): V3 => { const w = smooth((1 - Math.min(1, Math.abs(V(...up).normalize().y)) - 0.2) / 0.6); return [0, lerp(0.62, 0.40, w) + 0.16 * stretch - 0.05 * sad, lerp(0.42, 0.56, w) + 0.03 * stretch]; };
 /** middle of his face in the world: aim cameras and focus here */
 export const snailFace = (at: V3, up: V3 = [0, 1, 0], heading = 0, s = 1, stretch = 0): V3 => { const p = V(...snailHead(up, stretch, 0)).applyQuaternion(snailQ(up, heading).q).multiplyScalar(SK * s); return [at[0] + p.x, at[1] + p.y, at[2] + p.z]; };
-/** `face` = world direction his face points (default: where he crawls; on the board: straight out at us). `turn/nod/tilt` = head turns in radians.
+/** `faceUp` = where the top of his head points when neither the world's up nor his path will do. `face` = world direction his face points (default: where he crawls; on the board: straight out at us). `turn/nod/tilt` = head turns in radians.
  *  ghost: the shell goes first, then tail to head, the eyes last and never completely. tint: his colour runs back in from the tail to the leaf */
-export const SnailPip: React.FC<SnailPipP> = ({ t, at, up = [0, 1, 0], heading = 0, s = 1, move = 0, ghost = 0, tint = 0, tache = 0, tie = 0, look = [0, 0], open = 0, round = 0, smile = 0.6, brow = 0, worry = 0, blink = 0, blinks = true, sad = 0, wide = 0, tear = 0, wet, stretch = 0, face, turn: tn = 0, nod = 0, tilt = 0, roll, hop = 0, squash = 1, pup = 1.16 }) => {
+export const SnailPip: React.FC<SnailPipP> = ({ t, at, up = [0, 1, 0], heading = 0, s = 1, move = 0, ghost = 0, tint = 0, tache = 0, tie = 0, look = [0, 0], open = 0, round = 0, smile = 0.6, brow = 0, worry = 0, blink = 0, blinks = true, sad = 0, wide = 0, tear = 0, wet, stretch = 0, face, faceUp, turn: tn = 0, nod = 0, tilt = 0, roll, hop = 0, squash = 1, pup = 1.16 }) => {
   const gh = ghost > 0.001 && tint < 0.999, gu = useMemo<GU>(() => ({ uGh: { value: 0 }, uTi: { value: 0 }, uInv: { value: new THREE.Matrix4() } }), []), root = useRef<THREE.Group>(null);
   const M = useMemo(() => (gh ? snailSet(gu) : snailSolid()), [gh, gu]);
   useLayoutEffect(() => { gu.uGh.value = clamp01(ghost); gu.uTi.value = clamp01(tint); if (root.current) { root.current.updateWorldMatrix(true, false); gu.uInv.value.copy(root.current.matrixWorld).invert(); } });
   const { q, X, Y, F, wall } = snailQ(up, heading), w = smooth((wall - 0.2) / 0.6), ph = (move / (SK * s)) * TAU * 1.5, br = Math.sin(t * 2.6), hp0 = snailHead(up, stretch, sad), hp: V3 = [hp0[0] + 0.012 * wobble(t, 0.8, 2), hp0[1] + 0.008 * br + 0.012 * Math.sin(ph * 0.5), hp0[2] + 0.02 * Math.sin(ph * 0.5 + 1)];
   const moving = clamp01(Math.abs(Math.sin(ph * 0.25)) + 0.35) * (move === 0 ? 0.25 : 1), len = 1 + 0.05 * Math.sin(ph * 0.5) - 0.10 * stretch - 0.12 * sad;
-  const fd = face ? V(...face).normalize() : F.clone().lerp(Y, w).normalize(), wu = Math.abs(fd.y) > 0.95 ? F.clone().multiplyScalar(-Math.sign(fd.y)) : V(0, 1, 0), hx = wu.clone().cross(fd).normalize(), hy = fd.clone().cross(hx);
+  const fd = face ? V(...face).normalize() : F.clone().lerp(Y, w).normalize(), wu = faceUp ? V(...faceUp) : Math.abs(fd.y) > 0.95 ? F.clone().multiplyScalar(-Math.sign(fd.y)) : V(0, 1, 0), hx = wu.clone().cross(fd).normalize(), hy = fd.clone().cross(hx);
   const hq = q.clone().invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(hx, hy, fd))).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(nod - 0.08 * sad * -1, tn, tilt + 0.02 * wobble(t, 0.7, 5), "YXZ")));
   const bodyKey = [...hp, len, ph].map((x) => x.toFixed(4)).join(), body = useMemo(() => snailBody(hp, len, ph, moving), [bodyKey, moving]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => body.dispose(), [body]);
@@ -489,6 +489,8 @@ export const Clive: React.FC<CliveP> = ({ t, at, ry = 0, walk = 0, sit = false, 
     </group>
   );
 };
+/** his back brush, alone: the end of the handle at the origin, bristles 0.3 m below */
+export const CliveBrush: React.FC<{ at: V3; rot?: V3; s?: number }> = ({ at, rot = [0, 0, 0], s = 1 }) => <group position={at} rotation={rot} scale={CLIVE_H * 1.02 * s}><mesh geometry={brushG()} material={clothM()} castShadow /></group>;
 /** the towel he was carrying (or that lay on the bath) falls where he vanished: a = seconds since, from = where the fold was, floor = y it lands on */
 export const CliveTowel: React.FC<{ t: number; a: number; from: V3; floor?: number; ry?: number; s?: number }> = ({ t, a, from, floor = 0, ry = 0.5, s = 1 }) => {
   const h = Math.max(0.01, from[1] - floor), hang = 0.12, T = 0.10 + Math.sqrt((2 * h) / 6.2), u = clamp01((a - hang) / (T - 0.10)), y = floor + h * (1 - u * u), land = a - hang - (T - 0.10), m = smooth((a - hang - (T - 0.10) * 0.72) / 0.26);
@@ -560,24 +562,26 @@ const lensRM = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: f
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   }` });
-export type NanLP = { t: number; at: V3; ry?: number; specs?: number; handR?: V3; handL?: V3; holdPen?: boolean | "L" | "R"; holdCloth?: React.ReactNode; clothIn?: "L" | "R"; mouth?: number; look?: N2; blink?: number; hum?: number; cross?: number; soft?: number; shock?: number; joy?: number; tears?: number; lean?: number; bow?: number; tiptoe?: number; lens?: React.ReactNode | THREE.Texture; reflect?: number; reflectNode?: React.ReactNode; socks?: boolean; s?: number; nod?: number; children?: React.ReactNode };
+export type NanLP = { t: number; at: V3; ry?: number; specs?: number; handR?: V3; handL?: V3; holdPen?: boolean | "L" | "R"; holdCloth?: React.ReactNode; clothIn?: "L" | "R"; mouth?: number; look?: N2; blink?: number; hum?: number; cross?: number; soft?: number; shock?: number; joy?: number; tears?: number; lean?: number; bow?: number; tiptoe?: number; lens?: React.ReactNode | THREE.Texture; reflect?: number; reflectNode?: React.ReactNode; socks?: boolean; s?: number; nod?: number; wink?: number; viaL?: V3; viaR?: V3; penAx?: V3; children?: React.ReactNode };
 /** world point -> glove placement in her body's space; the glove sits a little behind the target so the target itself is touched */
-const nanArm = (F: ReturnType<typeof nanFrame>, d: number, target: V3 | undefined, pen: boolean, t: number) => {
+const nanArm = (F: ReturnType<typeof nanFrame>, d: number, target: V3 | undefined, pen: boolean, t: number, via?: V3, pax?: V3) => {
   const sh: V3 = [d * 0.44, -0.03, 0.05];
   if (!target) return { d, sh, h: [d * 0.1, -0.35 + d * 0.012, 0.56 + d * 0.02] as V3, e: elbow(sh, [d * 0.1, -0.35, 0.56], [d * 0.34, -0.12, 0.08]), ax: V(0, 0, 0), tip: undefined };
   const T = V(...target).applyMatrix4(F.inv), S0 = V(...sh), dir = S0.clone().sub(T), L = dir.length(); dir.normalize();
-  const ax = pen ? dir.clone().multiplyScalar(0.55).add(V(d * 0.30, 0.55, 0)).normalize() : dir, u = 1 / F.k, h = T.clone().addScaledVector(ax, (pen ? 0.150 : 0.045) * u);
+  const ax = pen && pax ? V(...pax).transformDirection(F.inv) : pen ? dir.clone().multiplyScalar(0.55).add(V(d * 0.30, 0.55, 0)).normalize() : dir, u = 1 / F.k, h = T.clone().addScaledVector(ax, (pen ? 0.150 : 0.045) * u);
   const m = S0.clone().add(h).multiplyScalar(0.5).add(V(d * 0.16, -0.24, 0.02).multiplyScalar(clamp01(1.5 - L * 0.75))), el = Math.sqrt((m.x / 0.66) ** 2 + (m.y / 0.56) ** 2 + (m.z / 0.62) ** 2); if (el < 1) m.multiplyScalar(1 / Math.max(0.3, el));
+  if (via) m.set(...via).applyMatrix4(F.inv);
   m.y += 0.006 * Math.sin(t * 3 + d); return { d, sh, h: [h.x, h.y, h.z] as V3, e: [2 * m.x - (sh[0] + h.x) / 2, 2 * m.y - (sh[1] + h.y) / 2, 2 * m.z - (sh[2] + h.z) / 2] as V3, ax, tip: T };
 };
 /** handR / handL are WORLD points; R = her +x side (screen right when she faces us), as for Pip. With holdPen the pen's tip is exactly on the target.
+ *  wink closes her +x eye. viaL / viaR = world point an arm goes past (for hugs, close-ups). penAx = world direction from the tip of the pen to its cap.
  *  specs 0 = parked on her bun, 1 = on her nose. lens = something drawn in both lenses (radius 1, facing out). reflect = board + see-through snail in both */
-export const NanL: React.FC<NanLP> = ({ t, at, ry = 0, specs = 0, handR, handL, holdPen, holdCloth, clothIn, mouth = 0, look = [0, 0], blink, hum = 0, cross = 0, soft = 0, shock = 0, joy = 0, tears = 0, lean, bow = 0, tiptoe = 0, lens, reflect = 0, reflectNode, socks, s = 1, nod = 0, children }) => {
+export const NanL: React.FC<NanLP> = ({ t, at, ry = 0, specs = 0, handR, handL, holdPen, holdCloth, clothIn, mouth = 0, look = [0, 0], blink, hum = 0, cross = 0, soft = 0, shock = 0, joy = 0, tears = 0, lean, bow = 0, tiptoe = 0, lens, reflect = 0, reflectNode, socks, s = 1, nod = 0, wink = 0, viaL, viaR, penAx, children }) => {
   const lr = lean ?? (() => { const g = handR ?? handL; if (!g) return 0; const c = turn([g[0] - at[0], 0, g[2] - at[2]], -ry); return Math.max(-0.45, Math.min(0.45, c[0] * 0.6)); })();
   const F = nanFrame(t, at, ry, s, { lean: lr, bow, tip: tiptoe, hum, cross }), penSide = holdPen === "L" ? -1 : holdPen === "R" ? 1 : holdPen ? (handR || !handL ? 1 : -1) : 0, clothSide = holdCloth ? (clothIn === "L" ? -1 : clothIn === "R" ? 1 : handL && penSide !== -1 ? -1 : handR && penSide !== 1 ? 1 : -1) : 0;
-  const H = [-1, 1].map((d) => nanArm(F, d, d > 0 ? handR : handL, penSide === d, t)), un = F.m.clone(), Q = new THREE.Quaternion(); { const p = V(), c = V(); un.decompose(p, Q, c); Q.invert(); }
+  const H = [-1, 1].map((d) => nanArm(F, d, d > 0 ? handR : handL, penSide === d, t, d > 0 ? viaR : viaL, penAx)), un = F.m.clone(), Q = new THREE.Quaternion(); { const p = V(), c = V(); un.decompose(p, Q, c); Q.invert(); }
   const cr = clamp01(cross), so = clamp01(soft), sk = clamp01(shock), sp = specs, hm = clamp01(hum), bl = Math.max(blink ?? blinkAt(t, 2.2), 0), wet = Math.max(tears > 0 ? 0.9 : 0, so * 0.6), K = C("#33242c"), sl = C("#a65a9a");
-  const sm = lerp(lerp(lerp(0.72 + 0.28 * joy, -0.55, cr), 0.5, so), 0.1, sk), th = lerp(1.27, 0, sp), hopR = 0.035 * Math.sin(Math.PI * clamp01(sp)), lm = useMemo(lensRM, []), mag = 1 + 0.10 * smooth((sp - 0.6) / 0.4);
+  const sm = lerp(lerp(lerp(0.72 + 0.28 * joy, -0.55, cr), 0.36, so), 0.1, sk), th = lerp(1.27, 0, sp), hopR = 0.035 * Math.sin(Math.PI * clamp01(sp)), lm = useMemo(lensRM, []), mag = 1 + 0.10 * smooth((sp - 0.6) / 0.4);
   lm.uniforms.uR.value = clamp01(reflect); const tex = (lens as THREE.Texture | undefined)?.isTexture ? (lens as THREE.Texture) : undefined, node = tex ? undefined : (lens as React.ReactNode);
   return (
     <group position={at} rotation={[0, ry, 0]} scale={NK * s}>
@@ -589,7 +593,7 @@ export const NanL: React.FC<NanLP> = ({ t, at, ry = 0, specs = 0, handR, handL, 
         <group rotation={[0.06 * nod, 0, 0]}>
           {[-1, 1].map((d) => (
             <group key={d}>
-              <group position={[d * 0.165, 0.085, 0.4]} rotation={[-0.03, d * 0.2, 0]} scale={[0.114 * mag, 0.122 * mag, 0.108]}><NEye t={t} side={d} look={look} blink={bl} smile={clamp01(0.34 + joy * 0.62 + 0.25 * hm - so * 0.3 - sk - 0.2 * cr)} worry={so * 0.62 - 1.15 * cr} heavy={clamp01(0.13 + 0.10 * (1 - clamp01(sp)) + 0.22 * cr - 0.10 * so - sk * 0.4)} wet={wet} c={NAN_EYE} lid={nanLid()} lash={0.8} /></group>
+              <group position={[d * 0.165, 0.085, 0.4]} rotation={[-0.03, d * 0.2, 0]} scale={[0.114 * mag, 0.122 * mag, 0.108]}><NEye t={t} side={d} look={look} blink={Math.max(bl, d > 0 ? wink : 0)} smile={clamp01(0.34 + joy * 0.62 + 0.25 * hm - so * 0.3 - sk - 0.2 * cr)} worry={so * 0.62 - 1.15 * cr} heavy={clamp01(0.13 + 0.10 * (1 - clamp01(sp)) + 0.22 * cr - 0.10 * so - sk * 0.4)} wet={wet} c={NAN_EYE} lid={nanLid()} lash={0.8} /></group>
               <mesh geometry={BAL()} material={browM()} position={[d * (0.172 - 0.026 * cr - 0.012 * so), 0.262 + 0.022 * joy + 0.030 * so + 0.05 * sk - 0.040 * cr, 0.462 + 0.014 * cr]} rotation={[-0.5, d * 0.3, d * (-0.1 - 0.42 * so + 0.56 * cr + 0.04 * joy)]} scale={[0.082, 0.021 + 0.004 * cr, 0.026]} />
             </group>
           ))}
@@ -624,32 +628,33 @@ export const NanPen: React.FC<{ at: V3; rot?: V3; s?: number }> = ({ at, rot = [
 /* ================================================================== THE GIANT GLOVE. 1 unit = the radius of a fingertip; origin = the tip of the pen */
 const WEAVE = lazy(() => canvasT(256, 256, (g) => { g.fillStyle = "#4a4a4a"; g.fillRect(0, 0, 256, 256); const n = 16, q = 256 / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = (i + j) % 2, x = (i + 0.5) * q, y = (j + 0.5) * q, r = g.createRadialGradient(x, y, 0, x, y, q * 0.75); r.addColorStop(0, "#ffffff"); r.addColorStop(0.6, "#c4c4c4"); r.addColorStop(1, "#5a5a5a"); g.fillStyle = r; g.beginPath(); g.ellipse(x, y, v ? q * 0.72 : q * 0.42, v ? q * 0.42 : q * 0.72, 0, 0, TAU); g.fill(); } for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(255,255,255,${0.10 + 0.2 * hash(i)})`; g.lineWidth = 0.8; const x = 256 * hash(i * 3), y = 256 * hash(i * 7), a = TAU * hash(i * 11); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 9 * Math.cos(a), y + 9 * Math.sin(a), x + 14 * Math.cos(a + 0.8), y + 14 * Math.sin(a + 0.8)); g.stroke(); } }));
 const giantM = lazy(() => { const w = WEAVE(); return dskin("#ffffff", { vc: true, r: 0.94, bump: w, bumpK: 5, map: canvasT(64, 64, (g) => { for (let i = 0; i < 64; i++) for (let j = 0; j < 64; j++) { const v = Math.floor(222 + 33 * hash(i * 64 + j)); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(i, j, 1, 1); } }, 1, 1, true), sheen: "#ffffff", rim: 0.4, rimC: "#ffe8c4", fill: 0.10 }); });
-const threadM = lazy(() => dskin("#c2414a", { r: 0.8, rim: 0.2, fill: 0.08 })), hoseDM = lazy(() => dskin("#2b2026", { r: 0.5, gloss: 0.35, rim: 0.5 }));
-type GF = { pts: V3[]; r: number[]; out: V3 };
-const GP = (k: number): GF[] => { const q = 0.55 * (1 - k); return [
-  { pts: [[-0.50 - q, 0.44, 0.46], [-1.02 - q, 1.40, 1.05], [-1.95 - q * 0.6, 3.0, 2.0], [-1.85, 5.0, 2.45], [-0.75, 6.7, 1.85]], r: [0.50, 0.84, 0.99, 0.94, 1.02], out: [-0.5, 0.1, 1] },
-  { pts: [[0.52 + q, 0.26, 0.50], [1.38 + q, 0.62, 1.02], [2.75 + q * 0.6, 1.75, 1.75], [3.15, 3.70, 2.25], [1.95, 6.0, 2.30]], r: [0.52, 0.86, 1.02, 1.00, 1.15], out: [0.55, 0.1, 0.9] },
-  { pts: [[-3.05, 3.1, 2.75], [-3.65, 3.9, 3.15], [-3.55, 5.3, 2.85], [-2.25, 6.8, 2.15]], r: [0.80, 0.98, 0.98, 1.05], out: [-0.6, 0.0, 1] },
-  { pts: [[-4.25, 4.6, 3.55], [-4.85, 5.5, 3.55], [-4.25, 6.7, 2.95], [-2.45, 7.6, 2.35]], r: [0.78, 0.95, 0.95, 1.02], out: [-0.6, 0.0, 1] }]; };
-const giantG = memo((key) => {
-  const B = new Build(), St = new Build(), c = "#ece4d4", W = (g: THREE.BufferGeometry, a: number, b: number) => { const U = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * a, U.getY(i) * b); return g; }, uvs: number[] = [];
-  const put = (g: THREE.BufferGeometry, p: V3 = [0, 0, 0], s: V3 = [1, 1, 1], r: V3 = [0, 0, 0]) => { const U = g.attributes.uv; for (let i = 0; i < U.count; i++) uvs.push(U.getX(i), U.getY(i)); B.add(g, c, p, s, r); };
-  GP(Number(key)).forEach((f) => { const rr = spl(f.r.map((_, i) => i / (f.r.length - 1)), f.r), cv = new THREE.CatmullRomCurve3(f.pts.map((p) => V(...p)), false, "centripetal"), len = cv.getLength(); put(W(sweep(f.pts, rr, 44, 34), len * 1.5, 9));
-    const n = Math.floor(len / 0.34); for (let i = Math.ceil(n * 0.16); i < n; i++) { const u = i / n, p = cv.getPoint(u), d = cv.getTangent(u), o = V(...f.out); o.addScaledVector(d, -o.dot(d)).normalize(); const q = p.clone().addScaledVector(o, rr(u) * 0.995), x = d.clone().multiplyScalar(0.095), y = d.clone().cross(o).multiplyScalar(i % 2 ? 0.05 : -0.05), a = q.clone().sub(x).sub(y), b = q.clone().add(x).add(y), m = q.clone().addScaledVector(o, 0.012); St.tube([[a.x, a.y, a.z], [m.x, m.y, m.z], [b.x, b.y, b.z]], 0.030, "#fff", 6, 5); } });
-  put(W(new THREE.SphereGeometry(1, 56, 40), 16, 11), [-0.35, 7.7, 2.2], [2.55, 2.35, 1.75], [0.1, 0, 0.12]); put(W(new THREE.SphereGeometry(1, 40, 28), 13, 9), [0.0, 9.2, 2.1], [1.95, 1.6, 1.55]);
-  put(W(new THREE.CylinderGeometry(1, 1, 1, 48, 6), 14, 2), [0.05, 10.3, 2.05], [1.75, 1.1, 1.5]); put(W(new THREE.TorusGeometry(1, 0.16, 16, 60), 14, 2), [0.05, 10.75, 2.05], [1.82, 1.58, 1.6], [Math.PI / 2, 0, 0]); put(W(new THREE.TorusGeometry(1, 0.13, 14, 60), 14, 2), [0.05, 9.95, 2.05], [1.70, 1.46, 1.4], [Math.PI / 2, 0, 0]);
-  for (const x of [-1.35, -0.45, 0.45]) St.tube([[x, 6.9, 3.62 - 0.12 * Math.abs(x + 0.4)], [x * 0.96, 7.7, 3.98 - 0.16 * Math.abs(x + 0.4)], [x * 0.88, 8.5, 3.78 - 0.14 * Math.abs(x + 0.4)]], (u) => 0.075 * Math.sin(Math.PI * Math.min(0.96, 0.1 + u * 0.85)), "#fff", 9, 16);
+const threadM = lazy(() => dskin("#b9a88c", { r: 0.8, rim: 0.2, fill: 0.08 })), hoseDM = lazy(() => dskin("#2b2026", { r: 0.5, gloss: 0.35, rim: 0.5 }));
+/* one clear pointing finger along the pen, a short thumb pressed flat against it, two curled fingers, the back of the hand, a ribbed cuff. The hand runs up +y; `rot` slants it */
+const GAX = V(-0.02, 1, 0.42).normalize(), GCUFF: V3 = [-0.25, 10.55, 1.35];
+const giantG = lazy(() => {
+  const B = new Build(), St = new Build(), c = "#ece4d4", dk = "#d6c9b0", uvs: number[] = [], W = (g: THREE.BufferGeometry, a: number, b: number) => { const U = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * a, U.getY(i) * b); return g; };
+  const put = (g: THREE.BufferGeometry, p: V3 = [0, 0, 0], s: V3 = [1, 1, 1], r: V3 = [0, 0, 0], col = c) => { const U = g.attributes.uv; for (let i = 0; i < U.count; i++) uvs.push(U.getX(i), U.getY(i)); B.add(g, col, p, s, r); };
+  const finger = (pts: V3[], rs: number[]) => { const rr = spl(rs.map((_, i) => i / (rs.length - 1)), rs), len = new THREE.CatmullRomCurve3(pts.map((p) => V(...p)), false, "centripetal").getLength(); put(W(sweep(pts, rr, 44, 34), len * 1.5, 9)); };
+  finger([[0.02, 1.72, 0.66], [-0.10, 2.95, 1.22], [-0.32, 4.35, 1.62], [-0.20, 6.0, 1.45]], [0.80, 0.98, 1.05, 1.30]);
+  finger([[0.98, 2.45, 1.00], [1.42, 3.45, 1.40], [1.50, 4.75, 1.42], [0.85, 6.4, 1.30]], [0.76, 1.00, 1.20, 1.45]);
+  finger([[-1.25, 6.3, 1.75], [-2.02, 5.15, 2.25], [-2.08, 4.05, 1.80], [-1.55, 3.95, 0.80]], [1.15, 1.10, 1.02, 0.90]);
+  finger([[-2.35, 6.7, 1.60], [-3.35, 5.75, 2.05], [-3.45, 4.75, 1.62], [-2.95, 4.60, 0.70]], [1.10, 1.02, 0.96, 0.86]);
+  put(W(new THREE.SphereGeometry(1, 56, 40), 16, 11), [-0.72, 7.1, 1.35], [2.62, 2.10, 1.80], [0.05, 0, 0.10]); put(W(new THREE.SphereGeometry(1, 40, 28), 13, 9), [-0.35, 8.8, 1.35], [1.85, 1.5, 1.5]);
+  const cuff = new THREE.CylinderGeometry(1, 1, 1, 160, 8), P = cuff.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), q = Math.hypot(x, z); if (q < 0.5) continue; const a = Math.atan2(z, x), k = (1 + 0.055 * Math.cos(a * 26)) * (1 + 0.07 * Math.cos(P.getY(i) * 5)); P.setX(i, x * k); P.setZ(i, z * k); } cuff.computeVertexNormals();
+  put(W(cuff, 14, 2), [-0.28, 10.05, 1.35], [2.02, 1.35, 1.72], [0, 0, 0], dk); for (const [y, r] of [[9.32, 0.20], [10.78, 0.24]]) put(W(new THREE.TorusGeometry(1, r / 2, 16, 60), 14, 2), [-0.28, y, 1.35], [2.02, 1.72, 1.5], [Math.PI / 2, 0, 0]);
+  for (const x of [-1.75, -0.72, 0.30]) St.tube([[x, 6.55, 2.98 - 0.10 * Math.abs(x + 0.7)], [x * 0.94, 7.35, 3.18 - 0.14 * Math.abs(x + 0.7)], [x * 0.88, 8.05, 2.98 - 0.14 * Math.abs(x + 0.7)]], (u) => 0.085 * Math.sin(Math.PI * Math.min(0.96, 0.1 + u * 0.85)), "#fff", 9, 16);
   const g = B.done(); g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); return { g, st: St.done() };
 });
-/** Pip's own finger, the size of a bus. `at` = tip of the pen (world), which points to -z at the board and leans up towards the hand; s = radius of a fingertip in metres
- *  (0.45 = as big as a sofa). The arm leaves straight up. pinch 0 = lets go of the pen. pen = its size (1 = 0.17 m, default 1.7) or false */
-export const GiantHand: React.FC<{ t: number; at: V3; rot?: V3; s?: number; pen?: number | boolean; pinch?: number }> = ({ t, at, rot = [0, 0, 0], s = 0.45, pen = 1.7, pinch = 1 }) => {
-  const g = giantG((Math.round(clamp01(pinch) * 20) / 20).toFixed(2)), ps = pen === false ? 0 : pen === true ? 1 : pen, off: V3 = [0, 0.052 * ps + 0.16 * s, 0.012 + 0.06 * s];
+/** the pad of the pointing finger, relative to `at` (add it to know where he touches) */
+export const giantPad = (rot: V3, s: number): V3 => { const p = V(0.02, 1.72, 0.66).multiplyScalar(s).applyEuler(new THREE.Euler(...rot)); return [p.x, p.y, p.z]; };
+/** Pip's own finger, the size of a bus. `at` = tip of the pen (world); s = radius of a fingertip in metres. The hand rises from there along +y, back of the hand to us (+z);
+ *  slant it with rot (rot[2] -0.6 = it comes in from the top right). arm = world points the sleeve goes on to. pen = its size (1 = 0.17 m) or false */
+export const GiantHand: React.FC<{ t: number; at: V3; rot?: V3; s?: number; pen?: number | boolean; arm?: V3[] }> = ({ t, at, rot = [0, 0, 0], s = 0.165, pen = 1.7, arm }) => {
+  const g = giantG(), ps = pen === false ? 0 : pen === true ? 1 : pen, inv = new THREE.Matrix4().compose(V(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), V(s, s, s)).invert(), far: V3[] = arm ? arm.map((p) => { const q = V(...p).applyMatrix4(inv); return [q.x, q.y, q.z]; }) : [[-0.1, 16, 1.3], [0.2, 30, 1.2]];
   return (
-    <group position={at} rotation={[rot[0], rot[1], rot[2]]}>
-      {ps > 0 && <group rotation={[0.62, 0, 0.10]} scale={ps}><mesh geometry={penG()} material={penM()} castShadow /></group>}
-      <group position={off} rotation={[0.004 * Math.sin(t * 2.1), 0, 0.006 * Math.sin(t * 1.7)]} scale={s}><mesh geometry={g.g} material={giantM()} castShadow receiveShadow /><mesh geometry={g.st} material={threadM()} />
-        <Sweep pts={[[0.05, 10.6, 2.05], [0.1, 14, 1.9], [0.0, 22, 1.4], [-0.3, 40, 0.4]]} r={1.28} m={hoseDM()} seg={26} n={28} /></group>
+    <group position={at} rotation={[rot[0] + 0.004 * Math.sin(t * 2.1), rot[1], rot[2] + 0.005 * Math.sin(t * 1.7)]}>
+      {ps > 0 && <group quaternion={along([GAX.x + 0.16, GAX.y, GAX.z])} scale={ps}><mesh geometry={penG()} material={penM()} castShadow /></group>}
+      <group scale={s}><mesh geometry={g.g} material={giantM()} castShadow receiveShadow /><mesh geometry={g.st} material={threadM()} /><Sweep pts={[[GCUFF[0], 10.2, GCUFF[2]], [GCUFF[0], 12.0, GCUFF[2]], ...far]} r={1.42} m={hoseDM()} seg={30} n={28} /></group>
     </group>
   );
 };
@@ -727,3 +732,5 @@ export const LemonDragged: React.FC<{ t: number; at: V3; ry?: number; tug?: numb
   );
 };
 const shoeGM = lazy(() => dskin("#ffffff", { vc: true, r: 0.42, gloss: 0.5, rim: 0.35, fill: 0.1 }));
+/** one of Lemon's trainers on its own, sole at about y = 0, toe along +z */
+export const Trainer: React.FC<{ at: V3; rot?: V3; s?: number }> = ({ at, rot = [0, 0, 0], s = 1 }) => <group position={at} rotation={rot} scale={PS * 1.12 * s}><mesh geometry={trainerG()} material={shoeGM()} castShadow /></group>;

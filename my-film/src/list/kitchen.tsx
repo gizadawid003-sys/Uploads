@@ -152,25 +152,25 @@ const strip = (key: string, I: Ink, ox: number, w: number, h: number, half: numb
 /** light from the room itself, for the paints that do not look at the reflections */
 const AMB = { value: new THREE.Vector3(0.27, 0.235, 0.18) };
 const PLANE = new THREE.PlaneGeometry(1, 1);
-const InkStrip: React.FC<{ s: Strip; at: V3; w: number; h: number; k: number; fade?: number; wipe?: [number, number]; bold?: number; strike?: [number, number, number]; smear?: number; kid?: boolean; rz?: number }> = ({ s, at, w, h, k, fade = 0, wipe, bold = 0, strike, smear = 0, kid = false, rz = 0 }) => {
+const InkStrip: React.FC<{ s: Strip; at: V3; w: number; h: number; k: number; fade?: number; wipe?: [number, number]; bold?: number; strike?: [number, number, number]; smear?: number; kid?: boolean; gap?: [number, number, number, number]; rz?: number }> = ({ s, at, w, h, k, fade = 0, wipe, bold = 0, strike, smear = 0, kid = false, gap, rz = 0 }) => {
   const [m, u] = useMemo(() => {
-    const u = { tInk: { value: null as THREE.Texture | null }, tOrd: { value: null as THREE.Texture | null }, uSz: { value: new THREE.Vector2() }, uO: { value: new THREE.Vector2() }, uK: { value: 0 }, uFade: { value: 0 }, uW: { value: new THREE.Vector2(-9, -9) }, uB: { value: 0 }, uSt: { value: new THREE.Vector3(0, 0, 0) }, uSm: { value: 0 }, uKid: { value: 0 }, uC: { value: C(INKC) }, uOld: { value: C(OLDC) }, uAmb: AMB };
+    const u = { tInk: { value: null as THREE.Texture | null }, tOrd: { value: null as THREE.Texture | null }, uSz: { value: new THREE.Vector2() }, uO: { value: new THREE.Vector2() }, uK: { value: 0 }, uFade: { value: 0 }, uW: { value: new THREE.Vector2(-9, -9) }, uB: { value: 0 }, uSt: { value: new THREE.Vector3(0, 0, 0) }, uSm: { value: 0 }, uKid: { value: 0 }, uGp: { value: new THREE.Vector4(9, 0, 9, 0) }, uC: { value: C(INKC) }, uOld: { value: C(OLDC) }, uAmb: AMB };
     const m = new THREE.MeshLambertMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
     m.onBeforeCompile = (q) => {
       Object.assign(q.uniforms, u);
       q.vertexShader = q.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vB;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvB=uv;");
       q.fragmentShader = q.fragmentShader.replace("#include <common>", `#include <common>
-        varying vec2 vB; uniform sampler2D tInk,tOrd; uniform vec2 uSz,uO,uW; uniform float uK,uFade,uB,uSm,uKid; uniform vec3 uC,uOld,uSt,uAmb;
+        varying vec2 vB; uniform sampler2D tInk,tOrd; uniform vec2 uSz,uO,uW; uniform vec4 uGp; uniform float uK,uFade,uB,uSm,uKid; uniform vec3 uC,uOld,uSt,uAmb;
         float hh(float n){ return fract(sin(n*91.7)*4373.3); } float nn(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(hh(i),hh(i+1.),f); }`)
         .replace("#include <color_fragment>", `
-        vec3 I=texture2D(tInk,vB).rgb; float od=texture2D(tOrd,vB).r; vec2 P=uO+vB*uSz; float e=0.004;
+        vec2 P=uO+vB*uSz, vQ=vB; if(P.x>uGp.x) vQ.x+=uGp.y/uSz.x; if(P.x>uGp.z) vQ.x+=uGp.w/uSz.x; vec3 I=texture2D(tInk,vQ).rgb; float od=texture2D(tOrd,vQ).r, e=0.004;
         float on=smoothstep(od-e,od+e,uK*(1.+2.*e)-e), ink=I.r*on, dens=I.b, top=0.;
-        if(uKid>.5){ ink=max(ink, I.g*on*(1.-uSm)); ink=max(ink, I.b*0.85*uSm*(1.-I.r)*on); dens=0.35+0.3*nn(P.x*160.+P.y*60.); }
+        if(uKid>.5){ ink=max(ink, I.g*on*(1.-uSm)); ink=max(ink, I.b*0.5*uSm*(1.-I.r)*on); dens=0.35+0.3*nn(P.x*160.+P.y*60.); }
         else top=I.g*smoothstep(od-e,od+e,uB*(1.+2.*e)-e);
         if(uSt.z>0.){ float y=(P.y-uO.y-uSz.y*.5)-0.004*sin(P.x*21.)-0.0025; float s=smoothstep(.0052,.0045,abs(y))*step(uSt.x,P.x)*step(P.x,mix(uSt.x,uSt.y,uSt.z)); ink=max(ink,s); }
         if(uW.y>-8.){ float fx=uW.y-0.05*abs(P.y-uO.y-uSz.y*.5)/uSz.y+0.006*nn(P.y*150.), w=smoothstep(fx+.003,fx-.008,P.x)*smoothstep(uW.x-.004,uW.x+.01,P.x);
-          if(w>0.){ float sm=0.,v=0.,st=nn(P.y*420.)*.6+nn(P.y*1300.)*.4; for(int i=1;i<9;i++){ float d=float(i)*.0085; vec2 c=vB-vec2(d,0.0012*sin(d*90.))/uSz; float a=1.-float(i)/10.; vec3 q=texture2D(tInk,c).rgb; sm+=max(q.r,q.g*step(.01,uB+uKid))*a*step(0.,c.x); v+=a; } sm=sm/v*smoothstep(.35,.95,st)*(.10+.5*exp(-(fx-P.x)/.07));
-            ink=mix(ink, ink*.05+sm*.55, w); top*=1.-w*.96; } }
+          if(w>0.){ float sm=0.,v=0.,st=nn(P.y*420.)*.6+nn(P.y*1300.)*.4; for(int i=1;i<9;i++){ float d=float(i)*.0085; vec2 c=vQ-vec2(d,0.0012*sin(d*90.))/uSz; float a=1.-float(i)/10.; vec3 q=texture2D(tInk,c).rgb; sm+=max(q.r,q.g*step(.01,uB+uKid))*a*step(0.,c.x); v+=a; } sm=sm/v*smoothstep(.35,.95,st)*(.10+.5*exp(-(fx-P.x)/.07));
+            ink=mix(ink, ink*.05+sm*.55, w); } }
         float a1=ink*mix(.94+.06*dens, .37, uFade); vec3 c1=mix(uC*(1.1-1.0*dens), uOld, uFade); float a2=top*(.93+.07*dens); vec3 c2=uC*(1.08-1.1*dens);
         float A=a2+a1*(1.-a2); if(A<.004) discard; diffuseColor=vec4((c2*a2+c1*a1*(1.-a2))/A, A);`);
       q.fragmentShader = q.fragmentShader.replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nreflectedLight.indirectDiffuse+=diffuseColor.rgb*uAmb;");
@@ -178,15 +178,20 @@ const InkStrip: React.FC<{ s: Strip; at: V3; w: number; h: number; k: number; fa
     m.customProgramCacheKey = () => "k-ink"; return [m, u] as const;
   }, []);
   useEffect(() => () => m.dispose(), [m]);
-  useLayoutEffect(() => { u.tInk.value = s.ink; u.tOrd.value = s.ord; u.uSz.value.set(w, h); u.uO.value.set(at[0] - w / 2, at[1] - h / 2); u.uK.value = k; u.uFade.value = fade; u.uW.value.set(...(wipe ?? [-9, -9])); u.uB.value = bold; u.uSt.value.set(...(strike ?? [0, 0, 0])); u.uSm.value = smear; u.uKid.value = kid ? 1 : 0; });
+  useLayoutEffect(() => { u.tInk.value = s.ink; u.tOrd.value = s.ord; u.uSz.value.set(w, h); u.uO.value.set(at[0] - w / 2, at[1] - h / 2); u.uK.value = k; u.uFade.value = fade; u.uW.value.set(...(wipe ?? [-9, -9])); u.uB.value = bold; u.uSt.value.set(...(strike ?? [0, 0, 0])); u.uSm.value = smear; u.uKid.value = kid ? 1 : 0; u.uGp.value.set(...(gap ?? [9, 0, 9, 0] as [number, number, number, number])); });
   return <mesh geometry={PLANE} material={m} position={at} rotation={[0, 0, rz]} scale={[w, h, 1]} renderOrder={3} />;
+};
+/** once the M and the L have lost a leg the A and the last L move up, so that it reads SNAIL at a glance */
+const snailGap = (I: Ink, sm: number): [number, number, number, number] => {
+  const xs = (l: number, ex: boolean) => I.ribs.filter((q) => q.letter === l && (ex || !q.extra)).flatMap((q) => q.p.map((v) => v[0])), k = smooth((sm - 0.52) / 0.2), N = Math.max(...xs(8, false)), A = Math.min(...xs(9, true)), L1 = Math.max(...xs(10, false)), L2 = Math.min(...xs(11, true));
+  const d = Math.max(0, A - N - 0.026) * k; return [STY.snail.x + N + 0.0125, d, STY.snail.x + L1 - d + 0.0125, Math.max(0, L2 - L1 - 0.030) * k];
 };
 const RowInk: React.FC<{ r: Row; smear?: number }> = ({ r, smear }) => {
   const s = STY[r.id], kid = r.id === "snail", I = rowInk(r.id, r.text), w = 0.692, x0 = -w / 2, wp = r.wipe && r.wipe > 0 ? wiped(r.id, r.wipe, r.text) : undefined;
   const st = strip(`${r.id}|${kid ? "" : r.text}`, I, s.x - x0, w, s.h, s.half, kid), tl = r.tail, J = tl && tl.k > 0 ? tailInk(r.id, tl.text) : null, tw = J ? J.w + 0.03 : 0;
   return (
     <>
-      {(r.k > 0 || (r.bold ?? 0) > 0) && <InkStrip s={st} at={[0, ROW_Y[r.id], 0.0006]} w={w} h={s.h} k={r.k} fade={r.fade} wipe={wp} bold={r.bold} strike={r.strike ? [s.x - 0.012, s.x + I.w + 0.004, r.strike] : undefined} smear={smear ?? (r.text.endsWith("SNAIL") ? 1 : 0)} kid={kid} />}
+      {(r.k > 0 || (r.bold ?? 0) > 0) && <InkStrip s={st} at={[0, ROW_Y[r.id], 0.0006]} w={w} h={s.h} k={r.k} fade={r.fade} wipe={wp} bold={r.bold} strike={r.strike ? [s.x - 0.012, s.x + I.w + 0.004, r.strike] : undefined} smear={smear ?? (r.text.endsWith("SNAIL") ? 1 : 0)} kid={kid} gap={kid ? snailGap(I, smear ?? (r.text.endsWith("SNAIL") ? 1 : 0)) : undefined} />}
       {J && <InkStrip s={strip(`tail|${r.id}|${tl!.text}`, J, 0.015, tw, TAIL.h, TAIL.half, false)} at={[s.x + I.w + TAIL.gap - 0.015 + tw / 2, ROW_Y[r.id] + 0.006, 0.0008]} w={tw} h={TAIL.h} k={tl!.k} wipe={wp} />}
     </>
   );
