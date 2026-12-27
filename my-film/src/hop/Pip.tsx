@@ -355,10 +355,10 @@ export const Pip: React.FC<{ pose: PipPose; position?: [number, number, number];
               <mesh material={Mx.mouth} scale={[0.13, lerp(0.05, 0.14, p.mouth), 1]}>
                 <circleGeometry args={[1, 32, Math.PI, Math.PI]} />
               </mesh>
-              <mesh material={Mx.teeth} position={[0, -0.012, 0.002]} scale={[0.1, lerp(0.006, 0.02, p.mouth), 1]}>
+              <mesh visible={p.mouth > -0.5} material={Mx.teeth} position={[0, -0.012, 0.002]} scale={[0.1, lerp(0.006, 0.02, p.mouth), 1]}>
                 <planeGeometry args={[1, 1]} />
               </mesh>
-              <mesh material={Mx.tongue} position={[0, lerp(-0.03, -0.09, p.mouth), 0.003]} scale={[0.07, lerp(0.015, 0.045, p.mouth), 1]}>
+              <mesh visible={p.mouth > -0.5} material={Mx.tongue} position={[0, lerp(-0.03, -0.09, p.mouth), 0.003]} scale={[0.07, lerp(0.015, 0.045, p.mouth), 1]}>
                 <circleGeometry args={[1, 24]} />
               </mesh>
             </>

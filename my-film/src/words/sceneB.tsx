@@ -90,7 +90,7 @@ const wetM = new THREE.MeshPhysicalMaterial({ color: "#e4f4ff", roughness: 0.03,
 const Tears: React.FC<{ k: number; t: number }> = ({ k, t }) => <>{[-1, 1].map((s) => <mesh key={s} geometry={BALL} material={wetM} position={[s * 0.155, -0.012 + 0.004 * Math.sin(t * 9), 0.478]} scale={[0.082 * k, 0.026 * k, 0.022]} />)}</>;
 /** the mouth shuts by itself when pose.mouth goes under 0.12; pose.blink moves the eyelids */
 const P: React.FC<PipP> = ({ t, b, pose, flower, frot = [0, 0, 0], n = left, out: o = 0, cat, cs = 1, tone, rattle = 0, cry = 0, face, glow = 1, tears = 0, mood = 0, joy = false, num = true }) => {
-  const m = pose?.mouth ?? 0, none = m < 0 || (pose?.cover ?? 0) > 0.6, mv = none ? NOMOUTH : m < 0.12 ? lerp(NOMOUTH, 0.12, m / 0.12) : m;
+  const m = pose?.mouth ?? 0, none = m < 0 || (pose?.cover ?? 0) > 0.6, mv = none || m < 0.03 ? NOMOUTH : m < 0.12 ? lerp(NOMOUTH, 0.12, m / 0.12) : m;
   return (
     <>
       <Fruit t={t} b={b} color={t > RAIN && t < COMETS ? "#ff8a1e" : undefined} blinks={false} pose={{ ...pose, mouth: mv, fear: mv < 0 ? Math.min(0.49, pose?.fear ?? 0) : pose?.fear, blink: 0 }} hat={<>{(pose?.fear ?? 0) <= 0.01 && <Brows r={0.03 * Math.max(0, pose?.lookY ?? 0)} />}<Lids k={pose?.blink ?? 0} joy={joy} />{!none && <Lips k={1 - m / 0.03} mood={mood} />}{tears > 0.03 && <Tears k={tears} t={t} />}{face}</>} held={flower === undefined ? undefined : <group scale={1 / US} rotation={frot}><Flower t={t} at={[0, 0.02, 0.075]} droop={flower} /></group>} />

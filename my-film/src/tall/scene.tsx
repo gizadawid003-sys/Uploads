@@ -247,8 +247,8 @@ const antWinShot = (t: number): Shot => {
     <Fair t={t} bulbs={bulbsAt(t)} focus={[-1.0, 0.04, 0.92]} span={0.2}>
       <Ant t={t} at={[ax, 0, 0.895]} ry={t < 11.42 ? PI / 2 - 0.9 : -PI / 2 + 0.35} crumb={1} lift={lift} joy={0.9} walk={on(t, 11.42, 0.06)} phase={((ax + 0.905) / (0.52 * 0.085)) * -TAU} look={[0, 0.2]} />
       <Hero t={t} b={b} pose={{ socks: true, blinks: false, blink: hit(t - 11.42, 0.12), look: [kf(t, [11.36, 0], [11.42, 0.7], [11.56, -0.4]), kf(t, [11.36, 0], [11.42, 0.9], [11.56, 0.95])], wide: 0.8, worry: 0.8, brow: 1, open: fly > 0 ? 0.8 : 0.2, round: 0.7, smile: -0.5, handL: fly > 0 ? [-0.9, 0.6, 0.1, 1] : [-0.72, -0.3, 0.2, 1], handR: fly > 0 ? [0.9, 0.6, 0.1, 1] : [0.72, -0.3, 0.2, 1], kick: fly > 0 ? 1 : 0, wind: fly > 0 ? 1 : 0.1 }} />
-      {t > 11.3 && <Hero t={t} b={{ p: [-0.79, shoeY, 0.62], ry: 0.25, k: 1.35 }} color="#8d4bb0" pose={{ shoe: "#ffb02e", noLeaf: true }} />}
-      <Dust a={thud} at={[-1.0, 0.006, 0.80]} s={0.12} />
+      {t > 11.3 && <Hero t={t} b={{ p: [-0.80, shoeY, 0.40], ry: 0.25, k: 1.35 }} color="#8d4bb0" pose={{ shoe: "#ffb02e", noLeaf: true }} />}
+      <Dust a={thud} at={[-1.0, 0.006, 0.74]} s={0.12} />
     </Fair>
   ) };
 };
