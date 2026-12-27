@@ -422,4 +422,6 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Place the phrases first, write timeline.ts from them, then build. Nothing had to move afterwards.
 - Look at the directors' first rough sheet at once: a glove that looked like a pair of legs, an upside-down snail and a camera inside a tree were cheap to fix on day one of the shot.
 - Three builders, then two directors and a composer still reached the 5-hour limit. Finish the last fixes yourself instead of restarting the agents.
+- A hand that follows every pen stroke in a close-up flickers (16 swings a second). Average the pen path for the hand and let only the ink follow the strokes. Make dust the colour of what broke, not white. `flt.sh`-style tests of a few seconds at quarter size find this in a minute.
+- Never hide the emotional moment behind the hand that causes it: cut to the face.
 - Reusable: `src/list/kitchen.tsx` (kitchen, board that writes, wipes and smears, cloth, bath), `src/list/outside.tsx` (lane, shoe march, iceberg, sea of cats, clouds), `src/list/cast.tsx` (Clive, NanL with arms that reach, SnailPip, Tache, Tie, GiantHand, Kitten).

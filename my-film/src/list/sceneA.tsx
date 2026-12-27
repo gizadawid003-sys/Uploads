@@ -131,7 +131,7 @@ const lemonShot = (t: number): Shot => {
 
 /* ==================== TUESDAY: along the glass, the pen comes at us ==================== */
 const tueShot = (t: number): Shot => {
-  const k = kOf(t, "defrost"), dn = t - 9.97, off = on(t, 9.98, 0.2), pen: V3 = lerpV(penAt("defrost", k), [-0.45, 0.98, 0.34], off), px = pen[0], pop = t < 10.0 ? 0 : spring01(t - 10.0, 3.2, 0.5);
+  const k = kOf(t, "defrost"), dn = t - 9.97, off = on(t, 9.98, 0.2), soft = [-0.06, -0.04, -0.02, 0, 0.02, 0.04, 0.06].map((d) => penAt("defrost", clamp01(k + d))).reduce((a, q) => add3(a, [q[0] / 7, q[1] / 7, q[2] / 7]), [0, 0, 0] as V3), pen: V3 = lerpV(soft, [-0.45, 0.98, 0.34], off), px = pen[0], pop = t < 10.0 ? 0 : spring01(t - 10.0, 3.2, 0.5);
   return { c: curve(t, [[TUE, 0.28, 1.33, 0.42, -0.25, 1.26, 0.03, 45, 0.10], [9.5, 0.36, 1.26, 0.43, -0.10, 1.255, 0.03, 46, 0.04], [9.88, 0.40, 1.21, 0.52, -0.06, 1.25, 0.03, 47, -0.03], [10.14, 0.50, 1.34, 2.35, 0.03, 0.90, 0.05, 36, -0.05], [BERG, 0.42, 1.34, 2.60, 0.05, 0.89, 0.05, 33.5, -0.01]]), near: 0.02, sh: add3(hand(t, 0.003, 0.5), [0, 0.003 * ring(dn, 9, 9), 0]), ex: 1.05, body: (
     <Room t={t} at={[t < 10 ? px : 0, t < 10 ? 1.2 : 1, 0.2]} size={t < 10 ? 0.7 : 1}>
       <NanL t={t} at={NS} ry={2.35} handL={pen} holdPen="L" look={[0.1, 0.25]} hum={0.6} tiptoe={0.35} joy={0.4} socks />
@@ -324,7 +324,7 @@ const roofShot = (t: number): Shot => {
   return { c: curve(t, [[ROOF, -1.5, fy + 2.1, d + 0.6, 0.02, fy + 0.1, 0, 50, 0.08], [31.45, -1.0, fy + 1.5, d, 0.0, fy - 0.1, 0, 52, 0.03], [31.8, -0.2, fy + 1.5, d, 0.0, fy - 0.25, 0, 54, -0.04], [CLOUDS, 0.7, fy + 1.9, d + 0.2, 0.0, fy - 0.35, 0, 56, -0.10]]), sh: hand(t, 0.03, 1.6), body: (
     <RoofTop t={t} a={a + 0.03} r={1.12}>
       <Hero t={t} b={b} hat={<><Plaster k={1} /><group position={[0.02, 0.60, 0.02]} rotation={[0.05, 0, 0.16 + 0.05 * flap]}><Lamp at={[0, 0.06, 0]} s={0.42} cord={0.3} /></group></>} pose={{ socks: true, blinks: false, blink: hit(a - 0.42, 0.1), look: [kf(a, [0, 0], [0.3, -0.5], [0.4, -0.5], [0.5, 0.4], [0.7, 0]), kf(a, [0, 0.4], [0.28, 0.2], [0.36, -0.9], [0.62, -0.9], [0.74, 0.0])], open: kf(a, [0, 0.4], [0.1, 0.95], [0.9, 1]) * (0.9 + 0.1 * flap), round: 0.35, smile: -0.4, worry: 1, brow: 1, wide: 1, pup: 0.7, wet: 0.3, leaf: -0.55 + 0.12 * flap, wind: 1, handL: mixG([-0.62, 0.55, 0.1], [-0.95, 0.35 + 0.22 * Math.sin(t * 27), 0.15], arms), handR: mixG([0.62, 0.55, 0.1], [0.95, 0.35 + 0.22 * Math.sin(t * 27 + 2), 0.15], arms) }} />
-      {a > 0.62 && <AirPuffs max={30} list={Array.from({ length: 26 }).map((_, i) => { const q = clamp01((a - 0.62) / 0.33), w = i * 2.4, u = (hash(i * 3) + q * 1.4) % 1.4; return { p: [2.4 * Math.cos(w) * (0.5 + 0.5 * hash(i)), fy + 3.2 - 6 * u, 0.5 + 2.4 * hash(i * 7)] as V3, s: 0.8 + 1.0 * hash(i * 5), o: 0.62 * q * Math.sin(PI * clamp01(u / 1.4)), c: "#dfe8ee", r: i }; })} />}
+      {a > 0.68 && <AirPuffs max={30} list={Array.from({ length: 26 }).map((_, i) => { const q = clamp01((a - 0.68) / 0.27), w = i * 2.4, u = 0.12 + 0.8 * hash(i * 3) + q * 0.35; return { p: [2.4 * Math.cos(w) * (0.5 + 0.5 * hash(i)), fy + 3.2 - 6 * u, 0.5 + 2.4 * hash(i * 7)] as V3, s: 0.8 + 1.0 * hash(i * 5), o: 0.62 * q * Math.sin(PI * clamp01(u / 1.4)), c: "#dfe8ee", r: i }; })} />}
     </RoofTop>
   ) };
 };
@@ -346,7 +346,7 @@ const cloudShot = (t: number): Shot => {
 };
 
 /* ==================== the edit ==================== */
-const CUTS: [number, (t: number) => Shot][] = [[SHOES, monShot], [LEMON, shoeShot], [TUE, lemonShot], [BERG, tueShot], [BATH, bergShot], [WED, bathShot], [DOOR, wedShot], [21.55, hallShot], [22.32, ohShot], [TODAY, seaShot], [REVEAL, todayShot], [CROSS, wallShot], [GROW0, crossShot], [ROOF, growShot], [CLOUDS, roofShot], [1e9, cloudShot]];
+const CUTS: [number, (t: number) => Shot][] = [[SHOES, monShot], [LEMON - 0.07, shoeShot], [TUE, lemonShot], [BERG, tueShot], [BATH, bergShot], [WED, bathShot], [DOOR, wedShot], [21.55, hallShot], [22.32, ohShot], [TODAY, seaShot], [REVEAL, todayShot], [CROSS, wallShot], [GROW0, crossShot], [ROOF, growShot], [CLOUDS, roofShot], [1e9, cloudShot]];
 /** 4.27 to 34.72 s (Monday to the clouds). Director A */
 export const SceneA: React.FC<{ t: number }> = ({ t }) => {
   const i = CUTS.findIndex(([end]) => t < end), s = CUTS[i][1](t);
