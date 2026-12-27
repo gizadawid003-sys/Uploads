@@ -405,3 +405,21 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Captions land on his mouth in close-ups: check every close-up with the caption on.
 - `final_lin.sh` style mastering (one fixed gain and a limiter) keeps quiet scenes quiet; loudnorm flattens them.
 - Reusable: `src/words/cast.tsx` (Counter, WordBead, Comets, Blueberry, Nan, 8 Folk), `src/words/world.tsx` (town, porch, rain street with reflections, piano), `src/tall/world.tsx` (night funfair, drop with refraction, coaster), `src/tall/cast.tsx` (ant, ladybug, snail, pear, kid), `src/match/world.tsx` (Sun, Country with rivers of light), `src/match/cast.tsx` (Moth, Flame, Match, Crowd).
+
+## v14: a story told by Pip himself, with acted voices (27 Dec 2026)
+
+**list: "My Nan's to-do list comes true." (68.6 s)**
+- Inspired by the shape of a big first-person animated short (rule, daily gags, he gets control, misuses it, twist), never by its story, look or characters.
+- Pip talks to us like a mate instead of a narrator talking about him. Short lines, jokes said flat, and pauses for the picture.
+- The hook takes place after the ending. Clive the penguin already has a moustache in second 1 and nobody explains it until second 66. The last line ("She SO knows") runs into the first ("My Nan doesn't know this").
+- The line that matters (SOMEONE TO LOOK AFTER) is on the board, faint, in every board shot from Monday on.
+
+**Voices**
+- vidIQ `dialogue` gives acted turns with tags such as [whispering] or [voice breaking]: 1 credit per 100 characters, so the whole script cost 9 of the free daily credits. The download needs assets.vidiq.com in the allowed hosts.
+- `scripts/make_list_audio.py` cuts one take phrase by phrase on to fixed times and turns the same voice into a kid (pitch 1.17), a giant (0.56) and a snail (1.30). Reusable for any script.
+
+**Lessons**
+- Place the phrases first, write timeline.ts from them, then build. Nothing had to move afterwards.
+- Look at the directors' first rough sheet at once: a glove that looked like a pair of legs, an upside-down snail and a camera inside a tree were cheap to fix on day one of the shot.
+- Three builders, then two directors and a composer still reached the 5-hour limit. Finish the last fixes yourself instead of restarting the agents.
+- Reusable: `src/list/kitchen.tsx` (kitchen, board that writes, wipes and smears, cloth, bath), `src/list/outside.tsx` (lane, shoe march, iceberg, sea of cats, clouds), `src/list/cast.tsx` (Clive, NanL with arms that reach, SnailPip, Tache, Tie, GiantHand, Kitten).
