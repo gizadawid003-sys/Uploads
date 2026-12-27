@@ -272,13 +272,24 @@ const nanShot = (t: number): Shot => {
 
 /* ==================== thick new ink ==================== */
 const inkShot = (t: number): Shot => {
-  const k = lin(t, INK[0], INK[1]), done = on(t, INK[1], 0.12), th = lin(t, THUMB[0], THUMB[1]), whip = on(t, 60.52, 0.17), pen = add3(penAt("someone", k), [0.05 * done, 0.03 * done, 0.12 * done]);
-  const A = curve(t, [[58.15, -0.01, 1.41, 1.52, -0.010, 1.385, 0.035, 45, 0.02], [59.2, 0.02, 1.43, 1.14, 0.02, 1.415, 0.035, 45, 0], [60.10, 0.12, 1.462, 0.60, 0.135, 1.462, 0.035, 42, -0.01], [60.7, 0.16, 1.468, 0.42, 0.172, 1.476, 0.035, 41, -0.01]]), B = [0.17, 0.80, 0.70, 0.155, 0.84, 0.035, 43, 0.02], c = A.map((q, i) => lerp(q, B[i], whip));
-  const bx = rowBox("snail"), tx = lerp(0.03, bx[1] + 0.02, th) + 0.010 * Math.sin(t * 50) * Math.sin(PI * th), thumb: V3 = [tx, BOARD[1] + bx[2] + 0.018 * Math.sin(th * 22), 0.045], tin = clamp01(k * 1.02);
+  const k = lin(t, INK[0], INK[1]), done = on(t, INK[1], 0.12), th = lin(t, THUMB[0], THUMB[1]), whip = on(t, 60.52, 0.17), ks = [-0.036, -0.024, -0.012, 0, 0.012, 0.024, 0.036].map((d) => penAt("someone", clamp01(k + d))), pen = add3(ks.reduce((a, q) => add3(a, [q[0] / 7, q[1] / 7, q[2] / 7]), [0, 0, 0] as V3), [-0.10 * done, 0.0, 0.12 * done]); // the hand glides through the strokes: following each one shook half the screen
+  const A = curve(t, [[58.15, -0.01, 1.41, 1.52, -0.010, 1.385, 0.035, 45, 0.02], [59.2, 0.02, 1.43, 1.22, 0.02, 1.41, 0.035, 45, 0], [60.10, 0.10, 1.455, 0.86, 0.115, 1.445, 0.035, 42, -0.01], [60.7, 0.13, 1.460, 0.72, 0.145, 1.452, 0.035, 41, -0.01]]), B = [0.17, 0.80, 0.70, 0.155, 0.84, 0.035, 43, 0.02], c = A.map((q, i) => lerp(q, B[i], whip));
+  const bx = rowBox("snail"), tx = lerp(0.03, bx[1] + 0.02, th) + 0.006 * Math.sin(t * 28) * Math.sin(PI * th), thumb: V3 = [tx, BOARD[1] + bx[2] + 0.010 * Math.sin(th * 14), 0.045], tin = clamp01(k * 1.02);
   return { c, near: 0.02, sh: hand(t, 0.0016), body: (
     <Kitchen t={t} rows={near(rowsAt(t), 0.62)} smear={1} pen={null} light={lerp(1, 0.75, k)} shadowAt={[0.05, 1.25, 0.1]} shadowSize={0.75}>
-      <NanL t={t} at={NAT} ry={2.25} specs={1} soft={0.8} handL={whip > 0.5 ? undefined : pen} holdPen={whip > 0.5 ? undefined : "L"} penAx={[-0.28, -0.60, 0.55]} viaL={[lerp(-0.30, pen[0], 0.30), 1.10, 0.46]} look={[0.2, 0.7]} handR={whip > 0.5 ? thumb : undefined} />
+      <NanL t={t} at={NAT} ry={2.25} specs={1} soft={0.8} handL={whip > 0.5 ? undefined : pen} holdPen={whip > 0.5 ? undefined : "L"} penAx={[-0.74, -0.22, 0.55]} viaL={[lerp(-0.30, pen[0], 0.30), 1.24, 0.42]} look={[0.2, 0.7]} handR={whip > 0.5 ? thumb : undefined} />
       <SnailPip t={t} at={SM} up={UPB} heading={0} s={SS * (1 + 0.05 * ring(t - 60.5, 4, 5))} ghost={1} tint={tin} tache={1} tie={1} blinks={false} blink={Math.max(hit(t - 58.7, 0.14), hit(t - 60.05, 0.13))} look={[kf(t, [58.2, -0.75], [59.6, -0.2], [60.2, 0.3], [60.45, 0.0]), kf(t, [58.2, 0.7], [60.2, 0.8], [60.45, 0.1])]} turn={kf(t, [58.2, -0.28], [59.8, 0.0], [60.4, 0])} sad={kf(t, [58.3, 0.5], [59.6, 0.1], [60, 0])} worry={kf(t, [58.3, 1], [60.0, 0.4])} brow={kf(t, [58.3, 0.5], [60.2, 0.9])} smile={kf(t, [58.3, -0.3], [59.3, 0.1], [60.3, 1])} open={kf(t, [59.9, 0.04], [60.4, 0.4])} wide={kf(t, [59.5, 0.1], [60.2, 0.5])} wet={0.9} />
+    </Kitchen>
+  ) };
+};
+
+/** the last letters are written over his head; here is what they do to him */
+const TINT0 = 59.72, TINT1 = 60.68;
+const tintShot = (t: number): Shot => {
+  const F = snailFace(SM, UPB, 0, SS), k = lin(t, INK[0], INK[1]), u = lin(t, TINT0, TINT1), joy = on(t, 60.18, 0.3), pop = ring(t - 60.5, 4, 5);
+  return { c: [F[0] - 0.010 + 0.004 * u, F[1] + 0.002, F[2] + lerp(0.205, 0.165, u), F[0] - 0.012 + 0.008 * u, F[1] - 0.002, F[2], 39, 0.015 * (1 - u)], near: 0.02, sh: hand(t, 0.0007), body: (
+    <Kitchen t={t} rows={near(rowsAt(t), 0.45)} smear={1} pen={null} light={lerp(1, 0.75, k)} shadowAt={[0, 1.35, 0.1]} shadowSize={0.7}>
+      <SnailPip t={t} at={SM} up={UPB} heading={0} s={SS * (1 + 0.05 * pop)} ghost={1} tint={smooth(lin(t, 59.66, 60.5))} tache={1} tie={1} blinks={false} blink={hit(t - 60.12, 0.13)} look={[kf(t, [59.72, -0.35], [60.05, -0.1], [60.14, 0.05]), kf(t, [59.72, 0.75], [60.05, 0.7], [60.14, 0.08])]} tilt={0.05 * joy} nod={-0.10 * (1 - joy)} stretch={0.25 * joy + 0.1 * pop} sad={0.35 * (1 - joy)} worry={0.9 * (1 - joy)} brow={lerp(0.5, 0.95, joy)} smile={lerp(-0.1, 1, joy)} open={0.04 + 0.38 * joy} wide={0.15 + 0.35 * joy} wet={1} />
     </Kitchen>
   ) };
 };
@@ -320,7 +331,7 @@ const hugShot = (t: number): Shot => {
 /* ==================== the edit ==================== */
 const shotAt = (t: number): Shot =>
   t < MON || t >= AGAIN ? hookShot(t) : t < 36.85 ? handShot(t) : t < POP ? smearShot(t) : t < CLOTH ? popShot(t) : t < GONE_C ? clothShot(t) : t < SNAILFACE ? goneShot(t) : t < RAIN ? cliveFace(t) : t < TOP ? rainShot(t)
-    : t < 49.2 ? waveShot(t) : t < MEFACE ? readShot(t) : t < NANFACE ? meShot(t) : t < INK[0] ? nanShot(t) : t < POP2 ? inkShot(t) : t < 62.98 ? backShot(t) : hugShot(t);
+    : t < 49.2 ? waveShot(t) : t < MEFACE ? readShot(t) : t < NANFACE ? meShot(t) : t < INK[0] ? nanShot(t) : t >= TINT0 && t < TINT1 ? tintShot(t) : t < POP2 ? inkShot(t) : t < 62.98 ? backShot(t) : hugShot(t);
 /** 0 to 4.27 s (hook) and 34.72 s to the end. Director B */
 export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const s = shotAt(Math.min(t, DUR - 0.001));
