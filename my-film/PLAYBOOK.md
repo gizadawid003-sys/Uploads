@@ -425,3 +425,27 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - A hand that follows every pen stroke in a close-up flickers (16 swings a second). Average the pen path for the hand and let only the ink follow the strokes. Make dust the colour of what broke, not white. `flt.sh`-style tests of a few seconds at quarter size find this in a minute.
 - Never hide the emotional moment behind the hand that causes it: cut to the face.
 - Reusable: `src/list/kitchen.tsx` (kitchen, board that writes, wipes and smears, cloth, bath), `src/list/outside.tsx` (lane, shoe march, iceberg, sea of cats, clouds), `src/list/cast.tsx` (Clive, NanL with arms that reach, SnailPip, Tache, Tie, GiantHand, Kitten).
+
+## v15: two tall tales with a clue in plain sight (28 Dec 2026)
+
+**What was doing well in animated story shorts (vidIQ, 28 Dec)**
+- YouTube: "If I touch that man, he dies." 8.4M views from a 5.1K-subscriber channel, 45 s, about 110 words. A first-person rule with stakes in line one, one object that keeps coming back, and the enemy turns out to be a friend. Kindness stories ("She Broke Her Piggy Bank to Save Him") 2 to 5M.
+- TikTok: "In this town, size is all that matters" 2.6M (304 times the channel's usual). One odd rule about a whole place, said as if it were normal.
+- Our channel: stories under 26 s keep 80 to 106% of the video watched, 50 s and longer explainers about 50%. Best is "He was never waving" (2,919 views, 20 likes). Comments and shares are close to zero, so every new video needs a question worth answering.
+
+**The four ideas:** my dragon is a chicken 9.5 (built), town on 99 balloons and a hedgehog 9 (built), "If I stop running, the Earth stops" 8, "Every time I hit snooze, everyone's day restarts" 7.
+
+**drag: "This is my dragon. He's a chicken." (41.4 s)**
+- The gas can's needle falls to EMPTY on Tuesday, at the front of the picture, and nobody mentions it. The chicken breathes fire on Wednesday anyway. The replay with a red circle is for the people who missed it, and a reason to watch again.
+**ball: "My town is held up by ninety-nine balloons. And a hedgehog just moved in." (41.4 s)**
+- The danger is clear in line two and nobody has to explain it. A counter on screen makes every pop matter: 99, 98, 31, 400, 1.
+- What he was thrown out for is what saves them. He pops the balloons to the tune that has been playing since second 0.
+- The last line has the same shape as the second: "And a mole just moved in."
+
+**Lessons**
+- Portrait framing: half the width you can see = distance x tan(fov / 2) x 0.5625. Work it out before placing two characters. Guessing cost a full round of fixes in both videos.
+- Give the counter its own strip of the picture. Signs and beams behind it make both unreadable: `sign={false}` in close shots.
+- A thing that grows in front of a face hides the acting. Keep it at mouth size and let it grow after it leaves.
+- In a crowd of 400 balloons the hero has to be on top of the pile with sky behind, never inside it.
+- If something sinks, the ground needs a real hole (`holeG` in `src/ball/town.tsx`).
+- Reusable: `scripts/v14voice.py` and `scripts/v14kit.py` (voice cutter, instruments), `src/drag/lib.tsx` (shots, curves), `src/drag/cast.tsx` (Keith, Dragon, GasCan), `src/ball/town.tsx` (floating town, sky from noon to space, meadow, 400 balloons), `src/ball/cast.tsx` (Norman, Mole, Bal, Burst, corks).

@@ -837,3 +837,7 @@ export const FrontDoor: React.FC<{ t: number; children?: React.ReactNode }> = ({
 );
 export { Puffs as AirPuffs };
 export const LAMPPOST: V3 = POSTS[1];
+
+/* the balloon town (src/ball) is built with the same tools */
+export { mold, house, tree, tuft, lampPost, grid, bev, tf, Baked, Many, Toys, Toy, Light, SKYDAY, NOA, rgb, CLOUDS, cloudM, icoG, birdG, villageG, once, CUBE, LOG, TUBE, ORB, BEAD, BUSH, BUSHLET, FLOWERS, WALLS, ROOFS, SHUT, OAK, STONE };
+export type { Mood, Fill, M4 };
