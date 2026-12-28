@@ -1,0 +1,295 @@
+{
+ "dur": 24.491,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "af_heart",
+   "text": "This bubble doubles every second.",
+   "start": 0.1,
+   "end": 1.745,
+   "words": [
+    {
+     "w": "This",
+     "s": 0.12,
+     "e": 0.3
+    },
+    {
+     "w": "bubble",
+     "s": 0.3,
+     "e": 0.48
+    },
+    {
+     "w": "doubles",
+     "s": 0.48,
+     "e": 0.84
+    },
+    {
+     "w": "every",
+     "s": 0.84,
+     "e": 1.38
+    },
+    {
+     "w": "second.",
+     "s": 1.38,
+     "e": 1.74
+    }
+   ]
+  },
+  {
+   "id": "rec",
+   "who": "af_heart",
+   "text": "That's the world record gone.",
+   "start": 2.45,
+   "end": 3.658,
+   "words": [
+    {
+     "w": "That's",
+     "s": 2.47,
+     "e": 2.667
+    },
+    {
+     "w": "the",
+     "s": 2.667,
+     "e": 2.863
+    },
+    {
+     "w": "world",
+     "s": 2.863,
+     "e": 3.06
+    },
+    {
+     "w": "record",
+     "s": 3.06,
+     "e": 3.453
+    },
+    {
+     "w": "gone.",
+     "s": 3.453,
+     "e": 3.65
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "who": "af_heart",
+   "text": "Bigger than your bedroom.",
+   "start": 4.75,
+   "end": 5.729,
+   "words": [
+    {
+     "w": "Bigger",
+     "s": 4.77,
+     "e": 5.087
+    },
+    {
+     "w": "than",
+     "s": 5.087,
+     "e": 5.245
+    },
+    {
+     "w": "your",
+     "s": 5.245,
+     "e": 5.403
+    },
+    {
+     "w": "bedroom.",
+     "s": 5.403,
+     "e": 5.72
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "who": "af_heart",
+   "text": "Your house.",
+   "start": 7.0,
+   "end": 7.663,
+   "words": [
+    {
+     "w": "Your",
+     "s": 7.02,
+     "e": 7.34
+    },
+    {
+     "w": "house.",
+     "s": 7.34,
+     "e": 7.66
+    }
+   ]
+  },
+  {
+   "id": "atom",
+   "who": "af_heart",
+   "text": "At ten, the gum's thinner than an atom.",
+   "start": 9.3,
+   "end": 10.941,
+   "words": [
+    {
+     "w": "At",
+     "s": 9.32,
+     "e": 9.482
+    },
+    {
+     "w": "ten,",
+     "s": 9.482,
+     "e": 9.644
+    },
+    {
+     "w": "the",
+     "s": 9.644,
+     "e": 9.806
+    },
+    {
+     "w": "gum's",
+     "s": 9.806,
+     "e": 9.968
+    },
+    {
+     "w": "thinner",
+     "s": 9.968,
+     "e": 10.292
+    },
+    {
+     "w": "than",
+     "s": 10.292,
+     "e": 10.454
+    },
+    {
+     "w": "an",
+     "s": 10.454,
+     "e": 10.616
+    },
+    {
+     "w": "atom.",
+     "s": 10.616,
+     "e": 10.94
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "who": "af_heart",
+   "text": "Taller than any building on Earth.",
+   "start": 12.5,
+   "end": 13.915,
+   "words": [
+    {
+     "w": "Taller",
+     "s": 12.52,
+     "e": 12.829
+    },
+    {
+     "w": "than",
+     "s": 12.829,
+     "e": 12.983
+    },
+    {
+     "w": "any",
+     "s": 12.983,
+     "e": 13.292
+    },
+    {
+     "w": "building",
+     "s": 13.292,
+     "e": 13.601
+    },
+    {
+     "w": "on",
+     "s": 13.601,
+     "e": 13.756
+    },
+    {
+     "w": "Earth.",
+     "s": 13.756,
+     "e": 13.91
+    }
+   ]
+  },
+  {
+   "id": "ever",
+   "who": "af_heart",
+   "text": "Everest.",
+   "start": 16.35,
+   "end": 16.966,
+   "words": [
+    {
+     "w": "Everest.",
+     "s": 16.37,
+     "e": 16.96
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "who": "af_heart",
+   "text": "And at twenty? Space.",
+   "start": 18.45,
+   "end": 19.787,
+   "words": [
+    {
+     "w": "And",
+     "s": 18.47,
+     "e": 18.712
+    },
+    {
+     "w": "at",
+     "s": 18.712,
+     "e": 18.954
+    },
+    {
+     "w": "twenty?",
+     "s": 18.954,
+     "e": 19.538
+    },
+    {
+     "w": "Space.",
+     "s": 19.538,
+     "e": 19.78
+    }
+   ]
+  },
+  {
+   "id": "dont",
+   "who": "af_heart",
+   "text": "Lemon. Don't.",
+   "start": 20.75,
+   "end": 21.686,
+   "words": [
+    {
+     "w": "Lemon.",
+     "s": 20.77,
+     "e": 21.377
+    },
+    {
+     "w": "Don't.",
+     "s": 21.377,
+     "e": 21.68
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "who": "bm_george",
+   "text": "Got any more?",
+   "start": 23.0,
+   "end": 24.041,
+   "words": [
+    {
+     "w": "Got",
+     "s": 23.02,
+     "e": 23.247
+    },
+    {
+     "w": "any",
+     "s": 23.247,
+     "e": 23.702
+    },
+    {
+     "w": "more?",
+     "s": 23.703,
+     "e": 23.93
+    }
+   ]
+  }
+ ]
+}

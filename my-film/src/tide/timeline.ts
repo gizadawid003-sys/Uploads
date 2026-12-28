@@ -1,0 +1,24 @@
+/* "The sea just vanished" - PLAYBOOK v8, survival choice 4. vo.json comes from scripts/make_tide_audio.py. */
+import type { VoTrack } from "../kit/v2";
+import { lineAt, wordAt } from "../kit/v2";
+import raw from "./vo.json";
+export const VO = raw as VoTrack;
+const st = (id: string) => lineAt(VO, id).start;
+const en = (id: string) => lineAt(VO, id).end;
+export const DUR = Math.round(VO.dur * 60) / 60;
+export const MINS = wordAt(VO, "hook", /^You/) - 0.05;
+export const FISH = st("fish") - 0.08;
+export const BACK = st("back") - 0.08;
+export const COMING = wordAt(VO, "back", /^It/) - 0.05;
+export const FAST = st("fast") - 0.1;
+export const CANT = wordAt(VO, "fast", /^You/) - 0.05;
+export const UP = st("up") - 0.08;
+export const RUNUP = en("up") - 0.42;
+export const STAY = st("stay") - 0.1;
+export const FIRST = wordAt(VO, "stay", /^The/) - 0.05;
+export const REAL = st("real") - 0.12;
+export const CLASS = wordAt(VO, "real", /^She/) - 0.06;
+export const SAVED = st("saved") - 0.1;
+export const LAST = st("lem") - 0.14;
+export const SLAP = en("lem") + 0.16;
+export const CUTS = [FISH, BACK, FAST, UP, STAY, REAL, CLASS, SAVED, LAST];

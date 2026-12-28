@@ -1,0 +1,30 @@
+/* "For sixty seconds, everyone can hear your thoughts" - PLAYBOOK v9, weird rule 4. vo.json comes from scripts/make_think_audio.py. */
+import type { VoTrack } from "../kit/v2";
+import { lineAt, wordAt } from "../kit/v2";
+import raw from "./vo.json";
+export const VO = raw as VoTrack;
+const st = (id: string) => lineAt(VO, id).start;
+const en = (id: string) => lineAt(VO, id).end;
+export const DUR = Math.round(VO.dur * 60) / 60;
+export const HAT = st("hat") - 0.12;
+export const HAT2 = lineAt(VO, "hat").words.filter((w) => /^Don/.test(w.w))[1].s - 0.05;
+export const PIG = st("pig") - 0.1;
+export const DEAD = wordAt(VO, "pig", /^dead/) - 0.05;
+export const LEM = st("lem") - 0.14;
+export const NIL = st("key") - 0.12;
+export const NIL2 = lineAt(VO, "key").words.filter((w) => /^Nothing|nothing/.test(w.w))[1].s - 0.04;
+export const KEY = wordAt(VO, "key", /^My/) - 0.06;
+export const HARD = st("hard") - 0.12;
+export const BEAR = st("bear") - 0.08;
+export const POP = wordAt(VO, "bear", /^white/) - 0.08;
+export const MORE = wordAt(VO, "bear", /^more/) - 0.08;
+export const COUNT = st("count") - 0.14;
+export const NUM = lineAt(VO, "count").words.map((w) => w.s - 0.05);
+export const ZERO = en("count") + 0.12;
+export const PHEW = st("phew") - 0.12;
+export const OOPS = wordAt(VO, "phew", /^sat/) + 0.1;
+export const COO = st("coo") - 0.26;
+export const YOU = st("you") - 0.14;
+export const CUTS = [HAT, PIG, LEM, NIL, HARD, BEAR, COUNT, PHEW, COO, YOU];
+/** the sixty seconds, squeezed */
+export const clockAt = (t: number) => (t >= NUM[0] ? (t >= ZERO ? 0 : t >= NUM[2] ? 1 : t >= NUM[1] ? 2 : 3) : Math.max(4, Math.round(60 - (56 * t) / NUM[0])));

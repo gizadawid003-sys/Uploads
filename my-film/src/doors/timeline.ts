@@ -1,0 +1,33 @@
+/* "Ten doors. Nine have cash. One eats you." - PLAYBOOK v9, weird rule 5. vo.json comes from scripts/make_doors_audio.py. */
+import type { VoTrack } from "../kit/v2";
+import { lineAt, wordAt } from "../kit/v2";
+import raw from "./vo.json";
+export const VO = raw as VoTrack;
+const st = (id: string) => lineAt(VO, id).start;
+const en = (id: string) => lineAt(VO, id).end;
+export const DUR = Math.round(VO.dur * 60) / 60;
+export const CASH = wordAt(VO, "hook", /^Nine/) - 0.05;
+export const EATS = wordAt(VO, "hook", /^One/) - 0.05;
+export const RULE = st("rule") - 0.12;
+export const WHEN = wordAt(VO, "rule", /^When/) - 0.06;
+export const ONE = st("one") - 0.12;
+export const OPEN1 = wordAt(VO, "one", /^A/) - 0.12;
+export const FOUR = st("four") - 0.16;
+export const OPEN4 = wordAt(VO, "four", /^Eight/) - 0.12;
+export const HALF = st("half") - 0.14;
+export const EATEN = wordAt(VO, "half", /^half/) - 0.02;
+export const MATH = st("math") - 0.14;
+export const EIGHT = wordAt(VO, "math", /^To/) - 0.05;
+export const WHY = st("why") - 0.1;
+export const KILLS = wordAt(VO, "why", /^It/) - 0.05;
+export const OUT = st("out") - 0.12;
+export const LEM = st("lem") - 0.14;
+export const CREAK = en("lem") + 0.12;
+export const CHOMP = CREAK + 0.52;
+export const BURP = CHOMP + 0.42;
+export const ASK = st("ask") - 0.12;
+export const CUTS = [RULE, ONE, FOUR, HALF, MATH, WHY, OUT, LEM, ASK];
+/** prize for opening k doors, chance of still being here, and what that is worth on average */
+export const prize = (k: number) => 1000 * 2 ** (k - 1);
+export const alive = (k: number) => (10 - k) / 10;
+export const worth = (k: number) => prize(k) * alive(k);

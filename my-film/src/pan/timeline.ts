@@ -1,0 +1,28 @@
+/* "Your pan's on fire" - PLAYBOOK v8, survival choice 5. vo.json comes from scripts/make_pan_audio.py. */
+import type { VoTrack } from "../kit/v2";
+import { lineAt, wordAt } from "../kit/v2";
+import raw from "./vo.json";
+export const VO = raw as VoTrack;
+const st = (id: string) => lineAt(VO, id).start;
+const en = (id: string) => lineAt(VO, id).end;
+export const DUR = Math.round(VO.dur * 60) / 60;
+export const ASK = wordAt(VO, "hook", /^Do/) - 0.04;
+export const GOT = st("got") - 0.08;
+export const POUR = GOT + 0.42;
+export const BOOM = en("got") + 0.3;
+export const STEAM = st("steam") - 0.06;
+export const CUPS = wordAt(VO, "steam", /^seventeen/) - 0.06;
+export const OIL = st("oil") - 0.08;
+export const OUT = st("out") - 0.08;
+export const NO = st("no") - 0.1;
+export const HEAT = wordAt(VO, "no", /^Heat/) - 0.05;
+export const SLIDE = wordAt(VO, "no", /^Slide/) - 0.05;
+export const LEAVE = st("leave") - 0.1;
+export const PEEK = en("leave") + 0.08;
+export const AGAIN = st("again") - 0.04;
+export const BIG = st("big") - 0.1;
+export const FLEE = wordAt(VO, "big", /^Get/) - 0.06;
+export const SHUT = wordAt(VO, "big", /^shut/) + 0.22;
+export const CALL = wordAt(VO, "big", /^call/) - 0.08;
+export const LAST = st("lem") - 0.16;
+export const CUTS = [GOT, STEAM, OIL, OUT, NO, LEAVE, AGAIN, BIG, FLEE, LAST];
