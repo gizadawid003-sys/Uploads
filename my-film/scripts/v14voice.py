@@ -1,4 +1,5 @@
 """One acted take, cut phrase by phrase on to the pictures. Needs P, PITCH, HIGH, LOW, WORDAT, TAKE, END, NAME."""
+# Not for Pip any more: he uses am_puck at natural pitch in every new video (see the voice rule at the top of PLAYBOOK.md).
 def ff(x, chain):
     r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", chain, "-f", "f32le", "-"],
                        input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout

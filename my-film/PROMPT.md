@@ -19,3 +19,5 @@ SWARM: one builder each for the character, the world and the sound. Then 2 fresh
 GIVE ME: the finished video, a YouTube caption under 90 characters, a TikTok caption, a pinned comment that makes people reply, honest scores, the weak spots, and which day to post it.
 
 TARGET: beat 2,780 views and get at least 1 like per 100 views.
+
+**Voice (standing rule, the user's choice, 28 Dec 2026):** Pip always uses the normal, older, less squeaky voice: Kokoro `am_puck` at its natural pitch (`say(text, PIP, speed)` with `PIP = "am_puck"`), as in the videos up to The Match. Never pitch Pip up. The acted vidIQ voice at pitch 1.17 (list, drag, ball) is retired for him. Use speed, pauses and short lines for the acting. Side characters keep their own voices.

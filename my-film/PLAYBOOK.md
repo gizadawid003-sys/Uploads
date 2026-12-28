@@ -1,5 +1,7 @@
 # Pip What-If — production playbook (read before every new video)
 
+**Voice (standing rule, the user's choice, 28 Dec 2026):** Pip always uses the normal, older, less squeaky voice: Kokoro `am_puck` at its natural pitch (`say(text, PIP, speed)` with `PIP = "am_puck"`), as in the videos up to The Match. Never pitch Pip up. The acted vidIQ voice at pitch 1.17 (list, drag, ball) is retired for him. Use speed, pauses and short lines for the acting. Side characters keep their own voices.
+
 Rules learned from real numbers. Update the scoreboard after every post.
 
 ## Scoreboard (checked 15 Dec 2026)
