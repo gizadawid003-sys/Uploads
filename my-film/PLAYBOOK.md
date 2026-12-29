@@ -472,3 +472,5 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - A shader with `toneMapped: false` that writes screen colours comes out pale: raise them to the power 1.9 before `colorspace_fragment`.
 - Type-check before the final render starts, not during it: with all four cores busy it took over 100 seconds.
 - Reusable: `src/slip/cast.tsx` (ice cream truck, sliding cottages, sheep, chairs, laces that undo), `src/loud/cast.tsx` (singing Sun, day to night moods, house with a filling window, bath, flood, ear defenders), `Lane` props `wide`, `m`, `lit`, `bunt`.
+- A striped or panelled thing wiping past the camera counts as flashing (7 swings a second with the truck, limit 6). Cut away about 0.25 s earlier: 3 swings.
+- A bundle cut off by a time limit still looks like a folder but renders nothing. Do not put a short limit on bundling while a final is running.
