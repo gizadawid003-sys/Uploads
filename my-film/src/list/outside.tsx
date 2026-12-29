@@ -292,7 +292,8 @@ const POSTS: V3[] = [[-1.86, 0, -2.7], [1.86, 0, -7.6], [-1.86, 0, -12.2]].map((
 const BOX: V3 = [1.72, 0, -3.1]; // the red letter box
 const strip = (x0: number, x1: number, z0: number, z1: number, n: number, up: number, k = 1) => grid(k, n, (u, v) => { const z = lerp(z0, z1, v); return [laneX(z) + lerp(x0, x1, u), laneY(z) + up, z]; });
 const flag = once(() => { const s = new THREE.Shape(); s.moveTo(-0.15, 0); s.lineTo(0.15, 0); s.lineTo(0, -0.32); s.closePath(); const g = new THREE.ShapeGeometry(s); for (let q = 0; q < 3; q++) g.attributes.uv.setXY(q, q * 0.1, q === 2 ? 1 : 0); return g; });
-const laneGs = [0, 1].map((back) => mold((m) => {
+/** wide: no letter box, no lamp on the right, and an open gateway on the left at z = -1.58 */
+const laneMk = (wide: boolean) => [0, 1].map((back) => mold((m) => {
   if (back) {
   m.at(ID); m.add(grid(56, 60, (u, v) => { const a = (u - 0.5) * 2, x = 80 * Math.sign(a) * Math.abs(a) ** 1.7, z = lerp(16, -104, v); return [x, landY(x, z) - 0.05, z]; }), ID, "#7f9f4e", 13, 1);
   m.add(strip(-1.45, 1.45, 14, -80, 70, 0, 3), ID, "#b8a68f", 14); for (const s of [-1, 1]) { m.add(strip(Math.min(s * 1.45, s * 2.05), Math.max(s * 1.45, s * 2.05), 14, -46, 46, 0.075), ID, "#c9b79c", 5, 3); m.add(grid(1, 46, (u, v) => { const z = lerp(14, -46, v); return [laneX(z) + s * (1.44 + 0.02 * u), laneY(z) + 0.09 - 0.12 * u, z]; }), ID, "#b0a08c"); }
@@ -300,11 +301,11 @@ const laneGs = [0, 1].map((back) => mold((m) => {
   if (!back) for (const s of [-1, 1]) for (let i = 0; i < 26; i++) { const z = 9.6 - i * 0.62; m.add(bev(0.13, 0.12, 0.6, 0.025), tf([s * 1.46, 0.03, z]), "#b9a994", 5, i, 0.9 + 0.2 * hash(i + s)); }
   ROW.forEach(({ o, s }, i) => { if ((i > 7) !== !!back) return; house(m, o); m.at(ID); m.add(CUBE, tf([o.x + s * 1.45, (o.y ?? 0) - 0.55, o.z], [2.95, 1.2, o.w + 0.02]), "#9d8f80", 5, i); });
   // garden walls, hedges and flowers in front of the cottages
-  for (const s of [-1, 1]) for (let i = 0; i < 46; i++) { const z = 7.6 - i * 1.02, x = laneX(z) + s * 2.16, y = laneY(z), near = z > -13; if (near === !!back) continue; if ((i + (s > 0 ? 2 : 0)) % 4 === 1 && z < 0) { for (const e of [-0.4, 0.4]) { m.add(bev(0.2, 0.78, 0.2, 0.03), tf([x, y + 0.3, z + e]), "#a89a8c", 5, i); m.add(ORB, tf([x, y + 0.76, z + e], 0.1), "#c4b5a2"); } continue; }
+  for (const s of [-1, 1]) for (let i = 0; i < 46; i++) { const z = 7.6 - i * 1.02, x = laneX(z) + s * 2.16, y = laneY(z), near = z > -13; if (near === !!back) continue; if (wide && s < 0 && i === 9) continue; if ((i + (s > 0 ? 2 : 0)) % 4 === 1 && z < 0) { for (const e of [-0.4, 0.4]) { m.add(bev(0.2, 0.78, 0.2, 0.03), tf([x, y + 0.3, z + e]), "#a89a8c", 5, i); m.add(ORB, tf([x, y + 0.76, z + e], 0.1), "#c4b5a2"); } continue; }
     m.add(bev(0.2, 0.62, 1.04, 0.03), tf([x, y + 0.2, z]), "#b3a591", 5, i, 0.9 + 0.2 * hash(i)); m.add(bev(0.27, 0.08, 1.04, 0.02), tf([x, y + 0.54, z]), "#cabba6", 5, i);
     for (let j = 0; j < (near ? 5 : 2); j++) { const h = hash(i * 7 + j + s * 3), q = near ? 1 : 1.7; m.add(BUSHLET[j % 3], tf([x + s * (0.26 + 0.12 * h), y + 0.42 + 0.14 * h, z + (j / (near ? 5 : 2) - 0.4) * 1.0], [0.2 * q, 0.24, 0.22 * q]), ["#5b9446", "#4f8a4c", "#77a848"][j % 3], 7, 0, 0.85); if (near) for (let q2 = 0; q2 < 3; q2++) m.add(SPECK, tf([x + s * (0.08 + 0.1 * hash(i + j * 5 + q2)), y + 0.6 + 0.16 * hash(i * 3 + j + q2 * 7), z + (j / 5 - 0.4) * 1.0 + 0.2 * (hash(j + q2 * 3 + i) - 0.5)], 0.034 + 0.02 * hash(q2 + j)), FLOWERS[(i + j + q2) % 5]); } }
   if (!back) {
-  POSTS.forEach((p) => lampPost(m, p[0], p[2], p[1], 2.5));
+  POSTS.forEach((p, i) => { if (!(wide && i === 1)) lampPost(m, p[0], p[2], p[1], 2.5); }); if (wide) return;
   // the letter box
   m.at(tf(BOX)); const R = "#d8252c"; m.add(TUBE, tf([0, 0.06, 0], [0.19, 0.14, 0.19]), "#22222c"); m.add(TUBE, tf([0, 0.55, 0], [0.165, 0.9, 0.165]), R); m.add(TUBE, tf([0, 1.0, 0], [0.2, 0.08, 0.2]), R); m.add(BALL, tf([0, 1.03, 0], [0.19, 0.08, 0.19]), R); m.add(CUBE, tf([-0.02, 0.84, 0.155], [0.17, 0.028, 0.04]), "#16161c"); m.add(bev(0.13, 0.16, 0.03, 0.01), tf([0, 0.62, 0.155]), "#e8e0d0");
   return; }
@@ -316,18 +317,20 @@ const laneGs = [0, 1].map((back) => mold((m) => {
   // blue hills behind everything
   m.at(ID); for (let r = 0; r < 2; r++) m.add(grid(40, 3, (u, v) => { const a = lerp(-1.15, 1.15, u), R0 = 170 + r * 70, h = 13 + r * 7 + 6 * Math.sin(u * 13 + r * 2) + 4 * Math.sin(u * 29 + r); return [R0 * Math.sin(a), lerp(-8, h, v), -R0 * Math.cos(a) + 20]; }), ID, r ? "#86a9c4" : "#7fa38c");
 }));
+const laneGs = laneMk(false), laneW = laneMk(true);
 const flagsG = [0, 1].map((late) => mold((m) => {
   // bunting from side to side
   m.at(ID); [[-4.6, 3.5], [-9.4, 3.7], [-15.6, 3.9], [-24, 4]].forEach(([z, h], b) => { if ((b > 0) !== !!late) return; const y = laneY(z) + h, L = laneX(z), n = 16; let q: V3 = [L - 3.3, y, z]; for (let i = 1; i <= n; i++) { const u = i / n, p: V3 = [L + lerp(-3.3, 3.3, u), y - 0.62 * 4 * u * (1 - u), z + 0.3 * Math.sin(u * PI)]; m.bar(q, p, 0.009, "#e8e0d0"); if (i < n) m.add(flag(), tf([p[0], p[1] - 0.01, p[2]]), ["#e8485a", "#f2b03c", "#3f9a8d", "#e8e0d0", "#4f79b8"][(i + b) % 5], 11); q = p; } });
 }));
-const casterG = mold((m) => { ROW.slice(0, 10).forEach(({ o }) => house(m, { ...o, lod: 2, dormer: false, timber: false })); m.at(ID); POSTS.forEach((p) => { m.add(LOG, tf([p[0], p[1] + 1.25, p[2]], [0.05, 2.5, 0.05]), "#000"); m.add(CUBE, tf([p[0], p[1] + 2.7, p[2]], [0.24, 0.34, 0.24]), "#000"); }); m.add(LOG, tf([BOX[0], 0.55, BOX[2]], [0.18, 1.1, 0.18]), "#000"); for (const s of [-1, 1]) m.add(CUBE, tf([s * 2.2, 0.34, -3], [0.34, 0.68, 20]), "#000"); });
-type LaneP = { flags?: boolean; t: number; children?: React.ReactNode; wet?: number; home?: boolean; at?: V3; shadow?: number; inI?: number };
+const casterMk = (wide: boolean) => mold((m) => { ROW.slice(0, 10).forEach(({ o }) => house(m, { ...o, lod: 2, dormer: false, timber: false })); m.at(ID); POSTS.forEach((p, i) => { if (wide && i === 1) return; m.add(LOG, tf([p[0], p[1] + 1.25, p[2]], [0.05, 2.5, 0.05]), "#000"); m.add(CUBE, tf([p[0], p[1] + 2.7, p[2]], [0.24, 0.34, 0.24]), "#000"); }); if (!wide) m.add(LOG, tf([BOX[0], 0.55, BOX[2]], [0.18, 1.1, 0.18]), "#000"); for (const s of [-1, 1]) m.add(CUBE, tf([s * 2.2, 0.34, -3], [0.34, 0.68, 20]), "#000"); });
+const casterG = casterMk(false), casterW = casterMk(true);
+type LaneP = { bunt?: boolean; m?: Mood; lit?: number; wide?: boolean; flags?: boolean; t: number; children?: React.ReactNode; wet?: number; home?: boolean; at?: V3; shadow?: number; inI?: number };
 const SEEDS = Array.from({ length: 22 }).map((_, i) => ({ x: (hash(i * 3.3) - 0.5) * 5, y: 0.3 + 2.6 * hash(i * 1.7 + 2), z: 1 - 9 * hash(i * 2.9 + 4) }));
 /** Nan's lane on a summer morning. `home` adds her front garden (fence with a gap, path), `at` = where the crisp shadows are needed */
-export const Lane: React.FC<LaneP> = ({ t, children, wet = 0, home, flags = true, at = [0, 0, -4], shadow = 9, inI = 0.5 }) => (
+export const Lane: React.FC<LaneP> = ({ t, children, wet = 0, home, flags = true, at = [0, 0, -4], shadow = 9, inI = 0.5, m = DAY, lit = 0, wide = false, bunt = true }) => (
   <>
-    <Light t={t} m={DAY} lit={0} wet={wet} size={shadow} at={at} inI={inI} />
-    <Baked g={laneGs[0]} two cast={false} /><mesh geometry={casterG()} material={GHOST} castShadow frustumCulled={false} /><Baked g={laneGs[1]} two cast={false} /><Baked g={flagsG[0]} two cast={false} />{flags && <Baked g={flagsG[1]} two cast={false} />}
+    <Light t={t} m={m} lit={lit} wet={wet} size={shadow} at={at} inI={inI} />
+    <Baked g={(wide ? laneW : laneGs)[0]} two cast={false} /><mesh geometry={(wide ? casterW : casterG)()} material={GHOST} castShadow frustumCulled={false} /><Baked g={laneGs[1]} two cast={false} />{bunt && <Baked g={flagsG[0]} two cast={false} />}{flags && <Baked g={flagsG[1]} two cast={false} />}
     {home && <Baked g={yardG} two />}
     <Puffs glow max={24} list={SEEDS.map((q, i) => ({ p: [q.x + 0.5 * Math.sin(t * 0.4 + i), q.y + 0.25 * Math.sin(t * 0.7 + i * 2), q.z + 0.3 * Math.cos(t * 0.3 + i)], s: 0.016 + 0.012 * hash(i), o: 0.8, c: "#ffe9b0" }))} />
     {children}
@@ -839,5 +842,5 @@ export { Puffs as AirPuffs };
 export const LAMPPOST: V3 = POSTS[1];
 
 /* the balloon town (src/ball) is built with the same tools */
-export { mold, house, tree, tuft, lampPost, grid, bev, tf, Baked, Many, Toys, Toy, Light, SKYDAY, NOA, rgb, CLOUDS, cloudM, icoG, birdG, villageG, once, CUBE, LOG, TUBE, ORB, BEAD, BUSH, BUSHLET, FLOWERS, WALLS, ROOFS, SHUT, OAK, STONE };
+export { mold, house, tree, tuft, lampPost, grid, bev, tf, Baked, Many, Toys, Toy, Light, SKYDAY, DAY, NOA, rgb, CLOUDS, cloudM, icoG, birdG, villageG, once, CUBE, LOG, TUBE, ORB, BEAD, BUSH, BUSHLET, FLOWERS, WALLS, ROOFS, SHUT, OAK, STONE };
 export type { Mood, Fill, M4 };

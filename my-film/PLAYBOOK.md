@@ -451,3 +451,24 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - In a crowd of 400 balloons the hero has to be on top of the pile with sky behind, never inside it.
 - If something sinks, the ground needs a real hole (`holeG` in `src/ball/town.tsx`).
 - Reusable: `scripts/v14voice.py` and `scripts/v14kit.py` (voice cutter, instruments), `src/drag/lib.tsx` (shots, curves), `src/drag/cast.tsx` (Keith, Dragon, GasCan), `src/ball/town.tsx` (floating town, sky from noon to space, meadow, 400 balloons), `src/ball/cast.tsx` (Norman, Mole, Bal, Burst, corks).
+
+## v16: two "the ___ just..." disasters, built from the Studio numbers (29 Dec 2026)
+
+**YouTube Studio, 8 to 28 Dec, 39 videos:** 37,163 views, 18,417 engaged (50%), 78% watched on average, 287 likes (0.8 per 100 views), 13 comments, 2 shares, 41 subs (1 per 900 views).
+- Most people staying past the swipe: Teaspoon 69%, Moon 61%, Core 59%. Fewest: 1p 29%, Basketball 34%, Whale 39%. The good ones show the disaster in the first frame; the bad ones need reading.
+- Length: under 25 s keeps 92% of the video watched, 30 s and longer 60%. Over 100% (people rewatching): engines 107, ball 106, space 104, blink 102.
+- **Targets:** 60% engaged, 95% watched, 1.5 likes per 100 views, 1 sub per 400 views.
+
+**slip: "The ground just stopped working." (21.5 s)** and **loud: "Space filled with air. Now we can hear the Sun." (21.8 s)**
+- The disaster is already happening in frame one, the first line is short, and both run back into their first shot with no end card.
+- One clock on screen: metres to the truck, decibels from the Sun. It says what matters with the sound off.
+- One open question early, answered at the end: how do you move with no friction, what is Nan shouting.
+- The loud one hides its ending in plain sight: the bath fills up in the window behind Pip in every shot.
+- Science checked: throw something and you slide the other way; about 100 dB at Earth is a scientist's estimate, quieter on the night side.
+
+**Lessons**
+- Work out the camera from the numbers first. A face behind a hedge or a caption is the most common fault: lift the character, not only the camera.
+- An arm drawn across a face means left and right are swapped. Check it on the first still.
+- A shader with `toneMapped: false` that writes screen colours comes out pale: raise them to the power 1.9 before `colorspace_fragment`.
+- Type-check before the final render starts, not during it: with all four cores busy it took over 100 seconds.
+- Reusable: `src/slip/cast.tsx` (ice cream truck, sliding cottages, sheep, chairs, laces that undo), `src/loud/cast.tsx` (singing Sun, day to night moods, house with a filling window, bath, flood, ear defenders), `Lane` props `wide`, `m`, `lit`, `bunt`.
