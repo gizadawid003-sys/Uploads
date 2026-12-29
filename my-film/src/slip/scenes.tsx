@@ -144,7 +144,7 @@ const flingShot = (t: number): Shot => {
 };
 /* ==================== It worked! (a garden wall is a wall) ==================== */
 const gardenShot = (t: number): Shot => {
-  const a = t - BONK, x = a < 0 ? lerp(-2.42, -2.92, clamp01((t - GARDEN) / (BONK - GARDEN))) : -2.92 + 0.55 * a, bk = hit(a, 0.2), joy = 1 - on(t, BONK, 0.08), b = sit(x, PI / 2, { rx: -0.08 - 0.16 * bk, sq: 1 - 0.0 * bk, k: 0.96 });
+  const a = t - BONK, x = a < 0 ? lerp(-2.42, -2.92, (t - GARDEN) / (BONK - GARDEN)) : -2.92 + 0.55 * a, bk = hit(a, 0.2), joy = 1 - on(t, BONK, 0.08), b = sit(x, PI / 2, { rx: -0.08 - 0.16 * bk, sq: 1 - 0.0 * bk, k: 0.96 });
   return { c: curve(t, [[GARDEN, -0.10, 0.92, PZ + 0.62, -2.6, 0.48, PZ, 49, 0.02], [BONK, -0.40, 0.82, PZ + 0.50, -2.7, 0.48, PZ, 48, 0], [STOP, -0.35, 0.84, PZ + 0.46, -2.6, 0.48, PZ, 48, -0.01]]), sh: add3(hand(t, 0.005), [0, 0.05 * ring(a, 8, 8), 0]), body: (
     <World t={t} size={3} at={[-2.4, 0, PZ]} folk={false} loose={false}>
       <Hero t={t} b={b} pose={{ socks: true, ...legs(t, 0.03), look: [0, lerp(0.05, 0.1, joy)], smile: lerp(-0.25, 1, joy), open: Math.max(say(t, "worked") * 0.8, 0.45 * joy, 0.5 * bk), wide: 0.8 * (1 - joy), brow: 0.6, worry: 0.8 * (1 - joy), up: 0, handL: g3(t, [[BONK, [-0.60, 0.82, 0.2]], [BONK + 0.15, [-0.7, -0.1, 0.4]]]), handR: g3(t, [[BONK, [0.60, 0.82, 0.2]], [BONK + 0.15, [0.7, -0.1, 0.4]]]), blink: hit(a, 0.18), leaf: 0.6 * ring(a, 5, 5) }} />
@@ -163,7 +163,7 @@ const stopShot = (t: number): Shot => {
   ) };
 };
 
-const CUTS: [number, (t: number) => Shot][] = [[FRIC, loopShot], [LACE, fricShot], [TRUCK, laceShot], [RUN, truckShot], [HOW, runShot], [THROW, howShot], [LIGHT, throwShot], [LEMON, lightShot], [SORRY, lemonShot], [GARDEN, flingShot], [STOP, gardenShot], [LOOP, stopShot], [1e9, loopShot]];
+const CUTS: [number, (t: number) => Shot][] = [[FRIC, loopShot], [LACE, fricShot], [TRUCK, laceShot], [RUN, truckShot], [HOW, runShot], [THROW, howShot], [LIGHT, throwShot], [LEMON, lightShot], [SORRY, lemonShot], [GARDEN - 0.25, flingShot], [STOP, gardenShot], [LOOP, stopShot], [1e9, loopShot]];
 export const Scenes: React.FC<{ t: number }> = ({ t }) => {
   const i = CUTS.findIndex(([end]) => t < end), s = CUTS[i][1](t);
   return <><Exposure value={s.ex ?? 1} /><Rig s={s} /><React.Fragment key={i}>{s.body}</React.Fragment><Look bloom={0.5} threshold={1} ao={0} /></>;
