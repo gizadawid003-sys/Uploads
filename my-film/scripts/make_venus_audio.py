@@ -35,10 +35,10 @@ for i in range(24):
     pl(marimba(note(57 if i % 4 else 64), 0.25), 0.5 * i, 0.22)
 for i in range(22):
     pl(tock(1500 if i % 2 else 1900, 0.05), 0.5 * i + 0.25, 0.18)
-pl(slide(1.0, (0, 70), (1, 55)), SET0, 0.3)
+pl(slide(1.0, (0, 70), (1, 55)), 9.6, 0.3)
 pl(strings([note(45), note(50)], 4.0, 1000), SET1, 0.25)
 for i, n in enumerate((60, 64, 67, 72, 76)):
-    pl(celesta(note(n), 0.4), NIGHT1 + 0.3 * i, 0.32)
+    pl(celesta(note(n), 0.4), 15.4 + 0.3 * i, 0.32)
 pl(ding(1568, 0.9), RISE1, 0.45)
 duck_under(vo, 0.42, 0.22)
 pk = np.max(np.abs(music))
