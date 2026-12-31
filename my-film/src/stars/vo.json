@@ -1,256 +1,303 @@
 {
- "dur": 21.6,
+ "dur": 22.6,
  "lines": [
   {
    "id": "hook",
    "who": "am_puck",
-   "text": "The stars just went out.",
+   "text": "I just switched off every star.",
    "start": 0.05,
-   "end": 1.112,
-   "words": [
-    {
-     "w": "The",
-     "s": 0.07,
-     "e": 0.278
-    },
-    {
-     "w": "stars",
-     "s": 0.278,
-     "e": 0.486
-    },
-    {
-     "w": "just",
-     "s": 0.486,
-     "e": 0.694
-    },
-    {
-     "w": "went",
-     "s": 0.694,
-     "e": 0.902
-    },
-    {
-     "w": "out.",
-     "s": 0.902,
-     "e": 1.11
-    }
-   ]
-  },
-  {
-   "id": "dark",
-   "who": "am_puck",
-   "text": "Every single one.",
-   "start": 2.0,
-   "end": 2.896,
-   "words": [
-    {
-     "w": "Every",
-     "s": 2.02,
-     "e": 2.542
-    },
-    {
-     "w": "single",
-     "s": 2.542,
-     "e": 2.716
-    },
-    {
-     "w": "one.",
-     "s": 2.716,
-     "e": 2.89
-    }
-   ]
-  },
-  {
-   "id": "look",
-   "who": "am_puck",
-   "text": "I can't even see my hand.",
-   "start": 3.3,
-   "end": 4.595,
+   "end": 1.429,
    "words": [
     {
      "w": "I",
-     "s": 3.32,
-     "e": 3.501
+     "s": 0.07,
+     "e": 0.22
     },
     {
-     "w": "can't",
-     "s": 3.501,
-     "e": 3.683
+     "w": "just",
+     "s": 0.22,
+     "e": 0.37
     },
     {
-     "w": "even",
-     "s": 3.683,
-     "e": 4.046
+     "w": "switched",
+     "s": 0.37,
+     "e": 0.67
     },
     {
-     "w": "see",
-     "s": 4.046,
-     "e": 4.227
+     "w": "off",
+     "s": 0.67,
+     "e": 0.82
     },
     {
-     "w": "my",
-     "s": 4.227,
-     "e": 4.409
+     "w": "every",
+     "s": 0.82,
+     "e": 1.27
     },
     {
-     "w": "hand.",
-     "s": 4.409,
-     "e": 4.59
+     "w": "star.",
+     "s": 1.27,
+     "e": 1.42
     }
    ]
   },
   {
-   "id": "fact",
+   "id": "noth",
    "who": "am_puck",
-   "text": "Their light takes years to get here.",
-   "start": 6.2,
-   "end": 7.562,
+   "text": "Nothing happened.",
+   "start": 2.55,
+   "end": 3.454,
    "words": [
     {
-     "w": "Their",
-     "s": 6.22,
-     "e": 6.387
+     "w": "Nothing",
+     "s": 2.57,
+     "e": 2.922
+    },
+    {
+     "w": "happened.",
+     "s": 2.922,
+     "e": 3.45
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "who": "am_puck",
+   "text": "Because that light left years ago.",
+   "start": 4.3,
+   "end": 5.658,
+   "words": [
+    {
+     "w": "Because",
+     "s": 4.32,
+     "e": 4.652
+    },
+    {
+     "w": "that",
+     "s": 4.652,
+     "e": 4.819
     },
     {
      "w": "light",
-     "s": 6.388,
-     "e": 6.555
+     "s": 4.819,
+     "e": 4.985
     },
     {
-     "w": "takes",
-     "s": 6.555,
-     "e": 6.89
+     "w": "left",
+     "s": 4.985,
+     "e": 5.151
     },
     {
      "w": "years",
-     "s": 6.89,
-     "e": 7.057
+     "s": 5.151,
+     "e": 5.317
     },
     {
-     "w": "to",
-     "s": 7.058,
-     "e": 7.225
-    },
-    {
-     "w": "get",
-     "s": 7.225,
-     "e": 7.392
-    },
-    {
-     "w": "here.",
-     "s": 7.393,
-     "e": 7.56
+     "w": "ago.",
+     "s": 5.317,
+     "e": 5.65
     }
    ]
   },
   {
-   "id": "prox",
+   "id": "way",
    "who": "am_puck",
-   "text": "The nearest one? Four years.",
-   "start": 9.2,
-   "end": 10.481,
+   "text": "The last of it is still on its way.",
+   "start": 6.3,
+   "end": 7.802,
    "words": [
     {
      "w": "The",
-     "s": 9.22,
-     "e": 9.43
+     "s": 6.32,
+     "e": 6.484
     },
     {
-     "w": "nearest",
-     "s": 9.43,
-     "e": 9.85
-    },
-    {
-     "w": "one?",
-     "s": 9.85,
-     "e": 10.06
-    },
-    {
-     "w": "Four",
-     "s": 10.06,
-     "e": 10.27
-    },
-    {
-     "w": "years.",
-     "s": 10.27,
-     "e": 10.48
-    }
-   ]
-  },
-  {
-   "id": "dead",
-   "who": "am_puck",
-   "text": "So some of them are already dead.",
-   "start": 11.9,
-   "end": 13.309,
-   "words": [
-    {
-     "w": "So",
-     "s": 11.94,
-     "e": 12.077
-    },
-    {
-     "w": "some",
-     "s": 12.077,
-     "e": 12.213
+     "w": "last",
+     "s": 6.484,
+     "e": 6.649
     },
     {
      "w": "of",
-     "s": 12.213,
-     "e": 12.35
+     "s": 6.649,
+     "e": 6.813
     },
     {
-     "w": "them",
-     "s": 12.35,
-     "e": 12.487
+     "w": "it",
+     "s": 6.813,
+     "e": 6.978
     },
     {
-     "w": "are",
-     "s": 12.487,
-     "e": 12.623
+     "w": "is",
+     "s": 6.978,
+     "e": 7.142
     },
     {
-     "w": "already",
-     "s": 12.623,
-     "e": 13.033
+     "w": "still",
+     "s": 7.142,
+     "e": 7.307
     },
     {
-     "w": "dead.",
-     "s": 13.033,
-     "e": 13.17
+     "w": "on",
+     "s": 7.307,
+     "e": 7.471
+    },
+    {
+     "w": "its",
+     "s": 7.471,
+     "e": 7.636
+    },
+    {
+     "w": "way.",
+     "s": 7.636,
+     "e": 7.8
     }
    ]
   },
   {
-   "id": "seen",
+   "id": "four",
    "who": "am_puck",
-   "text": "And you're still seeing them.",
-   "start": 16.0,
-   "end": 17.095,
+   "text": "Four years later...",
+   "start": 8.5,
+   "end": 9.385,
    "words": [
     {
-     "w": "And",
-     "s": 16.02,
-     "e": 16.234
+     "w": "Four",
+     "s": 8.54,
+     "e": 8.75
     },
     {
-     "w": "you're",
-     "s": 16.234,
-     "e": 16.448
+     "w": "years",
+     "s": 8.75,
+     "e": 8.96
     },
     {
-     "w": "still",
-     "s": 16.448,
-     "e": 16.662
+     "w": "later...",
+     "s": 8.96,
+     "e": 9.38
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "who": "bf_emma",
+   "text": "Who did that?",
+   "start": 12.35,
+   "end": 13.365,
+   "words": [
+    {
+     "w": "Who",
+     "s": 12.39,
+     "e": 12.68
     },
     {
-     "w": "seeing",
-     "s": 16.662,
-     "e": 16.876
+     "w": "did",
+     "s": 12.68,
+     "e": 12.97
     },
     {
-     "w": "them.",
-     "s": 16.876,
-     "e": 17.09
+     "w": "that?",
+     "s": 12.97,
+     "e": 13.26
+    }
+   ]
+  },
+  {
+   "id": "clive",
+   "who": "am_puck",
+   "text": "It was the penguin.",
+   "start": 13.6,
+   "end": 14.509,
+   "words": [
+    {
+     "w": "It",
+     "s": 13.62,
+     "e": 13.796
+    },
+    {
+     "w": "was",
+     "s": 13.796,
+     "e": 13.972
+    },
+    {
+     "w": "the",
+     "s": 13.972,
+     "e": 14.148
+    },
+    {
+     "w": "penguin.",
+     "s": 14.148,
+     "e": 14.5
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "who": "am_puck",
+   "text": "Fine. Back on.",
+   "start": 15.35,
+   "end": 16.201,
+   "words": [
+    {
+     "w": "Fine.",
+     "s": 15.38,
+     "e": 15.653
+    },
+    {
+     "w": "Back",
+     "s": 15.653,
+     "e": 15.927
+    },
+    {
+     "w": "on.",
+     "s": 15.927,
+     "e": 16.2
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "who": "am_puck",
+   "text": "Give it four years.",
+   "start": 17.0,
+   "end": 17.877,
+   "words": [
+    {
+     "w": "Give",
+     "s": 17.03,
+     "e": 17.24
+    },
+    {
+     "w": "it",
+     "s": 17.24,
+     "e": 17.45
+    },
+    {
+     "w": "four",
+     "s": 17.45,
+     "e": 17.66
+    },
+    {
+     "w": "years.",
+     "s": 17.66,
+     "e": 17.87
+    }
+   ]
+  },
+  {
+   "id": "worked",
+   "who": "am_puck",
+   "text": "It worked!",
+   "start": 20.75,
+   "end": 21.374,
+   "words": [
+    {
+     "w": "It",
+     "s": 20.77,
+     "e": 20.97
+    },
+    {
+     "w": "worked!",
+     "s": 20.97,
+     "e": 21.37
     }
    ]
   }

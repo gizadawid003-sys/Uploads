@@ -842,5 +842,5 @@ export { Puffs as AirPuffs };
 export const LAMPPOST: V3 = POSTS[1];
 
 /* the balloon town (src/ball) is built with the same tools */
-export { mold, house, tree, tuft, lampPost, grid, bev, tf, Baked, Many, Toys, Toy, Light, SKYDAY, DAY, NOA, rgb, CLOUDS, cloudM, icoG, birdG, villageG, once, CUBE, LOG, TUBE, ORB, BEAD, BUSH, BUSHLET, FLOWERS, WALLS, ROOFS, SHUT, OAK, STONE };
+export { mold, house, tree, tuft, lampPost, grid, bev, tf, Baked, Many, Toys, Toy, Light, SKYDAY, DAY, NOA, rgb, CLOUDS, cloudM, icoG, birdG, villageG, once, CUBE, LOG, TUBE, ORB, BEAD, CONE, BUSH, BUSHLET, FLOWERS, WALLS, ROOFS, SHUT, OAK, STONE };
 export type { Mood, Fill, M4 };

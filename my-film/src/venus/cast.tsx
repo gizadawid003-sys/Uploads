@@ -1,9 +1,103 @@
-/* VENUS: the sun's crawl. Uses the loud pieces for the sky and the sun. */
-import { Mood, Lane } from "../list/outside";
-import { GOLD, moodAt } from "../loud/cast";
-import { Sun } from "../loud/cast";
+/* VENUS: the ground, the sky, a bedroom's worth of mess that melts and gets crushed, a very big hoover. */
+import React from "react";
+import * as THREE from "three";
+import { V3, clamp01, hash, lerp, smooth } from "../kit";
+import { AirPuffs, Baked, BEAD, CONE, DAY, Light, Mood, NOA, ORB, TUBE, Toy, Toys, bev, grid, mold, once, rgb, tf } from "../list/outside";
+import { BALL, DOT, MID, Sweep, skin } from "../tall/cast";
+import { mix } from "../loud/cast";
+import { eul } from "../drag/cast";
+import { PI, TAU } from "../drag/lib";
+type T4 = [number, number, number, number];
+const G1: T4 = [0, 0, 0.9, 0], G0: T4 = [0, 0, 0.35, 0], GT: T4 = [1, 0, 0.5, 0];
 
-export { Sun };
-/** the sky at height u, with the day sky at the top */
-export const skyAt = (u: number): Mood => (u >= 1 ? GOLD : moodAt(u));
-export { Lane };
+/* ================================================================== air and light */
+export const VDAY: Mood = { ...DAY, zen: "#d9771c", mid: "#f5a93c", hor: "#ffdc86", glow: "#fff0b0", sun: [-0.5, 0.5, -0.6], cover: 0.95, stars: 0, ca: "#ffe3a0", cb: "#d07a26", key: [-0.55, 0.8, 0.55], col: "#ffe0a0", kI: 2.6, sky: "#ffd69a", gnd: "#b0481c", hI: 1.25, env: 0.45, fog: "#f3a94a", fd: 0.012, rim: "#7a2a10" };
+export const VNIGHT: Mood = { ...VDAY, zen: "#2a0f2e", mid: "#5a1f3a", hor: "#a83c2c", glow: "#ff7a3c", ca: "#8a3c4a", cb: "#3a1432", col: "#ff9a6a", kI: 1.15, sky: "#b06a8a", gnd: "#8a2c18", hI: 1.05, fog: "#6a2436", fd: 0.02, rim: "#a03418" };
+export const VCLOUD: Mood = { ...VDAY, zen: "#f2b23c", mid: "#ffd36a", hor: "#ffe9a8", ca: "#fff6d0", cb: "#e8a030", fog: "#ffd878", fd: 0.03, kI: 2.4, gnd: "#e09a3c", hI: 1.4 };
+
+/* ================================================================== the ground: cracked plates, lava in the cracks, volcanoes */
+export const venusY = (x: number, z: number) => { const r = Math.hypot(x, z); return 0.05 * Math.sin(x * 1.1 + 1) * Math.cos(z * 0.9) * clamp01(r - 1.8) + 1.9 * smooth((-z - 9) / 7) * (0.75 + 0.25 * Math.sin(x * 0.4)) + 0.25 * smooth((r - 5) / 8) * Math.sin(x * 0.7) * Math.sin(z * 0.6); };
+const groundG = mold((m) => {
+  m.at(tf()); m.add(grid(70, 70, (u, v) => { const a = (u - 0.5) * 2, b = (v - 0.5) * 2, x = 70 * Math.sign(a) * Math.abs(a) ** 2, z = -12 + 64 * Math.sign(b) * Math.abs(b) ** 2; return [x, venusY(x, z) - 0.03, z]; }, true), tf(), "#7a2c10", 13, 1);
+  for (let i = 0; i < 380; i++) { const a = i * 2.4, r = 9.5 * Math.sqrt((i + 0.5) / 380), x = r * Math.cos(a) + 0.12 * hash(i), z = r * Math.sin(a) - 1.4 + 0.12 * hash(i + 9), s = 0.62 + 0.26 * hash(i * 3); m.add(bev(s, 0.05, s * (0.66 + 0.3 * hash(i * 5)), 0.022), tf([x, venusY(x, z) - 0.020 + 0.008 * hash(i * 11), z], 1, [0, hash(i * 7) * 6, 0]), ["#c9642a", "#b5521f", "#d97a34", "#a8461c"][i % 4], 5, i); }
+  for (let i = 0; i < 60; i++) { const a = i * 2.4, r = 2.6 + 9 * hash(i * 3.1), x = r * Math.cos(a), z = r * Math.sin(a) - 3, s = 0.10 + 0.34 * hash(i * 9); if (z > 0.6 || (Math.abs(x) < 1.7 && z > -2)) continue; m.add(ORB, tf([x, venusY(x, z) + s * 0.25, z], [s, s * 0.75, s * 0.9], [hash(i) * 3, i, 0]), ["#8a3a1c", "#a04a22", "#6e2c18"][i % 3], 5, i); }
+  for (const [x, z, h, w, k] of [[-15, -42, 17, 13, 0], [17, -52, 24, 17, 1], [2, -72, 20, 22, 2], [-36, -58, 20, 18, 3], [40, -60, 16, 18, 4]]) { m.add(grid(34, 10, (u, v) => { const a = -u * TAU, r = w * (1 - 0.80 * v ** 0.75) * (1 + 0.10 * Math.sin(a * 5 + k) + 0.05 * Math.sin(a * 11 + k * 3)); return [x + r * Math.cos(a), -1 + h * v, z + r * Math.sin(a)]; }), tf(), ["#8a3a20", "#7a3020", "#94452a"][k % 3], 5, k); }
+});
+const lavaM = skin("#ff7a12", { r: 0.5, fill: 1.5 }), lavaH = skin("#ffd23c", { r: 0.5, fill: 1.8 });
+const VOL: V3[] = [[-15, 16, -42], [17, 23, -52]];
+export const Venus: React.FC<{ t: number; k?: number; size?: number; at?: V3; m?: Mood; children?: React.ReactNode }> = ({ t, k = 1, size = 4.5, at = [0, 0, -0.5], m, children }) => <>
+  <Light t={t * 6} m={m ?? mix(VNIGHT, VDAY, k)} lit={0} size={size} at={at} /><Baked g={groundG} two />
+  {[[-1.9, -2.6, 1.6, 0.5], [2.5, -3.6, 2.0, -0.4], [-3.8, -6.0, 2.4, 0.2], [0.8, -6.6, 2.6, -0.2]].map(([x, z, L, a], i) => <group key={i} position={[x, venusY(x, z) + 0.03, z]} rotation={[0, a, 0]}><Sweep pts={[[-L * 0.5, 0, 0.1], [-L * 0.2, 0, -0.12], [L * 0.15, 0, 0.10], [L * 0.5, 0, -0.06]]} r={[0.10, 0.03, 0.05]} m={lavaM} seg={20} shadow={false} /><Sweep pts={[[-L * 0.4, 0.05, 0.08], [-L * 0.15, 0.05, -0.10], [L * 0.15, 0.05, 0.09]]} r={[0.05, 0.015, 0.02]} m={lavaH} seg={16} shadow={false} /></group>)}
+  {VOL.map((p, i) => <React.Fragment key={i}><mesh geometry={MID} material={lavaM} position={[p[0], p[1] - 0.6, p[2]]} scale={[2.6 + i, 0.7, 2.6 + i]} />{[0, 1, 2].map((j) => <Sweep key={j} pts={[[p[0] + (j - 1) * 1.6, p[1] - 0.3, p[2] + 2.4], [p[0] + (j - 1) * 2.8 + 0.5, p[1] * 0.62, p[2] + 5.4 + i], [p[0] + (j - 1) * 3.4, p[1] * 0.35, p[2] + 7.6 + i * 2]]} r={[0.42, 0.16, 0.1]} m={lavaM} seg={14} shadow={false} />)}
+    <AirPuffs glow max={26} list={Array.from({ length: 24 }).map((_, j) => { const u = (t * 0.55 + hash(j + i * 40)) % 1, th = j * 2.4; return { p: [p[0] + 5 * u * Math.cos(th), p[1] + 13 * u - 13 * u * u, p[2] + 2 * Math.sin(th)] as V3, s: 0.55 * (1 - 0.6 * u), o: 0.9 * (1 - u), c: j % 2 ? "#ff8a2a" : "#ffd23c" }; })} />
+    <AirPuffs max={18} list={Array.from({ length: 16 }).map((_, j) => { const u = (t * 0.12 + j / 16) % 1; return { p: [p[0] + 7 * u + Math.sin(j * 3), p[1] + 13 * u, p[2]] as V3, s: 1.6 + 4 * u, o: 0.45 * (1 - u), c: k > 0.5 ? "#a8602e" : "#4a1c30", r: j }; })} /></React.Fragment>)}
+  <AirPuffs max={46} list={Array.from({ length: 42 }).map((_, i) => { const u = (t * 0.35 + hash(i)) % 1; return { p: [lerp(-6, 6, u), 0.10 + 0.35 * hash(i * 3) + 0.06 * Math.sin(t * 5 + i), -7.5 * hash(i * 7) - 1.9] as V3, s: 0.22 + 0.4 * hash(i * 5), o: 0.13 * Math.sin(PI * u), c: k > 0.5 ? "#ffd89a" : "#d0604a", r: i }; })} />
+  <AirPuffs glow max={24} list={Array.from({ length: 22 }).map((_, i) => { const u = (t * 0.4 + hash(i * 1.3)) % 1; return { p: [(hash(i * 3) - 0.5) * 6 + 0.3 * Math.sin(t * 2 + i), 2.6 * u, -5 * hash(i * 7)] as V3, s: 0.03 + 0.02 * hash(i), o: 0.9 * Math.sin(PI * u), c: "#ff9a3c" }; })} />
+  {children}</>;
+
+/* ================================================================== his things. Each is a unit toy, drawn at a place with a squash */
+const T = (f: (T: Toy) => void) => once(() => { const q = new Toy(); f(q); return q.geo(); });
+export const JUNK = {
+  sock: T((q) => { q.bar([0, 0.16, 0], [0, -0.02, 0], 0.055, "#ffffff", GT); q.bar([0, -0.02, 0], [0, -0.06, 0.14], 0.055, "#ffffff", GT); q.add(TUBE, tf([0, 0.14, 0], [0.062, 0.05, 0.062]), "#fff4de", G0); q.add(ORB, tf([0, -0.07, 0.16], 0.056), "#fff4de", G0); }),
+  pants: T((q) => { q.add(bev(0.34, 0.16, 0.05, 0.02), tf([0, 0.02, 0]), "#ffffff", GT); for (const s of [-1, 1]) q.add(bev(0.15, 0.12, 0.05, 0.02), tf([s * 0.09, -0.09, 0], 1, [0, 0, s * 0.25]), "#ffffff", GT); q.add(bev(0.35, 0.035, 0.055, 0.01), tf([0, 0.09, 0]), "#2b2230", G0); for (let i = 0; i < 6; i++) q.add(BEAD, tf([-0.12 + 0.05 * i, 0.03 - 0.07 * (i % 2), 0.028], [0.018, 0.018, 0.006]), "#fff4de", G0); }),
+  book: T((q) => { q.add(bev(0.26, 0.06, 0.34, 0.012), tf(), "#ffffff", GT); q.add(bev(0.25, 0.042, 0.345, 0.004), tf([0.008, 0, 0]), "#fff4de", G0); }),
+  can: T((q) => { q.add(TUBE, tf([0, 0, 0], [0.065, 0.22, 0.065]), "#e8265e", G1); q.add(TUBE, tf([0, 0.115, 0], [0.058, 0.015, 0.058]), "#e9edf2", G1); q.add(TUBE, tf([0, 0, 0], [0.067, 0.07, 0.067]), "#ffffff", G1); }),
+  mug: T((q) => { q.add(TUBE, tf([0, 0, 0], [0.075, 0.15, 0.075]), "#2f8fff", G1); q.add(TUBE, tf([0, 0.072, 0], [0.062, 0.012, 0.062]), "#4a2a14", G1); q.add(new THREE.TorusGeometry(0.045, 0.014, 8, 14), tf([0.09, 0, 0]), "#2f8fff", G1); }),
+  pizza: T((q) => { q.add(bev(0.5, 0.05, 0.5, 0.01), tf(), "#c98a4a", G0); q.add(bev(0.5, 0.02, 0.5, 0.01), tf([0, 0.2, -0.33], 1, [-1.0, 0, 0]), "#d99a58", G0); q.add(TUBE, tf([0, 0.035, 0], [0.21, 0.02, 0.21]), "#ffc94a", G0); q.add(new THREE.TorusGeometry(0.2, 0.022, 8, 24), tf([0, 0.04, 0], 1, [PI / 2, 0, 0]), "#c9803a", G0); for (let i = 0; i < 7; i++) q.add(TUBE, tf([0.13 * Math.cos(i * 2.4) * Math.sqrt(i / 6), 0.05, 0.13 * Math.sin(i * 2.4) * Math.sqrt(i / 6)], [0.035, 0.012, 0.035]), "#d8302a", G1); }),
+  telly: T((q) => { q.add(bev(0.62, 0.46, 0.36, 0.05), tf([0, 0.25, 0]), "#8a4a22", G1); q.add(bev(0.42, 0.33, 0.04, 0.03), tf([-0.06, 0.26, 0.18]), "#9adcf0", [0, 0, 1.6, 0]); for (const y of [0.34, 0.24]) q.add(ORB, tf([0.23, y, 0.19], 0.03), "#ffd21a", G1); for (const s of [-1, 1]) q.bar([0.03 * s, 0.47, 0], [0.20 * s, 0.78, 0], 0.01, "#e9edf2", G1); }),
+  lamp: T((q) => { q.add(TUBE, tf([0, 0.02, 0], [0.14, 0.04, 0.14]), "#36c9b0", G1); q.bar([0, 0.02, 0], [0, 0.42, 0], 0.022, "#36c9b0", G1); q.add(new THREE.CylinderGeometry(0.10, 0.20, 0.22, 18), tf([0, 0.5, 0]), "#ff8fb8", G0); q.add(ORB, tf([0, 0.42, 0], 0.06), "#fff6c0", G1); }),
+  chair: T((q) => { const R = "#7a4ad0", D = "#6638b8"; q.add(bev(1.05, 0.34, 0.86, 0.12), tf([0, 0.30, 0]), R, G0); q.add(bev(0.76, 0.18, 0.74, 0.08), tf([0, 0.50, 0.06]), "#9a6af0", G0); q.add(bev(1.0, 0.92, 0.26, 0.12), tf([0, 0.80, -0.36], 1, [-0.14, 0, 0]), R, G0); for (const s of [-1, 1]) q.add(bev(0.22, 0.52, 0.84, 0.10), tf([s * 0.50, 0.50, 0.02]), D, G0); for (let i = 0; i < 6; i++) q.add(ORB, tf([-0.27 + 0.27 * (i % 3), 0.80 + 0.26 * Math.floor(i / 3), -0.215 - 0.035 * Math.floor(i / 3)], 0.024), "#ffd21a", G1); q.add(bev(0.30, 0.24, 0.02, 0.01), tf([0.18, 0.52, 0.47], 1, [0.1, 0, 0.15]), "#ffb03c", G0); }),
+  leg: T((q) => q.add(TUBE, tf([0, 0.07, 0], [0.045, 0.16, 0.045]), "#c98a3a", G1)),
+  soldier: T((q) => { const L = "#8f9bb0"; q.add(TUBE, tf([0, 0.025, 0], [0.12, 0.05, 0.12]), "#6f7b90", G1); for (const s of [-1, 1]) { q.bar([s * 0.04, 0.05, 0], [s * 0.035, 0.2, 0], 0.03, "#5a6680", G1); } q.add(TUBE, tf([0, 0.28, 0], [0.075, 0.18, 0.06]), "#d8303a", G1); q.add(ORB, tf([0, 0.42, 0], 0.062), "#c8d0de", G1); q.add(TUBE, tf([0, 0.51, 0], [0.06, 0.13, 0.06]), "#2a3040", G1); q.bar([0.08, 0.34, 0], [0.15, 0.36, 0.03], 0.02, "#d8303a", G1); q.bar([0.15, 0.36, 0.03], [0.07, 0.45, 0.06], 0.02, L, G1); q.bar([-0.08, 0.34, 0], [-0.10, 0.2, 0.03], 0.02, "#d8303a", G1); q.bar([-0.12, 0.10, 0.05], [-0.10, 0.58, 0.02], 0.012, L, G1); }),
+  duck: T((q) => { const Y = "#ffd21a"; q.add(ORB, tf([0, 0.07, 0], [0.13, 0.09, 0.17]), Y, G1); q.add(ORB, tf([0, 0.21, 0.09], 0.095), Y, G1); q.add(ORB, tf([0, 0.195, 0.19], [0.055, 0.022, 0.05]), "#ff7a1a", G1); for (const s of [-1, 1]) q.add(BEAD, tf([s * 0.045, 0.24, 0.165], 0.022), "#16121a", [0, 0, 1.4, 0]); }),
+};
+export type Kind = keyof typeof JUNK;
+/** flat = 0..1 crushed by the air; melt = 0..1 run down into a puddle */
+export const Thing: React.FC<{ k: Kind; at: V3; r?: V3; s?: number; tint?: string; flat?: number; melt?: number }> = ({ k, at, r = [0, 0, 0], s = 1, tint = "#ffffff", flat = 0, melt = 0 }) => { const y = (1 - 0.80 * flat) * (1 - 0.90 * melt), w = (1 + 0.20 * flat) * (1 + 1.1 * melt), c = 0.25 * flat; return <group position={at} rotation={eul(r)} scale={[s * w, s * y, s * w]}><group rotation={[c * 0.5, 0, c]}><Toys g={JUNK[k]()} max={1} fill={(set) => set(tf(), NOA, rgb(tint))} /></group></group>; };
+export const MESS: { k: Kind; at: V3; r: V3; s: number; tint?: string }[] = [
+  { k: "telly", at: [-1.25, 0.02, -0.75], r: [0, 0.5, 0.06], s: 1.15 }, { k: "lamp", at: [1.12, 0.02, -0.85], r: [0, 0, 0.14], s: 1.35 }, { k: "pizza", at: [-0.78, 0.04, 0.55], r: [0, 0.4, 0], s: 0.85 },
+  { k: "can", at: [0.78, 0.12, 0.52], r: [0, 0, 0], s: 1.15 }, { k: "can", at: [0.98, 0.075, 0.30], r: [1.57, 0.6, 0], s: 1.1 }, { k: "mug", at: [-0.48, 0.09, 0.82], r: [0, 0.4, 0], s: 1.1 }, { k: "soldier", at: [0.62, 0.02, 0.86], r: [0, -0.3, 0], s: 0.95 }, { k: "duck", at: [-1.12, 0.03, 0.18], r: [0, 0.5, 0], s: 1.2 },
+  { k: "book", at: [1.32, 0.05, -0.12], r: [0, 0.4, 0], s: 1.1, tint: "#36c9b0" }, { k: "book", at: [1.30, 0.12, -0.10], r: [0, 1.0, 0], s: 1.0, tint: "#ff7a2a" }, { k: "sock", at: [-0.30, 0.07, 1.10], r: [1.4, 0.5, 0], s: 1.1, tint: "#ff4a8a" }, { k: "sock", at: [1.05, 0.07, 0.95], r: [1.4, 2.0, 0], s: 1.1, tint: "#2f8fff" }, { k: "pants", at: [-1.45, 0.05, -0.05], r: [-1.4, 0.4, 0], s: 1.2, tint: "#e8265e" }, { k: "pants", at: [0.30, 0.05, 1.22], r: [-1.4, -0.5, 0], s: 1.0, tint: "#36a0f0" },
+];
+
+/* ================================================================== sunglasses that give up, in his body space. m = 0 on, 1 dribbled */
+const lensM = skin("#15131c", { r: 0.06, coat: 1.6, rim: 0.5 }), frameM = skin("#ff2a6a", { r: 0.25, coat: 1.1, rim: 0.4 });
+export const Shades: React.FC<{ m?: number; up?: number; t: number }> = ({ m = 0, up = 0, t }) => { const d = 0.30 * m, y = 0.125 + 0.32 * up; return <group position={[0, y - 0.02 * m, 0.03 + 0.02 * up]}>
+  {[-1, 1].map((s) => <group key={s}><mesh geometry={MID} material={frameM} position={[s * 0.155, -d * (s > 0 ? 1.15 : 0.85), 0.425 - 0.10 * d]} rotation={[0.35 * m, s * 0.24, 0]} scale={[0.145, 0.115 + 0.13 * m, 0.03]} /><mesh geometry={MID} material={lensM} position={[s * 0.157, -d * (s > 0 ? 1.15 : 0.85), 0.442 - 0.10 * d]} rotation={[0.35 * m, s * 0.24, 0]} scale={[0.118, 0.09 + 0.11 * m, 0.03]} />
+    <mesh geometry={DOT} material={shineM} position={[s * 0.157 - 0.04, 0.035 - d, 0.475 - 0.10 * d]} rotation={[0, 0, -0.6]} scale={[0.032, 0.011, 0.004]} />
+    {m > 0.1 && [0, 1].map((j) => { const u = (t * 0.9 + j * 0.5 + (s > 0 ? 0.25 : 0)) % 1; return <mesh key={j} geometry={DOT} material={frameM} position={[s * (0.13 + 0.06 * j), -d - 0.12 - 0.35 * u * u * m, 0.44 - 0.12 * u]} scale={[0.018, 0.032, 0.018]} />; })}</group>)}
+  <Sweep pts={[[-0.05, 0.02 - d * 0.8, 0.455], [0, 0.03 - d * 1.15, 0.47], [0.05, 0.02 - d, 0.455]]} r={0.018} m={frameM} seg={8} />{[-1, 1].map((s) => <Sweep key={s} pts={[[s * 0.27, 0.02 - d * 0.6, 0.385], [s * 0.42, 0.04 - 0.1 * m, 0.24], [s * 0.49, 0.05, 0.06]]} r={0.016} m={frameM} seg={10} />)}</group>; };
+const shineM = skin("#ffffff", { r: 0.2, fill: 0.9 }), icyM = skin("#ff5a8a", { r: 0.2, coat: 1.3, rim: 0.4, fill: 0.15 }), icy2 = skin("#ffe04a", { r: 0.2, coat: 1.3, rim: 0.4, fill: 0.15 }), stickM = skin("#e8c894", { r: 0.8 });
+/** an ice lolly in the hand. m = melted */
+export const Lolly: React.FC<{ m?: number }> = ({ m = 0 }) => <group position={[0, 0.04, 0.05]} scale={1.1}><mesh geometry={TUBE} material={stickM} position={[0, 0.02, 0]} scale={[0.018, 0.16, 0.012]} />{m < 1 && <><mesh geometry={MID} material={icyM} position={[0, 0.19 - 0.10 * m, 0.01 * m]} scale={[0.075 * (1 - 0.4 * m), 0.13 * (1 - 0.65 * m), 0.045]} castShadow /><mesh geometry={MID} material={icy2} position={[0, 0.25 - 0.15 * m, 0.01 * m]} scale={[0.066 * (1 - 0.4 * m), 0.075 * (1 - 0.65 * m), 0.043]} /></>}</group>;
+const pinkP = skin("#ff5a8a", { r: 0.12, coat: 1.3, rim: 0.3, fill: 0.15 }), greyP = skin("#a8b4c8", { r: 0.10, coat: 1.6, rim: 0.5, metal: 0.4 }), yelP = skin("#ffd21a", { r: 0.12, coat: 1.3, fill: 0.15 });
+export const Blob: React.FC<{ at: V3; r: number; c?: 0 | 1 | 2 }> = ({ at, r, c = 0 }) => (r <= 0.005 ? null : <><mesh geometry={BALL} material={[pinkP, greyP, yelP][c]} position={at} scale={[r, 0.02, r * 0.8]} /><mesh geometry={BALL} material={[pinkP, greyP, yelP][c]} position={[at[0] + r * 0.7, at[1], at[2] + r * 0.3]} scale={[r * 0.45, 0.018, r * 0.4]} /></>);
+
+/* ================================================================== a bed sheet for a parachute, being eaten by acid. h 0..1 */
+export const Sheet: React.FC<{ t: number; at: V3; h: number; to: V3[] }> = ({ t, at, h, to }) => {
+  const g = React.useMemo(() => new THREE.PlaneGeometry(1, 1, 26, 26), []), P = g.attributes.position as THREE.BufferAttribute;
+  for (let j = 0; j <= 26; j++) for (let i = 0; i <= 26; i++) { const u = i / 13 - 1, v = j / 13 - 1, r = Math.max(Math.abs(u), Math.abs(v)) * 0.6 + 0.4 * Math.hypot(u, v); P.setXYZ(j * 27 + i, 1.25 * u * (1 - 0.12 * r * r), 0.75 - 0.72 * r * r + 0.07 * Math.sin(t * 17 + u * 5) * r + 0.06 * Math.sin(t * 23 + v * 6) * r, 1.05 * v * (1 - 0.12 * r * r)); }
+  P.needsUpdate = true; g.computeVertexNormals(); const m = sheetM(); const set = () => { m.uniforms.uH.value = h; }; set();
+  const c = [[-1.1, 0.05, 0.92], [1.1, 0.05, 0.92], [-1.1, 0.05, -0.92], [1.1, 0.05, -0.92]];
+  return <><mesh geometry={g} material={m} position={at} frustumCulled={false} onBeforeRender={set} />{to.map((q, i) => <Sweep key={i} pts={[[at[0] + c[i][0], at[1] + c[i][1], at[2] + c[i][2]], q]} r={0.014} m={stickM} seg={6} />)}</>;
+};
+const sheetM = once(() => new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uH: { value: 0 } }, vertexShader: `varying vec2 u; varying vec3 n; void main(){ u=uv; n=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`, fragmentShader: `varying vec2 u; varying vec3 n; uniform float uH; float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float no(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+  void main(){ float d=no(u*5.0+3.0)*0.7+no(u*13.0)*0.3, k=d-uH; if(k<0.0) discard; vec2 c=fract(u*6.0); vec3 col=mix(vec3(0.16,0.45,0.95),vec3(1.0),step(0.5,c.x)*0.5+step(0.5,c.y)*0.5); col*=0.62+0.42*abs(n.y)+0.12*n.x; col=mix(vec3(0.55,1.0,0.15)*1.3,col,smoothstep(0.0,0.05,k)); col=mix(col,vec3(0.35,0.22,0.05),0.6*(1.0-smoothstep(0.03,0.10,k))*smoothstep(0.02,0.05,k)); gl_FragColor=vec4(col,1.0);
+  #include <colorspace_fragment>
+  }` }));
+
+/* ================================================================== the hoover: base at the floor, handle up, front = +z. fat = how full the bag is */
+const hooverG = T((q) => { const R = "#e0243a"; q.add(bev(0.62, 0.16, 0.42, 0.07), tf([0, 0.10, 0.10]), R, G1); q.add(bev(0.56, 0.05, 0.10, 0.02), tf([0, 0.05, 0.31]), "#2b2430", G0); for (const s of [-1, 1]) q.add(BEAD, tf([s * 0.17, 0.15, 0.31], [0.05, 0.035, 0.02]), "#fff6c0", [0, 0, 1.5, 0]); q.add(ORB, tf([0, 0.20, 0.02], [0.17, 0.13, 0.17]), "#f2f2f6", G1); q.bar([0, 0.2, -0.05], [0, 1.18, -0.42], 0.028, "#e9edf2", G1); q.bar([0, 1.18, -0.42], [0, 1.30, -0.36], 0.036, "#2b2430", G0); for (const s of [-1, 1]) q.add(TUBE, tf([s * 0.30, 0.06, -0.08], [0.06, 0.06, 0.06], [0, 0, PI / 2]), "#2b2430", G0); });
+const bagM = skin("#ffb03c", { r: 0.85, rim: 0.4, fill: 0.10, paint: `diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.25,.32),step(.62,fract(vO.y*1.6+.2)));` });
+export const Hoover: React.FC<{ t: number; at: V3; ry?: number; fat?: number; on?: number; s?: number }> = ({ t, at, ry = 0, fat = 0, on = 0, s = 1 }) => { const w = 1 + 0.05 * on * Math.sin(t * 70), f = 0.12 + 0.36 * fat; return <group position={[at[0] + 0.006 * on * Math.sin(t * 83), at[1] + 0.008 * on * Math.abs(Math.sin(t * 61)), at[2]]} rotation={[0, ry, 0]} scale={s}><Toys g={hooverG()} max={1} fill={(set) => set(tf(), NOA, NOA)} /><mesh geometry={BALL} material={bagM} position={[0, 0.66 + 0.05 * fat, -0.10 + 0.10 * fat]} rotation={[-0.36, 0, 0.05 * Math.sin(t * 9) * fat]} scale={[f * w, (0.36 + 0.16 * fat) / w, f * w]} castShadow /></group>; };
+/** Nan's fishbowl */
+const bowlM = skin("#dff4ff", { r: 0.03, coat: 1.2, rim: 0.35, fill: 0, opacity: 0.075 }), collarM = skin("#e9edf2", { r: 0.25, coat: 1, rim: 0.4 });
+export const Bowl: React.FC<{ at: V3; r: number }> = ({ at, r }) => <group position={at}><mesh geometry={BALL} material={bowlM} scale={r} renderOrder={5} /><mesh geometry={BALL} material={collarM} position={[0, -r * 0.80, 0]} scale={[r * 0.70, r * 0.09, r * 0.70]} castShadow /><mesh geometry={DOT} material={shineM} position={[-r * 0.52, r * 0.52, r * 0.66]} rotation={[0, -0.6, 0.7]} scale={[r * 0.16, r * 0.05, 0.01]} /></group>;
+/** signpost: which way is morning */
+const eastT = once(() => { const c = document.createElement("canvas"); c.width = 512; c.height = 200; const g = c.getContext("2d")!; g.fillStyle = "#fff4de"; g.fillRect(0, 0, 512, 200); g.fillStyle = "#b8301c"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "900 120px Inter, sans-serif"; g.fillText("EAST", 256, 108); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return skin("#ffffff", { map: t, r: 0.7, fill: 0.3, side: THREE.DoubleSide }); });
+export const East: React.FC<{ at: V3; ry?: number }> = ({ at, ry = 0 }) => <group position={at} rotation={[0, ry, 0.05]}><mesh geometry={TUBE} material={stickM} position={[0, 0.45, 0]} scale={[0.035, 0.9, 0.035]} castShadow /><mesh geometry={PLN} material={eastT()} position={[0, 0.86, 0.045]} scale={[0.62, 0.25, 1]} castShadow /></group>;
+const PLN = new THREE.PlaneGeometry(1, 1);
+/** a little volcano of pebbles he builds while he waits */
+export const Castle: React.FC<{ k: number; at: V3 }> = ({ k, at }) => (k <= 0 ? null : <group position={at} scale={[1, k, 1]}>{[[0, 0, 0.16, 0.42], [-0.26, 0.05, 0.11, 0.26], [0.26, 0.05, 0.11, 0.26], [0, 0.18, 0.09, 0.20]].map((q, i) => <React.Fragment key={i}><mesh geometry={TUBE} material={sandM} position={[q[0], q[3] / 2, q[1]]} scale={[q[2], q[3], q[2]]} castShadow /><mesh geometry={CONE} material={sandD} position={[q[0], q[3] + 0.07, q[1]]} scale={[q[2] * 1.1, 0.15, q[2] * 1.1]} castShadow /></React.Fragment>)}</group>);
+const sandM = skin("#e08a44", { r: 0.95, fill: 0.08 }), sandD = skin("#a8461c", { r: 0.95 });
+void clamp01; void smooth;
