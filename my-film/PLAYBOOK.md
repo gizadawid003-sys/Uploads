@@ -474,3 +474,20 @@ The survival quizzes felt samey. This batch drops the quiz. Each video is one ru
 - Reusable: `src/slip/cast.tsx` (ice cream truck, sliding cottages, sheep, chairs, laces that undo), `src/loud/cast.tsx` (singing Sun, day to night moods, house with a filling window, bath, flood, ear defenders), `Lane` props `wide`, `m`, `lit`, `bunt`.
 - A striped or panelled thing wiping past the camera counts as flashing (7 swings a second with the truck, limit 6). Cut away about 0.25 s earlier: 3 swings.
 - A bundle cut off by a time limit still looks like a folder but renders nothing. Do not put a short limit on bundling while a final is running.
+
+## v17: the stars and Venus videos, thrown away and made again (31 Dec 2026)
+
+**What went wrong the first time (the user: "very sloppy, it lacks animation and it's boring"):** Pip stood still in the old street with one arm up while a counter ran. Six shots, one camera, facts read out loud. The science was wrong too: "a day longer than its year" over a counter of 117 days (the year is 225; the day that is longer is the 243-day spin), and a black sky under "you're still seeing them".
+**The rule from now on:** a fact is not a story. Before building, answer three things: what does Pip DO that causes this, what goes wrong because of it, and what physical thing happens in every single shot. If a shot is "Pip talks", cut it. 12 or 13 shots in 22 seconds, and no reused street unless the story needs it.
+
+**stars: "I just switched off every star." (22.6 s)** He yanks a cord hanging from the sky and nothing happens. The light is still commuting, with suitcases. Four years later the stars pop off one by one, each on its own bell. Everyone has a beard. "It was the penguin." The happy jump at the end grabs the cord again and is frame 0.
+**venus: "I said I'd tidy up tomorrow. So I moved to Venus." (23 s)** Tomorrow is 117 days away. Sunglasses, lead soldiers and the chair melt, the air squashes him flat, and Nan arrives behind him with a hoover because the Sun rises in the west. The hoover bursts and blows him back into frame 0.
+
+**Checked:** NASA: 117 Earth days from sunrise to sunrise, about 465 C (melts lead), about 90 times our air pressure, sunrise in the west. Light: Alpha Centauri 4.4 years, Sirius 8.6; Deneb roughly 2,600.
+
+**Lessons**
+- Look at the whole draft, not only chosen stills: puffs of cloud blinked over Pip's face on every other frame and no single still showed it.
+- Paint kinds in `outside.tsx`: 13 is grass, 5 and 14 are brick. Use 0 for rock.
+- Additive beams add up: six of them at 0.4 bleach the picture. 0.2 at the lamp, almost nothing at the far end.
+- Two people in portrait: a person behind has to move sideways as they come closer (x grows with distance) or the one in front hides them.
+- Reusable: `src/stars/cast.tsx` (hilltop town at night, `StarSky` where 30 stars have their own switch, cords, beards, torches, light couriers, dead star), `src/venus/cast.tsx` (Venus day and night, 14 pieces of mess that can melt or be crushed, sunglasses that melt, sheet parachute eaten by acid, hoover, space bowl).
